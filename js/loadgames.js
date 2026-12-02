@@ -37,9 +37,6 @@ async function loadGames() {
     fillGrid("grid-skill", games.skill);
     fillGrid("grid-strategy", games.strategy);
 
-    // New “Top Games” sections
-    const ALL_GAMES = normalizeGamesList(games);
-
     // Plays on this device (proxy for “most addictive”)
     const playCounts = safeParseJSON(localStorage.getItem("gamePlayCounts"), {});
     const getPlays = (id) => {
@@ -50,30 +47,35 @@ async function loadGames() {
     const BEST_COUNT = 12;
     const ADDICTIVE_COUNT = 12;
 
-    // BEST games:
-    // - start from curated topPicks order
-    // - but lightly boost ones you already played (keeps it “personal”)
     const topPicks = Array.isArray(games.topPicks) ? games.topPicks : [];
-    const bestSorted = [...topPicks].sort((a, b) => {
-        // Higher play count first, then original ordering
-        const aPlays = getPlays(a.id);
-        const bPlays = getPlays(b.id);
-        if (bPlays !== aPlays) return bPlays - aPlays;
-        return topPicks.findIndex(x => x.id === a.id) - topPicks.findIndex(x => x.id === b.id);
-    });
+    const topPickIds = new Set(topPicks.map(g => g.id));
 
-    const bestGames = bestSorted.slice(0, BEST_COUNT);
+    // Games outside Top Picks — keeps the hero sections from repeating the same titles.
+    const otherGames = [
+        ...(Array.isArray(games.classic) ? games.classic : []),
+        ...(Array.isArray(games.skill) ? games.skill : []),
+        ...(Array.isArray(games.strategy) ? games.strategy : []),
+    ].filter(g => !topPickIds.has(g.id));
+
+    // BEST games: standouts from the rest of the catalog (distinct from Top Picks).
+    const bestGames = otherGames.slice(0, BEST_COUNT);
 
     // Most addictive:
-    // - sort whole catalog by local plays
-    // - if user never played anything, fall back to topPicks
-    const addictiveSorted = [...ALL_GAMES].sort((a, b) => getPlays(b.id) - getPlays(a.id));
+    // - sort the whole catalog by local plays
+    // - fall back to a different slice of the rest so it never just repeats Top Picks or BEST
+    const allGames = normalizeGamesList(games);
+    const addictiveSorted = [...allGames].sort((a, b) => getPlays(b.id) - getPlays(a.id));
     const topPlayed = addictiveSorted.filter(g => getPlays(g.id) > 0).slice(0, ADDICTIVE_COUNT);
 
-    const addictiveGames = topPlayed.length > 0 ? topPlayed : topPicks.slice(0, ADDICTIVE_COUNT);
+    const addictiveGames = topPlayed.length > 0
+        ? topPlayed
+        : otherGames.slice(BEST_COUNT, BEST_COUNT + ADDICTIVE_COUNT);
 
     fillGrid("grid-best", bestGames);
     fillGrid("grid-addictive", addictiveGames);
+
+    // Badges + Continue/Streak boxes (defined in index.html)
+    if (typeof window.nrAfterGamesRendered === "function") window.nrAfterGamesRendered();
 }
 
 function fillGrid(id, list) {

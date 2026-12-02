@@ -1268,5 +1268,16 @@
   "t_game_sliding_puzzle": "Sliding Puzzle (3×3)",
   "t_game_neonnebula_strike": "Neon Nebula Strike",
   "t_game_neon_orbit_collector": "Neon Orbit Collector",
-  "t_p2e_command": "P2E Command"
+  "t_p2e_command": "P2E Command",
+  "t_sketch_rush": "Sketch Rush",
+  "retention_continue_title": "Continue",
+  "retention_continue_btn": "Continue playing",
+  "retention_daily_title": "Daily Streak",
+  "retention_continue_last": "Last played: {game}",
+  "retention_continue_empty": "Play a game to see your “Continue” option here.",
+  "retention_streak_today": "🔥 {n}-day streak — you played today. Come back tomorrow!",
+  "retention_streak_pending": "🔥 {n}-day streak — play a game today to keep it going.",
+  "retention_streak_none": "Play any game today to start your streak.",
+  "badge_most_played": "Most Played",
+  "t_beltopolis": "Beltopolis"
 }

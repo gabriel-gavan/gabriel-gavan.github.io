@@ -1267,5 +1267,16 @@
   "cat_best_games": "🔥 今注目",
   "cat_best_games_sub": "今日いちばん注目を集めているゲーム。",
   "cat_addictive_games": "🔥 トップピック",
-  "cat_addictive_games_sub": "すぐに楽しめてリプレイ価値が高いものを厳選しました。"
+  "cat_addictive_games_sub": "すぐに楽しめてリプレイ価値が高いものを厳選しました。",
+  "t_sketch_rush": "スケッチラッシュ",
+  "retention_continue_title": "続きから",
+  "retention_continue_btn": "続きをプレイ",
+  "retention_daily_title": "デイリー連続記録",
+  "retention_continue_last": "前回のゲーム：{game}",
+  "retention_continue_empty": "ゲームをプレイすると、ここに「続きから」が表示されます。",
+  "retention_streak_today": "🔥 {n}日連続 — 今日はプレイ済み。また明日！",
+  "retention_streak_pending": "🔥 {n}日連続 — 今日プレイして記録を続けよう。",
+  "retention_streak_none": "今日いずれかのゲームをプレイして連続記録を始めよう。",
+  "badge_most_played": "よく遊ばれている",
+  "t_beltopolis": "Beltopolis"
 }

@@ -1267,5 +1267,16 @@
   "cat_best_games": "🔥 În tendințe acum",
   "cat_best_games_sub": "Jocurile care primesc azi cea mai multă atenție.",
   "cat_addictive_games": "🔥 Cele mai addictive jocuri",
-  "cat_addictive_games_sub": "Bazate pe câte ori le joci pe acest dispozitiv."
+  "cat_addictive_games_sub": "Bazate pe câte ori le joci pe acest dispozitiv.",
+  "t_sketch_rush": "Schița Rapidă",
+  "retention_continue_title": "Continuă",
+  "retention_continue_btn": "Continuă jocul",
+  "retention_daily_title": "Serie zilnică",
+  "retention_continue_last": "Ultimul joc: {game}",
+  "retention_continue_empty": "Joacă un joc ca să vezi aici opțiunea „Continuă”.",
+  "retention_streak_today": "🔥 Serie de {n} zile — ai jucat azi. Revino mâine!",
+  "retention_streak_pending": "🔥 Serie de {n} zile — joacă azi ca să o păstrezi.",
+  "retention_streak_none": "Joacă orice joc azi ca să începi o serie.",
+  "badge_most_played": "Cele mai jucate",
+  "t_beltopolis": "Beltopolis"
 }

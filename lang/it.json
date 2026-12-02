@@ -1267,5 +1267,16 @@
   "cat_best_games": "🔥 Di tendenza ora",
   "cat_best_games_sub": "I giochi che oggi ricevono più attenzione.",
   "cat_addictive_games": "🔥 Le migliori scelte",
-  "cat_addictive_games_sub": "Selezionati manualmente per un divertimento veloce e un'elevata rigiocabilità."
+  "cat_addictive_games_sub": "Selezionati manualmente per un divertimento veloce e un'elevata rigiocabilità.",
+  "t_sketch_rush": "Schizzo Rapido",
+  "retention_continue_title": "Continua",
+  "retention_continue_btn": "Continua a giocare",
+  "retention_daily_title": "Serie giornaliera",
+  "retention_continue_last": "Ultimo gioco: {game}",
+  "retention_continue_empty": "Gioca a un gioco per vedere qui l’opzione «Continua».",
+  "retention_streak_today": "🔥 Serie di {n} giorni — hai giocato oggi. Torna domani!",
+  "retention_streak_pending": "🔥 Serie di {n} giorni — gioca oggi per mantenerla.",
+  "retention_streak_none": "Gioca a qualsiasi gioco oggi per iniziare una serie.",
+  "badge_most_played": "I più giocati",
+  "t_beltopolis": "Beltopolis"
 }

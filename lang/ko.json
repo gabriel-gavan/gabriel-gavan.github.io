@@ -1267,5 +1267,16 @@
   "cat_best_games": "🔥 지금 뜨는",
   "cat_best_games_sub": "오늘 가장 많은 관심을 받는 게임.",
   "cat_addictive_games": "🔥 최고 추천",
-  "cat_addictive_games_sub": "빠른 재미와 높은 재생 가치를 위해 엄선되었습니다."
+  "cat_addictive_games_sub": "빠른 재미와 높은 재생 가치를 위해 엄선되었습니다.",
+  "t_sketch_rush": "스케치 러시",
+  "retention_continue_title": "이어하기",
+  "retention_continue_btn": "계속 플레이",
+  "retention_daily_title": "연속 플레이",
+  "retention_continue_last": "최근 플레이: {game}",
+  "retention_continue_empty": "게임을 플레이하면 여기에 “이어하기”가 표시됩니다.",
+  "retention_streak_today": "🔥 {n}일 연속 — 오늘 플레이했어요. 내일 또 만나요!",
+  "retention_streak_pending": "🔥 {n}일 연속 — 오늘 플레이해서 기록을 이어가세요.",
+  "retention_streak_none": "오늘 아무 게임이나 플레이해서 연속 기록을 시작하세요.",
+  "badge_most_played": "가장 많이 플레이",
+  "t_beltopolis": "Beltopolis"
 }

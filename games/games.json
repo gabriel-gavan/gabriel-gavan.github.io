@@ -637,6 +637,18 @@
       "logic"
     ],
     "category": "skill"
+  },
+  {
+    "id": "sketch-rush",
+    "title": "t_sketch_rush",
+    "url": "games/Sketch Rush/index.html",
+    "thumb": "images/sketch-rush.webp",
+    "desc": "A one-button drawing arcade game in HTML5. A dotted outline appears; hold the mouse, a finger or the space bar to trace it, and release to hide from the eraser. Clean traces build a combo, a perk is offered between shapes, and a pencil hero can add an ability. It is free, needs no account, and runs on a phone and on a desktop. Official page: https://pencilvsfeedback.com/play?utm_source=neonminigamehub&utm_medium=directory&utm_campaign=portals-dec2026",
+    "tags": [
+      "arcade",
+      "skill"
+    ],
+    "category": "arcade"
   }
 ],
  "strategy": [
@@ -683,6 +695,15 @@
     "thumb": "images/starfall-squadron.webp",
     "desc": "Pick the right powerups and flight path to survive bullet patterns and boss fights.",
     "tags": ["arcade", "shooter"],
+    "category": "strategy"
+  },
+  {
+    "id": "beltopolis",
+    "title": "t_beltopolis",
+    "url": "games/Beltopolis/index.html",
+    "thumb": "images/beltopolis.webp",
+    "desc": "Beltopolis is a cozy factory builder where conveyor belts build themselves. Tap a tree or ore deposit to place a harvester, and a belt runs back to your Hub. Chain workshops, smelters, and assemblers, then grow a tiny mining camp into an industrial city across many eras, with rebirth, new worlds, and island maps linked by belt bridges. Works on desktop and mobile. No ads and no account.",
+    "tags": ["strategy", "puzzle"],
     "category": "strategy"
   }
 ]
