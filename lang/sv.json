@@ -1245,5 +1245,16 @@
   "cat_best_games": "🔥 Trendar nu",
   "cat_best_games_sub": "Spelen som får mest uppmärksamhet idag.",
   "cat_addictive_games": "🔥 Toppval",
-  "cat_addictive_games_sub": "Handplockad för snabbt kul och högt reprisvärde."
+  "cat_addictive_games_sub": "Handplockad för snabbt kul och högt reprisvärde.",
+  "t_sketch_rush": "Skissrusch",
+  "retention_continue_title": "Fortsätt",
+  "retention_continue_btn": "Fortsätt spela",
+  "retention_daily_title": "Daglig svit",
+  "retention_continue_last": "Senast spelat: {game}",
+  "retention_continue_empty": "Spela ett spel för att se ”Fortsätt” här.",
+  "retention_streak_today": "🔥 {n} dagar i rad — du har spelat i dag. Kom tillbaka i morgon!",
+  "retention_streak_pending": "🔥 {n} dagar i rad — spela i dag för att behålla sviten.",
+  "retention_streak_none": "Spela valfritt spel i dag för att starta en svit.",
+  "badge_most_played": "Mest spelade",
+  "t_beltopolis": "Beltopolis"
 }

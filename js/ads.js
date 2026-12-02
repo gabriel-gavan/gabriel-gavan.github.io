@@ -10,7 +10,7 @@
   const isHubPage =
   document.body.classList.contains("hub-page");
 
-if (!window.adsbygoogleLoaded) {
+if (!window.adsbygoogleLoaded && !document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
     const adsenseScript = document.createElement("script");
     adsenseScript.async = true;
     adsenseScript.src =

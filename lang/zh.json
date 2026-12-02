@@ -1267,5 +1267,16 @@
   "cat_best_games": "🔥 热门趋势中",
   "cat_best_games_sub": "今天最受关注的游戏。",
   "cat_addictive_games": "🔥 热门精选",
-  "cat_addictive_games_sub": "精心挑选的快速乐趣和高重玩价值。"
+  "cat_addictive_games_sub": "精心挑选的快速乐趣和高重玩价值。",
+  "t_sketch_rush": "速写冲刺",
+  "retention_continue_title": "继续",
+  "retention_continue_btn": "继续游戏",
+  "retention_daily_title": "每日连续",
+  "retention_continue_last": "上次玩的：{game}",
+  "retention_continue_empty": "玩一个游戏，这里就会显示“继续”选项。",
+  "retention_streak_today": "🔥 连续 {n} 天 — 今天已玩。明天再来！",
+  "retention_streak_pending": "🔥 连续 {n} 天 — 今天玩一局来保持记录。",
+  "retention_streak_none": "今天玩任意游戏即可开始连续记录。",
+  "badge_most_played": "最常玩",
+  "t_beltopolis": "Beltopolis"
 }

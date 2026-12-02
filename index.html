@@ -11,72 +11,6 @@
   gtag('js', new Date());
   gtag('config', 'AW-18053605335');
 </script>
-      <!-- Google CMP (Funding Choices + Consent Mode v2) -->
-      <script async src="https://fundingchoicesmessages.google.com/i/pub-5482914432517813?ers=1" nonce="CMP123"></script>
-      <script nonce="CMP123">
-         (function() {
-           function fcCallback() {
-             if (!window.FCF) return;
-             window.FCF.render({
-               messageCallback: function(consent) {
-                 console.log("Consent Mode v2 applied:", consent);
-               }
-             });
-           }
-           window.addEventListener("DOMContentLoaded", fcCallback);
-         })();
-      </script>
-      <script>
-         window.__adsConsentFallback = function () {
-            try {
-               const raw = localStorage.getItem("nrPrivacyConsent");
-               if (!raw) return false;
-               const parsed = JSON.parse(raw);
-               return parsed && parsed.status === "granted";
-            } catch (e) {
-               return false;
-            }
-         };
-      </script>
-      <script>
-         (function () {
-            function syncConsentButtons() {
-               const hasConsent = window.__adsConsentFallback && window.__adsConsentFallback();
-               const banner = document.getElementById("cookie-banner");
-               const privacy = document.getElementById("privacy-modal-backdrop");
-               const accept = document.getElementById("btnConsentAccept");
-               const decline = document.getElementById("btnConsentDecline");
-
-               if (banner) banner.style.display = hasConsent ? "none" : "";
-               if (privacy) privacy.style.display = hasConsent ? "none" : "";
-               if (accept) accept.onclick = function () {
-                  localStorage.setItem("nrPrivacyConsent", JSON.stringify({
-                     status: "granted",
-                     analytics: true,
-                     ads: true,
-                     updatedAt: new Date().toISOString()
-                  }));
-                  syncConsentButtons();
-                  window.location.reload();
-               };
-               if (decline) decline.onclick = function () {
-                  localStorage.setItem("nrPrivacyConsent", JSON.stringify({
-                     status: "denied",
-                     analytics: false,
-                     ads: false,
-                     updatedAt: new Date().toISOString()
-                  }));
-                  syncConsentButtons();
-               };
-            }
-
-            if (document.readyState === "loading") {
-               document.addEventListener("DOMContentLoaded", syncConsentButtons);
-            } else {
-               syncConsentButtons();
-            }
-         })();
-      </script>
 
       <link rel="preconnect" href="https://neon-feedback.gabi-gabz.workers.dev">
       <link rel="preload" as="image" href="headers/header-bg.webp">
@@ -91,7 +25,7 @@
      crossorigin="anonymous"></script>
 	 
       <title>
-         Mini Game Hub
+         Neon Mini Game Hub
       </title>
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <meta name="google-adsense-account" content="ca-pub-5482914432517813">
@@ -157,15 +91,12 @@
    <body>
    <body class="hub-page">
       <div class="top-banner" style="max-width:1100px;margin:20px auto;"></div>
-      <div id="ads-consent-note" style="max-width:1100px;margin:0 auto 18px;padding:12px 14px;border:1px solid rgba(56,189,248,0.25);border-radius:12px;background:rgba(2,6,23,0.55);color:#cbd5f5;font-size:14px;line-height:1.5;">
-         Ads are shown only after consent is granted. You can manage cookies using the privacy controls below.
-      </div>
       <header class="hero-card-section">
 									<!-- SUS: NEON MINI GAME -->
-				<h2 class="hero-top-title">NEON MINI GAME</h2>
+<h2 class="hero-top-title">NEON MINI</h2>
 
 				<!-- MIJLOC: HUB -->
-				<h1 class="hero-hub-title">HUB</h1>
+<h1 class="hero-hub-title">GAME HUB</h1>
 
 				<!-- SUB HUB: TEXTUL TĂU ALB -->
 				<h2 class="hero-mainline" data-i18n="hero_mainline">
@@ -404,25 +335,140 @@
 <div id="retention-bar" style="max-width:1300px;margin:16px auto 0;padding:0 12px;">
   <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;">
     <div id="retention-continue" style="flex:1 1 360px;min-width:280px;padding:12px 14px;border:1px solid rgba(148,163,184,0.25);border-radius:16px;background:rgba(2,6,23,0.35);">
-      <div style="font-weight:900;color:#93c5fd;margin-bottom:6px;">Continue</div>
+      <div style="font-weight:900;color:#93c5fd;margin-bottom:6px;" data-i18n="retention_continue_title">Continue</div>
       <div id="retention-continue-body" style="color:#cbd5f5;font-size:14px;opacity:0.95;">
         Play a game to see your “Continue” option here.
       </div>
       <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
-        <button id="retention-continue-btn" style="display:none;border-radius:999px;border:1px solid rgba(56,189,248,0.55);background:rgba(2,6,23,0.55);color:#e5e7eb;padding:10px 14px;font-weight:900;cursor:pointer;">
+        <button id="retention-continue-btn" style="display:none;border-radius:999px;border:1px solid rgba(56,189,248,0.55);background:rgba(2,6,23,0.55);color:#e5e7eb;padding:10px 14px;font-weight:900;cursor:pointer;" data-i18n="retention_continue_btn">
           Continue playing
         </button>
       </div>
     </div>
 
     <div id="retention-daily" style="flex:1 1 280px;min-width:240px;padding:12px 14px;border:1px solid rgba(148,163,184,0.25);border-radius:16px;background:rgba(2,6,23,0.35);">
-      <div style="font-weight:900;color:#facc15;margin-bottom:6px;">Daily Streak</div>
+      <div style="font-weight:900;color:#facc15;margin-bottom:6px;" data-i18n="retention_daily_title">Daily Streak</div>
       <div id="retention-daily-body" style="color:#fde68a;font-size:14px;opacity:0.95;">
-        Come back tomorrow to keep your streak alive.
+        Play any game today to start your streak.
       </div>
     </div>
   </div>
 </div>
+<script>
+  // ===== Retention (anonymous, stored only in this browser) =====
+  (function () {
+    function tr(key, fallback, vars) {
+      var dict = window.translations || {};
+      var str = dict[key] || fallback;
+      Object.keys(vars || {}).forEach(function (k) { str = str.split('{' + k + '}').join(vars[k]); });
+      return str;
+    }
+
+    // Local calendar date (YYYY-MM-DD), not UTC, so the day changes at the visitor's midnight.
+    function dayKey(d) {
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function todayKey() { return dayKey(new Date()); }
+    function yesterdayKey() { var d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d); }
+
+    function readJSON(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; }
+    }
+
+    function recordPlay(card, link) {
+      var id = card.dataset.id;
+      if (!id) return;
+      try {
+        var counts = readJSON('gamePlayCounts', {});
+        counts[id] = (counts[id] || 0) + 1;
+        localStorage.setItem('gamePlayCounts', JSON.stringify(counts));
+
+        localStorage.setItem('nr_last_played_game_id', id);
+        localStorage.setItem('nr_last_played_game_title', card.dataset.title || id);
+        localStorage.setItem('nr_last_played_game_url', link.getAttribute('href') || '');
+
+        // Streak: counts at most once per day; continues only if the last play was yesterday.
+        var today = todayKey();
+        var prevDate = localStorage.getItem('nr_daily_last_date');
+        if (prevDate !== today) {
+          var prevStreak = parseInt(localStorage.getItem('nr_daily_streak') || '0', 10) || 0;
+          var streak = prevDate === yesterdayKey() ? prevStreak + 1 : 1;
+          localStorage.setItem('nr_daily_last_date', today);
+          localStorage.setItem('nr_daily_streak', String(streak));
+        }
+
+        var playCountKey = 'nr_daily_play_count_' + today;
+        localStorage.setItem(playCountKey, String((parseInt(localStorage.getItem(playCountKey) || '0', 10) || 0) + 1));
+      } catch (e) { /* storage unavailable: ignore */ }
+    }
+
+    function renderRetention() {
+      var body = document.getElementById('retention-continue-body');
+      var btn = document.getElementById('retention-continue-btn');
+      var daily = document.getElementById('retention-daily-body');
+
+      var lastId = localStorage.getItem('nr_last_played_game_id');
+      var lastUrl = localStorage.getItem('nr_last_played_game_url');
+      if (body && btn) {
+        if (lastId && lastUrl) {
+          // Prefer the card's current (translated) title; fall back to the saved one.
+          var card = document.querySelector('.game-card[data-id="' + (window.CSS && CSS.escape ? CSS.escape(lastId) : lastId) + '"]');
+          var title = (card && card.dataset.title) || localStorage.getItem('nr_last_played_game_title') || lastId;
+          body.textContent = tr('retention_continue_last', 'Last played: {game}', { game: title });
+          btn.style.display = 'inline-flex';
+          btn.onclick = function () { window.location.href = lastUrl; };
+        } else {
+          body.textContent = tr('retention_continue_empty', 'Play a game to see your \u201cContinue\u201d option here.');
+          btn.style.display = 'none';
+        }
+      }
+
+      if (daily) {
+        var last = localStorage.getItem('nr_daily_last_date');
+        var n = parseInt(localStorage.getItem('nr_daily_streak') || '0', 10) || 0;
+        if (last === todayKey() && n > 0) {
+          daily.textContent = tr('retention_streak_today', '\ud83d\udd25 {n}-day streak \u2014 you played today. Come back tomorrow!', { n: n });
+        } else if (last === yesterdayKey() && n > 0) {
+          daily.textContent = tr('retention_streak_pending', '\ud83d\udd25 {n}-day streak \u2014 play a game today to keep it going.', { n: n });
+        } else {
+          daily.textContent = tr('retention_streak_none', 'Play any game today to start your streak.');
+        }
+      }
+    }
+
+    function applyMostPlayedBadges() {
+      var counts = readJSON('gamePlayCounts', {});
+      var top = Object.entries(counts).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 3);
+      top.forEach(function (entry) {
+        document.querySelectorAll('.game-card[data-id="' + (window.CSS && CSS.escape ? CSS.escape(entry[0]) : entry[0]) + '"]').forEach(function (card) {
+          if (card.classList.contains('most-played')) return;
+          card.classList.add('most-played');
+          var label = document.createElement('div');
+          label.className = 'badge-most-played';
+          label.textContent = tr('badge_most_played', 'Most Played');
+          card.appendChild(label);
+        });
+      });
+    }
+
+    // One listener for the whole page: works for cards added later and after a language switch.
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest && e.target.closest('.game-card .game-link');
+      if (!link) return;
+      recordPlay(link.closest('.game-card'), link);
+    }, true);
+
+    // Called by loadGames() after it (re)draws the cards and by the language loader.
+    window.nrAfterGamesRendered = function () {
+      applyMostPlayedBadges();
+      renderRetention();
+    };
+
+    // Show saved state when coming back to the hub (including via the browser Back button).
+    window.addEventListener('pageshow', renderRetention);
+    renderRetention();
+  })();
+</script>
 
 <!-- ===================== TOP PICKS ===================== -->
 				<div class="category-title">
@@ -768,7 +814,7 @@
                ©
                <p>
 				  <span id="footer-year"></span>
-				  <span data-i18n="footer_rights">Neo Runner Arcade — All Rights Reserved.</span>
+<span data-i18n="footer_rights">Neon Mini Game Hub — All Rights Reserved.</span>
 				</p>
 
 				<section style="
@@ -1076,95 +1122,39 @@
 		</div>
        
       
-      <!-- ============ COOKIE CONSENT BANNER ============ -->
-		<div id="cookie-banner" class="cookie-banner hidden">
-		   <div class="cookie-inner">
-			  <div class="cookie-text" data-i18n="cookie_text">
-				 We use cookies and similar technologies to deliver and improve this arcade, to measure traffic and (if enabled)
-				 to show personalized ads via partners like Google AdSense. By clicking “Accept all” you consent
-				 to the use of cookies for analytics and advertising. You can change your choice at any time in
-				 Privacy & Cookies. See our
-			  </div>
-
-			  <a href="privacy.html" target="_blank" rel="noopener" data-i18n="cookie_privacy_link">
-				 Privacy Policy
-			  </a>
-
-			  <div class="cookie-actions">
-				 <button id="cookie-reject" class="btn-cookie-secondary" data-i18n="cookie_reject_btn">
-					Reject non-essential
-				 </button>
-
-				 <button id="cookie-accept" class="btn-cookie-primary" data-i18n="cookie_accept_btn">
-					Accept all
-				 </button>
-			  </div>
-		   </div>
-		</div>
-
-		<!-- ============ PRIVACY / GDPR / CCPA MODAL ============ -->
-		<div id="privacy-modal-backdrop" class="privacy-modal-backdrop hidden">
-		   <div class="privacy-modal">
-
-			  <h2 data-i18n="privacy_modal_title">
-				 Privacy &amp; Cookies
-			  </h2>
-
-			  <p data-i18n="privacy_modal_intro">
-				 This site uses cookies and similar technologies to:
-			  </p>
-
-			  <ul>
-				 <li data-i18n="privacy_modal_li1">
-					Remember your preferences (for example, which games you play most).
-				 </li>
-				 <li data-i18n="privacy_modal_li2">
-					Measure traffic and usage to improve the site.
-				 </li>
-				 <li data-i18n="privacy_modal_li3">
-					If you enable it, show personalized ads via third-party partners such as Google AdSense.
-				 </li>
-			  </ul>
-
-			  <p data-i18n="privacy_modal_gdpr">
-				 Under GDPR and similar laws, you can choose whether we may use non-essential cookies...
-			  </p>
-
-			  <p>
-				 <span data-i18n="privacy_modal_more">
-					For full details, please see our
-				 </span>
-				 <a href="privacy.html" target="_blank" rel="noopener" data-i18n="cookie_privacy_link">
-				  Privacy Policy
-				</a>
-				<span data-i18n="cookie_policy_and">and</span>
-				<a href="terms.html" target="_blank" rel="noopener" data-i18n="privacy_modal_terms">
-				  Terms of Use
-				</a>.
-			  <div class="modal-actions">
-
-				 <button id="privacy-reject" class="btn-outline" data-i18n="cookie_reject_btn">
-					Reject non-essential
-				 </button>
-
-				 <button id="privacy-accept" class="btn-cookie-primary" data-i18n="privacy_modal_accept_cookies">
-					Accept all cookies
-				 </button>
-
-				 <button id="privacy-close" class="btn-outline" data-i18n="privacy_modal_close">
-					Close
-				 </button>
-
-			  </div>
-		   </div>
-		</div>
-
-		<!-- Floating privacy settings button -->
-		<button id="privacy-settings-btn" class="privacy-settings-btn" data-i18n="privacy_floating_btn">
-		   <span>⚙</span>
+      <!-- Privacy & Cookies: consent is handled by Google's consent message (AdSense > Privacy & messaging).
+           This button reopens that message so visitors can change their choice. It only appears where
+           the message applies (e.g. EU/UK), as reported by the standard IAB TCF API (__tcfapi). -->
+		<button id="privacy-settings-btn" class="privacy-settings-btn" data-i18n="privacy_floating_btn" style="display:none">
 		   Privacy &amp; Cookies
 		</button>
+      <script>
+         (function () {
+            window.googlefc = window.googlefc || {};
+            window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
 
+            var btn = document.getElementById('privacy-settings-btn');
+            if (!btn) return;
+
+            btn.addEventListener('click', function () {
+               window.googlefc.callbackQueue.push(function () {
+                  if (window.googlefc.showRevocationMessage) window.googlefc.showRevocationMessage();
+               });
+            });
+
+            // Show the button only where consent applies. __tcfapi is added by Google's message script.
+            var tries = 0;
+            (function waitForTcf() {
+               if (typeof window.__tcfapi === 'function') {
+                  window.__tcfapi('addEventListener', 2, function (tcData, success) {
+                     if (success && tcData && tcData.gdprApplies) btn.style.display = 'inline-flex';
+                  });
+               } else if (++tries < 40) {
+                  setTimeout(waitForTcf, 250); // wait up to ~10 s for the AdSense script
+               }
+            })();
+         })();
+      </script>
       <script defer>
          window.addEventListener('load', () => {
 
@@ -1177,15 +1167,6 @@
          const shuffleBtn = document.getElementById('shuffleBtn');
          const resetBtn = document.getElementById('resetFiltersBtn');
          
-         const cookieBanner = document.getElementById('cookie-banner');
-         const cookieAcceptBtn = document.getElementById('cookie-accept');
-         const cookieRejectBtn = document.getElementById('cookie-reject');
-         
-         const privacyModalBackdrop = document.getElementById('privacy-modal-backdrop');
-         const privacyAcceptBtn = document.getElementById('privacy-accept');
-         const privacyRejectBtn = document.getElementById('privacy-reject');
-         const privacyCloseBtn = document.getElementById('privacy-close');
-         const privacySettingsBtn = document.getElementById('privacy-settings-btn');
          
          const footerYearSpan = document.getElementById('footer-year');
          
@@ -1193,95 +1174,6 @@
          if (footerYearSpan) {
          footerYearSpan.textContent = new Date().getFullYear();
          }
-         
-         // ===== Play counts (Most Played) =====
-         let playCounts = {};
-         try {
-         playCounts = JSON.parse(localStorage.getItem('gamePlayCounts')) || {};
-         } catch (e) {
-         playCounts = {};
-         }
-         
-         getCards().forEach(card => {
-		  const id = card.dataset.id;
-		  const link = card.querySelector('.game-link');
-
-		  if (!id || !link) return;
-
-		  link.addEventListener('click', () => {
-			playCounts[id] = (playCounts[id] || 0) + 1;
-			localStorage.setItem('gamePlayCounts', JSON.stringify(playCounts));
-
-			// ===== Retention (anonymous) =====
-			try {
-			  const now = new Date();
-			  const todayKey = now.toISOString().slice(0, 10); // YYYY-MM-DD
-
-			  // Continue: store last played
-			  const lastTitle = card?.dataset?.title || id;
-			  const href = link?.getAttribute('href') || (link && link.href) || '';
-			  localStorage.setItem('nr_last_played_game_id', id);
-			  localStorage.setItem('nr_last_played_game_title', lastTitle);
-			  localStorage.setItem('nr_last_played_game_url', href);
-
-			  // Daily streak: count at most once per day
-			  const prevDate = localStorage.getItem('nr_daily_last_date');
-			  const prevStreak = parseInt(localStorage.getItem('nr_daily_streak') || '0', 10);
-			  let streak = prevStreak;
-
-			  if (prevDate !== todayKey) {
-				// first play ever OR new day
-				streak = prevDate ? (prevDate === new Date(now.getTime() - 86400000).toISOString().slice(0, 10) ? prevStreak + 1 : 1) : 1;
-				localStorage.setItem('nr_daily_last_date', todayKey);
-				localStorage.setItem('nr_daily_streak', String(streak));
-			  }
-
-			  const playCountKey = 'nr_daily_play_count_' + todayKey;
-			  const prevCount = parseInt(localStorage.getItem(playCountKey) || '0', 10);
-			  localStorage.setItem(playCountKey, String(prevCount + 1));
-
-			  // Update UI immediately
-			  const continueBtn = document.getElementById('retention-continue-btn');
-			  const continueBody = document.getElementById('retention-continue-body');
-			  if (continueBtn && continueBody) {
-				continueBody.textContent = 'Last played: ' + (lastTitle || id);
-				continueBtn.style.display = 'inline-flex';
-				continueBtn.onclick = () => {
-				  const url = localStorage.getItem('nr_last_played_game_url');
-				  if (url) window.location.href = url;
-				};
-			  }
-
-			  const dailyBody = document.getElementById('retention-daily-body');
-			  if (dailyBody) {
-				const isToday = localStorage.getItem('nr_daily_last_date') === todayKey;
-				if (isToday) {
-				  dailyBody.textContent = 'Streak: 🔥 ' + localStorage.getItem('nr_daily_streak') + ' days — you played today.';
-				} else {
-				  dailyBody.textContent = 'Come back tomorrow to keep your streak alive.';
-				}
-			  }
-			} catch (e) {
-			  // no-op
-			}
-		  });
-		});
-
-         
-         const sorted = Object.entries(playCounts)
-         .sort((a, b) => b[1] - a[1])
-         .slice(0, 3);
-         
-         sorted.forEach(([id]) => {
-         const card = document.querySelector('.game-card[data-id="' + id + '"]');
-         if (card && !card.classList.contains('most-played')) {
-         card.classList.add('most-played');
-         const label = document.createElement('div');
-         label.className = 'badge-most-played';
-         label.textContent = 'Most Played';
-         card.appendChild(label);
-         }
-         });
          
          // ===== Filters & search =====
          function applyFilters() {
@@ -1333,76 +1225,8 @@
          });
          }
          
-         // ===== Cookie / Privacy consent (UI only in this version) =====
-         const CONSENT_KEY = 'nrPrivacyConsent';
-         
-         function getConsent() {
-         try { return JSON.parse(localStorage.getItem(CONSENT_KEY)) || null; }
-         catch (e) { return null; }
-         }
-         
-         function saveConsent(status) {
-         const value = {
-         status,
-         analytics: status === 'granted',
-         ads: status === 'granted',
-         updatedAt: new Date().toISOString()
-         };
-         localStorage.setItem(CONSENT_KEY, JSON.stringify(value));
-         return value;
-         }
-         
-         function showCookieBanner() { if (cookieBanner) cookieBanner.classList.remove('hidden'); }
-         function hideCookieBanner() { if (cookieBanner) cookieBanner.classList.add('hidden'); }
-         function openPrivacyModal() { if (privacyModalBackdrop) privacyModalBackdrop.classList.remove('hidden'); }
-         function closePrivacyModal() { if (privacyModalBackdrop) privacyModalBackdrop.classList.add('hidden'); }
-         
-         const existingConsent = getConsent();
-         if (!existingConsent) showCookieBanner();
-         else hideCookieBanner();
-         
-         if (cookieAcceptBtn) cookieAcceptBtn.addEventListener('click', () => { saveConsent('granted'); hideCookieBanner(); });
-         if (cookieRejectBtn) cookieRejectBtn.addEventListener('click', () => { saveConsent('denied'); hideCookieBanner(); });
-         
-         if (privacySettingsBtn) privacySettingsBtn.addEventListener('click', openPrivacyModal);
-         
-         if (privacyAcceptBtn) privacyAcceptBtn.addEventListener('click', () => { saveConsent('granted'); hideCookieBanner(); closePrivacyModal(); });
-         if (privacyRejectBtn) privacyRejectBtn.addEventListener('click', () => { saveConsent('denied'); hideCookieBanner(); closePrivacyModal(); });
-         if (privacyCloseBtn)  privacyCloseBtn.addEventListener('click', closePrivacyModal);
          });
       </script>
-      <!-- Cookie/Consent banner (simple fallback). Replace with a Google-certified CMP for EEA/UK/CH compliance. -->
-      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-
-	  <button id="btnConsentDecline"
-		data-i18n="consent_decline"
-		style="
-		  border: 1px solid rgba(148,163,184,0.35);
-		  background: none;
-		  color: #e5e7eb;
-		  padding: 10px 12px;
-		  border-radius: 12px;
-		  cursor: pointer;
-		  font-weight: 800;
-		">
-		Decline
-	  </button>
-
-	  <button id="btnConsentAccept"
-		data-i18n="consent_accept"
-		style="
-		  border: 1px solid rgba(250,204,21,0.7);
-		  background: none;
-		  color: #e5e7eb;
-		  padding: 10px 12px;
-		  border-radius: 12px;
-		  cursor: pointer;
-		  font-weight: 900;
-		">
-		Accept
-	  </button>
-
-	</div>
 
 	  
       </div>

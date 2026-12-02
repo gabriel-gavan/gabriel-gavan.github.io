@@ -1245,5 +1245,16 @@
   "cat_best_games": "🔥 Em alta agora",
   "cat_best_games_sub": "Os jogos que estão recebendo mais atenção hoje.",
   "cat_addictive_games": "🔥 Principais escolhas",
-  "cat_addictive_games_sub": "Escolhido a dedo para diversão rápida e alto valor de repetição."
+  "cat_addictive_games_sub": "Escolhido a dedo para diversão rápida e alto valor de repetição.",
+  "t_sketch_rush": "Rabisco Veloz",
+  "retention_continue_title": "Continuar",
+  "retention_continue_btn": "Continuar jogando",
+  "retention_daily_title": "Sequência diária",
+  "retention_continue_last": "Último jogo: {game}",
+  "retention_continue_empty": "Jogue um jogo para ver a opção “Continuar” aqui.",
+  "retention_streak_today": "🔥 Sequência de {n} dias — você jogou hoje. Volte amanhã!",
+  "retention_streak_pending": "🔥 Sequência de {n} dias — jogue hoje para mantê-la.",
+  "retention_streak_none": "Jogue qualquer jogo hoje para começar sua sequência.",
+  "badge_most_played": "Mais jogados",
+  "t_beltopolis": "Beltopolis"
 }

@@ -1267,5 +1267,16 @@
   "cat_best_games": "🔥 आज ट्रेंडिंग",
   "cat_best_games_sub": "आज सबसे ज़्यादा ध्यान पाने वाले गेम।",
   "cat_addictive_games": "🔥 शीर्ष चयन",
-  "cat_addictive_games_sub": "त्वरित मनोरंजन और उच्च रीप्ले वैल्यू के लिए हाथ से चुना गया।"
+  "cat_addictive_games_sub": "त्वरित मनोरंजन और उच्च रीप्ले वैल्यू के लिए हाथ से चुना गया।",
+  "t_sketch_rush": "स्केच रश",
+  "retention_continue_title": "जारी रखें",
+  "retention_continue_btn": "खेलना जारी रखें",
+  "retention_daily_title": "दैनिक स्ट्रीक",
+  "retention_continue_last": "पिछली बार खेला: {game}",
+  "retention_continue_empty": "यहाँ “जारी रखें” विकल्प देखने के लिए कोई गेम खेलें।",
+  "retention_streak_today": "🔥 {n} दिन की स्ट्रीक — आपने आज खेला। कल फिर आइए!",
+  "retention_streak_pending": "🔥 {n} दिन की स्ट्रीक — इसे बनाए रखने के लिए आज खेलें।",
+  "retention_streak_none": "अपनी स्ट्रीक शुरू करने के लिए आज कोई भी गेम खेलें।",
+  "badge_most_played": "सबसे ज़्यादा खेले गए",
+  "t_beltopolis": "Beltopolis"
 }

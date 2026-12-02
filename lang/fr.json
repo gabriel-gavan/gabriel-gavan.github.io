@@ -1267,5 +1267,16 @@
   "cat_best_games": "🔥 À la une",
   "cat_best_games_sub": "Les jeux qui attirent le plus l’attention aujourd’hui.",
   "cat_addictive_games": "🔥 Meilleurs choix",
-  "cat_addictive_games_sub": "Sélectionnés à la main pour un plaisir rapide et une rejouabilité élevée."
+  "cat_addictive_games_sub": "Sélectionnés à la main pour un plaisir rapide et une rejouabilité élevée.",
+  "t_sketch_rush": "Croquis Express",
+  "retention_continue_title": "Continuer",
+  "retention_continue_btn": "Continuer à jouer",
+  "retention_daily_title": "Série quotidienne",
+  "retention_continue_last": "Dernier jeu : {game}",
+  "retention_continue_empty": "Jouez à un jeu pour voir l’option « Continuer » ici.",
+  "retention_streak_today": "🔥 Série de {n} jours — vous avez joué aujourd’hui. Revenez demain !",
+  "retention_streak_pending": "🔥 Série de {n} jours — jouez aujourd’hui pour la garder.",
+  "retention_streak_none": "Jouez à n’importe quel jeu aujourd’hui pour commencer une série.",
+  "badge_most_played": "Les plus joués",
+  "t_beltopolis": "Beltopolis"
 }
