@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neon Heist – Stealth Puzzle</title>
+<meta name="description" content="Turn-based neon stealth puzzle: sneak past guards, cameras and lasers, grab the loot and reach the exit unseen.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: radial-gradient(circle at 50% 0%, #0b2338 0%, #050816 60%); color: #e5e7eb; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow: hidden; -webkit-user-select: none; user-select: none; }
+  .bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; max-width: 720px; margin: 0 auto; padding: 8px 12px; }
+  #backToHub { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(56,189,248,.55); background: rgba(2,6,23,.6); color: #e5e7eb; text-decoration: none; font-weight: 700; font-size: 13px; }
+  .title { font-weight: 900; letter-spacing: .1em; color: #5eead4; text-shadow: 0 0 12px #14b8a6; }
+  .hud { margin-left: auto; display: flex; gap: 6px; font-size: 13px; font-weight: 700; flex-wrap: wrap; }
+  .pill { padding: 4px 10px; border-radius: 999px; background: rgba(15,23,42,.8); border: 1px solid rgba(148,163,184,.3); }
+  .pill b { color: #facc15; }
+  .icon-btn { background: rgba(15,23,42,.8); border: 1px solid rgba(148,163,184,.3); color: #e5e7eb; border-radius: 999px; padding: 4px 10px; cursor: pointer; font-size: 13px; }
+  .stage { display: flex; justify-content: center; }
+  canvas { display: block; touch-action: none; border-radius: 14px; box-shadow: 0 0 0 1px rgba(45,212,191,.35), 0 0 30px rgba(45,212,191,.12); }
+  .pad { display: grid; grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(2, 46px); gap: 6px; justify-content: center; margin: 8px auto 0; }
+  .pad button { border-radius: 12px; border: 1px solid rgba(45,212,191,.45); background: rgba(15,23,42,.85); color: #e5e7eb; font-size: 20px; font-weight: 800; cursor: pointer; }
+  .pad .wait { font-size: 12px; }
+  .hint { text-align: center; color: #94a3b8; font-size: 12px; margin: 6px 0 0; }
+  .overlay { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(2,6,23,.78); z-index: 20; padding: 16px; }
+  .overlay.show { display: flex; }
+  .card { background: #0b1224; border: 1px solid rgba(45,212,191,.5); border-radius: 18px; padding: 20px; width: min(420px, 100%); text-align: center; box-shadow: 0 0 40px rgba(45,212,191,.2); max-height: 92vh; overflow: auto; }
+  .card h2 { margin: 0 0 6px; color: #5eead4; text-shadow: 0 0 12px #14b8a6; }
+  .card p { color: #cbd5e1; margin: 6px 0; font-size: 14px; }
+  .stars { font-size: 32px; letter-spacing: 6px; margin: 6px 0; }
+  .btn { margin: 12px 4px 0; padding: 10px 20px; border-radius: 999px; border: 0; cursor: pointer; font-weight: 800; font-size: 15px; background: linear-gradient(135deg, #14b8a6, #6366f1); color: #fff; }
+  .btn.ghost { background: transparent; border: 1px solid rgba(148,163,184,.45); }
+  .levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  .levels button { padding: 10px 0; border-radius: 12px; border: 1px solid rgba(45,212,191,.4); background: rgba(15,23,42,.9); color: #e5e7eb; font-weight: 800; cursor: pointer; }
+  .levels button:disabled { opacity: .35; cursor: default; }
+  .levels small { display: block; color: #facc15; font-size: 11px; }
+  .legend { text-align: left; font-size: 13px; color: #cbd5e1; line-height: 1.6; }
+</style>
+<script src="/js/game-i18n.js"></script>
+</head>
+<body>
+  <div class="bar">
+    <a href="/index.html" id="backToHub" data-i18n="g_back">← Back to Hub</a>
+    <span class="title">NEON HEIST</span>
+    <div class="hud">
+      <span class="pill"><span data-i18n="nh_level">Level</span> <b id="hLevel">1</b></span>
+      <span class="pill"><span data-i18n="nh_moves">Moves</span> <b id="hMoves">0</b> / <span data-i18n="nh_par">par</span> <b id="hPar">0</b></span>
+      <span class="pill"><span data-i18n="nh_loot">Loot</span> <b id="hLoot">0/0</b></span>
+      <button class="icon-btn" id="menuBtn" type="button" data-i18n="nh_levels">Levels</button>
+      <button class="icon-btn" id="restartBtn" type="button" aria-label="Restart level" data-i18n-aria="nh_restart">↺</button>
+    </div>
+  </div>
+  <div class="stage"><canvas id="cv" aria-label="Heist map"></canvas></div>
+  <div class="pad" id="pad">
+    <button class="wait" type="button" data-a="wait" data-i18n="nh_wait">WAIT</button>
+    <button type="button" data-a="up" aria-label="Up" data-i18n-aria="g_up">▲</button>
+    <button class="wait" type="button" data-a="restart">↺</button>
+    <button type="button" data-a="left" aria-label="Left" data-i18n-aria="g_left">◀</button>
+    <button type="button" data-a="down" aria-label="Down" data-i18n-aria="g_down">▼</button>
+    <button type="button" data-a="right" aria-label="Right" data-i18n-aria="g_right">▶</button>
+  </div>
+  <p class="hint" data-i18n="nh_hint">Arrows/WASD or swipe to move · Space to wait · R to restart</p>
+
+  <div class="overlay show" id="ov"><div class="card" id="ovCard"></div></div>
+
+<script>
+(() => {
+  "use strict";
+  const T = (k, v) => (window.GI18N ? GI18N.t(k, v) : k);
+  const adBreak = () => { try { if (window.NeonAds && NeonAds.breakPoint) NeonAds.breakPoint(); } catch (e) { /* ads optional */ } };
+  // Map: # wall · . floor · S start · E exit · $ loot · a/b lasers (a on turns 0-1 of every 4, b on turns 2-3)
+  // Guards walk their path (loop: true = circuit, otherwise back and forth). Cameras turn every `every` turns.
+  const LEVELS = [
+    { name: "First Job", map: [
+      "#########",
+      "#E.....$#",
+      "#.#####.#",
+      "#.......#",
+      "#.#####.#",
+      "#S......#",
+      "#########"], guards: [{ path: [[1, 3], [7, 3]] }] },
+    { name: "Laser Hall", map: [
+      "#########",
+      "#S.....E#",
+      "#######.#",
+      "#$.a.b..#",
+      "#########"] },
+    { name: "Eye in the Sky", map: [
+      "#########",
+      "#S..#..$#",
+      "#.......#",
+      "#...#...#",
+      "#.......#",
+      "#E..#...#",
+      "#########"], cams: [{ x: 4, y: 3, dirs: ["D", "L", "U", "R"], every: 1 }] },
+    { name: "The Loop", map: [
+      "###########",
+      "#S........#",
+      "#.###.###.#",
+      "#.#$...#..#",
+      "#.###.###.#",
+      "#........E#",
+      "###########"], guards: [{ path: [[9, 5], [1, 5], [1, 1], [9, 1]], loop: true }] },
+    { name: "Laser Maze", map: [
+      "#########",
+      "#S.a.b..#",
+      "#.#####a#",
+      "#.b.$.a.#",
+      "#a#####.#",
+      "#..b.a.E#",
+      "#########"] },
+    { name: "Watchtowers", map: [
+      "###########",
+      "#S...#...$#",
+      "#.#.....#.#",
+      "#.........#",
+      "#.#.....#.#",
+      "#E..#.....#",
+      "###########"], cams: [{ x: 4, y: 3, dirs: ["U", "R", "D", "L"], every: 1 }, { x: 6, y: 3, dirs: ["D", "L", "U", "R"], every: 1 }],
+      walls: [[4, 3], [6, 3]] },
+    { name: "Twin Vaults", map: [
+      "###########",
+      "#$..a...b$#",
+      "#.#######.#",
+      "#....S....#",
+      "#.#######.#",
+      "#E........#",
+      "###########"], guards: [{ path: [[2, 5], [9, 5]] }] },
+    { name: "Grand Heist", map: [
+      "#############",
+      "#S....#....$#",
+      "#.###.#.###.#",
+      "#.#.......#.#",
+      "#.#.#####.#.#",
+      "#...a.$.b...#",
+      "#.#.#####.#.#",
+      "#.#.......#.#",
+      "#.###.#.###.#",
+      "#E....#.....#",
+      "#############"],
+      guards: [{ path: [[3, 7], [9, 7]] }, { path: [[11, 1], [11, 9]] }],
+      cams: [{ x: 6, y: 3, dirs: ["L", "D", "R", "D"], every: 2 }], walls: [[6, 3]] },
+  ];
+  const DIRS = { U: [0, -1], D: [0, 1], L: [-1, 0], R: [1, 0] };
+
+  // ---------- level compilation ----------
+  function compile(def) {
+    const grid = def.map.map(r => r.split(""));
+    (def.walls || []).forEach(([x, y]) => (grid[y][x] = "#"));
+    const H = grid.length, W = grid[0].length;
+    let start = null, exit = null; const loot = [];
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const c = grid[y][x];
+      if (c === "S") { start = [x, y]; grid[y][x] = "."; }
+      else if (c === "E") { exit = [x, y]; grid[y][x] = "."; }
+      else if (c === "$") { loot.push([x, y]); grid[y][x] = "."; }
+    }
+    const guards = (def.guards || []).map(g => {
+      const tiles = [];
+      const pts = g.loop ? [...g.path, g.path[0]] : g.path;
+      for (let i = 0; i < pts.length - 1; i++) {
+        let [x, y] = pts[i]; const [tx, ty] = pts[i + 1];
+        while (x !== tx || y !== ty) { tiles.push([x, y]); x += Math.sign(tx - x); y += Math.sign(ty - y); }
+      }
+      if (!g.loop) { tiles.push(pts[pts.length - 1]); for (let i = tiles.length - 2; i > 0; i--) tiles.push(tiles[i]); }
+      return { route: tiles };
+    });
+    const cams = (def.cams || []).map(c => Object.assign({}, c));
+    const lcm = (a, b) => { const g = (x, y) => (y ? g(y, x % y) : x); return a / g(a, b) * b; };
+    let period = 4;
+    guards.forEach(g => (period = lcm(period, g.route.length)));
+    cams.forEach(c => (period = lcm(period, c.dirs.length * c.every)));
+    return { def, grid, W, H, start, exit, loot, guards, cams, period };
+  }
+  const isWall = (L, x, y) => x < 0 || y < 0 || x >= L.W || y >= L.H || L.grid[y][x] === "#";
+  const laserOn = (c, t) => (c === "a" && t % 4 < 2) || (c === "b" && t % 4 >= 2);
+  function guardAt(g, t) {
+    const n = g.route.length, p = g.route[t % n], q = g.route[(t - 1 + n) % n];
+    let d = [p[0] - q[0], p[1] - q[1]];
+    if (!d[0] && !d[1]) d = [1, 0];
+    return { x: p[0], y: p[1], d };
+  }
+  function camDir(c, t) { return DIRS[c.dirs[Math.floor(t / c.every) % c.dirs.length]]; }
+  function clearLine(L, x0, y0, x1, y1) {
+    const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+    for (let i = 1; i < n; i++) {
+      const x = Math.round(x0 + (x1 - x0) * i / n), y = Math.round(y0 + (y1 - y0) * i / n);
+      if (isWall(L, x, y)) return false;
+    }
+    return true;
+  }
+  // tiles seen by an observer at (x,y) facing d: a cone that widens with distance
+  function vision(L, x, y, d, range, widen) {
+    const seen = [];
+    for (let dist = 1; dist <= range; dist++) {
+      const w = Math.floor(dist / widen);
+      for (let s = -w; s <= w; s++) {
+        const tx = x + d[0] * dist + (d[1] ? s : 0), ty = y + d[1] * dist + (d[0] ? s : 0);
+        if (isWall(L, tx, ty)) continue;
+        if (clearLine(L, x, y, tx, ty)) seen.push(tx + "," + ty);
+      }
+    }
+    return seen;
+  }
+  function dangerSet(L, t) {
+    const set = new Set();
+    L.guards.forEach(g => { const p = guardAt(g, t); set.add(p.x + "," + p.y); vision(L, p.x, p.y, p.d, 4, 2).forEach(k => set.add(k)); });
+    L.cams.forEach(c => vision(L, c.x, c.y, camDir(c, t), 4, 3).forEach(k => set.add(k)));
+    return set;
+  }
+  function caughtAt(L, x, y, t) {
+    if (laserOn(L.grid[y][x], t)) return "laser";
+    return dangerSet(L, t).has(x + "," + y) ? "seen" : null;
+  }
+  // BFS over (position, time mod period, loot taken) for the optimal number of moves (par)
+  function solve(L) {
+    const key = (x, y, t, m) => ((y * L.W + x) * L.period + t) * 16 + m;
+    const full = (1 << L.loot.length) - 1;
+    const seen = new Set([key(L.start[0], L.start[1], 0, 0)]);
+    let frontier = [[L.start[0], L.start[1], 0, 0]];
+    for (let moves = 1; moves < 400 && frontier.length; moves++) {
+      const next = [];
+      for (const [x, y, t, m] of frontier) {
+        for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const nx = x + dx, ny = y + dy, nt = (t + 1) % L.period;
+          if (isWall(L, nx, ny) || caughtAt(L, nx, ny, t + 1 === L.period ? L.period : t + 1)) continue;
+          let nm = m; L.loot.forEach((l, i) => { if (l[0] === nx && l[1] === ny) nm |= 1 << i; });
+          if (nm === full && nx === L.exit[0] && ny === L.exit[1]) return moves;
+          const k = key(nx, ny, nt, nm); if (seen.has(k)) continue; seen.add(k); next.push([nx, ny, nt, nm]);
+        }
+      }
+      frontier = next;
+    }
+    return null;
+  }
+
+  // ---------- state ----------
+  let L, li = 0, pos, t, moves, taken, state = "menu", flashT = 0, caughtBy = null, trail = [];
+  const progress = JSON.parse(localStorage.getItem("neonheist_progress") || "{}"); // { "0": stars }
+  const unlocked = i => i === 0 || progress[i - 1] > 0;
+  function load(i) {
+    li = i; L = compile(LEVELS[i]);
+    if (L.par == null) L.par = solve(L);
+    pos = [...L.start]; t = 0; moves = 0; taken = new Set(); caughtBy = null; trail = [];
+    state = "play"; hideOv(); resize(); hud();
+  }
+  function hud() {
+    document.getElementById("hLevel").textContent = li + 1;
+    document.getElementById("hMoves").textContent = moves;
+    document.getElementById("hPar").textContent = L.par ?? "?";
+    document.getElementById("hLoot").textContent = `${taken.size}/${L.loot.length}`;
+  }
+  function act(dx, dy) {
+    if (state !== "play") return;
+    const nx = pos[0] + dx, ny = pos[1] + dy;
+    if (isWall(L, nx, ny)) { bump(); return; }
+    trail.push([...pos]); if (trail.length > 6) trail.shift();
+    pos = [nx, ny]; t++; moves++;
+    L.loot.forEach((l, i) => { if (l[0] === nx && l[1] === ny && !taken.has(i)) { taken.add(i); tone(880, 0.1, "triangle"); } });
+    const c = caughtAt(L, nx, ny, t);
+    if (c) { caughtBy = c; state = "caught"; flashT = 1; tone(140, 0.4, "sawtooth"); setTimeout(() => showCaught(), 700); }
+    else if (taken.size === L.loot.length && nx === L.exit[0] && ny === L.exit[1]) { state = "won"; tone(660, 0.12, "triangle"); setTimeout(() => tone(990, 0.25, "triangle"), 120); setTimeout(showWin, 500); }
+    else if (dx || dy) tone(330, 0.03, "square", 0.03);
+    hud();
+  }
+  function bump() { flashT = 0.15; tone(110, 0.05, "square", 0.04); }
+
+  // ---------- sound ----------
+  let actx = null;
+  function tone(f, d, type = "sine", v = 0.08) {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = actx.createOscillator(), g = actx.createGain(); o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(v, actx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + d);
+      o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime + d);
+    } catch (e) { /* no audio */ }
+  }
+
+  // ---------- overlays ----------
+  const ov = document.getElementById("ov"), card = document.getElementById("ovCard");
+  function showOv(html) { card.innerHTML = html; ov.classList.add("show"); }
+  function hideOv() { ov.classList.remove("show"); }
+  function starsFor(m, par) { return m <= par ? 3 : m <= Math.ceil(par * 1.5) ? 2 : 1; }
+  function showWin() {
+    adBreak();
+    const s = starsFor(moves, L.par);
+    if (!progress[li] || s > progress[li]) { progress[li] = s; localStorage.setItem("neonheist_progress", JSON.stringify(progress)); }
+    const last = li === LEVELS.length - 1;
+    showOv(`<h2>${T("nh_win")}</h2><div class="stars">${"★".repeat(s)}<span style="opacity:.25">${"★".repeat(3 - s)}</span></div>
+      <p>${T("nh_result", { m: moves, p: L.par })}${s < 3 ? " — " + T("nh_beat_par") : ""}</p>
+      <button class="btn ghost" id="oRetry" type="button">${T("nh_retry")}</button>
+      <button class="btn" id="oNext" type="button">${last ? T("nh_all_levels") : T("nh_next_level")}</button>`);
+    document.getElementById("oRetry").onclick = () => load(li);
+    document.getElementById("oNext").onclick = () => (last ? showMenu() : load(li + 1));
+  }
+  function showCaught() {
+    adBreak();
+    showOv(`<h2>${caughtBy === "laser" ? T("nh_laser") : T("nh_spotted")}</h2>
+      <p>${caughtBy === "laser" ? T("nh_laser_tip") : T("nh_spotted_tip")}</p>
+      <button class="btn" id="oRetry" type="button">${T("nh_try_again")}</button>`);
+    document.getElementById("oRetry").onclick = () => load(li);
+  }
+  function showMenu() {
+    state = "menu";
+    const total = Object.values(progress).reduce((a, b) => a + b, 0);
+    showOv(`<h2>NEON HEIST</h2>
+      <div class="legend">${T("nh_legend1")}<br>${T("nh_legend2")}<br>${T("nh_legend3")}<br>${T("nh_legend4")}</div>
+      <p>${T("nh_stars", { n: total, max: LEVELS.length * 3 })}</p>
+      <div class="levels">${LEVELS.map((l, i) => `<button type="button" data-l="${i}" ${unlocked(i) ? "" : "disabled"}>${i + 1}<small>${progress[i] ? "★".repeat(progress[i]) : unlocked(i) ? T("nh_new") : "🔒"}</small></button>`).join("")}</div>`);
+    card.querySelectorAll("[data-l]").forEach(b => (b.onclick = () => load(+b.dataset.l)));
+  }
+
+  // ---------- input ----------
+  const ACT = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0], wait: [0, 0] };
+  document.addEventListener("keydown", e => {
+    const k = e.key.toLowerCase();
+    const map = { arrowup: "up", w: "up", arrowdown: "down", s: "down", arrowleft: "left", a: "left", arrowright: "right", d: "right", " ": "wait", ".": "wait" };
+    if (k === "r" && L) { load(li); return; }
+    if (map[k]) { e.preventDefault(); act(...ACT[map[k]]); }
+  });
+  document.getElementById("pad").addEventListener("click", e => {
+    const a = e.target.closest("button")?.dataset.a; if (!a) return;
+    if (a === "restart") { if (L) load(li); } else act(...ACT[a]);
+  });
+  document.getElementById("restartBtn").onclick = () => L && load(li);
+  document.getElementById("menuBtn").onclick = showMenu;
+  const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+  let sw = null;
+  cv.addEventListener("pointerdown", e => (sw = [e.clientX, e.clientY]));
+  cv.addEventListener("pointerup", e => {
+    if (!sw) return; const dx = e.clientX - sw[0], dy = e.clientY - sw[1]; sw = null;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+    if (Math.abs(dx) > Math.abs(dy)) act(Math.sign(dx), 0); else act(0, Math.sign(dy));
+  });
+
+  // ---------- drawing ----------
+  let tile = 40, dpr = 1;
+  function resize() {
+    if (!L) return;
+    const bar = document.querySelector(".bar").offsetHeight, pad = document.getElementById("pad").offsetHeight + 40;
+    tile = Math.floor(Math.min((window.innerWidth - 16) / L.W, (window.innerHeight - bar - pad - 24) / L.H, 56));
+    tile = Math.max(18, tile);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.style.width = L.W * tile + "px"; cv.style.height = L.H * tile + "px";
+    cv.width = L.W * tile * dpr; cv.height = L.H * tile * dpr;
+  }
+  window.addEventListener("resize", resize);
+  let time = 0;
+  function draw() {
+    if (!L) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = "#050816"; ctx.fillRect(0, 0, L.W * tile, L.H * tile);
+    const danger = state === "play" || state === "caught" ? dangerSet(L, t) : new Set();
+    for (let y = 0; y < L.H; y++) for (let x = 0; x < L.W; x++) {
+      const c = L.grid[y][x], px = x * tile, py = y * tile;
+      if (c === "#") {
+        ctx.fillStyle = "#111a33"; ctx.fillRect(px, py, tile, tile);
+        ctx.strokeStyle = "rgba(99,102,241,.35)"; ctx.lineWidth = 1; ctx.strokeRect(px + 0.5, py + 0.5, tile - 1, tile - 1);
+        continue;
+      }
+      ctx.fillStyle = (x + y) % 2 ? "#0a1124" : "#0c142b"; ctx.fillRect(px, py, tile, tile);
+      if (danger.has(x + "," + y)) { ctx.fillStyle = "rgba(244,63,94,.28)"; ctx.fillRect(px, py, tile, tile); }
+      if (c === "a" || c === "b") {
+        const on = laserOn(c, t), nextOn = laserOn(c, t + 1);
+        ctx.strokeStyle = on ? "#f43f5e" : nextOn ? "rgba(244,63,94,.35)" : "rgba(244,63,94,.12)";
+        ctx.lineWidth = on ? 3 : 2; ctx.shadowColor = "#f43f5e"; ctx.shadowBlur = on ? 12 : 0;
+        for (let i = 1; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(px + 3, py + tile * i / 4); ctx.lineTo(px + tile - 3, py + tile * i / 4); ctx.stroke(); }
+        ctx.shadowBlur = 0;
+      }
+    }
+    // exit
+    const open = taken.size === L.loot.length;
+    ctx.strokeStyle = open ? "#4ade80" : "rgba(74,222,128,.3)"; ctx.lineWidth = 3; ctx.shadowColor = "#4ade80"; ctx.shadowBlur = open ? 14 : 0;
+    ctx.strokeRect(L.exit[0] * tile + 5, L.exit[1] * tile + 5, tile - 10, tile - 10); ctx.shadowBlur = 0;
+    ctx.fillStyle = open ? "#4ade80" : "rgba(74,222,128,.35)"; ctx.font = `800 ${Math.floor(tile * 0.32)}px system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(open ? T("nh_exit") : "🔒", L.exit[0] * tile + tile / 2, L.exit[1] * tile + tile / 2, tile - 14);
+    // loot
+    L.loot.forEach((l, i) => {
+      if (taken.has(i)) return;
+      const cx = l[0] * tile + tile / 2, cy = l[1] * tile + tile / 2, r = tile * 0.22 + Math.sin(time * 4) * 1.5;
+      ctx.fillStyle = "#facc15"; ctx.shadowColor = "#facc15"; ctx.shadowBlur = 14;
+      ctx.beginPath(); ctx.moveTo(cx, cy - r); ctx.lineTo(cx + r, cy); ctx.lineTo(cx, cy + r); ctx.lineTo(cx - r, cy); ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0;
+    });
+    // cameras
+    L.cams.forEach(c => {
+      const d = camDir(c, t), cx = c.x * tile + tile / 2, cy = c.y * tile + tile / 2;
+      ctx.fillStyle = "#1e293b"; ctx.fillRect(c.x * tile + 4, c.y * tile + 4, tile - 8, tile - 8);
+      ctx.fillStyle = "#f43f5e"; ctx.beginPath(); ctx.arc(cx + d[0] * tile * 0.22, cy + d[1] * tile * 0.22, tile * 0.13, 0, Math.PI * 2); ctx.fill();
+    });
+    // guards
+    L.guards.forEach(g => {
+      const p = guardAt(g, t), cx = p.x * tile + tile / 2, cy = p.y * tile + tile / 2;
+      ctx.fillStyle = "#fb7185"; ctx.shadowColor = "#f43f5e"; ctx.shadowBlur = 12;
+      ctx.beginPath(); ctx.arc(cx, cy, tile * 0.3, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(cx + p.d[0] * tile * 0.15, cy + p.d[1] * tile * 0.15, tile * 0.08, 0, Math.PI * 2); ctx.fill();
+    });
+    // player trail + player
+    trail.forEach((p, i) => { ctx.fillStyle = `rgba(34,211,238,${0.05 + i * 0.03})`; ctx.fillRect(p[0] * tile + tile * 0.35, p[1] * tile + tile * 0.35, tile * 0.3, tile * 0.3); });
+    const px = pos[0] * tile + tile / 2, py = pos[1] * tile + tile / 2;
+    ctx.fillStyle = state === "caught" ? "#f43f5e" : "#22d3ee"; ctx.shadowColor = "#22d3ee"; ctx.shadowBlur = 16;
+    ctx.beginPath(); ctx.arc(px, py, tile * 0.3, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+    if (flashT > 0) { ctx.fillStyle = `rgba(244,63,94,${flashT * 0.35})`; ctx.fillRect(0, 0, L.W * tile, L.H * tile); }
+  }
+  let last = performance.now();
+  function frame(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt; if (flashT > 0) flashT -= dt; draw(); requestAnimationFrame(frame); }
+
+  // first visit: open the first level behind the menu so the board isn't empty
+  L = compile(LEVELS[0]); L.par = solve(L); pos = [...L.start]; t = 0; moves = 0; taken = new Set();
+  resize(); hud();
+  if (window.GI18N) GI18N.ready.then(showMenu, showMenu); else showMenu();
+  requestAnimationFrame(frame);
+})();
+</script>
+<script src="/js/ads.js"></script>
+</body>
+</html>

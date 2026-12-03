@@ -521,7 +521,40 @@ if (!window.adsbygoogleLoaded && !document.querySelector('script[src*="pagead2.g
 	  hideGameBreakAd: function () {
 		const wrap = document.getElementById("neon-game-break-ad");
 		if (wrap) wrap.style.display = "none";
+	  },
+
+	  // Call at a natural pause (game over, level/hole done). Shows the break ad at most
+	  // once every 2 minutes per tab, never on the first pause, and closes it again
+	  // if Google has no ad to fill it (no empty black screen).
+	  breakPoint: function () {
+		const KEY = "neon_break_ad", COOLDOWN_MS = 120000, now = Date.now();
+		let s = {};
+		try { s = JSON.parse(sessionStorage.getItem(KEY) || "{}"); } catch (e) {}
+		s.n = (s.n || 0) + 1;
+		const due = s.n >= 2 && (!s.t || now - s.t > COOLDOWN_MS);
+		if (due) s.t = now;
+		try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+		if (!due) return false;
+
+		const self = this;
+		setTimeout(function () {            // let the player see their result first
+		  self.showGameBreakAd();
+		  setTimeout(function () {
+			const ins = document.querySelector("#neon-game-break-ad ins.adsbygoogle");
+			if (!ins || ins.getAttribute("data-ad-status") !== "filled") self.hideGameBreakAd();
+		  }, 3500);
+		}, 900);
+		return true;
 	  }
 	};
+
+	document.addEventListener("keydown", function (e) {
+	  const wrap = document.getElementById("neon-game-break-ad");
+	  if (!wrap || wrap.style.display === "none") return;
+	  if (e.key === "Escape") wrap.style.display = "none";
+	  // keep game keys (Space, arrows…) from acting on the game behind the ad
+	  e.stopPropagation();
+	  e.preventDefault();
+	}, true);
   waitForConsentAndLoadAds();
 })();

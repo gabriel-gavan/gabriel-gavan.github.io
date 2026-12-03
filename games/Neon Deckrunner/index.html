@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neon Deckrunner – Card Roguelike</title>
+<meta name="description" content="Build a deck of neon hacks, pick your path through the grid and defeat the Core Overlord. A short turn-based card roguelike.">
+<style>
+  :root { color-scheme: dark; --cy: #22d3ee; --pk: #f472b6; --yl: #facc15; --gr: #4ade80; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { background: radial-gradient(circle at 50% 0%, #1a1440 0%, #050816 65%); color: #e5e7eb; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-user-select: none; user-select: none; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 8px 10px 14px; }
+  .bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  #backToHub { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(56,189,248,.55); background: rgba(2,6,23,.6); color: #e5e7eb; text-decoration: none; font-weight: 700; font-size: 13px; }
+  .title { font-weight: 900; letter-spacing: .1em; color: #c4b5fd; text-shadow: 0 0 12px #8b5cf6; }
+  .stats { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill { padding: 4px 10px; border-radius: 999px; background: rgba(15,23,42,.85); border: 1px solid rgba(148,163,184,.3); font-size: 13px; font-weight: 700; cursor: default; }
+  .pill.btnp { cursor: pointer; }
+  .view { display: none; } .view.show { display: block; }
+  /* map */
+  .mapbox { position: relative; margin: 14px auto 0; width: min(420px, 100%); }
+  .mapbox svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .floor { display: flex; justify-content: space-around; height: 64px; align-items: center; position: relative; }
+  .node { width: 46px; height: 46px; border-radius: 50%; border: 2px solid #334155; background: #0b1224; font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: default; position: relative; z-index: 1; padding: 0; color: inherit; }
+  .node.avail { border-color: var(--cy); box-shadow: 0 0 16px rgba(34,211,238,.6); cursor: pointer; animation: pulse 1.2s infinite; }
+  .node.done { opacity: .45; } .node.here { border-color: var(--yl); box-shadow: 0 0 16px rgba(250,204,21,.6); opacity: 1; }
+  @keyframes pulse { 50% { transform: scale(1.08); } }
+  .maphint { text-align: center; color: #94a3b8; font-size: 13px; margin-top: 8px; }
+  /* combat */
+  .arena { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .unit { background: rgba(11,18,36,.85); border: 1px solid rgba(148,163,184,.25); border-radius: 16px; padding: 12px; position: relative; min-height: 150px; }
+  .unit.enemy { border-color: rgba(244,114,182,.45); }
+  .unit.player { border-color: rgba(34,211,238,.45); }
+  .unit h3 { margin: 0 0 6px; font-size: 15px; }
+  .avatar { font-size: 46px; text-align: center; line-height: 1.1; filter: drop-shadow(0 0 10px rgba(244,114,182,.7)); }
+  .player .avatar { filter: drop-shadow(0 0 10px rgba(34,211,238,.7)); }
+  .hpbar { height: 12px; background: #1e293b; border-radius: 6px; overflow: hidden; margin: 6px 0 4px; }
+  .hpbar i { display: block; height: 100%; background: linear-gradient(90deg, #f43f5e, #fb7185); transition: width .25s; }
+  .player .hpbar i { background: linear-gradient(90deg, #10b981, #4ade80); }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; align-items: center; }
+  .tag { padding: 2px 7px; border-radius: 999px; background: #1e293b; border: 1px solid #334155; }
+  .tag.block { border-color: #60a5fa; color: #bfdbfe; } .tag.str { border-color: #fb923c; color: #fed7aa; }
+  .tag.weak { border-color: #a3e635; color: #d9f99d; } .tag.shock { border-color: var(--yl); color: #fef08a; }
+  .intent { position: absolute; top: 10px; right: 10px; font-size: 13px; font-weight: 800; background: rgba(2,6,23,.8); border: 1px solid rgba(244,114,182,.5); padding: 4px 8px; border-radius: 10px; }
+  .float { position: absolute; left: 50%; top: 40%; transform: translate(-50%, 0); font-weight: 900; font-size: 22px; pointer-events: none; animation: rise .9s forwards; }
+  @keyframes rise { to { transform: translate(-50%, -40px); opacity: 0; } }
+  .hit { animation: hit .3s; } @keyframes hit { 30% { transform: translateX(-6px); } 60% { transform: translateX(6px); } }
+  .controls { display: flex; align-items: center; gap: 8px; margin: 10px 0 6px; flex-wrap: wrap; }
+  .energy { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; background: radial-gradient(circle, #fde68a, #f59e0b); color: #1c1305; box-shadow: 0 0 16px rgba(250,204,21,.6); }
+  .piles { font-size: 12px; color: #94a3b8; }
+  .btn { padding: 10px 18px; border-radius: 999px; border: 0; cursor: pointer; font-weight: 800; font-size: 14px; background: linear-gradient(135deg, #8b5cf6, #06b6d4); color: #fff; }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .btn.ghost { background: transparent; border: 1px solid rgba(148,163,184,.45); }
+  .endturn { margin-left: auto; }
+  .hand { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 10px; min-height: 176px; }
+  .card { flex: 0 0 auto; width: 118px; min-height: 160px; border-radius: 14px; padding: 8px; background: linear-gradient(160deg, #111a33, #0a1022); border: 1.5px solid #334155; cursor: pointer; text-align: left; color: #e5e7eb; display: flex; flex-direction: column; gap: 4px; transition: transform .12s; position: relative; font: inherit; }
+  .card:hover:not(:disabled) { transform: translateY(-6px); }
+  .card:disabled { opacity: .45; cursor: default; }
+  .card.atk { border-color: rgba(244,114,182,.7); box-shadow: 0 0 12px rgba(244,114,182,.25); }
+  .card.skl { border-color: rgba(34,211,238,.7); box-shadow: 0 0 12px rgba(34,211,238,.25); }
+  .card.pow { border-color: rgba(250,204,21,.7); box-shadow: 0 0 12px rgba(250,204,21,.25); }
+  .card .cost { position: absolute; top: -8px; left: -8px; width: 26px; height: 26px; border-radius: 50%; background: #f59e0b; color: #1c1305; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .card .nm { font-weight: 800; font-size: 14px; margin-top: 6px; }
+  .card .ty { font-size: 10px; color: #94a3b8; text-transform: uppercase; letter-spacing: .08em; }
+  .card .ds { font-size: 12px; color: #cbd5e1; line-height: 1.35; }
+  .log { font-size: 12px; color: #94a3b8; min-height: 18px; text-align: center; }
+  /* overlays */
+  .overlay { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(2,6,23,.8); z-index: 30; padding: 14px; }
+  .overlay.show { display: flex; }
+  .panel { background: #0b1224; border: 1px solid rgba(139,92,246,.5); border-radius: 18px; padding: 18px; width: min(560px, 100%); max-height: 92vh; overflow: auto; text-align: center; box-shadow: 0 0 40px rgba(139,92,246,.25); }
+  .panel h2 { margin: 0 0 8px; color: #c4b5fd; }
+  .panel p { color: #cbd5e1; }
+  .choices { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 12px 0; }
+  .grid { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  @media (max-width: 560px) {
+    .arena { grid-template-columns: 1fr; }
+    .unit { min-height: 0; }
+    .avatar { font-size: 34px; }
+    .card { width: 104px; min-height: 148px; }
+  }
+</style>
+<script src="/js/game-i18n.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a href="/index.html" id="backToHub" data-i18n="g_back">← Back to Hub</a>
+    <span class="title">NEON DECKRUNNER</span>
+    <div class="stats">
+      <span class="pill">❤ <b id="sHp">70/70</b></span>
+      <span class="pill"><span data-i18n="dr_floor">Floor</span> <b id="sFloor">0</b>/8</span>
+      <span class="pill btnp" id="deckBtn" role="button" tabindex="0">🂠 <span data-i18n="dr_deck">Deck</span> <b id="sDeck">10</b></span>
+    </div>
+  </div>
+
+  <section class="view" id="mapView">
+    <div class="mapbox" id="mapbox"></div>
+    <p class="maphint" data-i18n="dr_maphint">Pick a glowing node. ⚔️ fight · 💀 elite · 🔥 rest · 💎 cache · 👑 boss</p>
+  </section>
+
+  <section class="view" id="combatView">
+    <div class="arena">
+      <div class="unit player" id="pBox">
+        <h3 data-i18n="dr_you">You · Runner</h3>
+        <div class="avatar">🤖</div>
+        <div class="hpbar"><i id="pHpBar"></i></div>
+        <div class="row"><span id="pHp"></span><span id="pTags" class="row"></span></div>
+      </div>
+      <div class="unit enemy" id="eBox">
+        <div class="intent" id="eIntent"></div>
+        <h3 id="eName">Enemy</h3>
+        <div class="avatar" id="eAvatar">👾</div>
+        <div class="hpbar"><i id="eHpBar"></i></div>
+        <div class="row"><span id="eHp"></span><span id="eTags" class="row"></span></div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="energy" id="energy">3</div>
+      <div class="piles" id="piles"></div>
+      <button class="btn endturn" id="endTurn" type="button" data-i18n="dr_end_turn">End turn ▶</button>
+    </div>
+    <div class="log" id="log"></div>
+    <div class="hand" id="hand"></div>
+  </section>
+</div>
+
+<div class="overlay show" id="ov"><div class="panel" id="panel"></div></div>
+
+<script>
+(() => {
+  "use strict";
+  const T = (k, v) => (window.GI18N ? GI18N.t(k, v) : k);
+  const adBreak = () => { try { if (window.NeonAds && NeonAds.breakPoint) NeonAds.breakPoint(); } catch (e) { /* ads optional */ } };
+  // ---------- data ----------
+  const CARDS = {
+    strike:   { n: "Strike", c: 1, t: "atk", dmg: 6 },
+    defend:   { n: "Defend", c: 1, t: "skl", block: 5 },
+    zap:      { n: "Zap", c: 0, t: "atk", dmg: 3 },
+    laser:    { n: "Laser Slash", c: 1, t: "atk", dmg: 9 },
+    twin:     { n: "Twin Shot", c: 1, t: "atk", dmg: 4, hits: 2 },
+    barrage:  { n: "Barrage", c: 2, t: "atk", dmg: 3, hits: 4 },
+    overload: { n: "Overload", c: 2, t: "atk", dmg: 18 },
+    arc:      { n: "Static Arc", c: 1, t: "atk", dmg: 5, shock: 2 },
+    drain:    { n: "Drain", c: 1, t: "atk", dmg: 6, heal: 3 },
+    riposte:  { n: "Riposte", c: 1, t: "atk", dmg: 5, block: 5 },
+    firewall: { n: "Firewall", c: 2, t: "skl", block: 13 },
+    matrix:   { n: "Shield Matrix", c: 1, t: "skl", block: 8 },
+    hack:     { n: "Hack", c: 1, t: "skl", weak: 2, draw: 1 },
+    surge:    { n: "Surge", c: 0, t: "skl", energy: 1, draw: 1, exhaust: true },
+    reboot:   { n: "Reboot", c: 1, t: "skl", draw: 3 },
+    patch:    { n: "Patch", c: 1, t: "skl", heal: 7, exhaust: true },
+    amp:      { n: "Amplifier", c: 2, t: "pow", str: 2, exhaust: true },
+    overclock:{ n: "Overclock", c: 1, t: "pow", str: 1, draw: 1, exhaust: true },
+  };
+  const REWARD_POOL = ["laser", "twin", "barrage", "overload", "arc", "drain", "riposte", "firewall", "matrix", "hack", "surge", "reboot", "patch", "amp", "overclock", "zap"];
+  function describe(c) {
+    const p = [];
+    if (c.dmg) p.push(c.hits ? T("dr_d_dmg_hits", { n: c.dmg, h: c.hits }) : T("dr_d_dmg", { n: c.dmg }));
+    if (c.block) p.push(T("dr_d_block", { n: c.block }));
+    if (c.shock) p.push(T("dr_d_shock", { n: c.shock }));
+    if (c.weak) p.push(T("dr_d_weak", { n: c.weak }));
+    if (c.heal) p.push(T("dr_d_heal", { n: c.heal }));
+    if (c.energy) p.push(T("dr_d_energy", { n: c.energy }));
+    if (c.draw) p.push(T("dr_d_draw", { n: c.draw }));
+    if (c.str) p.push(T("dr_d_str", { n: c.str }));
+    if (c.exhaust) p.push(T("dr_d_exhaust"));
+    return p.join(" ");
+  }
+  const ENEMIES = {
+    glitch: { n: "Glitch Bot", a: "👾", hp: [20, 24], moves: [{ atk: 7 }, { atk: 8 }, { def: 6 }] },
+    drones: { n: "Drone Swarm", a: "🛸", hp: [16, 20], moves: [{ atk: 4, h: 2 }, { str: 1 }, { atk: 4, h: 2 }] },
+    golem:  { n: "Firewall Golem", a: "🧱", hp: [32, 36], moves: [{ def: 8 }, { atk: 13 }] },
+    virus:  { n: "Virus", a: "🦠", hp: [24, 28], moves: [{ atk: 6, weak: 1 }, { atk: 10 }] },
+    sniper: { n: "Laser Sniper", a: "🎯", hp: [20, 23], moves: [{ def: 4 }, { atk: 16 }] },
+    sentinel: { n: "Sentinel X", a: "🛡️", hp: [52, 58], elite: true, moves: [{ atk: 13 }, { atk: 6, shock: 2 }, { def: 12, str: 1 }] },
+    hydra:  { n: "Hydra Node", a: "🐉", hp: [48, 54], elite: true, moves: [{ atk: 4, h: 3 }, { str: 2 }, { atk: 10 }] },
+    boss:   { n: "Core Overlord", a: "👁️", hp: [118, 118], boss: true, moves: [{ atk: 10 }, { atk: 4, h: 3, shock: 1 }, { def: 12, str: 2 }, { atk: 18 }] },
+  };
+  const NORMAL = ["glitch", "drones", "golem", "virus", "sniper"], ELITE = ["sentinel", "hydra"];
+  const ICON = { fight: "⚔️", elite: "💀", rest: "🔥", cache: "💎", boss: "👑" };
+  const FLOORS = 7; // + boss = 8
+
+  // ---------- helpers ----------
+  const $ = id => document.getElementById(id);
+  const rnd = n => Math.floor(Math.random() * n);
+  const pick = a => a[rnd(a.length)];
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  // ---------- sound ----------
+  let actx = null;
+  function tone(f, d, type = "square", v = 0.06) {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = actx.createOscillator(), g = actx.createGain(); o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(v, actx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + d);
+      o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime + d);
+    } catch (e) { /* no audio */ }
+  }
+
+  // ---------- run state ----------
+  let run, combat = null;
+  function newRun() {
+    run = {
+      hp: 70, maxHp: 70, floor: 0, pos: null,
+      deck: ["strike", "strike", "strike", "strike", "strike", "defend", "defend", "defend", "defend", "zap"],
+      map: genMap(),
+    };
+    combat = null;
+    updateTop(); showMap();
+  }
+  function genMap() {
+    const floors = [];
+    for (let f = 0; f < FLOORS; f++) {
+      const row = [];
+      for (let l = 0; l < 3; l++) {
+        let type;
+        if (f === 0) type = "fight";
+        else if (f === FLOORS - 1) type = "rest";
+        else {
+          const r = Math.random();
+          type = r < 0.55 ? "fight" : r < 0.72 && f >= 2 ? "elite" : r < 0.86 && f >= 2 ? "rest" : r < 0.86 ? "fight" : "cache";
+        }
+        row.push({ f, l, type, next: [] });
+      }
+      floors.push(row);
+    }
+    for (let f = 0; f < FLOORS - 1; f++) {
+      floors[f].forEach(n => {
+        n.next.push(n.l);
+        const side = n.l === 0 ? 1 : n.l === 2 ? 1 : (Math.random() < 0.5 ? 0 : 2);
+        if (Math.random() < 0.7 && side !== n.l) n.next.push(side);
+      });
+    }
+    floors[FLOORS - 1].forEach(n => n.next.push(0));
+    floors.push([{ f: FLOORS, l: 1, type: "boss", next: [] }]);
+    return floors;
+  }
+  function availableNodes() {
+    if (!run.pos) return run.map[0];
+    const cur = run.map[run.pos.f][run.pos.l] || run.map[run.pos.f][0];
+    if (run.pos.f + 1 === FLOORS) return run.map[FLOORS];
+    return cur.next.map(l => run.map[run.pos.f + 1][l]);
+  }
+  function updateTop() {
+    $("sHp").textContent = `${run.hp}/${run.maxHp}`;
+    $("sFloor").textContent = run.floor;
+    $("sDeck").textContent = run.deck.length;
+  }
+
+  // ---------- map view ----------
+  function showMap() {
+    $("combatView").classList.remove("show"); $("mapView").classList.add("show");
+    const box = $("mapbox"); box.innerHTML = "";
+    const avail = new Set(availableNodes());
+    const rows = [...run.map].reverse();
+    const el = {};
+    rows.forEach(row => {
+      const fl = document.createElement("div"); fl.className = "floor";
+      const lanes = row.length === 1 ? [null, row[0], null] : row;
+      lanes.forEach(n => {
+        if (!n) { const s = document.createElement("div"); s.style.width = "46px"; fl.appendChild(s); return; }
+        const b = document.createElement("button"); b.type = "button"; b.className = "node"; b.textContent = ICON[n.type];
+        b.title = T("dr_node_" + n.type);
+        const visited = run.pos && (n.f < run.pos.f || (n.f === run.pos.f && n.l !== run.pos.l));
+        if (run.pos && n.f === run.pos.f && n.l === run.pos.l) b.classList.add("here");
+        else if (avail.has(n)) { b.classList.add("avail"); b.onclick = () => enterNode(n); }
+        else if (visited) b.classList.add("done");
+        el[n.f + ":" + n.l] = b;
+        fl.appendChild(b);
+      });
+      box.appendChild(fl);
+    });
+    // edges
+    requestAnimationFrame(() => {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      const br = box.getBoundingClientRect();
+      const c = b => { const r = b.getBoundingClientRect(); return [r.left - br.left + r.width / 2, r.top - br.top + r.height / 2]; };
+      run.map.forEach(row => row.forEach(n => {
+        const targets = n.f + 1 === FLOORS ? [run.map[FLOORS][0]] : n.next.map(l => run.map[n.f + 1] && run.map[n.f + 1][l]).filter(Boolean);
+        targets.forEach(t => {
+          const a = el[n.f + ":" + n.l], b = el[t.f + ":" + t.l]; if (!a || !b) return;
+          const [x1, y1] = c(a), [x2, y2] = c(b);
+          const ln = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          ln.setAttribute("x1", x1); ln.setAttribute("y1", y1); ln.setAttribute("x2", x2); ln.setAttribute("y2", y2);
+          const active = run.pos && n.f === run.pos.f && n.l === run.pos.l;
+          ln.setAttribute("stroke", active ? "#22d3ee" : "rgba(148,163,184,.28)"); ln.setAttribute("stroke-width", active ? 3 : 2);
+          ln.setAttribute("stroke-dasharray", active ? "" : "4 5");
+          svg.appendChild(ln);
+        });
+      }));
+      box.prepend(svg);
+    });
+  }
+  function enterNode(n) {
+    run.pos = { f: n.f, l: n.l }; run.floor = n.f + 1; updateTop();
+    if (n.type === "fight") startCombat(pick(NORMAL), n.f);
+    else if (n.type === "elite") startCombat(pick(ELITE), n.f);
+    else if (n.type === "boss") startCombat("boss", n.f);
+    else if (n.type === "rest") showRest();
+    else if (n.type === "cache") { run.hp = Math.min(run.maxHp, run.hp + 8); updateTop(); showReward(T("dr_cache"), T("dr_cache_text"), false); }
+  }
+
+  // ---------- combat ----------
+  function startCombat(key, floor) {
+    const d = ENEMIES[key];
+    const scaleHp = d.boss ? 1 : 1 + floor * 0.1;
+    const hp = Math.round((d.hp[0] + rnd(d.hp[1] - d.hp[0] + 1)) * scaleHp);
+    combat = {
+      key, def: d, atkBonus: d.boss ? 0 : Math.floor(floor / 2),
+      e: { hp, maxHp: hp, block: 0, str: 0, weak: 0, shock: 0, move: 0 },
+      p: { block: 0, str: 0, weak: 0, shock: 0, energy: 3 },
+      draw: shuffle([...run.deck]), discard: [], burnt: [], hand: [], busy: false,
+    };
+    $("mapView").classList.remove("show"); $("combatView").classList.add("show");
+    $("eName").textContent = d.n + (d.elite ? " · " + T("dr_elite") : d.boss ? " · " + T("dr_boss") : "");
+    $("eAvatar").textContent = d.a;
+    log(T("dr_log_block_path", { name: d.n }));
+    startPlayerTurn();
+  }
+  function drawCards(n) {
+    for (let i = 0; i < n; i++) {
+      if (!combat.draw.length) { if (!combat.discard.length) break; combat.draw = shuffle(combat.discard); combat.discard = []; }
+      if (combat.hand.length >= 10) break;
+      combat.hand.push(combat.draw.pop());
+    }
+  }
+  function startPlayerTurn() {
+    combat.p.block = 0; combat.p.energy = 3;
+    drawCards(5);
+    combat.busy = false;
+    render();
+  }
+  function calcDamage(att, def, base) {
+    let d = base + att.str;
+    if (att.weak > 0) d *= 0.75;
+    if (def.shock > 0) d *= 1.5;
+    return Math.max(0, Math.floor(d));
+  }
+  function applyDamage(target, dmg, box, isPlayer) {
+    const absorbed = Math.min(target.block, dmg);
+    target.block -= absorbed;
+    const real = dmg - absorbed;
+    if (isPlayer) run.hp = Math.max(0, run.hp - real); else target.hp = Math.max(0, target.hp - real);
+    floatText(box, real > 0 ? `-${real}` : T("dr_blocked"), real > 0 ? "#fb7185" : "#93c5fd");
+    box.classList.remove("hit"); void box.offsetWidth; box.classList.add("hit");
+    tone(real > 0 ? 140 : 420, 0.08);
+  }
+  function floatText(box, text, color) {
+    const f = document.createElement("div"); f.className = "float"; f.textContent = text; f.style.color = color;
+    box.appendChild(f); setTimeout(() => f.remove(), 900);
+  }
+  function playCard(idx) {
+    if (combat.busy) return;
+    const key = combat.hand[idx], c = CARDS[key];
+    if (c.c > combat.p.energy) return;
+    combat.p.energy -= c.c;
+    combat.hand.splice(idx, 1);
+    const p = combat.p, e = combat.e;
+    if (c.dmg) for (let h = 0; h < (c.hits || 1); h++) { if (e.hp > 0) applyDamage(e, calcDamage(p, e, c.dmg), $("eBox"), false); }
+    if (c.block) { p.block += c.block; floatText($("pBox"), `+${c.block} 🛡`, "#93c5fd"); }
+    if (c.shock) e.shock += c.shock;
+    if (c.weak) e.weak += c.weak;
+    if (c.heal) { run.hp = Math.min(run.maxHp, run.hp + c.heal); floatText($("pBox"), `+${c.heal}`, "#4ade80"); }
+    if (c.energy) p.energy += c.energy;
+    if (c.str) p.str += c.str;
+    if (c.draw) drawCards(c.draw);
+    (c.exhaust ? combat.burnt : combat.discard).push(key);
+    log(T("dr_log_play", { card: c.n }));
+    updateTop();
+    if (e.hp <= 0) return winCombat();
+    render();
+  }
+  function endTurn() {
+    if (combat.busy) return;
+    combat.busy = true;
+    combat.discard.push(...combat.hand); combat.hand = [];
+    if (combat.p.weak > 0) combat.p.weak--;
+    if (combat.p.shock > 0) combat.p.shock--;
+    render();
+    setTimeout(enemyTurn, 450);
+  }
+  function enemyTurn() {
+    const e = combat.e, p = combat.p, mv = combat.def.moves[e.move % combat.def.moves.length];
+    e.block = 0;
+    if (mv.def) { e.block += mv.def; floatText($("eBox"), `+${mv.def} 🛡`, "#93c5fd"); }
+    if (mv.str) e.str += mv.str;
+    if (mv.weak) p.weak += mv.weak;
+    if (mv.shock) p.shock += mv.shock;
+    if (mv.atk) for (let h = 0; h < (mv.h || 1); h++) applyDamage(p, calcDamage(e, p, mv.atk + combat.atkBonus), $("pBox"), true);
+    log(T(mv.atk ? "dr_log_attacks" : mv.def ? "dr_log_shields" : "dr_log_powers", { name: combat.def.n }));
+    if (e.weak > 0) e.weak--;
+    if (e.shock > 0) e.shock--;
+    e.move++;
+    updateTop();
+    if (run.hp <= 0) { render(); return setTimeout(loseRun, 600); }
+    setTimeout(startPlayerTurn, 450);
+  }
+  function intentText() {
+    const e = combat.e, mv = combat.def.moves[e.move % combat.def.moves.length], parts = [];
+    if (mv.atk) parts.push(`⚔ ${calcDamage(e, combat.p, mv.atk + combat.atkBonus)}${mv.h ? "×" + mv.h : ""}`);
+    if (mv.def) parts.push(`🛡 ${mv.def}`);
+    if (mv.str) parts.push(`⬆ +${mv.str}`);
+    if (mv.weak) parts.push("☣ " + T("dr_weak"));
+    if (mv.shock) parts.push("⚡ " + T("dr_shock"));
+    return T("dr_next") + " " + parts.join(" ");
+  }
+  function tags(u) {
+    const t = [];
+    if (u.block) t.push(`<span class="tag block">🛡 ${u.block}</span>`);
+    if (u.str) t.push(`<span class="tag str">⬆ ${u.str}</span>`);
+    if (u.weak) t.push(`<span class="tag weak">☣ ${T("dr_weak")} ${u.weak}</span>`);
+    if (u.shock) t.push(`<span class="tag shock">⚡ ${T("dr_shock")} ${u.shock}</span>`);
+    return t.join("");
+  }
+  function cardEl(key, onClick, disabled) {
+    const c = CARDS[key], b = document.createElement("button");
+    b.type = "button"; b.className = "card " + c.t; b.disabled = !!disabled;
+    b.innerHTML = `<span class="cost">${c.c}</span><span class="nm">${c.n}</span><span class="ty">${T(c.t === "atk" ? "dr_type_atk" : c.t === "skl" ? "dr_type_skl" : "dr_type_pow")}</span><span class="ds">${describe(c)}</span>`;
+    if (onClick) b.onclick = onClick;
+    return b;
+  }
+  function render() {
+    const e = combat.e, p = combat.p;
+    $("eHpBar").style.width = (e.hp / e.maxHp * 100) + "%";
+    $("eHp").textContent = `${e.hp}/${e.maxHp}`; $("eTags").innerHTML = tags(e);
+    $("pHpBar").style.width = (run.hp / run.maxHp * 100) + "%";
+    $("pHp").textContent = `${run.hp}/${run.maxHp}`; $("pTags").innerHTML = tags(p);
+    $("eIntent").textContent = intentText();
+    $("energy").textContent = p.energy;
+    $("piles").textContent = T("dr_piles", { d: combat.draw.length, x: combat.discard.length }) + (combat.burnt.length ? " · " + T("dr_burnt", { n: combat.burnt.length }) : "");
+    const hand = $("hand"); hand.innerHTML = "";
+    combat.hand.forEach((k, i) => hand.appendChild(cardEl(k, () => playCard(i), combat.busy || CARDS[k].c > p.energy)));
+    $("endTurn").disabled = combat.busy;
+  }
+  function log(t) { $("log").textContent = t; }
+
+  function winCombat() {
+    combat.busy = true; render();
+    tone(660, 0.15, "triangle", 0.1); tone(880, 0.25, "triangle", 0.1);
+    const d = combat.def;
+    if (d.boss) return setTimeout(winRun, 600);
+    if (d.elite) { run.maxHp += 6; run.hp += 6; }
+    updateTop();
+    setTimeout(() => showReward(T("dr_victory"), d.elite ? T("dr_elite_reward") : T("dr_choose_card"), d.elite), 500);
+  }
+
+  // ---------- overlays ----------
+  function panel(html) { $("panel").innerHTML = html; $("ov").classList.add("show"); }
+  function closePanel() { $("ov").classList.remove("show"); }
+  function showReward(title, text, rare) {
+    adBreak();
+    const pool = shuffle([...REWARD_POOL]).slice(0, 3);
+    if (rare && !pool.some(k => CARDS[k].c >= 2)) pool[0] = pick(["overload", "barrage", "amp", "firewall"]);
+    panel(`<h2>${title}</h2><p>${text}</p><div class="choices" id="choices"></div><button class="btn ghost" id="skipBtn" type="button">${T("dr_skip")}</button>`);
+    pool.forEach(k => $("choices").appendChild(cardEl(k, () => { run.deck.push(k); updateTop(); closePanel(); showMap(); })));
+    $("skipBtn").onclick = () => { closePanel(); showMap(); };
+  }
+  function showRest() {
+    const heal = Math.round(run.maxHp * 0.3);
+    panel(`<h2>🔥 ${T("dr_rest_title")}</h2><p>${T("dr_rest_text")}</p>
+      <div class="choices"><button class="btn" id="restHeal" type="button">${T("dr_recharge", { n: heal })}</button>
+      <button class="btn ghost" id="restPurge" type="button">${T("dr_delete_card")}</button></div>`);
+    $("restHeal").onclick = () => { run.hp = Math.min(run.maxHp, run.hp + heal); updateTop(); closePanel(); showMap(); };
+    $("restPurge").onclick = () => {
+      if (run.deck.length <= 5) { $("restPurge").textContent = T("dr_deck_small"); return; }
+      panel(`<h2>${T("dr_delete_card")}</h2><div class="grid" id="purgeGrid"></div>`);
+      run.deck.forEach((k, i) => $("purgeGrid").appendChild(cardEl(k, () => { run.deck.splice(i, 1); updateTop(); closePanel(); showMap(); })));
+    };
+  }
+  function showDeck() {
+    const counts = {};
+    run.deck.forEach(k => counts[k] = (counts[k] || 0) + 1);
+    panel(`<h2>${T("dr_your_deck", { n: run.deck.length })}</h2><div class="grid" id="deckGrid"></div><button class="btn" id="closeDeck" type="button">${T("g_close")}</button>`);
+    Object.keys(counts).forEach(k => { const el = cardEl(k, null, false); el.style.cursor = "default"; el.querySelector(".nm").textContent += ` ×${counts[k]}`; $("deckGrid").appendChild(el); });
+    $("closeDeck").onclick = closePanel;
+  }
+  $("deckBtn").onclick = () => { if (run) showDeck(); };
+  $("deckBtn").onkeydown = e => { if (e.key === "Enter" && run) showDeck(); };
+  function saveBest(floor, won) {
+    const best = parseInt(localStorage.getItem("deckrunner_best") || "0", 10);
+    if (floor > best) localStorage.setItem("deckrunner_best", String(floor));
+    if (won) localStorage.setItem("deckrunner_wins", String(parseInt(localStorage.getItem("deckrunner_wins") || "0", 10) + 1));
+  }
+  function loseRun() {
+    adBreak();
+    saveBest(run.floor, false);
+    panel(`<h2>${T("dr_lose_title")}</h2><p>${T("dr_lose_text", { f: run.floor })}</p><p>${T("dr_best_floor", { n: localStorage.getItem("deckrunner_best") })}</p><button class="btn" id="again" type="button">${T("dr_new_run")}</button>`);
+    $("again").onclick = () => { closePanel(); newRun(); };
+  }
+  function winRun() {
+    adBreak();
+    saveBest(8, true);
+    panel(`<h2>👑 ${T("dr_win_title")}</h2><p>${T("dr_win_text", { hp: run.hp, n: run.deck.length })}</p><p>${T("dr_runs_won", { n: localStorage.getItem("deckrunner_wins") })}</p><button class="btn" id="again" type="button">${T("dr_new_run")}</button>`);
+    $("again").onclick = () => { closePanel(); newRun(); };
+  }
+  function intro() {
+    const best = localStorage.getItem("deckrunner_best");
+    panel(`<h2>NEON DECKRUNNER</h2>
+      <p>${T("dr_intro")}</p>
+      <p style="text-align:left;font-size:14px">• ${T("dr_rule1")}<br>
+      • ${T("dr_rule2")}<br>
+      • ${T("dr_rule3")}<br>
+      • ${T("dr_rule4")}</p>
+      ${best ? `<p>${T("dr_best_floor", { n: best + "/8" })}</p>` : ""}
+      <button class="btn" id="go" type="button">${T("dr_start_run")}</button>`);
+    $("go").onclick = () => { closePanel(); newRun(); };
+  }
+  $("endTurn").onclick = endTurn;
+  document.addEventListener("keydown", e => {
+    if (!combat || combat.busy || !$("combatView").classList.contains("show") || $("ov").classList.contains("show")) return;
+    if (e.key === "e" || e.key === "E") endTurn();
+    const n = parseInt(e.key, 10);
+    if (n >= 1 && n <= combat.hand.length) playCard(n - 1);
+  });
+  window.addEventListener("resize", () => { if (run && $("mapView").classList.contains("show")) showMap(); });
+  if (window.GI18N) GI18N.ready.then(intro, intro); else intro();
+})();
+</script>
+<script src="/js/ads.js"></script>
+</body>
+</html>

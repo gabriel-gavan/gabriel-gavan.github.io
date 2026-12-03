@@ -2069,6 +2069,36 @@
 #langSwitcher:hover {
     background: rgba(56,189,248,0.25);
 }
+/* Language dropdown: dark list, neon arrow */
+select#langSwitcher {
+    -webkit-appearance: none;
+    appearance: none;
+    font: inherit;
+    font-weight: 600;
+    padding-right: 28px;
+    background-image: linear-gradient(45deg, transparent 50%, #38bdf8 50%), linear-gradient(135deg, #38bdf8 50%, transparent 50%);
+    background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    background-color: #0b1324;
+    color: #7dd3fc;
+    color-scheme: dark; /* dark open list in Chrome/Edge on Windows */
+}
+select#langSwitcher:hover {
+    background-color: #12305a;
+}
+select#langSwitcher:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+}
+select#langSwitcher option {
+    background-color: #0f172a;
+    color: #f1f5f9;
+}
+select#langSwitcher option:checked {
+    background-color: #1e3a8a;
+    color: #ffffff;
+}
 /* pc only */
 @media (min-width: 768px) {
 
@@ -2498,7 +2528,8 @@ body {  background:linear-gradient(135deg, rgba(0,0,0,0.8), rgba(15,23,42,0.9)),
 	  gap: 12px;
 	  flex-wrap: wrap;
 	  font-size: 8px;
-	}	
+	}
+}
 @media (max-width: 900px){
   .layout-row{
      display:block;
@@ -2509,3 +2540,25 @@ body {  background:linear-gradient(135deg, rgba(0,0,0,0.8), rgba(15,23,42,0.9)),
   }
 }
 
+/* Filters row (tablet/desktop): keep Learn / Donate / Submit next to the filters.
+   Compact buttons, a search box that shrinks, and the group stays together on the right. */
+@media (min-width: 641px) {
+  .filters-left { flex: 1 1 auto; min-width: 0; }
+  .filters-left .search-input { flex: 1 1 120px; min-width: 110px; width: auto; }
+  .filters-right { flex: 0 1 auto; flex-wrap: nowrap; margin-left: auto; }
+  .filters-right > br { display: none; }
+  .filters-right > a {
+    padding: 7px 14px 7px 48px !important;
+    min-height: 40px;
+    max-width: 190px;
+    box-sizing: border-box;
+    line-height: 1.2;
+    white-space: normal;
+  }
+  .filters-right > a > span:first-child {
+    width: 34px !important;
+    height: 34px !important;
+    left: 6px !important;
+    font-size: 15px !important;
+  }
+}

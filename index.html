@@ -8,6 +8,16 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  // Consent Mode v2: ads/analytics storage stays "denied" in the EEA, UK and Switzerland until
+  // Google's consent message (AdSense > Privacy & messaging) records the visitor's choice.
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500,
+    region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+  });
   gtag('js', new Date());
   gtag('config', 'AW-18053605335');
 </script>
@@ -29,10 +39,10 @@
       </title>
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <meta name="google-adsense-account" content="ca-pub-5482914432517813">
-      <link rel="preload" href="styles.css" as="style">
-      <link rel="stylesheet" href="styles.css" media="print" onload="this.media='all'">
+      <link rel="preload" href="styles.css?v=20261203b" as="style">
+      <link rel="stylesheet" href="styles.css?v=20261203b" media="print" onload="this.media='all'">
       <noscript>
-         <link rel="stylesheet" href="styles.css">
+         <link rel="stylesheet" href="styles.css?v=20261203b">
       </noscript>
       <link rel="icon" href="data:,">
       <script defer>
@@ -88,7 +98,6 @@
 	  <script defer src="js/loadgames.js"></script>
 	<link rel="canonical" href="https://neonminigamehub.com/">
    </head>
-   <body>
    <body class="hub-page">
       <div class="top-banner" style="max-width:1100px;margin:20px auto;"></div>
       <header class="hero-card-section">
@@ -116,9 +125,20 @@
             <img src="headers/header-bg.webp"	id="headerImage"  class="hero-img"  width="1600" height="500"  fetchpriority="high" decoding="async"  alt="">
             <div class="hero-overlay">
             </div>
-			<div id="langSwitcher" style="cursor:pointer; padding:5px 10px; border:1px solid #38bdf8; border-radius:6px; color:#38bdf8;">
-				🌐 EN
-			</div>
+			<select id="langSwitcher" aria-label="Language">
+				<option value="en">🌐 English</option>
+				<option value="ro">🌐 Română</option>
+				<option value="fr">🌐 Français</option>
+				<option value="de">🌐 Deutsch</option>
+				<option value="it">🌐 Italiano</option>
+				<option value="es">🌐 Español</option>
+				<option value="pt-br">🌐 Português (BR)</option>
+				<option value="sv">🌐 Svenska</option>
+				<option value="hi">🌐 हिन्दी</option>
+				<option value="ja">🌐 日本語</option>
+				<option value="ko">🌐 한국어</option>
+				<option value="zh">🌐 中文</option>
+			</select>
             <div class="hero-content">
                <!-- PAGE TITLE + BADGES MOVED HERE -->
                <nav class="hero-nav">
@@ -249,7 +269,7 @@
 						 inset 0 -5px 12px rgba(0,0,0,0.4),
 						 0 12px 30px rgba(0,0,0,0.6);
 					 "
-					 data-i18n="btn_donate">
+					 >
 					<span style="
 					   position:absolute;
 					   left:12px;
@@ -265,7 +285,7 @@
 						 inset 0 3px 6px rgba(255,255,255,0.5),
 						 0 5px 12px rgba(0,0,0,0.5);
 					">❤</span>
-					Donate to Support the Site
+					<span data-i18n="btn_donate">Donate to Support the Site</span>
 				  </a>
 
 				  <br><br>
@@ -290,7 +310,7 @@
 						 inset 0 3px 6px rgba(255,255,255,0.08),
 						 0 8px 20px rgba(0,0,0,0.6);
 					 "
-					 data-i18n="btn_submit_game">
+					 >
 					<span style="
 					   position:absolute;
 					   left:10px;
@@ -307,7 +327,7 @@
 						 inset 0 3px 6px rgba(255,255,255,0.4),
 						 0 5px 12px rgba(0,0,0,0.5);
 					">🎮</span>
-					Submit Your Game
+					<span data-i18n="btn_submit_game">Submit Your Game</span>
 				  </a>
 
 				</div>
@@ -1115,6 +1135,7 @@
 					   data-full-width-responsive="true"></ins>
 				</div>
             </footer>
+            </div><!-- /.content-scroll -->
 		</main>
 
 
@@ -1230,7 +1251,6 @@
 
 	  
       </div>
-      </div>
 	  <script src="/js/ads.js"></script>
 	  <script>
 			const defaultLang = "en";
@@ -1257,19 +1277,56 @@
 				localStorage.setItem("site-lang", currentLang);
 			}
 
-			// Load language file
-			async function loadLanguage(lang) {
+			// Deferred scripts (translation.js with t(), loadgames.js with loadGames()) run just before
+			// DOMContentLoaded, so wait for it before drawing the game cards.
+			const domReady = new Promise(resolve => {
+				if (document.readyState === "complete") resolve();
+				else document.addEventListener("DOMContentLoaded", resolve, { once: true });
+			});
+
+			const langCache = {};
+			async function fetchLanguage(lang) {
+				if (langCache[lang]) return langCache[lang];
 				const response = await fetch(`/lang/${lang}.json`);
-				const translations = await response.json();
+				if (!response.ok) throw new Error(`HTTP ${response.status} for /lang/${lang}.json`);
+				return (langCache[lang] = await response.json());
+			}
 
-				window.translations = translations;
+			// Hub language loader. Named differently from translation.js's loadLanguage(),
+			// which would otherwise replace this one (same global name).
+			async function loadHubLanguage(lang) {
+				let translations = null;
+				try {
+					translations = await fetchLanguage(lang);
+				} catch (err) {
+					console.error("Language file failed, falling back to English:", err);
+					if (lang !== defaultLang) {
+						try { translations = await fetchLanguage(defaultLang); lang = defaultLang; }
+						catch (err2) { console.error("English language file failed too:", err2); }
+					}
+				}
 
-				applyTranslations(translations);
+				// Any key missing in this language falls back to English instead of showing the raw key
+				if (translations && lang !== defaultLang) {
+					try { translations = Object.assign({}, await fetchLanguage(defaultLang), translations); }
+					catch (err) { /* English unavailable: use the language file as it is */ }
+				}
+
+				await domReady;
+
+				if (translations) {
+					window.translations = translations;
+					// Share the dictionary with t() from translation.js (used for game titles)
+					window.i18n = window.i18n || {};
+					window.i18n[lang] = translations;
+					window.currentLang = lang;
+					applyTranslations(translations);
+				}
 				updateLangButton(lang);
 
-				// 🔥 IMPORTANT
+				// Always draw the games, even if no language file could be loaded
 				if (typeof loadGames === "function") {
-					loadGames();
+					try { await loadGames(); } catch (err) { console.error("Loading games failed:", err); }
 				}
 			}
 
@@ -1326,51 +1383,29 @@
 			}
 
 			function updateLangButton(lang) {
-				const btn = document.getElementById("langSwitcher");
-				btn.innerText = lang.toUpperCase();
+				const select = document.getElementById("langSwitcher");
+				if (select) select.value = lang;
 			}
 
 			// -------------------------------
-							// 🌐 MULTI-LANGUAGE CYCLE SWITCHER
+			// 🌐 LANGUAGE DROPDOWN
 			// -------------------------------
 
-			// Add all languages you want to support
-			// -------------------------------
-			// 🌐 MULTI-LANGUAGE CYCLE SWITCHER
-			// -------------------------------
+			currentLang = localStorage.getItem("site-lang") || defaultLang;
+			if (!supportedLangs.includes(currentLang)) currentLang = defaultLang;
 
-			const languages = [
-				"en", "ro", "zh", "hi", "ja", "ko", "fr", "it", "de", "sv", "pt-br", "es"
-			];
-
-			currentLang = localStorage.getItem("site-lang") || "en";
-
-			// Switch button click
-			document.getElementById("langSwitcher").addEventListener("click", async () => {
-
-				let index = languages.indexOf(currentLang);
-				let next = (index + 1) % languages.length;
-				currentLang = languages[next];
-
+			document.getElementById("langSwitcher").addEventListener("change", async (e) => {
+				currentLang = e.target.value;
 				localStorage.setItem("site-lang", currentLang);
-
-				await loadLanguage(currentLang);
-
-				// 🔥 reload games so titles update
-				if (typeof loadGames === "function") {
-					loadGames();
-				}
-
+				await loadHubLanguage(currentLang); // also redraws the games with the new titles
 				updateHeaderImage(currentLang);
-				document.getElementById("langSwitcher").innerText = currentLang.toUpperCase();
-
 			});
 
 			// On startup
-			loadLanguage(currentLang);
+			updateLangButton(currentLang);
+			loadHubLanguage(currentLang);
 			updateHeaderImage(currentLang);
-			document.getElementById("langSwitcher").innerText = currentLang.toUpperCase();
-			
+
 			function updateHeaderImage(lang) {
 
 				const img = document.getElementById("headerImage");
