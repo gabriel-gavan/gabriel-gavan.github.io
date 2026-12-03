@@ -15,6 +15,10 @@
   var KEY = "nr_progress";
   var SITE = "https://neonminigamehub.com";
   var EPOCH = new Date(2026, 11, 1); // daily challenge #1 = 1 Dec 2026
+  // Leaderboard API: workers/leaderboard (Cloudflare Worker). If it is not deployed, requests just fail
+  // quietly and no leaderboard is shown.
+  var LB_URL = "https://neon-leaderboard.gabi-gabz.workers.dev";
+  var LB_GAMES = { "fusion-drop": "", "flipper-nova": "", "neon-putt": "", "neon-deckrunner": " / 8", "neon-heist": " ★" }; // id -> unit
 
   // ---------- storage ----------
   function readJSON(key, fallback) {
@@ -39,6 +43,78 @@
   function dayNumber() {
     var n = new Date(); n.setHours(0, 0, 0, 0);
     return Math.round((n - EPOCH) / 864e5) + 1;
+  }
+  function parseDay(k) { var a = String(k).split("-"); return new Date(+a[0], +a[1] - 1, +a[2]); }
+  // whole days from day key a to day key b (1 = b is the day after a)
+  function daysBetween(a, b) { return Math.round((parseDay(b) - parseDay(a)) / 864e5); }
+  function num(key) { try { return parseInt(localStorage.getItem(key) || "0", 10) || 0; } catch (e) { return 0; } }
+  function setItem(key, v) { try { localStorage.setItem(key, v); } catch (e) { /* storage unavailable */ } }
+
+  // ---------- daily streak with streak freezes ----------
+  // One freeze is earned for every 7 days in a row (at most 3). If the player misses days,
+  // freezes cover them (one per missed day) and the streak goes on.
+  var FREEZE_KEY = "nr_streak_freezes", FREEZE_MAX = 3;
+  function freezes() { return Math.min(FREEZE_MAX, Math.max(0, num(FREEZE_KEY))); }
+  // Counts today in the streak (once per day). Used by the hub's card clicks and by game pages.
+  function bumpStreak() {
+    var day = today(), prev = localStorage.getItem("nr_daily_last_date");
+    var st = num("nr_daily_streak"), out = { streak: st, used: 0, earned: 0 };
+    if (prev === day) return out;
+    var gap = prev ? daysBetween(prev, day) : 0, fz = freezes(), next;
+    if (prev && gap <= 0) next = Math.max(st, 1);            // clock moved back: keep it
+    else if (prev && gap === 1) next = st + 1;
+    else if (prev && st > 0 && gap - 1 <= fz) { out.used = gap - 1; fz -= out.used; next = st + 1; }
+    else next = 1;
+    if (next > st && next % 7 === 0 && fz < FREEZE_MAX) { fz++; out.earned = 1; }
+    setItem("nr_daily_last_date", day);
+    setItem("nr_daily_streak", String(next));
+    setItem(FREEZE_KEY, String(fz));
+    out.streak = next;
+    if (out.used || out.earned) setItem("nr_streak_note", JSON.stringify({ day: day, used: out.used, earned: out.earned, n: next }));
+    return out;
+  }
+  // For the hub's Daily Streak box: today | pending (played yesterday) | frozen (a freeze will cover it) | none
+  function streakStatus() {
+    var last = localStorage.getItem("nr_daily_last_date"), n = num("nr_daily_streak"), fz = freezes();
+    var r = { n: n, freezes: fz, state: "none" };
+    if (!last || n <= 0) return r;
+    var gap = daysBetween(last, today());
+    r.state = gap <= 0 ? "today" : gap === 1 ? "pending" : gap - 1 <= fz ? "frozen" : "none";
+    return r;
+  }
+
+  // ---------- weekly challenge (Monday to Sunday) ----------
+  function mondayOf(d) { d = new Date(d); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d; }
+  function weekKey() { return dayKey(mondayOf(new Date())); }
+  function weekNumber() { return Math.round((mondayOf(new Date()) - mondayOf(EPOCH)) / (7 * 864e5)) + 1; }
+  var WEEKLY = [
+    { key: "wk_stars", n: 15, field: "stars" },
+    { key: "wk_games", n: 7, field: "games" },
+    { key: "wk_daily", n: 3, field: "daily" },
+    { key: "wk_wins", n: 5, field: "wins" },
+    { key: "wk_games", n: 10, field: "games" },
+    { key: "wk_stars", n: 25, field: "stars" },
+    { key: "wk_daily", n: 5, field: "daily" },
+    { key: "wk_wins", n: 8, field: "wins" }
+  ];
+  function weeklyChallenge() {
+    var n = weekNumber(), L = WEEKLY.length, c = WEEKLY[((n - 1) % L + L) % L];
+    return { num: n, key: c.key, n: c.n, field: c.field };
+  }
+  function thisWeek(p) {
+    var k = weekKey();
+    if (!p.week || p.week.id !== k) p.week = { id: k, stars: 0, games: {}, daily: 0, wins: 0, done: false };
+    p.week.games = p.week.games || {};
+    return p.week;
+  }
+  function weekProgress(w, c) { return c.field === "games" ? Object.keys(w.games).length : (w[c.field] || 0); }
+  // true when the weekly challenge has just been completed
+  function checkWeekly(p) {
+    var w = thisWeek(p), c = weeklyChallenge();
+    if (w.done || weekProgress(w, c) < c.n) return false;
+    w.done = true;
+    p.weeklyCount = (p.weeklyCount || 0) + 1;
+    return true;
   }
 
   // ---------- translations ----------
@@ -73,7 +149,42 @@
     ach_daily1: "Challenger", ach_daily1_d: "Complete a daily challenge",
     ach_daily7: "Challenge Champion", ach_daily7_d: "Complete 7 daily challenges",
     ach_heist: "Master Thief", ach_heist_d: "Collect all 24 stars in Neon Heist",
-    ach_deck: "Deck Master", ach_deck_d: "Win a Neon Deckrunner run"
+    ach_deck: "Deck Master", ach_deck_d: "Win a Neon Deckrunner run",
+    ach_weekly: "Weekly Winner", ach_weekly_d: "Complete a weekly challenge",
+    ach_level10: "Rising Star", ach_level10_d: "Reach level 10",
+    ach_fav: "Fan Favorite", ach_fav_d: "Add a game to your favorites",
+    np_freeze_used: "🧊 Streak freeze used — your {n}-day streak is safe!",
+    np_freeze_earned: "🧊 +1 streak freeze for 7 days in a row!",
+    np_freezes: "🧊 Streak freezes: {n}/3 — earn one every 7 days in a row",
+    retention_streak_frozen: "🧊 You missed a day — play today and a streak freeze saves your {n}-day streak.",
+    np_level: "Level {n}", np_xp_to: "{xp} XP to level {n}",
+    np_xp_how: "Earn XP by playing, collecting stars and finishing challenges.",
+    np_level_up: "⬆️ Level {n}! {title}",
+    lv_t1: "Rookie", lv_t2: "Player", lv_t3: "Arcade Fan", lv_t4: "Arcade Ace", lv_t5: "Neon Pro", lv_t6: "Neon Master", lv_t7: "Neon Legend",
+    np_week_title: "📅 Weekly Challenge", np_week_left: "{n} days left", np_week_last: "Last day!",
+    np_week_done: "✅ Complete! A new one starts on Monday.", np_week_toast: "📅 Weekly challenge complete!",
+    wk_stars: "Earn {n} stars this week", wk_games: "Play {n} different games this week",
+    wk_daily: "Complete {n} daily challenges this week", wk_wins: "Win {n} games this week",
+    np_new_title: "✨ New since your last visit", np_new_badge: "NEW",
+    np_install_title: "📲 Get Neon Hub as an app",
+    np_install_text: "Open it in one tap from your home screen. Games you've played also work offline.",
+    np_install_btn: "Install", np_install_ios: "Tap Share ⬆️, then “Add to Home Screen”.", np_close: "Close",
+    np_share_score: "I scored {score} in {game}! Can you beat me?",
+    np_share_win: "I beat {game}! Can you?",
+    np_share_play: "I just played {game} — your turn!",
+    np_share_beat: "I beat your {n} with {score} in {game}! 😎",
+    np_beat_intro: "🎯 A friend scored {n} — can you beat it?",
+    np_beat_won: "🏆 You beat your friend's {n}!",
+    np_word_title: "🔤 Daily Word", np_word_new: "Today's word is waiting for you",
+    np_word_mid: "{n}/6 guesses — finish today's word", np_word_won: "✅ Solved in {n}/6!",
+    np_word_lost: "❌ Not today — a new word tomorrow", np_word_done: "✅ Done — a new word tomorrow",
+    np_recent_title: "🕹️ Recently played", np_recent_sub: "Jump back into your last games.",
+    np_lb_title: "🏆 Leaderboard", np_lb_day: "Today", np_lb_week: "This week", np_lb_all: "All time",
+    np_lb_you: "You: #{rank} of {total}", np_lb_empty: "No scores yet — be the first!",
+    np_lb_error: "The leaderboard is not available right now.", np_lb_loading: "Loading…",
+    np_lb_name: "Your name", np_lb_save: "Save", np_lb_saved: "Saved!",
+    np_lb_rank_day: "🏆 #{n} on today's leaderboard!", np_lb_rank_all: "🏆 #{n} of all time!",
+    np_lb_today_in: "🏆 Today's top in {game}", np_lb_see: "See all"
   };
   var dict = null, dictP = null;
   function langCode() {
@@ -162,11 +273,40 @@
       stars += s; if (s > 0) anyStar = 1; if (s > maxStar) maxStar = s;
     });
     var heist = p.games["neon-heist"] || {}, deck = p.games["neon-deckrunner"] || {};
-    return {
+    var s = {
       distinct: ids.length, total: total, streak: Math.max(p.maxStreak, cur),
       stars: stars, anyStar: anyStar, maxStar: maxStar, daily: p.daily.count || 0,
-      heistStars: heist.best || 0, deckWins: deck.wins || 0
+      heistStars: heist.best || 0, deckWins: deck.wins || 0,
+      weekly: p.weeklyCount || 0, favs: readJSON("nr_favorites", []).length || 0,
+      achN: ACH.filter(function (a) { return p.ach[a.id]; }).length
     };
+    s.xp = xpOf(s);
+    s.level = levelInfo(s.xp).level;
+    return s;
+  }
+
+  // ---------- XP and levels (worked out from the saved progress, so it never drifts) ----------
+  function xpOf(s) {
+    return Math.min(s.total, 500) * 5 + s.distinct * 20 + s.stars * 25 + s.daily * 60 +
+      s.weekly * 200 + s.achN * 40 + Math.min(s.streak, 100) * 10;
+  }
+  // Level 1 -> 2 needs 100 XP, and each next level 50 XP more than the one before.
+  function levelInfo(xp) {
+    var level = 1, need = 100;
+    while (xp >= need) { xp -= need; level++; need = 100 + 50 * (level - 1); }
+    return { level: level, into: xp, need: need };
+  }
+  var TITLES = [[22, "lv_t7"], [16, "lv_t6"], [12, "lv_t5"], [8, "lv_t4"], [5, "lv_t3"], [3, "lv_t2"], [1, "lv_t1"]];
+  function levelTitle(level) {
+    for (var i = 0; i < TITLES.length; i++) if (level >= TITLES[i][0]) return t(TITLES[i][1]);
+    return t("lv_t1");
+  }
+  // Toast on a game page when the player has gone up a level since it was last shown.
+  function levelUpMessage(p) {
+    var lv = stats(p).level, seen = num("nr_level_seen");
+    if (lv <= seen) return null;
+    setItem("nr_level_seen", String(lv));
+    return seen ? t("np_level_up", { n: lv, title: levelTitle(lv) }) : null; // first time: just remember it
   }
   var ACH = [
     { id: "first", icon: "🎮", ok: function (s) { return s.total >= 1; } },
@@ -183,7 +323,10 @@
     { id: "daily1", icon: "🎯", ok: function (s) { return s.daily >= 1; } },
     { id: "daily7", icon: "🏆", ok: function (s) { return s.daily >= 7; } },
     { id: "heist", icon: "🕶️", ok: function (s) { return s.heistStars >= 24; } },
-    { id: "deck", icon: "🃏", ok: function (s) { return s.deckWins >= 1; } }
+    { id: "deck", icon: "🃏", ok: function (s) { return s.deckWins >= 1; } },
+    { id: "fav", icon: "❤️", ok: function (s) { return s.favs >= 1; } },
+    { id: "weekly", icon: "📅", ok: function (s) { return s.weekly >= 1; } },
+    { id: "level10", icon: "🚀", ok: function (s) { return s.level >= 10; } }
   ];
   // Marks newly earned achievements as unlocked and returns them.
   function checkAchievements(p) {
@@ -198,8 +341,16 @@
   // ---------- play tracking on game pages ----------
   // The hub records a play when a card is clicked; this covers games opened any other way
   // (from "Play next", a bookmark or a search result).
+  function pushRecent(id) {
+    var list = readJSON("nr_recent", []);
+    if (!Array.isArray(list)) list = [];
+    list = list.filter(function (x) { return x !== id; });
+    list.unshift(id);
+    setItem("nr_recent", JSON.stringify(list.slice(0, 12)));
+  }
   function recordVisit(g) {
     try {
+      pushRecent(g.id);
       if (sessionStorage.getItem("nr_hub_recorded") === g.id) { sessionStorage.removeItem("nr_hub_recorded"); return; }
       var counts = readJSON("gamePlayCounts", {});
       counts[g.id] = (counts[g.id] || 0) + 1;
@@ -207,13 +358,8 @@
       localStorage.setItem("nr_last_played_game_id", g.id);
       localStorage.setItem("nr_last_played_game_title", gameTitle(g));
       localStorage.setItem("nr_last_played_game_url", g.url);
-      var day = today(), prev = localStorage.getItem("nr_daily_last_date");
-      if (prev !== day) {
-        var st = parseInt(localStorage.getItem("nr_daily_streak") || "0", 10) || 0;
-        localStorage.setItem("nr_daily_last_date", day);
-        localStorage.setItem("nr_daily_streak", String(prev === yesterday() ? st + 1 : 1));
-      }
-      var pk = "nr_daily_play_count_" + day;
+      bumpStreak();
+      var pk = "nr_daily_play_count_" + today();
       localStorage.setItem(pk, String((parseInt(localStorage.getItem(pk) || "0", 10) || 0) + 1));
     } catch (e) { /* storage unavailable */ }
   }
@@ -234,6 +380,29 @@
     ".go{flex:none;background:linear-gradient(90deg,#22d3ee,#a855f7);color:#020617;font-weight:900;border-radius:999px;padding:8px 14px;font-size:14px}",
     ".foot{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px}",
     ".foot a{color:#93c5fd;text-decoration:none;font-weight:700}",
+    ".share{background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.55);color:#e0f2fe;font-weight:800;font-size:13px;border-radius:999px;padding:5px 12px;cursor:pointer}",
+    ".share:hover{background:rgba(56,189,248,.25)}",
+    ".foot .btns{display:flex;gap:6px}",
+    ".lbw{position:fixed;inset:0;z-index:2147483100;display:grid;place-items:center;background:rgba(2,6,23,.72);animation:fade .2s}",
+    ".lbx{position:relative;width:min(400px,94vw);max-height:88vh;overflow:auto;background:#020617;border:1px solid rgba(250,204,21,.55);box-shadow:0 0 30px rgba(250,204,21,.25);border-radius:18px;padding:14px 14px 12px;color:#e5e7eb}",
+    ".lbx h3{margin:0 30px 10px 2px;font-size:17px;color:#fde68a}",
+    ".tabs{display:flex;gap:6px;margin-bottom:10px}",
+    ".tab{flex:1;background:rgba(15,23,42,.8);border:1px solid rgba(148,163,184,.3);color:#cbd5e1;border-radius:999px;padding:6px 4px;font-weight:800;font-size:13px;cursor:pointer}",
+    ".tab.on{background:linear-gradient(90deg,#facc15,#f97316);color:#1c1917;border-color:transparent}",
+    ".rows{list-style:none;margin:0;padding:0;min-height:120px}",
+    ".rows li{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:10px;font-size:14px}",
+    ".rows li:nth-child(odd){background:rgba(15,23,42,.7)}",
+    ".rows li.me{background:rgba(250,204,21,.16);outline:1px solid rgba(250,204,21,.5)}",
+    ".rows .rk{width:28px;font-weight:900;color:#94a3b8;text-align:right}",
+    ".rows li:nth-child(1) .rk{color:#facc15}.rows li:nth-child(2) .rk{color:#e2e8f0}.rows li:nth-child(3) .rk{color:#fb923c}",
+    ".rows .nm2{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}",
+    ".rows .sc{font-weight:900;color:#f8fafc}",
+    ".note{color:#94a3b8;font-size:13px;text-align:center;padding:28px 6px}",
+    ".you{margin:8px 2px 0;font-size:13px;color:#fde68a;font-weight:800;min-height:1em}",
+    ".nmrow{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:13px;color:#94a3b8}",
+    ".nmrow input{flex:1;min-width:0;background:#0f172a;border:1px solid rgba(148,163,184,.4);border-radius:8px;color:#f8fafc;padding:7px 9px;font-size:16px}",
+    ".nmrow button{background:rgba(250,204,21,.15);border:1px solid rgba(250,204,21,.6);color:#fef3c7;border-radius:8px;padding:7px 12px;font-weight:800;cursor:pointer}",
+    "@keyframes fade{from{opacity:0}}",
     ".next.top{top:16px;bottom:auto}",
     ".x{position:absolute;top:6px;right:8px;background:none;border:0;color:#94a3b8;font-size:20px;cursor:pointer;line-height:1;padding:4px}",
     "@keyframes up{from{opacity:0;transform:translate(-50%,20px)}}",
@@ -253,13 +422,13 @@
     root.appendChild(toasts);
     return root;
   }
-  function toast(text) {
+  function toast(text, ms) {
     var r = ui(), box = r.querySelector(".toasts");
     var el = document.createElement("div");
     el.className = "toast";
     el.textContent = text;
     box.appendChild(el);
-    setTimeout(function () { el.remove(); }, 3800);
+    setTimeout(function () { el.remove(); }, ms || 3800);
   }
 
   var nextShownAt = 0, nextEl = null, nextCloseHandlers = null;
@@ -285,7 +454,25 @@
     });
     return best;
   }
-  function showNext(list, cur) {
+  // "I scored 1,850 in Fusion Drop! Can you beat me? ⭐⭐⭐" + a link to the game
+  function shareResult(cur, r, btn) {
+    var name = gameTitle(cur), text;
+    var shown = r.score != null ? (r.max ? fmt(r.score) + "/" + fmt(r.max) : fmt(r.score)) : "";
+    if (r.beaten != null) text = t("np_share_beat", { n: fmt(r.beaten), score: shown, game: name });
+    else if (r.score != null) text = t("np_share_score", { score: shown, game: name });
+    else if (r.win) text = t("np_share_win", { game: name });
+    else text = t("np_share_play", { game: name });
+    if (typeof r.stars === "number" && r.stars > 0) text += " " + "⭐".repeat(Math.min(3, r.stars));
+    // a friend opening this link sees the score to beat (see beatFromLink)
+    var url = SITE + gameHref(cur) + (r.score != null ? "?beat=" + encodeURIComponent(r.score) : "");
+    if (navigator.share) { navigator.share({ title: name, text: text, url: url }).catch(function () { }); return; }
+    var all = text + "\n" + url;
+    (navigator.clipboard ? navigator.clipboard.writeText(all) : Promise.reject()).then(function () {
+      btn.textContent = "✓ " + t("np_copied");
+      setTimeout(function () { btn.textContent = "📤 " + t("np_daily_share"); }, 1800);
+    }).catch(function () { window.prompt("", all); });
+  }
+  function showNext(list, cur, result) {
     var g = pickNext(list, cur);
     if (!g) return;
     hideNext();
@@ -304,6 +491,21 @@
     var foot = document.createElement("div"); foot.className = "foot";
     var home = document.createElement("a"); home.href = "/"; home.textContent = "🏠 " + t("np_all_games");
     foot.appendChild(home);
+    var btns = document.createElement("div"); btns.className = "btns";
+    if (LB_GAMES.hasOwnProperty(cur.id)) {
+      var lb = document.createElement("button"); lb.type = "button"; lb.className = "share";
+      lb.textContent = "🏆";
+      lb.setAttribute("aria-label", t("np_lb_title"));
+      lb.onclick = function () { openBoard(cur); };
+      btns.appendChild(lb);
+    }
+    if (result) {
+      var sh = document.createElement("button"); sh.type = "button"; sh.className = "share";
+      sh.textContent = "📤 " + t("np_daily_share");
+      sh.onclick = function () { shareResult(cur, result, sh); };
+      btns.appendChild(sh);
+    }
+    foot.appendChild(btns);
     var x = document.createElement("button"); x.className = "x"; x.type = "button"; x.textContent = "×";
     x.setAttribute("aria-label", "Close");
     x.onclick = hideNext;
@@ -344,6 +546,140 @@
     }
   }
 
+  // ---------- "beat my score" links: /games/Fusion%20Drop/index.html?beat=3200 ----------
+  function readSession(key) { try { return JSON.parse(sessionStorage.getItem(key)); } catch (e) { return null; } }
+  function beatFromLink(cur) {
+    var n = NaN;
+    try { n = parseFloat(new URLSearchParams(location.search).get("beat")); } catch (e) { }
+    if (!isFinite(n) || n <= 0) return;
+    try { sessionStorage.setItem("nr_beat", JSON.stringify({ id: cur.id, n: n })); } catch (e) { }
+    setTimeout(function () { toast(t("np_beat_intro", { n: fmt(n) }), 7000); }, 600);
+  }
+
+  // ---------- leaderboards (workers/leaderboard) ----------
+  function playerId() {
+    var id = localStorage.getItem("nr_pid");
+    if (!id || !/^[a-z0-9]{12,40}$/.test(id)) {
+      var a = new Uint8Array(12);
+      (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (v, i) { a[i] = Math.random() * 256; });
+      id = Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+      setItem("nr_pid", id);
+    }
+    return id;
+  }
+  function playerName() { return localStorage.getItem("nr_lb_name") || "Player-" + playerId().slice(0, 4).toUpperCase(); }
+  function lbFetch(path, body) {
+    var opt = body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {};
+    return fetch(LB_URL + path, opt).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function submitScore(game, score) {
+    lbFetch("/score", { game: game, score: Math.round(score), pid: playerId(), name: playerName() }).then(function (res) {
+      var rk = res && res.ranks;
+      if (!rk) return;
+      // only when this result is the player's best on that board (the toast would repeat otherwise)
+      var fresh = function (b) { return b && b.score === Math.round(score); };
+      if (fresh(rk.all) && rk.all.rank <= 10) toast(t("np_lb_rank_all", { n: rk.all.rank }), 4500);
+      else if (fresh(rk.day) && rk.day.rank <= 10) toast(t("np_lb_rank_day", { n: rk.day.rank }), 4500);
+    }).catch(function () { /* offline or not deployed */ });
+  }
+  function scoreText(game, score) { return fmt(score) + (LB_GAMES[game] || ""); }
+  var boardEl = null;
+  function closeBoard() { if (boardEl) { boardEl.remove(); boardEl = null; } }
+  function openBoard(g, period) {
+    closeBoard();
+    var r = ui();
+    boardEl = document.createElement("div");
+    boardEl.className = "lbw";
+    boardEl.setAttribute("role", "dialog");
+    boardEl.setAttribute("aria-label", t("np_lb_title"));
+    boardEl.innerHTML = "<div class=\"lbx\"><button type=\"button\" class=\"x\">×</button><h3></h3><div class=\"tabs\"></div>" +
+      "<ol class=\"rows\"></ol><div class=\"you\"></div><label class=\"nmrow\"><span></span><input maxlength=\"16\" autocomplete=\"nickname\"><button type=\"button\"></button></label></div>";
+    // typing a name must not move the game behind
+    ["keydown", "keyup", "keypress"].forEach(function (ev) { boardEl.addEventListener(ev, function (e) { e.stopPropagation(); }); });
+    boardEl.addEventListener("pointerdown", function (e) { if (e.target === boardEl) closeBoard(); });
+    var x = boardEl.querySelector(".x");
+    x.setAttribute("aria-label", t("np_close"));
+    x.onclick = closeBoard;
+    boardEl.querySelector("h3").textContent = t("np_lb_title") + " · " + gameTitle(g);
+    var rows = boardEl.querySelector(".rows"), you = boardEl.querySelector(".you"), tabs = boardEl.querySelector(".tabs");
+    var show = function (which) {
+      [].forEach.call(tabs.children, function (b) { b.classList.toggle("on", b.dataset.p === which); });
+      rows.innerHTML = "<li class=\"note\"></li>";
+      rows.firstChild.textContent = t("np_lb_loading");
+      you.textContent = "";
+      lbFetch("/top?game=" + encodeURIComponent(g.id) + "&period=" + which + "&pid=" + playerId()).then(function (res) {
+        rows.innerHTML = "";
+        if (!res.top.length) { rows.innerHTML = "<li class=\"note\"></li>"; rows.firstChild.textContent = t("np_lb_empty"); }
+        res.top.forEach(function (e, i) {
+          var li = document.createElement("li");
+          if (e.me) li.className = "me";
+          var rk = document.createElement("span"); rk.className = "rk"; rk.textContent = i + 1;
+          var nm = document.createElement("span"); nm.className = "nm2"; nm.textContent = e.name;
+          var sc = document.createElement("span"); sc.className = "sc"; sc.textContent = scoreText(g.id, e.score);
+          li.appendChild(rk); li.appendChild(nm); li.appendChild(sc);
+          rows.appendChild(li);
+        });
+        if (res.me) you.textContent = t("np_lb_you", { rank: res.me.rank, total: res.me.total }) + " · " + scoreText(g.id, res.me.score);
+      }).catch(function () { rows.innerHTML = "<li class=\"note\"></li>"; rows.firstChild.textContent = t("np_lb_error"); });
+    };
+    [["day", "np_lb_day"], ["week", "np_lb_week"], ["all", "np_lb_all"]].forEach(function (p) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "tab"; b.dataset.p = p[0];
+      b.textContent = t(p[1]);
+      b.onclick = function () { show(p[0]); };
+      tabs.appendChild(b);
+    });
+    var nmrow = boardEl.querySelector(".nmrow"), input = nmrow.querySelector("input"), save = nmrow.querySelector("button");
+    nmrow.querySelector("span").textContent = t("np_lb_name");
+    input.value = playerName();
+    save.textContent = t("np_lb_save");
+    save.onclick = function () {
+      var v = input.value.trim();
+      if (v.length < 2) return;
+      setItem("nr_lb_name", v);
+      lbFetch("/name", { pid: playerId(), name: v }).then(function (res) {
+        if (res && res.name) { setItem("nr_lb_name", res.name); input.value = res.name; }
+        save.textContent = "✓ " + t("np_lb_saved");
+        setTimeout(function () { save.textContent = t("np_lb_save"); }, 1600);
+        show(tabs.querySelector(".on").dataset.p);
+      }).catch(function () { save.textContent = "✓ " + t("np_lb_saved"); });
+    };
+    r.appendChild(boardEl);
+    show(period || "day");
+  }
+  // Hub: top 3 of today for the daily challenge game (or a scored game picked by the date).
+  function renderLeaders(list) {
+    var box = document.getElementById("np-leaders");
+    if (!box) return;
+    var ids = Object.keys(LB_GAMES), c = todaysChallenge();
+    var id = LB_GAMES.hasOwnProperty(c.game) ? c.game : ids[((dayNumber() % ids.length) + ids.length) % ids.length];
+    var g = null;
+    list.forEach(function (x) { if (x.id === id) g = x; });
+    if (!g) { box.hidden = true; return; }
+    lbFetch("/top?game=" + encodeURIComponent(id) + "&period=day").then(function (res) {
+      box.hidden = false;
+      box.innerHTML = "<div class=\"np-lead-head\"><span class=\"np-lead-title\"></span><button type=\"button\" class=\"np-lead-see\"></button></div><ol class=\"np-lead-list\"></ol>";
+      box.querySelector(".np-lead-title").textContent = t("np_lb_today_in", { game: gameTitle(g) });
+      var see = box.querySelector(".np-lead-see");
+      see.textContent = t("np_lb_see") + " ›";
+      see.onclick = function () { openBoard(g, "day"); };
+      var ol = box.querySelector(".np-lead-list");
+      if (!res.top.length) {
+        var a = document.createElement("a"); a.className = "np-lead-empty"; a.href = g.url;
+        a.textContent = t("np_lb_empty") + " ▶";
+        ol.replaceWith(a);
+        return;
+      }
+      res.top.slice(0, 3).forEach(function (e, i) {
+        var li = document.createElement("li");
+        var m = document.createElement("span"); m.className = "np-lead-medal"; m.textContent = ["🥇", "🥈", "🥉"][i];
+        var n = document.createElement("span"); n.className = "np-lead-name"; n.textContent = e.name;
+        var sc = document.createElement("b"); sc.textContent = scoreText(id, e.score);
+        li.appendChild(m); li.appendChild(n); li.appendChild(sc);
+        ol.appendChild(li);
+      });
+    }).catch(function () { box.hidden = true; });
+  }
+
   // ---------- the API games call ----------
   var lastNextAt = 0;
   function report(r) {
@@ -353,6 +689,12 @@
       if (!cur) return;
       var p = load(), g = p.games[cur.id] || {}, msgs = [];
       var score = typeof r.score === "number" && isFinite(r.score) ? r.score : null;
+      var beat = readSession("nr_beat"), beaten = null;
+      if (beat && beat.id === cur.id && score != null && (r.lower ? score < beat.n : score > beat.n)) {
+        beaten = beat.n;
+        msgs.push(t("np_beat_won", { n: fmt(beat.n) }));
+        try { sessionStorage.removeItem("nr_beat"); } catch (e) { }
+      }
       if (score != null) {
         var better = g.best == null || (r.lower ? score < g.best : score > g.best);
         if (better) { if (g.best != null) msgs.push("🏆 " + t("np_new_best")); g.best = score; }
@@ -370,16 +712,26 @@
         p.daily.count = (p.daily.count || 0) + 1;
         p.daily.streak = p.daily.last === yesterday() ? (p.daily.streak || 0) + 1 : 1;
         p.daily.last = day;
+        thisWeek(p).daily++;
         msgs.push(t("np_daily_toast"));
       }
+      if (score != null && LB_GAMES.hasOwnProperty(cur.id)) submitScore(cur.id, score);
+      var w = thisWeek(p);
+      w.games[cur.id] = 1;
+      if (typeof r.stars === "number" && r.stars > 0) w.stars += Math.min(3, r.stars);
+      if (r.win) w.wins++;
+      if (checkWeekly(p)) msgs.push(t("np_week_toast"));
       checkAchievements(p).forEach(function (a) { msgs.push(t("np_ach_toast", { name: t("ach_" + a.id) })); });
       save(p);
+      var up = levelUpMessage(p);
+      if (up) msgs.push(up);
 
       msgs.forEach(function (m, i) { setTimeout(function () { toast(m); }, i * 700); });
       // "Play next": after the ad break has had its moment, and not more than every 3 minutes.
       if (r.final !== false && Date.now() - lastNextAt > 180000) {
         lastNextAt = Date.now();
-        setTimeout(function () { whenNoBreakAd(function () { showNext(list, cur); }); }, 1600);
+        var result = { score: score, max: r.max, stars: r.stars, win: !!r.win, beaten: beaten };
+        setTimeout(function () { whenNoBreakAd(function () { showNext(list, cur, result); }); }, 1600);
       }
     });
   }
@@ -388,12 +740,22 @@
   function starsHTML(n) {
     return "<span class=\"np-on\">" + "★".repeat(n) + "</span><span class=\"np-off\">" + "★".repeat(3 - n) + "</span>";
   }
-  function decorateCards(p) {
+  function decorateCards(p, isNew) {
     document.querySelectorAll(".game-card").forEach(function (card) {
       var old = card.querySelector(".np-card-prog");
       if (old) old.remove();
+      var oldNew = card.querySelector(".np-new-badge");
+      if (oldNew) oldNew.remove();
       var g = p.games[card.dataset.id];
-      if (!g || (g.stars == null && g.best == null)) return;
+      if (!g || (g.stars == null && g.best == null)) {
+        if (isNew && isNew[card.dataset.id] && !card.classList.contains("game-card-external")) {
+          var nb = document.createElement("span");
+          nb.className = "np-new-badge";
+          nb.textContent = t("np_new_badge");
+          (card.querySelector(".game-link") || card).appendChild(nb);
+        }
+        return;
+      }
       var el = document.createElement("div");
       el.className = "np-card-prog";
       var html = g.stars != null ? starsHTML(g.stars) : "";
@@ -487,19 +849,196 @@
       listEl.appendChild(el);
     });
   }
+  // ---------- NEW games ----------
+  // A game is NEW for 14 days, until it is played, when either
+  //  - it appeared in the catalog since this visitor's last visit to the hub, or
+  //  - games.json gives it an "added": "YYYY-MM-DD" date in the last 14 days (shown to everyone).
+  var NEW_DAYS = 14, returning = null;
+  function updateNewGames(list) {
+    var known = readJSON("nr_known_games", null), counts = readJSON("gamePlayCounts", {});
+    var marks = readJSON("nr_new_games", {}), day = today(), ids = {}, isNew = {};
+    list.forEach(function (g) { ids[g.id] = 1; });
+    if (Array.isArray(known)) {
+      var seen = {};
+      known.forEach(function (id) { seen[id] = 1; });
+      Object.keys(ids).forEach(function (id) { if (!seen[id] && !marks[id]) marks[id] = day; });
+    }
+    Object.keys(marks).forEach(function (id) {
+      if (counts[id] || !ids[id] || daysBetween(marks[id], day) >= NEW_DAYS) delete marks[id];
+    });
+    setItem("nr_known_games", JSON.stringify(Object.keys(ids)));
+    setItem("nr_new_games", JSON.stringify(marks));
+    list.forEach(function (g) {
+      if (counts[g.id] || g.external) return;
+      var age = g.added ? daysBetween(g.added, day) : -1;
+      if (marks[g.id] || (age >= 0 && age < NEW_DAYS)) isNew[g.id] = 1;
+    });
+    // returning visitor: had been here before this page load (known list or plays)
+    if (returning === null) returning = Array.isArray(known) || Object.keys(counts).length > 0;
+    return { isNew: isNew, returning: returning };
+  }
+  function renderNewBanner(list, info) {
+    var box = document.getElementById("np-new");
+    if (!box) return;
+    var dismissed = readJSON("nr_new_dismissed", []);
+    var games = list.filter(function (g) { return info.isNew[g.id] && dismissed.indexOf(g.id) < 0; });
+    if (!info.returning || !games.length) { box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = "<span class=\"np-new-title\"></span><div class=\"np-new-list\"></div><button type=\"button\" class=\"np-x\">×</button>";
+    box.querySelector(".np-new-title").textContent = t("np_new_title");
+    var wrap = box.querySelector(".np-new-list");
+    games.slice(0, 8).forEach(function (g) {
+      var a = document.createElement("a");
+      a.className = "np-new-chip";
+      a.href = g.url;
+      var img = document.createElement("img"); img.alt = ""; img.src = "images/" + g.id + "_200.webp";
+      img.onerror = function () { img.remove(); };
+      var s = document.createElement("span"); s.textContent = gameTitle(g);
+      a.appendChild(img); a.appendChild(s);
+      wrap.appendChild(a);
+    });
+    var x = box.querySelector(".np-x");
+    x.setAttribute("aria-label", t("np_close"));
+    x.onclick = function () {
+      setItem("nr_new_dismissed", JSON.stringify(dismissed.concat(games.map(function (g) { return g.id; })).slice(-200)));
+      box.hidden = true;
+    };
+  }
+
+  // ---------- weekly challenge and level on the hub ----------
+  function renderWeekly(p) {
+    var box = document.getElementById("np-weekly");
+    if (!box) return;
+    var w = thisWeek(p), c = weeklyChallenge(), have = Math.min(weekProgress(w, c), c.n);
+    var left = 7 - (new Date().getDay() + 6) % 7; // days left including today
+    box.hidden = false;
+    box.classList.toggle("done", !!w.done);
+    box.innerHTML = "<div class=\"np-week-top\"><span class=\"np-week-title\"></span><span class=\"np-week-text\"></span><span class=\"np-week-left\"></span></div>" +
+      "<div class=\"np-bar\"><i></i></div><span class=\"np-week-count\"></span>";
+    box.querySelector(".np-week-title").textContent = t("np_week_title");
+    box.querySelector(".np-week-text").textContent = t(c.key, { n: c.n });
+    box.querySelector(".np-week-left").textContent = w.done ? t("np_week_done") : left <= 1 ? t("np_week_last") : t("np_week_left", { n: left });
+    box.querySelector(".np-bar i").style.width = Math.round(100 * have / c.n) + "%";
+    box.querySelector(".np-week-count").textContent = have + "/" + c.n;
+  }
+  // Reads Word Glow's own saved state (games/Word Glow/index.html): same word for everyone each day.
+  var WG_LANGS = ["en", "ro", "fr", "de", "it", "es", "pt-br", "sv"];
+  function renderWord(list) {
+    var box = document.getElementById("np-word");
+    if (!box) return;
+    var g = null;
+    list.forEach(function (x) { if (x.id === "word-glow") g = x; });
+    if (!g) { box.hidden = true; return; }
+    var lang = localStorage.getItem("wordglow_lang") || localStorage.getItem("site-lang") || "en";
+    if (WG_LANGS.indexOf(lang) < 0) lang = "en";
+    var d = new Date(), dn = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+    var saved = readJSON("wordglow_daily_" + lang, null), st = readJSON("wordglow_stats_daily_" + lang, {});
+    var tries = saved && saved.day === dn && Array.isArray(saved.guesses) ? saved.guesses.length : 0;
+    var finished = st.lastDay === dn || (saved && saved.day === dn && saved.over), text, state;
+    if (finished && saved && saved.won === true) { text = t("np_word_won", { n: tries }); state = "won"; }
+    else if (finished && saved && saved.won === false) { text = t("np_word_lost"); state = "lost"; }
+    else if (finished) { text = t("np_word_done"); state = "won"; }
+    else if (tries) { text = t("np_word_mid", { n: tries }); state = "mid"; }
+    else { text = t("np_word_new"); state = "new"; }
+    box.hidden = false;
+    box.className = "np-word " + state;
+    box.innerHTML = "<span class=\"np-word-title\"></span><span class=\"np-word-text\"></span><a class=\"np-btn np-word-play\"></a>";
+    box.querySelector(".np-word-title").textContent = t("np_word_title");
+    box.querySelector(".np-word-text").textContent = text;
+    var a = box.querySelector(".np-word-play");
+    a.href = g.url;
+    a.textContent = state === "new" || state === "mid" ? "▶ " + t("np_daily_play") : "📊";
+    a.setAttribute("aria-label", t("np_daily_play"));
+  }
+  function renderLevel(p) {
+    var box = document.getElementById("np-level");
+    if (!box) return;
+    var s = stats(p), L = levelInfo(s.xp);
+    if (!num("nr_level_seen")) setItem("nr_level_seen", String(L.level));
+    box.hidden = false;
+    box.innerHTML = "<div class=\"np-level-badge\"></div><div class=\"np-level-main\"><div class=\"np-level-top\"><b></b><span class=\"np-level-to\"></span></div>" +
+      "<div class=\"np-bar\"><i></i></div><small class=\"np-level-how\"></small></div>";
+    box.querySelector(".np-level-badge").textContent = L.level;
+    box.querySelector(".np-level-top b").textContent = t("np_level", { n: L.level }) + " · " + levelTitle(L.level);
+    box.querySelector(".np-level-to").textContent = t("np_xp_to", { xp: fmt(L.need - L.into), n: L.level + 1 });
+    box.querySelector(".np-bar i").style.width = Math.round(100 * L.into / L.need) + "%";
+    box.querySelector(".np-level-how").textContent = t("np_xp_how");
+  }
+
+  // ---------- "install the app" banner ----------
+  var installEvt = null;
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  }
+  function isIOS() {
+    return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+  function renderInstall() {
+    var box = document.getElementById("np-install");
+    if (!box) return;
+    var dismissed = localStorage.getItem("nr_install_dismissed");
+    var played = Object.keys(readJSON("gamePlayCounts", {})).length > 0;
+    var show = played && !isStandalone() && !localStorage.getItem("nr_installed") && (installEvt || isIOS()) &&
+      !(dismissed && daysBetween(dismissed, today()) < 14);
+    box.hidden = !show;
+    if (!show) return;
+    box.innerHTML = "<div class=\"np-install-main\"><b></b><small></small></div><button type=\"button\" class=\"np-btn np-install-btn\"></button><button type=\"button\" class=\"np-x\">×</button>";
+    box.querySelector("b").textContent = t("np_install_title");
+    box.querySelector("small").textContent = installEvt ? t("np_install_text") : t("np_install_ios");
+    var btn = box.querySelector(".np-install-btn");
+    btn.textContent = t("np_install_btn");
+    btn.hidden = !installEvt;
+    btn.onclick = function () {
+      if (!installEvt) return;
+      installEvt.prompt();
+      installEvt.userChoice.then(function (c) {
+        if (c && c.outcome === "accepted") setItem("nr_installed", "1");
+        installEvt = null;
+        renderInstall();
+      }).catch(function () { });
+    };
+    var x = box.querySelector(".np-x");
+    x.setAttribute("aria-label", t("np_close"));
+    x.onclick = function () { setItem("nr_install_dismissed", today()); box.hidden = true; };
+  }
+  window.addEventListener("beforeinstallprompt", function (e) {
+    if (!document.getElementById("np-install")) return; // only the hub offers its own button
+    e.preventDefault();
+    installEvt = e;
+    renderInstall();
+  });
+  window.addEventListener("appinstalled", function () { setItem("nr_installed", "1"); installEvt = null; renderInstall(); });
+
+  var leadersDone = false;
   function renderHub() {
     var p = load();
+    thisWeek(p);
+    checkWeekly(p);
     checkAchievements(p); // play-count and streak achievements are earned on the hub too
     save(p);
     decorateCards(p);
     renderAchievements(p);
-    catalog().then(function (list) { renderDaily(p, list); });
+    renderWeekly(p);
+    renderLevel(p);
+    renderInstall();
+    catalog().then(function (list) {
+      var info = updateNewGames(list);
+      decorateCards(p, info.isNew);
+      renderNewBanner(list, info);
+      renderDaily(p, list);
+      renderWord(list);
+      if (!leadersDone) { leadersDone = true; renderLeaders(list); } // once per page load
+    });
   }
 
   window.NeonProgress = {
     report: report,
     renderHub: renderHub,
     today: todaysChallenge,
+    bumpStreak: bumpStreak,
+    pushRecent: pushRecent,
+    openBoard: openBoard,
+    streakStatus: streakStatus,
     _load: load
   };
 
@@ -509,8 +1048,29 @@
     if (!cur) return;
     ensureDict().then(function () {
       recordVisit(cur);
-      var p = load();
-      if (checkAchievements(p).length) save(p); // earned silently; shown on the hub
+      beatFromLink(cur);
+      var p = load(), msgs = [];
+      thisWeek(p).games[cur.id] = 1; // "play N different games this week"
+      if (checkWeekly(p)) msgs.push(t("np_week_toast"));
+      checkAchievements(p).forEach(function (a) { msgs.push(t("np_ach_toast", { name: t("ach_" + a.id) })); });
+      save(p);
+      // streak freeze used or earned today (by this visit or by the hub click that opened it)
+      var note = readJSON("nr_streak_note", null);
+      if (note && note.day === today() && !note.shown) {
+        if (note.used) msgs.unshift(t("np_freeze_used", { n: note.n }));
+        if (note.earned) msgs.push(t("np_freeze_earned"));
+        note.shown = 1;
+        setItem("nr_streak_note", JSON.stringify(note));
+      }
+      var up = levelUpMessage(p);
+      if (up) msgs.push(up);
+      msgs.forEach(function (m, i) { setTimeout(function () { toast(m); }, 900 + i * 700); });
     });
   });
+
+  // ---------- installable app: offline cache for pages already visited ----------
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    var registerSW = function () { navigator.serviceWorker.register("/sw.js").catch(function () { }); };
+    if (document.readyState === "complete") registerSW(); else window.addEventListener("load", registerSW);
+  }
 })();

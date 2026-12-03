@@ -256,8 +256,10 @@
     const won = current === answer.key;
     current = "";
     setTimeout(paintKeys, 800);
-    if (mode === "daily") localStorage.setItem(storeKey(), JSON.stringify({ day: dayNumber(), guesses }));
-    if (won || guesses.length >= 6) {
+    // over/won are also read by the hub's "Daily Word" line (js/neon-progress.js)
+    const done = won || guesses.length >= 6;
+    if (mode === "daily") localStorage.setItem(storeKey(), JSON.stringify({ day: dayNumber(), guesses, over: done, won }));
+    if (done) {
       over = true;
       recordStats(won, guesses.length);
       progress({ win: won, stars: won ? (guesses.length <= 3 ? 3 : guesses.length <= 5 ? 2 : 1) : 0 });
@@ -304,7 +306,10 @@
     const grid = guesses.map(g => score(g, answer.key).map(v => icon[v]).join("")).join("\n");
     const won = guesses.includes(answer.key);
     const text = `Word Glow ${mode === "daily" ? "#" + dayNumber() : "practice"} (${lang}) ${won ? guesses.length : "X"}/6\n${grid}`;
-    try { await navigator.clipboard.writeText(text); say(T("wg_copied")); } catch (e) { say(T("wg_copy_fail")); }
+    const url = "https://neonminigamehub.com/games/Word%20Glow/index.html";
+    // Phones: the share sheet (WhatsApp, Messenger...). Elsewhere: copy, with the link so friends can play.
+    if (navigator.share) { try { await navigator.share({ text, url }); } catch (e) { /* cancelled */ } return; }
+    try { await navigator.clipboard.writeText(text + "\n" + url); say(T("wg_copied")); } catch (e) { say(T("wg_copy_fail")); }
   };
   document.getElementById("practiceBtn").onclick = () => { document.getElementById("endOv").classList.remove("show"); setMode("practice", true); };
   document.getElementById("closeEnd").onclick = () => document.getElementById("endOv").classList.remove("show");
@@ -331,6 +336,11 @@
   });
 
   const boot = () => {
+    if (navigator.share) { // after GI18N has filled in "Copy result"
+      const lbl = T("np_daily_share");
+      const sb = document.getElementById("shareBtn");
+      if (lbl && lbl !== "np_daily_share") { sb.removeAttribute("data-i18n"); sb.textContent = "📤 " + lbl; }
+    }
     buildKeyboard();
     setMode("daily");
     if (!localStorage.getItem("wordglow_seen_help")) document.getElementById("helpOv").classList.add("show");
