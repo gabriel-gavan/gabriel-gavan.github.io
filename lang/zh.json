@@ -1467,5 +1467,17 @@
   "dr_rule1": "每回合获得 3 点能量并抽 5 张牌。出牌消耗能量。",
   "dr_rule2": "格挡会吸收伤害，直到你的下个回合。",
   "dr_rule3": "敌人会显示下一步行动——据此制定计划。",
-  "dr_rule4": "战斗后选择一张新牌。休息节点可回复或删除弱牌。"
+  "dr_rule4": "战斗后选择一张新牌。休息节点可回复或删除弱牌。",
+  "news_sub": "来自网络的最新科技、AI、游戏和科学头条",
+  "news_read": "阅读全文 ↗",
+  "news_just_now": "刚刚",
+  "news_min": "{n} 分钟前",
+  "news_hours": "{n} 小时前",
+  "news_days": "{n} 天前",
+  "news_topic_tech": "科技",
+  "news_topic_ai": "AI",
+  "news_topic_gaming": "游戏",
+  "news_topic_science": "科学",
+  "news_topic_security": "安全",
+  "news_topic_dev": "开发"
 }

@@ -1445,5 +1445,17 @@
   "dr_rule1": "Você tem 3 de energia e compra 5 cartas por turno. Cartas custam energia.",
   "dr_rule2": "O bloqueio absorve dano até seu próximo turno.",
   "dr_rule3": "O inimigo mostra o próximo movimento — planeje em torno dele.",
-  "dr_rule4": "Após as lutas, escolha uma carta nova. Nós de descanso curam ou excluem cartas fracas."
+  "dr_rule4": "Após as lutas, escolha uma carta nova. Nós de descanso curam ou excluem cartas fracas.",
+  "news_sub": "As últimas manchetes de tecnologia, IA, games e ciência da web",
+  "news_read": "Ler matéria ↗",
+  "news_just_now": "Agora mesmo",
+  "news_min": "há {n} min",
+  "news_hours": "há {n} h",
+  "news_days": "há {n} d",
+  "news_topic_tech": "Tecnologia",
+  "news_topic_ai": "IA",
+  "news_topic_gaming": "Games",
+  "news_topic_science": "Ciência",
+  "news_topic_security": "Segurança",
+  "news_topic_dev": "Dev"
 }

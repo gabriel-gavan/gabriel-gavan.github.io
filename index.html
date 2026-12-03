@@ -39,10 +39,10 @@
       </title>
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <meta name="google-adsense-account" content="ca-pub-5482914432517813">
-      <link rel="preload" href="styles.css?v=20261203b" as="style">
-      <link rel="stylesheet" href="styles.css?v=20261203b" media="print" onload="this.media='all'">
+      <link rel="preload" href="styles.css?v=20261203c" as="style">
+      <link rel="stylesheet" href="styles.css?v=20261203c" media="print" onload="this.media='all'">
       <noscript>
-         <link rel="stylesheet" href="styles.css?v=20261203b">
+         <link rel="stylesheet" href="styles.css?v=20261203c">
       </noscript>
       <link rel="icon" href="data:,">
       <script defer>
@@ -96,6 +96,7 @@
 			</script>
 <script defer src="js/translation.js"></script>
 	  <script defer src="js/loadgames.js"></script>
+	  <script defer src="js/news.js"></script>
 	<link rel="canonical" href="https://neonminigamehub.com/">
    </head>
    <body class="hub-page">
@@ -1094,9 +1095,10 @@
 					  <span class="label" data-i18n="latest_articles_title">
 						📰 Latest Articles
 					  </span>
+					  <span class="sub" data-i18n="news_sub">Fresh tech, AI, gaming and science headlines from around the web</span>
 					</section>
 
-					<section class="grid">
+					<section class="grid" id="latestNews">
 
 					  <div class="card" onclick="location.href='article1.html'">
 						<h3 data-i18n="latest_art1_title">
@@ -1321,6 +1323,7 @@
 					window.i18n[lang] = translations;
 					window.currentLang = lang;
 					applyTranslations(translations);
+					if (typeof window.renderNews === "function") window.renderNews(); // news labels in the new language
 				}
 				updateLangButton(lang);
 

@@ -1467,5 +1467,17 @@
   "dr_rule1": "Hai 3 energia e peschi 5 carte a turno. Le carte costano energia.",
   "dr_rule2": "La parata assorbe danni fino al tuo prossimo turno.",
   "dr_rule3": "Il nemico mostra la sua prossima mossa — pianifica di conseguenza.",
-  "dr_rule4": "Dopo gli scontri scegli una nuova carta. I nodi di riposo curano o eliminano carte deboli."
+  "dr_rule4": "Dopo gli scontri scegli una nuova carta. I nodi di riposo curano o eliminano carte deboli.",
+  "news_sub": "Le ultime notizie di tecnologia, IA, videogiochi e scienza dal web",
+  "news_read": "Leggi l'articolo ↗",
+  "news_just_now": "Proprio ora",
+  "news_min": "{n} min fa",
+  "news_hours": "{n} h fa",
+  "news_days": "{n} g fa",
+  "news_topic_tech": "Tech",
+  "news_topic_ai": "IA",
+  "news_topic_gaming": "Videogiochi",
+  "news_topic_science": "Scienza",
+  "news_topic_security": "Sicurezza",
+  "news_topic_dev": "Dev"
 }

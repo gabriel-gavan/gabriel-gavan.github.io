@@ -1467,5 +1467,17 @@
   "dr_rule1": "매 턴 에너지 3을 얻고 카드 5장을 뽑습니다. 카드는 에너지를 소모합니다.",
   "dr_rule2": "방어도는 다음 턴까지 피해를 흡수합니다.",
   "dr_rule3": "적은 다음 행동을 보여줍니다 — 그에 맞춰 계획하세요.",
-  "dr_rule4": "전투 후 새 카드를 고르세요. 휴식 노드에서 회복하거나 약한 카드를 삭제합니다."
+  "dr_rule4": "전투 후 새 카드를 고르세요. 휴식 노드에서 회복하거나 약한 카드를 삭제합니다.",
+  "news_sub": "웹에서 모은 최신 테크, AI, 게임, 과학 뉴스",
+  "news_read": "기사 보기 ↗",
+  "news_just_now": "방금",
+  "news_min": "{n}분 전",
+  "news_hours": "{n}시간 전",
+  "news_days": "{n}일 전",
+  "news_topic_tech": "테크",
+  "news_topic_ai": "AI",
+  "news_topic_gaming": "게임",
+  "news_topic_science": "과학",
+  "news_topic_security": "보안",
+  "news_topic_dev": "개발"
 }

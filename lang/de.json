@@ -1467,5 +1467,17 @@
   "dr_rule1": "Du hast 3 Energie und ziehst jede Runde 5 Karten. Karten kosten Energie.",
   "dr_rule2": "Block fängt Schaden bis zu deinem nächsten Zug ab.",
   "dr_rule3": "Der Gegner zeigt seinen nächsten Zug — plane danach.",
-  "dr_rule4": "Nach Kämpfen wählst du eine neue Karte. Rastknoten heilen oder löschen schwache Karten."
+  "dr_rule4": "Nach Kämpfen wählst du eine neue Karte. Rastknoten heilen oder löschen schwache Karten.",
+  "news_sub": "Aktuelle Schlagzeilen aus Tech, KI, Gaming und Wissenschaft",
+  "news_read": "Ganzen Artikel lesen ↗",
+  "news_just_now": "Gerade eben",
+  "news_min": "vor {n} Min.",
+  "news_hours": "vor {n} Std.",
+  "news_days": "vor {n} Tagen",
+  "news_topic_tech": "Tech",
+  "news_topic_ai": "KI",
+  "news_topic_gaming": "Gaming",
+  "news_topic_science": "Wissenschaft",
+  "news_topic_security": "Sicherheit",
+  "news_topic_dev": "Dev"
 }

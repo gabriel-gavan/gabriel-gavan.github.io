@@ -1467,5 +1467,17 @@
   "dr_rule1": "毎ターン、エネルギー3を得てカードを5枚引く。カードはエネルギーを消費。",
   "dr_rule2": "ブロックは次のターンまでダメージを吸収。",
   "dr_rule3": "敵は次の行動を表示する。それを見て作戦を立てよう。",
-  "dr_rule4": "戦闘後は新しいカードを選ぶ。休憩ノードで回復か弱いカードの削除。"
+  "dr_rule4": "戦闘後は新しいカードを選ぶ。休憩ノードで回復か弱いカードの削除。",
+  "news_sub": "ウェブから届くテック・AI・ゲーム・科学の最新ニュース",
+  "news_read": "記事を読む ↗",
+  "news_just_now": "たった今",
+  "news_min": "{n}分前",
+  "news_hours": "{n}時間前",
+  "news_days": "{n}日前",
+  "news_topic_tech": "テック",
+  "news_topic_ai": "AI",
+  "news_topic_gaming": "ゲーム",
+  "news_topic_science": "科学",
+  "news_topic_security": "セキュリティ",
+  "news_topic_dev": "開発"
 }

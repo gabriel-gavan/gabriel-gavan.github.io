@@ -1445,5 +1445,17 @@
   "dr_rule1": "Du får 3 energi och drar 5 kort varje tur. Korten kostar energi.",
   "dr_rule2": "Block tar upp skada till din nästa tur.",
   "dr_rule3": "Fienden visar sitt nästa drag — planera efter det.",
-  "dr_rule4": "Efter strider väljer du ett nytt kort. Vilonoder helar eller tar bort svaga kort."
+  "dr_rule4": "Efter strider väljer du ett nytt kort. Vilonoder helar eller tar bort svaga kort.",
+  "news_sub": "Färska rubriker om teknik, AI, spel och vetenskap från webben",
+  "news_read": "Läs hela artikeln ↗",
+  "news_just_now": "Just nu",
+  "news_min": "{n} min sedan",
+  "news_hours": "{n} tim sedan",
+  "news_days": "{n} d sedan",
+  "news_topic_tech": "Teknik",
+  "news_topic_ai": "AI",
+  "news_topic_gaming": "Spel",
+  "news_topic_science": "Vetenskap",
+  "news_topic_security": "Säkerhet",
+  "news_topic_dev": "Dev"
 }
