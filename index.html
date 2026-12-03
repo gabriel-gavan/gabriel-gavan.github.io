@@ -39,10 +39,10 @@
       </title>
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <meta name="google-adsense-account" content="ca-pub-5482914432517813">
-      <link rel="preload" href="styles.css?v=20261203c" as="style">
-      <link rel="stylesheet" href="styles.css?v=20261203c" media="print" onload="this.media='all'">
+      <link rel="preload" href="styles.css?v=20261203d" as="style">
+      <link rel="stylesheet" href="styles.css?v=20261203d" media="print" onload="this.media='all'">
       <noscript>
-         <link rel="stylesheet" href="styles.css?v=20261203c">
+         <link rel="stylesheet" href="styles.css?v=20261203d">
       </noscript>
       <link rel="icon" href="data:,">
       <script defer>
@@ -95,7 +95,7 @@
 			}
 			</script>
 <script defer src="js/translation.js"></script>
-	  <script defer src="js/loadgames.js"></script>
+	  <script defer src="js/loadgames.js?v=20261203e"></script>
 	  <script defer src="js/news.js"></script>
 	<link rel="canonical" href="https://neonminigamehub.com/">
    </head>
@@ -475,7 +475,7 @@
     // One listener for the whole page: works for cards added later and after a language switch.
     document.addEventListener('click', function (e) {
       var link = e.target.closest && e.target.closest('.game-card .game-link');
-      if (!link) return;
+      if (!link || link.target === '_blank') return; // external games (Roblox) are not tracked
       recordPlay(link.closest('.game-card'), link);
     }, true);
 
@@ -571,6 +571,44 @@
                ☰ Articles
             </div>
             <div class="content-scroll" id="main">
+					<section class="category-title">
+					  <span class="label" data-i18n="latest_articles_title">
+						📰 Latest Articles
+					  </span>
+					  <span class="sub" data-i18n="news_sub">Fresh tech, AI, gaming and science headlines from around the web</span>
+					</section>
+
+					<section class="grid" id="latestNews">
+
+					  <div class="card" onclick="location.href='article1.html'">
+						<h3 data-i18n="latest_art1_title">
+						  The Rise of HTML5 Neon Games
+						</h3>
+						<p data-i18n="latest_art1_desc">
+						  Why neon browser games exploded in popularity in 2025–2026.
+						</p>
+					  </div>
+
+					  <div class="card" onclick="location.href='article2.html'">
+						<h3 data-i18n="latest_art2_title">
+						  How Modern Browser Games Are Built
+						</h3>
+						<p data-i18n="latest_art2_desc">
+						  A behind-the-scenes look at HTML, CSS, JS game engines.
+						</p>
+					  </div>
+
+					  <div class="card" onclick="location.href='article3.html'">
+						<h3 data-i18n="latest_art3_title">
+						  Top 10 Design Principles
+						</h3>
+						<p data-i18n="latest_art3_desc">
+						  How developers create viral, addictive mini-games.
+						</p>
+					  </div>
+
+					</section>
+
                <section class="value-wrap" aria-label="About Neon Mini Game Hub">
 			   
 			<div class="value-head">
@@ -1091,43 +1129,6 @@
                   })();
                </script>
 			   
-					<section class="category-title">
-					  <span class="label" data-i18n="latest_articles_title">
-						📰 Latest Articles
-					  </span>
-					  <span class="sub" data-i18n="news_sub">Fresh tech, AI, gaming and science headlines from around the web</span>
-					</section>
-
-					<section class="grid" id="latestNews">
-
-					  <div class="card" onclick="location.href='article1.html'">
-						<h3 data-i18n="latest_art1_title">
-						  The Rise of HTML5 Neon Games
-						</h3>
-						<p data-i18n="latest_art1_desc">
-						  Why neon browser games exploded in popularity in 2025–2026.
-						</p>
-					  </div>
-
-					  <div class="card" onclick="location.href='article2.html'">
-						<h3 data-i18n="latest_art2_title">
-						  How Modern Browser Games Are Built
-						</h3>
-						<p data-i18n="latest_art2_desc">
-						  A behind-the-scenes look at HTML, CSS, JS game engines.
-						</p>
-					  </div>
-
-					  <div class="card" onclick="location.href='article3.html'">
-						<h3 data-i18n="latest_art3_title">
-						  Top 10 Design Principles
-						</h3>
-						<p data-i18n="latest_art3_desc">
-						  How developers create viral, addictive mini-games.
-						</p>
-					  </div>
-
-					</section>
 				<div style="text-align:center; margin:40px 0; min-height:250px;">
 				  <ins class="adsbygoogle"
 					   style="display:block"

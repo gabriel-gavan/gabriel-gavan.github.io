@@ -28,7 +28,7 @@ function normalizeGamesList(games) {
 }
 
 async function loadGames() {
-    const res = await fetch("games/games.json");
+    const res = await fetch("games/games.json", { cache: "no-cache" }); // always pick up new games
     const games = await res.json();
 
     // Existing sections
@@ -58,7 +58,9 @@ async function loadGames() {
     ].filter(g => !topPickIds.has(g.id));
 
     // BEST games: standouts from the rest of the catalog (distinct from Top Picks).
-    const bestGames = otherGames.slice(0, BEST_COUNT);
+    // Pinned games (e.g. the Roblox game) always come first in Trending Now.
+    const pinned = Array.isArray(games.trendingFirst) ? games.trendingFirst : [];
+    const bestGames = [...pinned, ...otherGames.slice(0, Math.max(0, BEST_COUNT - pinned.length))];
 
     // Most addictive:
     // - sort the whole catalog by local plays
@@ -85,15 +87,20 @@ function fillGrid(id, list) {
     const safeList = Array.isArray(list) ? list : [];
     c.innerHTML = safeList.map(g => {
         const title = typeof t === "function" ? t(g.title) : g.title;
+        // External games (Roblox) open in a new tab and carry a small badge.
+        const ext = g.external === "roblox";
+        const extAttrs = ext ? ' target="_blank" rel="noopener noreferrer"' : "";
+        const extBadge = ext ? '<span class="badge-external">Roblox ↗</span>' : "";
 
         return `
-        <div class="game-card"
+        <div class="game-card${ext ? " game-card-external" : ""}"
              data-id="${g.id}"
              data-title="${title}"
              data-desc="${g.desc || ''}"
              data-tags="${(g.tags || []).join(',')}">
 
-            <a href="${g.url}" class="game-link">
+            <a href="${g.url}" class="game-link"${extAttrs}>
+                ${extBadge}
                 <img 
                     class="game-thumb"
                     src="${thumbFallback(g.id)}"

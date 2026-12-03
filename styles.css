@@ -2625,3 +2625,20 @@ body {  background:linear-gradient(135deg, rgba(0,0,0,0.8), rgba(15,23,42,0.9)),
 }
 .news-read { color: #7dd3fc; font-weight: 600; white-space: nowrap; }
 .news-card:hover .news-read { color: #f0abfc; }
+
+/* External game cards (Roblox): red badge, top-left so it never covers "Most Played" */
+.game-card-external { border-color: rgba(248, 113, 113, 0.55); box-shadow: 0 0 14px rgba(248, 113, 113, 0.25); }
+.badge-external {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    background: #ef4444;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 999px;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
+    pointer-events: none;
+}

@@ -24,6 +24,8 @@ const MAX_ITEMS = 24;      // the page shows the newest few; the rest are spare
 const MAX_AGE_DAYS = 7;
 
 // Shopping/affiliate posts and game walkthroughs are not news.
+// links to code, videos or PDFs are not news articles (Hacker News often points to these)
+const NOT_NEWS = /^https:\/\/(?:www\.)?(?:github\.com|gitlab\.com|codeberg\.org|sr\.ht|git\.|news\.ycombinator\.com|(?:www\.)?youtube\.com|youtu\.be|arxiv\.org)|\.pdf(?:$|[?#])/i;
 const SKIP = /promo code|coupon|discount code|\bdeals\b|\bdeal of\b|% off|black friday|cyber monday|prime day|how to get|\bcodes\b|walkthrough|\bis hiring\b|\(YC [SWF]\d\d\)|wordle|connections hint|best .* (?:to buy|right now)/i;
 
 // The same story from two sites: compare the meaningful words of the titles.
@@ -71,7 +73,7 @@ function parse(xml, feed) {
     const date = new Date(dateRaw);
     let summary = clean(tag(b, "description") || tag(b, "summary") || tag(b, "content"));
     if (/^(Article URL|Comments URL)/i.test(summary)) summary = ""; // Hacker News has no real summary
-    if (!title || !/^https:\/\//.test(url) || isNaN(date) || SKIP.test(title)) continue;
+    if (!title || !/^https:\/\//.test(url) || isNaN(date) || SKIP.test(title) || NOT_NEWS.test(url) || /^(Show|Ask|Tell|Launch) HN\b/i.test(title)) continue;
     items.push({
       title: shorten(title, 140),
       summary: shorten(summary, 180),
