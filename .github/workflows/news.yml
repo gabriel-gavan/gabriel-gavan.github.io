@@ -1,0 +1,53 @@
+name: Update tech news
+
+# Refreshes news/news.json (shown in "Latest Articles" on the hub) from public RSS feeds.
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours (UTC), at :17 to avoid the busy top of the hour
+  workflow_dispatch: {}       # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write             # commit news/news.json
+  pages: write                # ask GitHub Pages to rebuild afterwards
+
+concurrency:
+  group: update-news
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch feeds
+        run: node scripts/update-news.mjs
+
+      - name: Commit if the headlines changed
+        id: commit
+        run: |
+          if git diff --quiet -- news/news.json; then
+            echo "No changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add news/news.json
+          git commit -m "Update tech news"
+          git pull --rebase --autostash
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with the workflow token may not start a Pages build on their own.
+      - name: Rebuild GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

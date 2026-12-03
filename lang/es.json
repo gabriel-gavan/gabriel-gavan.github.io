@@ -1445,5 +1445,17 @@
   "dr_rule1": "Tienes 3 de energía y robas 5 cartas por turno. Las cartas cuestan energía.",
   "dr_rule2": "El bloqueo absorbe daño hasta tu siguiente turno.",
   "dr_rule3": "El enemigo muestra su próximo movimiento: planea en torno a él.",
-  "dr_rule4": "Tras los combates, elige una carta nueva. Los nodos de descanso curan o eliminan cartas débiles."
+  "dr_rule4": "Tras los combates, elige una carta nueva. Los nodos de descanso curan o eliminan cartas débiles.",
+  "news_sub": "Los últimos titulares de tecnología, IA, videojuegos y ciencia de la web",
+  "news_read": "Leer la noticia ↗",
+  "news_just_now": "Ahora mismo",
+  "news_min": "hace {n} min",
+  "news_hours": "hace {n} h",
+  "news_days": "hace {n} d",
+  "news_topic_tech": "Tecnología",
+  "news_topic_ai": "IA",
+  "news_topic_gaming": "Videojuegos",
+  "news_topic_science": "Ciencia",
+  "news_topic_security": "Seguridad",
+  "news_topic_dev": "Dev"
 }

@@ -1467,5 +1467,17 @@
   "dr_rule1": "Vous avez 3 énergie et piochez 5 cartes par tour. Les cartes coûtent de l'énergie.",
   "dr_rule2": "Le blocage absorbe les dégâts jusqu'à votre prochain tour.",
   "dr_rule3": "L'ennemi montre son prochain coup — adaptez-vous.",
-  "dr_rule4": "Après un combat, choisissez une nouvelle carte. Les nœuds de repos soignent ou suppriment les cartes faibles."
+  "dr_rule4": "Après un combat, choisissez une nouvelle carte. Les nœuds de repos soignent ou suppriment les cartes faibles.",
+  "news_sub": "Les dernières actus tech, IA, jeux vidéo et science du web",
+  "news_read": "Lire l'article ↗",
+  "news_just_now": "À l'instant",
+  "news_min": "il y a {n} min",
+  "news_hours": "il y a {n} h",
+  "news_days": "il y a {n} j",
+  "news_topic_tech": "Tech",
+  "news_topic_ai": "IA",
+  "news_topic_gaming": "Jeux vidéo",
+  "news_topic_science": "Science",
+  "news_topic_security": "Sécurité",
+  "news_topic_dev": "Dev"
 }

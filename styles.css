@@ -2562,3 +2562,66 @@ body {  background:linear-gradient(135deg, rgba(0,0,0,0.8), rgba(15,23,42,0.9)),
     font-size: 15px !important;
   }
 }
+
+/* Latest Articles: automatic news cards (js/news.js) */
+.news-grid .news-card {
+  padding: 0 0 1rem;
+  min-height: 0;
+  gap: 0.55rem;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+}
+.news-banner {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  background: linear-gradient(120deg, #1e3a8a, #6d28d9 55%, #0ea5e9);
+  border-bottom: 1px solid rgba(148,163,184,0.25);
+}
+.news-card[data-topic="ai"] .news-banner { background: linear-gradient(120deg, #4c1d95, #c026d3 60%, #f472b6); }
+.news-card[data-topic="gaming"] .news-banner { background: linear-gradient(120deg, #064e3b, #16a34a 55%, #a3e635); }
+.news-card[data-topic="science"] .news-banner { background: linear-gradient(120deg, #0c4a6e, #0891b2 55%, #67e8f9); }
+.news-card[data-topic="security"] .news-banner { background: linear-gradient(120deg, #7f1d1d, #dc2626 55%, #fb923c); }
+.news-card[data-topic="dev"] .news-banner { background: linear-gradient(120deg, #78350f, #d97706 55%, #fde047); }
+.news-icon { font-size: 1.7rem; filter: drop-shadow(0 0 8px rgba(255,255,255,0.45)); }
+.news-topic {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(2,6,23,0.45);
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.news-card h3 {
+  margin: 0.2rem 1.2rem 0;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: #e5e7eb;
+}
+.news-card p {
+  margin: 0 1.2rem;
+  font-size: 0.85rem;
+  line-height: 1.3rem;
+  color: #cbd5f5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.news-meta {
+  margin: auto 1.2rem 0;
+  padding-top: 0.4rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+.news-read { color: #7dd3fc; font-weight: 600; white-space: nowrap; }
+.news-card:hover .news-read { color: #f0abfc; }
