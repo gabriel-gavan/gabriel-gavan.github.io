@@ -2642,3 +2642,349 @@ body {  background:linear-gradient(135deg, rgba(0,0,0,0.8), rgba(15,23,42,0.9)),
     box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
     pointer-events: none;
 }
+
+/* ===== Daily challenge, achievements, stars on cards (js/neon-progress.js) ===== */
+.np-daily {
+    max-width: 1300px;
+    margin: 18px auto 8px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    border-radius: 18px;
+    border: 1px solid rgba(250, 204, 21, 0.55);
+    background: linear-gradient(110deg, rgba(250, 204, 21, 0.14), rgba(168, 85, 247, 0.14) 55%, rgba(2, 6, 23, 0.55));
+    box-shadow: 0 0 22px rgba(250, 204, 21, 0.18);
+}
+.np-daily[hidden], .np-achievements[hidden] { display: none; }
+.np-daily.done { border-color: rgba(74, 222, 128, 0.6); box-shadow: 0 0 22px rgba(74, 222, 128, 0.2); }
+.np-daily-img { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; flex: none; }
+.np-daily-main { flex: 1 1 260px; min-width: 0; }
+.np-daily-head { display: flex; align-items: baseline; gap: 10px; }
+.np-daily-title { font-weight: 900; color: #facc15; font-size: 15px; letter-spacing: 0.04em; }
+.np-daily-num { color: #94a3b8; font-size: 13px; font-weight: 700; }
+.np-daily-text { color: #f8fafc; font-size: 17px; font-weight: 800; margin-top: 3px; }
+.np-daily-sub { color: #bbf7d0; font-size: 13px; margin-top: 3px; }
+.np-daily-sub:empty { display: none; }
+.np-daily-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.np-btn {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-weight: 900;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid rgba(250, 204, 21, 0.7);
+    background: rgba(2, 6, 23, 0.6);
+    color: #fef3c7;
+}
+.np-btn:hover { background: rgba(250, 204, 21, 0.18); }
+.np-btn.np-play { background: linear-gradient(90deg, #facc15, #f97316); color: #1c1917; border-color: transparent; }
+.np-btn[hidden] { display: none; }
+
+.np-achievements {
+    max-width: 1300px;
+    margin: 12px auto 14px;
+    padding: 12px 14px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 16px;
+    background: rgba(2, 6, 23, 0.35);
+}
+.np-ach-head {
+    display: flex; align-items: baseline; gap: 10px; width: 100%; margin: 0 0 10px; padding: 0;
+    background: none; border: 0; cursor: pointer; font: inherit; text-align: left;
+}
+.np-ach-count { margin-left: auto; }
+.np-ach-arrow { color: #c4b5fd; transition: transform 0.2s; }
+.np-achievements.open .np-ach-arrow { transform: rotate(180deg); }
+/* closed: one compact row of icons */
+.np-achievements:not(.open) .np-ach-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.np-achievements:not(.open) .np-ach { padding: 6px; gap: 0; border-radius: 10px; }
+.np-achievements:not(.open) .np-ach-text { display: none; }
+.np-achievements:not(.open) .np-ach-icon { font-size: 20px; width: 24px; text-align: center; }
+.np-ach-title { font-weight: 900; color: #c4b5fd; }
+.np-ach-count { color: #94a3b8; font-size: 13px; font-weight: 700; }
+.np-ach-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.np-ach {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    background: rgba(15, 23, 42, 0.5);
+    opacity: 0.55;
+}
+.np-ach.on { opacity: 1; border-color: rgba(168, 85, 247, 0.55); box-shadow: 0 0 10px rgba(168, 85, 247, 0.25); }
+.np-ach-icon { font-size: 22px; flex: none; }
+.np-ach-text { display: flex; flex-direction: column; min-width: 0; }
+.np-ach-text b { color: #f1f5f9; font-size: 13px; }
+.np-ach-text small { color: #94a3b8; font-size: 11px; line-height: 1.3; }
+
+/* stars / best score: a small pill on the thumbnail, so the card keeps its size
+   (top-left: "Most Played" is top-right, and the Roblox card has no stars) */
+.np-card-prog {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 2;
+    max-width: calc(100% - 32px);
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(2, 6, 23, 0.82);
+    border: 1px solid rgba(250, 204, 21, 0.45);
+    font-size: 11px;
+    font-weight: 700;
+    color: #e2e8f0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+}
+.np-card-prog .np-on { color: #facc15; text-shadow: 0 0 6px rgba(250, 204, 21, 0.6); }
+.np-card-prog .np-off { color: rgba(148, 163, 184, 0.35); }
+
+@media (max-width: 640px) {
+    /* one compact row: icon | title + challenge | buttons */
+    .np-daily {
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 10px;
+        margin: 10px 10px 6px;
+        padding: 9px 10px;
+        border-radius: 14px;
+    }
+    .np-daily-img { width: 40px; height: 40px; border-radius: 10px; }
+    .np-daily-title { font-size: 12px; }
+    .np-daily-num { font-size: 11px; }
+    .np-daily-text { font-size: 13px; line-height: 1.25; margin-top: 1px; }
+    .np-daily-sub { font-size: 11px; margin-top: 2px; min-height: 0; }
+    .np-daily-sub:empty { display: none; }
+    .np-daily-actions { flex-direction: column; gap: 6px; }
+    .np-btn { padding: 7px 11px; font-size: 12px; white-space: nowrap; justify-content: center; }
+    .np-achievements { margin: 12px 10px 12px; }
+    .np-achievements:not(.open) .np-ach-list { display: none; }
+    .np-achievements:not(.open) .np-ach-head { margin-bottom: 0; }
+    .np-achievements.open .np-ach-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Phones: cards sized to their content (no empty band under the title), and still all the
+   same size: the title always takes exactly 2 lines. */
+@media (max-width: 767px) {
+    .game-card { min-height: 0 !important; }
+    .game-card h3 {
+        line-height: 1.25;
+        height: 2.5em;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+}
+
+/* Phones: Latest Articles in 3 small columns (icon strip, short headline, source) */
+@media (max-width: 640px) {
+    .grid.news-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        align-items: stretch !important;
+        grid-auto-rows: 1fr;
+        max-width: 100%;
+        padding: 0 8px;
+    }
+    .news-grid .news-card {
+        display: flex !important;
+        flex-direction: column;
+        gap: 4px !important;
+        padding: 0 0 6px !important;
+        min-height: 0 !important;
+        height: auto !important;
+        border-radius: 10px;
+    }
+    .news-banner {
+        height: 26px;
+        padding: 0 6px;
+        justify-content: center;
+    }
+    .news-icon { font-size: 0.95rem; }
+    .news-topic, .news-card p, .news-read { display: none; }
+    .news-card h3 {
+        margin: 0 6px;
+        font-size: 0.47rem;
+        line-height: 1.2;
+        font-weight: 700;
+        display: -webkit-box;
+        -webkit-line-clamp: 7;
+        height: 8.4em;        /* always 7 lines (7 x 1.2), so every card is the same size */
+        flex: none;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        word-break: break-word;
+        hyphens: auto;
+    }
+    .news-meta {
+        margin: auto 6px 0;
+        padding: 0;
+        font-size: 0.42rem;
+        line-height: 1.25;
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+/* Phones: "Neon Mini Game Hub — fast browser games" section uses the full width */
+@media (max-width: 767px) {
+    .value-wrap { margin: 0.8rem 10px 1rem; padding: 0.9rem 0.9rem 1rem; }
+    .value-head { flex-direction: column; gap: 0.6rem; margin-bottom: 0.4rem; }
+    .value-intro { flex: 1 1 auto; max-width: 100%; width: 100%; }
+    .value-head h2 { font-size: 1.05rem; line-height: 1.3; margin-bottom: 0.45rem; }
+    .value-head p { font-size: 0.85rem; line-height: 1.3rem; max-width: 100%; }
+    .value-side { flex: 1 1 auto; width: 100%; align-items: flex-start; }
+    .value-links { margin-top: 0; gap: 0.4rem; }
+    .value-links a { font-size: 0.74rem; padding: 0.3rem 0.65rem; }
+    .value-grid { grid-template-columns: 1fr; gap: 0.6rem; margin-top: 0.7rem; }
+    .value-card { padding: 0.75rem 0.85rem; }
+    .value-card h3 { font-size: 0.92rem; }
+    .value-card p { font-size: 0.8rem; line-height: 1.2rem; }
+}
+
+/* Phones: Featured Articles in 3 columns. Everything stays (image, title, text, button), just
+   smaller; titles take 3 lines and descriptions 4, so every card is the same size. */
+@media (max-width: 640px) {
+    .featured-articles { padding: 12px 8px !important; }
+    .featured-articles > h2 { font-size: 1.1rem; margin: 0 0 10px; }
+    .fa-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px !important;
+        align-items: stretch;
+    }
+    .fa-card {
+        width: auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 5px 5px 7px !important;
+        border-radius: 10px !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+    }
+    .fa-card:hover { transform: none; }
+    .fa-thumb {
+        width: 100% !important;
+        height: auto !important;
+        padding: 2px !important;
+        margin-bottom: 5px !important;
+        border-radius: 6px !important;
+        aspect-ratio: 4 / 3 !important;
+    }
+    .fa-card h3 {
+        font-size: 0.5rem !important;
+        line-height: 1.2;
+        letter-spacing: 0;
+        margin: 0 0 3px !important;
+        min-height: 0 !important;
+        height: 3.6em;               /* 3 lines */
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+    }
+    .fa-card p {
+        font-size: 0.45rem !important;
+        line-height: 1.25 !important;
+        margin: 0 0 5px !important;
+        min-height: 0 !important;
+        height: 5em;                 /* 4 lines */
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+    }
+    .fa-more-btn {
+        margin-top: auto !important;
+        padding: 3px 7px !important;
+        font-size: 0.45rem !important;
+        white-space: nowrap;
+    }
+}
+
+/* Phones: FAQ as one column of questions; tap a question to open its answer */
+@media (max-width: 767px) {
+    .faq-wrap { margin: 0 10px 1rem; padding: 0.85rem 0.85rem 0.9rem; }
+    .faq-wrap h2 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .faq { display: flex !important; flex-direction: column; gap: 6px !important; }
+    .faq-item { padding: 0 !important; min-height: 0 !important; height: auto !important; }
+    .faq-item h3 { font-size: 0.85rem; line-height: 1.3; margin: 0; padding: 10px 12px; }
+    .faq-item p { font-size: 0.8rem; line-height: 1.25rem; padding: 0 12px 10px; }
+    .faq-js .faq-item h3 {
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .faq-js .faq-item h3::after {
+        content: "▾";
+        color: #f472b6;
+        flex: none;
+        transition: transform 0.2s;
+    }
+    .faq-js .faq-item.open h3::after { transform: rotate(180deg); }
+    .faq-js .faq-item p { display: none; }
+    .faq-js .faq-item.open p { display: block; }
+}
+
+/* Phones: Community Feedback, compact and aligned (the form's inline sizes are overridden) */
+@media (max-width: 767px) {
+    #feedback-widget {
+        margin: 0 10px 24px !important;
+        padding: 14px 12px !important;
+        box-sizing: border-box;
+    }
+    #feedback-widget h2 { font-size: 1.05rem; margin-bottom: 4px; text-align: left; }
+    #feedback-widget > p { font-size: 0.78rem; margin: 0 0 10px !important; text-align: left; }
+    #fb-username, #fb-text {
+        box-sizing: border-box;
+        font-size: 16px !important;      /* 16px stops phones from zooming in on tap */
+        padding: 9px 12px !important;
+        margin-bottom: 8px !important;
+    }
+    #fb-text { min-height: 72px; resize: vertical; }
+    #fb-submit { width: 100%; margin-top: 2px !important; padding: 11px 16px !important; }
+    #fb-comments { margin-top: 18px !important; }
+    .feedback-comment {
+        margin: 0 0 10px !important;
+        padding: 10px 12px !important;
+        font-size: 13px;
+    }
+    .feedback-head { gap: 8px; flex-wrap: wrap; }
+    .feedback-text { margin-bottom: 4px; }
+    .feedback-reply-btn { float: none; margin: 2px 0 0 !important; padding: 2px 0; }
+    .feedback-reply-thread { margin-left: 12px !important; padding: 8px 10px !important; }
+    .reply-level { margin-left: 12px; }
+}
+@media (max-width: 767px) {
+    #fb-comments .feedback-comment, #fb-comments .feedback-reply-thread { text-align: left !important; }
+    #fb-comments .feedback-head { margin-bottom: 3px; align-items: baseline; }
+    #fb-comments .feedback-meta { font-size: 11px; line-height: 1.35; }
+    #fb-comments .feedback-user { font-size: 12px; }
+    #fb-comments .feedback-on { font-size: 10px; opacity: 0.65; }
+    #fb-comments .feedback-date { font-size: 10px; }
+    #fb-comments .feedback-text { font-size: 13px; line-height: 1.35; margin: 0; }
+    #fb-comments .feedback-reply-btn { font-size: 11px; }
+}
+@media (max-width: 767px) {
+    #fb-comments .feedback-head { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    #fb-comments .feedback-meta { flex: 1 1 auto; min-width: 0; font-size: 10px; }
+    #fb-comments .feedback-user { font-size: 11px; }
+    #fb-comments .feedback-on, #fb-comments .feedback-date { font-size: 9px; }
+    #fb-comments .feedback-reply-btn { flex: none; margin: 0 0 0 auto !important; padding: 0 2px; font-size: 10px; }
+    #fb-comments .feedback-text { font-size: 11.5px; line-height: 1.35; }
+    #fb-comments .feedback-comment, #fb-comments .feedback-reply-thread { padding: 8px 10px !important; }
+}

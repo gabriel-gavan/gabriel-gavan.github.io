@@ -100,6 +100,7 @@
   "use strict";
   const T = (k, v) => (window.GI18N ? GI18N.t(k, v) : k);
   const adBreak = () => { try { if (window.NeonAds && NeonAds.breakPoint) NeonAds.breakPoint(); } catch (e) { /* ads optional */ } };
+  const progress = r => { try { if (window.NeonProgress) NeonProgress.report(r); } catch (e) { /* progress optional */ } };
   const W = 400, H = 640;
   const BALL_R = 7, CUP_R = 11;
   const MAX_SPEED = 950, MAX_DRAG = 130;
@@ -336,6 +337,7 @@
     const best = parseInt(localStorage.getItem("neonputt_best") || "0", 10);
     const isBest = !best || total < best;
     if (isBest) localStorage.setItem("neonputt_best", String(total));
+    progress({ score: total, lower: true, win: true, stars: rel <= 0 ? 3 : rel <= 4 ? 2 : 1 });
     document.getElementById("endTotal").textContent = T("putt_end_total", { t: total, rel: rel > 0 ? "+" + rel : rel === 0 ? "E" : rel });
     document.getElementById("endBest").textContent = isBest ? T("putt_new_best") : T("putt_best", { n: best });
     let html = `<tr><th>${T("putt_hole")}</th>` + HOLES.map((_, i) => `<th>${i + 1}</th>`).join("") + `<th>${T("putt_total")}</th></tr>`;
@@ -453,6 +455,7 @@
   requestAnimationFrame(frame);
 })();
 </script>
+<script src="/js/neon-progress.js"></script>
 <script src="/js/ads.js"></script>
 </body>
 </html>

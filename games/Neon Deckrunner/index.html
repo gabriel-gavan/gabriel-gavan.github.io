@@ -132,6 +132,7 @@
   "use strict";
   const T = (k, v) => (window.GI18N ? GI18N.t(k, v) : k);
   const adBreak = () => { try { if (window.NeonAds && NeonAds.breakPoint) NeonAds.breakPoint(); } catch (e) { /* ads optional */ } };
+  const progress = r => { try { if (window.NeonProgress) NeonProgress.report(r); } catch (e) { /* progress optional */ } };
   // ---------- data ----------
   const CARDS = {
     strike:   { n: "Strike", c: 1, t: "atk", dmg: 6 },
@@ -485,12 +486,14 @@
   function loseRun() {
     adBreak();
     saveBest(run.floor, false);
+    progress({ score: run.floor, max: 8, stars: run.floor >= 6 ? 2 : run.floor >= 3 ? 1 : 0 });
     panel(`<h2>${T("dr_lose_title")}</h2><p>${T("dr_lose_text", { f: run.floor })}</p><p>${T("dr_best_floor", { n: localStorage.getItem("deckrunner_best") })}</p><button class="btn" id="again" type="button">${T("dr_new_run")}</button>`);
     $("again").onclick = () => { closePanel(); newRun(); };
   }
   function winRun() {
     adBreak();
     saveBest(8, true);
+    progress({ score: 8, max: 8, win: true, stars: 3 });
     panel(`<h2>👑 ${T("dr_win_title")}</h2><p>${T("dr_win_text", { hp: run.hp, n: run.deck.length })}</p><p>${T("dr_runs_won", { n: localStorage.getItem("deckrunner_wins") })}</p><button class="btn" id="again" type="button">${T("dr_new_run")}</button>`);
     $("again").onclick = () => { closePanel(); newRun(); };
   }
@@ -517,6 +520,7 @@
   if (window.GI18N) GI18N.ready.then(intro, intro); else intro();
 })();
 </script>
+<script src="/js/neon-progress.js"></script>
 <script src="/js/ads.js"></script>
 </body>
 </html>

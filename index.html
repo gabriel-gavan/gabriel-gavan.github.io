@@ -39,10 +39,10 @@
       </title>
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <meta name="google-adsense-account" content="ca-pub-5482914432517813">
-      <link rel="preload" href="styles.css?v=20261203d" as="style">
-      <link rel="stylesheet" href="styles.css?v=20261203d" media="print" onload="this.media='all'">
+      <link rel="preload" href="styles.css?v=20261203v" as="style">
+      <link rel="stylesheet" href="styles.css?v=20261203v" media="print" onload="this.media='all'">
       <noscript>
-         <link rel="stylesheet" href="styles.css?v=20261203d">
+         <link rel="stylesheet" href="styles.css?v=20261203v">
       </noscript>
       <link rel="icon" href="data:,">
       <script defer>
@@ -96,6 +96,7 @@
 			</script>
 <script defer src="js/translation.js"></script>
 	  <script defer src="js/loadgames.js?v=20261203e"></script>
+	  <script defer src="js/neon-progress.js?v=20261203e"></script>
 	  <script defer src="js/news.js"></script>
 	<link rel="canonical" href="https://neonminigamehub.com/">
    </head>
@@ -339,19 +340,8 @@
 				Neon Games
 			  </h2>
 
-<!-- ===================== TOP GAMES (BEST + MOST ADDICTIVE) ===================== -->
-				<div class="category-title">
-			   <span class="label" data-i18n="cat_best_games">🏆 BEST games</span>
-			   <span class="sub" data-i18n="cat_best_games_sub">Curated for high replay value.</span>
-				</div>
-				<div id="grid-best" class="game-grid"></div>
-
-				<div class="category-title">
-			   <span class="label" data-i18n="cat_addictive_games">🔥 Most addictive games</span>
-			   <span class="sub" data-i18n="cat_addictive_games_sub">Based on plays on this device.</span>
-				</div>
-				<div id="grid-addictive" class="game-grid"></div>
-
+<!-- ===================== DAILY CHALLENGE (js/neon-progress.js) ===================== -->
+<div id="np-daily" class="np-daily" hidden></div>
 <!-- ===================== RETENTION (ANONYMOUS) ===================== -->
 <div id="retention-bar" style="max-width:1300px;margin:16px auto 0;padding:0 12px;">
   <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;">
@@ -375,6 +365,23 @@
     </div>
   </div>
 </div>
+
+<!-- ===================== ACHIEVEMENTS (js/neon-progress.js) ===================== -->
+<div id="np-achievements" class="np-achievements" hidden></div>
+
+<!-- ===================== TOP GAMES (BEST + MOST ADDICTIVE) ===================== -->
+				<div class="category-title">
+			   <span class="label" data-i18n="cat_best_games">🏆 BEST games</span>
+			   <span class="sub" data-i18n="cat_best_games_sub">Curated for high replay value.</span>
+				</div>
+				<div id="grid-best" class="game-grid"></div>
+
+				<div class="category-title">
+			   <span class="label" data-i18n="cat_addictive_games">🔥 Most addictive games</span>
+			   <span class="sub" data-i18n="cat_addictive_games_sub">Based on plays on this device.</span>
+				</div>
+				<div id="grid-addictive" class="game-grid"></div>
+
 <script>
   // ===== Retention (anonymous, stored only in this browser) =====
   (function () {
@@ -407,6 +414,8 @@
         localStorage.setItem('nr_last_played_game_id', id);
         localStorage.setItem('nr_last_played_game_title', card.dataset.title || id);
         localStorage.setItem('nr_last_played_game_url', link.getAttribute('href') || '');
+        // tells js/neon-progress.js on the game page that this play is already counted
+        try { sessionStorage.setItem('nr_hub_recorded', id); } catch (e2) { }
 
         // Streak: counts at most once per day; continues only if the last play was yesterday.
         var today = todayKey();
@@ -483,6 +492,7 @@
     window.nrAfterGamesRendered = function () {
       applyMostPlayedBadges();
       renderRetention();
+      if (window.NeonProgress) window.NeonProgress.renderHub(); // stars on cards, daily challenge, achievements
     };
 
     // Show saved state when coming back to the hub (including via the browser Back button).
@@ -700,6 +710,27 @@
                      </div>
                   </div>
                </section>
+               <script>
+                  // FAQ: on phones each question opens and closes its answer (styles.css, .faq-js)
+                  (function () {
+                     var faq = document.querySelector(".faq-wrap .faq");
+                     if (!faq) return;
+                     faq.classList.add("faq-js");
+                     faq.querySelectorAll(".faq-item h3").forEach(function (q) {
+                        q.setAttribute("role", "button");
+                        q.setAttribute("tabindex", "0");
+                        q.setAttribute("aria-expanded", "false");
+                        function toggle() {
+                           var open = q.parentNode.classList.toggle("open");
+                           q.setAttribute("aria-expanded", open ? "true" : "false");
+                        }
+                        q.addEventListener("click", toggle);
+                        q.addEventListener("keydown", function (e) {
+                           if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+                        });
+                     });
+                  })();
+               </script>
                
 			
 			
@@ -1013,15 +1044,18 @@
                   loadComments();
                   }
                   
+                  // Comments come from anyone: show them as text, never as HTML
+                  function esc(v) {
+                  return String(v == null ? "" : v).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+                  }
+
                   // Render Comments + Replies
                   function renderComment(c) {
                   return `
                   <div class="${c.parentId ? "feedback-reply-thread" : "feedback-comment"}">
                     <div class="feedback-head">
                       <div class="feedback-meta">
-                        <span class="feedback-user">
-                          ${c.username}
-                        </span>
+                        <span class="feedback-user">${esc(c.username)}</span>
                         <span class="feedback-on">
                           commented on
                         </span>
@@ -1029,13 +1063,11 @@
                           ${new Date(c.time).toLocaleString()}
                         </span>
                       </div>
-                      <button class="feedback-reply-btn" data-id="${c.id}">
+                      <button class="feedback-reply-btn" data-id="${esc(c.id)}">
                         Reply
                       </button>
                     </div>
-                    <div class="feedback-text">
-                      ${c.text}
-                    </div>
+                    <div class="feedback-text">${esc(String(c.text || "").trim())}</div>
                   </div>
                   `;
                   }
@@ -1044,9 +1076,7 @@
                   <div class="feedback-reply-thread">
                     <div class="feedback-head">
                       <div class="feedback-meta">
-                        <span class="feedback-user">
-                          @${c.username}
-                        </span>
+                        <span class="feedback-user">@${esc(c.username)}</span>
                         <span class="feedback-on">
                           replied on
                         </span>
@@ -1054,13 +1084,11 @@
                           ${new Date(c.time).toLocaleString()}
                         </span>
                       </div>
-                      <button class="feedback-reply-btn" data-id="${c.id}">
+                      <button class="feedback-reply-btn" data-id="${esc(c.id)}">
                         Reply
                       </button>
                     </div>
-                    <div class="feedback-text">
-                      ${c.text}
-                    </div>
+                    <div class="feedback-text">${esc(String(c.text || "").trim())}</div>
                   </div>
                   `;
                   }

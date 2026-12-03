@@ -123,6 +123,7 @@
   "use strict";
   const T = (k, v) => (window.GI18N ? GI18N.t(k, v) : k);
   const adBreak = () => { try { if (window.NeonAds && NeonAds.breakPoint) NeonAds.breakPoint(); } catch (e) { /* ads optional */ } };
+  const progress = r => { try { if (window.NeonProgress) NeonProgress.report(r); } catch (e) { /* progress optional */ } };
   // Word lists (diacritics are stripped when compared, so every entry is 5 letters A–Z).
   const WORDS = {
     en: "amber angel beach berry blaze bloom brave bread brick cabin candy chair charm cloud coral crane crown dance dream eagle earth flame frost fruit ghost giant glass globe grape heart honey horse house jelly juice knife laser lemon light magic maple melon money music night ocean olive panda party pearl piano pilot pizza plant queen radio river robot salad shark sheep smile snake space spark storm sugar table tiger toast tower train water whale world zebra",
@@ -259,6 +260,7 @@
     if (won || guesses.length >= 6) {
       over = true;
       recordStats(won, guesses.length);
+      progress({ win: won, stars: won ? (guesses.length <= 3 ? 3 : guesses.length <= 5 ? 2 : 1) : 0 });
       setTimeout(() => showEnd(won), 1100);
       say(won ? T("wg_praise" + guesses.length) : "", 0);
     }
@@ -336,6 +338,7 @@
   if (window.GI18N) GI18N.ready.then(boot, boot); else boot();
 })();
 </script>
+<script src="/js/neon-progress.js"></script>
 <script src="/js/ads.js"></script>
 </body>
 </html>

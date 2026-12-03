@@ -69,6 +69,7 @@
   "use strict";
   const T = (k, v) => (window.GI18N ? GI18N.t(k, v) : k);
   const adBreak = () => { try { if (window.NeonAds && NeonAds.breakPoint) NeonAds.breakPoint(); } catch (e) { /* ads optional */ } };
+  const reportProgress = r => { try { if (window.NeonProgress) NeonProgress.report(r); } catch (e) { /* progress optional */ } };
   // Map: # wall · . floor · S start · E exit · $ loot · a/b lasers (a on turns 0-1 of every 4, b on turns 2-3)
   // Guards walk their path (loop: true = circuit, otherwise back and forth). Cameras turn every `every` turns.
   const LEVELS = [
@@ -287,6 +288,8 @@
     const s = starsFor(moves, L.par);
     if (!progress[li] || s > progress[li]) { progress[li] = s; localStorage.setItem("neonheist_progress", JSON.stringify(progress)); }
     const last = li === LEVELS.length - 1;
+    const totalStars = Object.keys(progress).reduce((a, k) => a + (progress[k] || 0), 0);
+    reportProgress({ score: totalStars, max: LEVELS.length * 3, stars: s, win: true, final: last });
     showOv(`<h2>${T("nh_win")}</h2><div class="stars">${"★".repeat(s)}<span style="opacity:.25">${"★".repeat(3 - s)}</span></div>
       <p>${T("nh_result", { m: moves, p: L.par })}${s < 3 ? " — " + T("nh_beat_par") : ""}</p>
       <button class="btn ghost" id="oRetry" type="button">${T("nh_retry")}</button>
@@ -412,6 +415,7 @@
   requestAnimationFrame(frame);
 })();
 </script>
+<script src="/js/neon-progress.js"></script>
 <script src="/js/ads.js"></script>
 </body>
 </html>
