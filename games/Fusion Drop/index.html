@@ -66,6 +66,7 @@
   "use strict";
   const T = (k, v) => (window.GI18N ? GI18N.t(k, v) : k);
   const adBreak = () => { try { if (window.NeonAds && NeonAds.breakPoint) NeonAds.breakPoint(); } catch (e) { /* ads optional */ } };
+  const progress = r => { try { if (window.NeonProgress) NeonProgress.report(r); } catch (e) { /* progress optional */ } };
   const W = 380, H = 620;
   const LEFT = 20, RIGHT = 360, FLOOR = 600, TOPLINE = 120, DROP_Y = 62;
   const TIERS = [
@@ -190,6 +191,7 @@
     running = false;
     const isBest = score > best;
     if (isBest) { best = score; localStorage.setItem("fusiondrop_best", String(best)); hBest.textContent = best; }
+    progress({ score, stars: score >= 3000 ? 3 : score >= 1500 ? 2 : score >= 500 ? 1 : 0 });
     const top = orbs.reduce((m, o) => Math.max(m, o.t), 0);
     document.getElementById("endScore").textContent = score;
     document.getElementById("endInfo").textContent = (isBest ? T("g_new_best") : T("fd_best", { n: best })) + " " + T("fd_biggest", { orb: TIERS[top].n });
@@ -277,6 +279,7 @@
   requestAnimationFrame(frame);
 })();
 </script>
+<script src="/js/neon-progress.js"></script>
 <script src="/js/ads.js"></script>
 </body>
 </html>

@@ -152,6 +152,7 @@ document.querySelectorAll('.touch-pad button').forEach(b=>{const d=b.dataset.dir
 document.getElementById('touchBoost').addEventListener('pointerdown',e=>{e.preventDefault();keys[' ']=true;setTimeout(()=>keys[' ']=false,120)});
 function openHTP(){document.getElementById('htpOverlay').style.display='flex'} function closeHTP(){document.getElementById('htpOverlay').style.display='none'} setDifficulty('normal');updateHud();draw();
 </script>
+<script src="/js/neon-progress.js"></script>
 <script src="/js/ads.js"></script>
 </body>
 </html>

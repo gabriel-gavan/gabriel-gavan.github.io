@@ -137,6 +137,7 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.
   window.NeonGameAds=window.NeonGameAds||{};window.NeonGameAds.trigger=function(reason){var t=Date.now();if(t-last<60000)return false;last=t;if(window.NeonAds&&typeof window.NeonAds.showGameBreakAd==='function'){try{window.NeonAds.showGameBreakAd();return true}catch(e){console.log(e)}}return false};
 })();
 </script>
+<script src="/js/neon-progress.js"></script>
 <script src="/js/ads.js"></script>
 </body>
 </html>

@@ -64,6 +64,8 @@
   "use strict";
   const T = (k, v) => (window.GI18N ? GI18N.t(k, v) : k);
   const adBreak = () => { try { if (window.NeonAds && NeonAds.breakPoint) NeonAds.breakPoint(); } catch (e) { /* ads optional */ } };
+  const progress = r => { try { if (window.NeonProgress) NeonProgress.report(r); } catch (e) { /* progress optional */ } };
+  const FN_STARS = [10000, 30000, 60000]; // score for 1, 2 and 3 stars
   const W = 400, H = 700, BR = 9;
   const GRAV = 950, MAXV = 1900;
 
@@ -227,6 +229,7 @@
     running = false;
     const isBest = score > best;
     if (isBest) { best = score; localStorage.setItem("flippernova_best", String(best)); document.getElementById("hBest").textContent = best; }
+    progress({ score, stars: score >= FN_STARS[2] ? 3 : score >= FN_STARS[1] ? 2 : score >= FN_STARS[0] ? 1 : 0 });
     document.getElementById("endScore").textContent = score.toLocaleString();
     document.getElementById("endInfo").textContent = isBest ? T("fn_new_high") : T("fn_high", { n: best.toLocaleString() });
     document.getElementById("endOv").classList.add("show");
@@ -351,6 +354,7 @@
   requestAnimationFrame(frame);
 })();
 </script>
+<script src="/js/neon-progress.js"></script>
 <script src="/js/ads.js"></script>
 </body>
 </html>
