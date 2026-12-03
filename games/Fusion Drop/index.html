@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fusion Drop – Neon Merge Puzzle</title>
+<meta name="description" content="Drop neon orbs into the tank. Two identical orbs fuse into a bigger one. Reach the Nova before the tank overflows.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: radial-gradient(circle at 50% 0%, #0f2a3a 0%, #050816 60%); color: #e5e7eb; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow: hidden; -webkit-user-select: none; user-select: none; }
+  .bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; max-width: 720px; margin: 0 auto; padding: 8px 12px; }
+  #backToHub { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(56,189,248,.55); background: rgba(2,6,23,.6); color: #e5e7eb; text-decoration: none; font-weight: 700; font-size: 13px; }
+  .title { font-weight: 900; letter-spacing: .1em; color: #6ee7b7; text-shadow: 0 0 12px #10b981; }
+  .hud { margin-left: auto; display: flex; gap: 8px; font-size: 13px; font-weight: 700; }
+  .pill { padding: 4px 10px; border-radius: 999px; background: rgba(15,23,42,.8); border: 1px solid rgba(148,163,184,.3); }
+  .pill b { color: #facc15; }
+  .icon-btn { background: rgba(15,23,42,.8); border: 1px solid rgba(148,163,184,.3); color: #e5e7eb; border-radius: 999px; padding: 4px 10px; cursor: pointer; font-size: 13px; }
+  .stage { display: flex; justify-content: center; }
+  canvas { display: block; touch-action: none; cursor: pointer; }
+  .overlay { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(2,6,23,.75); z-index: 20; padding: 16px; }
+  .overlay.show { display: flex; }
+  .card { background: #0b1224; border: 1px solid rgba(16,185,129,.5); border-radius: 18px; padding: 20px; width: min(400px, 100%); text-align: center; box-shadow: 0 0 40px rgba(16,185,129,.2); }
+  .card h2 { margin: 0 0 6px; color: #6ee7b7; text-shadow: 0 0 12px #10b981; }
+  .card p { color: #cbd5e1; margin: 6px 0; }
+  .big { font-size: 30px; font-weight: 900; color: #facc15; text-shadow: 0 0 14px #eab308; }
+  .chain { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin: 10px 0; }
+  .chain span { width: 22px; height: 22px; border-radius: 50%; display: inline-block; }
+  .btn { margin-top: 12px; padding: 10px 22px; border-radius: 999px; border: 0; cursor: pointer; font-weight: 800; font-size: 15px; background: linear-gradient(135deg, #10b981, #06b6d4); color: #04131a; }
+</style>
+<script src="/js/game-i18n.js"></script>
+</head>
+<body>
+  <div class="bar">
+    <a href="/index.html" id="backToHub" data-i18n="g_back">← Back to Hub</a>
+    <span class="title">FUSION DROP</span>
+    <div class="hud">
+      <span class="pill"><span data-i18n="g_score">Score</span> <b id="hScore">0</b></span>
+      <span class="pill"><span data-i18n="g_best">Best</span> <b id="hBest">0</b></span>
+      <button class="icon-btn" id="muteBtn" type="button" aria-label="Sound on or off" data-i18n-aria="g_sound">🔊</button>
+    </div>
+  </div>
+  <div class="stage"><canvas id="cv" aria-label="Fusion tank"></canvas></div>
+
+  <div class="overlay show" id="startOv">
+    <div class="card">
+      <h2>FUSION DROP</h2>
+      <p data-i18n="fd_intro1">Move to aim, tap or click to drop. Two identical orbs fuse into the next one.</p>
+      <div class="chain" id="chain"></div>
+      <p data-i18n="fd_intro2">Keep the tank below the red line. Keyboard: ← → to aim, Space to drop.</p>
+      <button class="btn" id="startBtn" type="button" data-i18n="g_start">Start</button>
+    </div>
+  </div>
+  <div class="overlay" id="endOv">
+    <div class="card">
+      <h2 data-i18n="fd_over">Tank overflow!</h2>
+      <div class="big" id="endScore">0</div>
+      <p id="endInfo"></p>
+      <button class="btn" id="againBtn" type="button" data-i18n="g_again">Play again</button>
+    </div>
+  </div>
+
+<script>
+(() => {
+  "use strict";
+  const T = (k, v) => (window.GI18N ? GI18N.t(k, v) : k);
+  const adBreak = () => { try { if (window.NeonAds && NeonAds.breakPoint) NeonAds.breakPoint(); } catch (e) { /* ads optional */ } };
+  const W = 380, H = 620;
+  const LEFT = 20, RIGHT = 360, FLOOR = 600, TOPLINE = 120, DROP_Y = 62;
+  const TIERS = [
+    { r: 13, c: "#22d3ee", n: "Spark" }, { r: 17, c: "#a78bfa", n: "Glow" }, { r: 23, c: "#f472b6", n: "Pulse" },
+    { r: 29, c: "#facc15", n: "Flare" }, { r: 36, c: "#4ade80", n: "Prism" }, { r: 44, c: "#fb923c", n: "Ion" },
+    { r: 53, c: "#60a5fa", n: "Plasma" }, { r: 63, c: "#f43f5e", n: "Quasar" }, { r: 74, c: "#2dd4bf", n: "Nebula" },
+    { r: 86, c: "#e879f9", n: "Pulsar" }, { r: 100, c: "#fde047", n: "Nova" },
+  ];
+  const POINTS = TIERS.map((_, i) => (i + 1) * (i + 2) / 2);
+
+  const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+  let scale = 1, dpr = 1;
+  function resize() {
+    const bar = document.querySelector(".bar").offsetHeight;
+    scale = Math.max(0.3, Math.min((window.innerWidth - 12) / W, (window.innerHeight - bar - 12) / H));
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.style.width = Math.round(W * scale) + "px"; cv.style.height = Math.round(H * scale) + "px";
+    cv.width = Math.round(W * scale * dpr); cv.height = Math.round(H * scale * dpr);
+  }
+  window.addEventListener("resize", resize);
+
+  // ---------- sound ----------
+  let actx = null, muted = localStorage.getItem("fusiondrop_muted") === "1";
+  const muteBtn = document.getElementById("muteBtn");
+  const setMuteIcon = () => (muteBtn.textContent = muted ? "🔇" : "🔊"); setMuteIcon();
+  muteBtn.onclick = () => { muted = !muted; localStorage.setItem("fusiondrop_muted", muted ? "1" : "0"); setMuteIcon(); };
+  function tone(f, d, type = "sine", v = 0.12) {
+    if (muted) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = actx.createOscillator(), g = actx.createGain(); o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(v, actx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + d);
+      o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime + d);
+    } catch (e) { /* no audio */ }
+  }
+
+  // ---------- state ----------
+  let orbs = [], score = 0, best = parseInt(localStorage.getItem("fusiondrop_best") || "0", 10);
+  let aimX = W / 2, curTier = 0, nextTier = 0, cooldown = 0, running = false, dangerT = 0, rings = [], idSeq = 1;
+  const hScore = document.getElementById("hScore"), hBest = document.getElementById("hBest");
+  hBest.textContent = best;
+  const randTier = () => { const r = Math.random(); return r < 0.32 ? 0 : r < 0.6 ? 1 : r < 0.82 ? 2 : r < 0.95 ? 3 : 4; };
+
+  function reset() {
+    orbs = []; score = 0; dangerT = 0; rings = []; cooldown = 0;
+    curTier = randTier(); nextTier = randTier();
+    hScore.textContent = 0; running = true;
+  }
+  function drop() {
+    if (!running || cooldown > 0) return;
+    const r = TIERS[curTier].r;
+    const x = Math.max(LEFT + r, Math.min(RIGHT - r, aimX));
+    orbs.push({ id: idSeq++, x, y: DROP_Y, vx: 0, vy: 0, t: curTier, born: 0 });
+    curTier = nextTier; nextTier = randTier(); cooldown = 0.45;
+    tone(330, 0.06, "triangle", 0.06);
+  }
+
+  // ---------- physics ----------
+  const G = 1500;
+  function physics(dt) {
+    for (const o of orbs) { o.vy += G * dt; o.x += o.vx * dt; o.y += o.vy * dt; o.born += dt; }
+    for (let it = 0; it < 6; it++) {
+      for (let i = 0; i < orbs.length; i++) {
+        const a = orbs[i];
+        for (let j = i + 1; j < orbs.length; j++) {
+          const b = orbs[j];
+          const ra = TIERS[a.t].r, rb = TIERS[b.t].r;
+          let dx = b.x - a.x, dy = b.y - a.y; const d2 = dx * dx + dy * dy, min = ra + rb;
+          if (d2 >= min * min) continue;
+          const d = Math.sqrt(d2) || 0.01; dx /= d; dy /= d;
+          const ma = ra * ra, mb = rb * rb, overlap = min - d;
+          a.x -= dx * overlap * mb / (ma + mb); a.y -= dy * overlap * mb / (ma + mb);
+          b.x += dx * overlap * ma / (ma + mb); b.y += dy * overlap * ma / (ma + mb);
+          const rv = (b.vx - a.vx) * dx + (b.vy - a.vy) * dy;
+          if (rv < 0) {
+            const imp = -(1 + 0.1) * rv / (1 / ma + 1 / mb);
+            a.vx -= imp * dx / ma; a.vy -= imp * dy / ma; b.vx += imp * dx / mb; b.vy += imp * dy / mb;
+          }
+          // a little rolling friction so piles settle
+          a.vx *= 0.995; b.vx *= 0.995;
+        }
+      }
+      // walls last, so the tank always wins over the pile pressure
+      for (const o of orbs) {
+        const r = TIERS[o.t].r;
+        if (o.x - r < LEFT) { o.x = LEFT + r; if (o.vx < 0) o.vx *= -0.2; }
+        if (o.x + r > RIGHT) { o.x = RIGHT - r; if (o.vx > 0) o.vx *= -0.2; }
+        if (o.y + r > FLOOR) { o.y = FLOOR - r; if (o.vy > 0) o.vy *= -0.15; o.vx *= 0.985; }
+      }
+    }
+  }
+  function merges() {
+    const gone = new Set(), born = [];
+    for (let i = 0; i < orbs.length; i++) {
+      const a = orbs[i]; if (gone.has(a.id)) continue;
+      for (let j = i + 1; j < orbs.length; j++) {
+        const b = orbs[j]; if (gone.has(b.id) || a.t !== b.t) continue;
+        const r = TIERS[a.t].r;
+        if (Math.hypot(a.x - b.x, a.y - b.y) > r * 2 + 1.5) continue;
+        gone.add(a.id); gone.add(b.id);
+        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        score += POINTS[a.t];
+        if (a.t + 1 < TIERS.length) {
+          born.push({ id: idSeq++, x: mx, y: my, vx: (a.vx + b.vx) / 2, vy: Math.min(0, (a.vy + b.vy) / 2) - 60, t: a.t + 1, born: 1 });
+          tone(260 * Math.pow(1.12, a.t + 1), 0.18, "sine", 0.13);
+        } else { score += 500; tone(880, 0.6, "triangle", 0.15); }
+        rings.push({ x: mx, y: my, r: r, max: r * 2.2, c: TIERS[Math.min(a.t + 1, TIERS.length - 1)].c, life: 0.45 });
+        break;
+      }
+    }
+    if (gone.size) {
+      orbs = orbs.filter(o => !gone.has(o.id)).concat(born);
+      hScore.textContent = score;
+    }
+  }
+  function checkDanger(dt) {
+    const over = orbs.some(o => o.born > 1.2 && o.y - TIERS[o.t].r < TOPLINE && Math.abs(o.vy) < 120);
+    dangerT = over ? dangerT + dt : Math.max(0, dangerT - dt * 2);
+    if (dangerT > 2.2) gameOver();
+  }
+  function gameOver() {
+    running = false;
+    const isBest = score > best;
+    if (isBest) { best = score; localStorage.setItem("fusiondrop_best", String(best)); hBest.textContent = best; }
+    const top = orbs.reduce((m, o) => Math.max(m, o.t), 0);
+    document.getElementById("endScore").textContent = score;
+    document.getElementById("endInfo").textContent = (isBest ? T("g_new_best") : T("fd_best", { n: best })) + " " + T("fd_biggest", { orb: TIERS[top].n });
+    document.getElementById("endOv").classList.add("show");
+    adBreak();
+    tone(150, 0.5, "sawtooth", 0.08);
+  }
+
+  // ---------- input ----------
+  const toX = ev => (ev.clientX - cv.getBoundingClientRect().left) / scale;
+  let pointerDown = false;
+  cv.addEventListener("pointerdown", ev => { pointerDown = true; aimX = toX(ev); });
+  cv.addEventListener("pointermove", ev => { if (ev.pointerType === "mouse" || pointerDown) aimX = toX(ev); });
+  cv.addEventListener("pointerup", ev => { if (!pointerDown) return; pointerDown = false; aimX = toX(ev); drop(); });
+  cv.addEventListener("pointercancel", () => { pointerDown = false; });
+  const keys = {};
+  document.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { keys[e.key] = true; e.preventDefault(); }
+    if (e.key === " " || e.key === "ArrowDown") { e.preventDefault(); if (running) drop(); }
+  });
+  document.addEventListener("keyup", e => { keys[e.key] = false; });
+
+  // ---------- drawing ----------
+  function orb(x, y, t, alpha = 1) {
+    const { r, c } = TIERS[t];
+    ctx.globalAlpha = alpha;
+    const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
+    g.addColorStop(0, "#ffffff"); g.addColorStop(0.25, c); g.addColorStop(1, "rgba(5,8,22,.9)");
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = g;
+    ctx.shadowColor = c; ctx.shadowBlur = 14; ctx.fill(); ctx.shadowBlur = 0;
+    ctx.lineWidth = 2; ctx.strokeStyle = c; ctx.stroke();
+    if (r > 20) { ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.font = `800 ${Math.round(r * 0.32)}px system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(TIERS[t].n, x, y + r * 0.05); }
+    ctx.globalAlpha = 1;
+  }
+  let time = 0;
+  function draw() {
+    ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+    ctx.fillStyle = "#050816"; ctx.fillRect(0, 0, W, H);
+    // tank
+    ctx.fillStyle = "rgba(16,185,129,.05)"; ctx.fillRect(LEFT, TOPLINE - 40, RIGHT - LEFT, FLOOR - TOPLINE + 40);
+    ctx.strokeStyle = "#10b981"; ctx.lineWidth = 3; ctx.shadowColor = "#10b981"; ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.moveTo(LEFT, TOPLINE - 40); ctx.lineTo(LEFT, FLOOR); ctx.lineTo(RIGHT, FLOOR); ctx.lineTo(RIGHT, TOPLINE - 40); ctx.stroke(); ctx.shadowBlur = 0;
+    // danger line
+    const blink = dangerT > 0 ? 0.5 + 0.5 * Math.sin(time * 20) : 0.35;
+    ctx.strokeStyle = `rgba(244,63,94,${blink})`; ctx.setLineDash([8, 6]); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(LEFT, TOPLINE); ctx.lineTo(RIGHT, TOPLINE); ctx.stroke(); ctx.setLineDash([]);
+    // aim guide + current orb
+    if (running) {
+      const r = TIERS[curTier].r, x = Math.max(LEFT + r, Math.min(RIGHT - r, aimX));
+      ctx.strokeStyle = "rgba(226,232,240,.18)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, DROP_Y); ctx.lineTo(x, FLOOR); ctx.stroke();
+      orb(x, DROP_Y, curTier, cooldown > 0 ? 0.4 : 1);
+      // next preview
+      ctx.fillStyle = "rgba(148,163,184,.8)"; ctx.font = "700 11px system-ui, sans-serif"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      ctx.fillText(T("fd_next"), W - 44, 24);
+      const nr = TIERS[nextTier].r, s = Math.min(1, 16 / nr);
+      ctx.save(); ctx.translate(W - 24, 24); ctx.scale(s, s); orb(0, 0, nextTier); ctx.restore();
+    }
+    for (const o of orbs) orb(o.x, o.y, o.t);
+    for (const g of rings) { ctx.globalAlpha = g.life / 0.45; ctx.strokeStyle = g.c; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+    if (dangerT > 0.3 && running) { ctx.fillStyle = `rgba(244,63,94,${Math.min(1, dangerT)})`; ctx.font = "900 18px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillText(T("fd_overflow"), W / 2, TOPLINE - 14, W - 40); }
+  }
+
+  // ---------- loop ----------
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.033, (now - last) / 1000); last = now; time += dt;
+    if (running) {
+      if (keys.ArrowLeft) aimX -= 320 * dt;
+      if (keys.ArrowRight) aimX += 320 * dt;
+      aimX = Math.max(LEFT, Math.min(RIGHT, aimX));
+      cooldown = Math.max(0, cooldown - dt);
+      const sub = 8;
+      for (let i = 0; i < sub; i++) { physics(dt / sub); merges(); }
+      checkDanger(dt);
+    }
+    rings.forEach(g => { g.r += (g.max - g.r) * 0.2; g.life -= dt; }); rings = rings.filter(g => g.life > 0);
+    draw();
+    requestAnimationFrame(frame);
+  }
+  document.getElementById("chain").innerHTML = TIERS.map(t => `<span title="${t.n}" style="background:${t.c};box-shadow:0 0 8px ${t.c}"></span>`).join("");
+  document.getElementById("startBtn").onclick = () => { document.getElementById("startOv").classList.remove("show"); reset(); };
+  document.getElementById("againBtn").onclick = () => { document.getElementById("endOv").classList.remove("show"); reset(); };
+  resize();
+  requestAnimationFrame(frame);
+})();
+</script>
+<script src="/js/ads.js"></script>
+</body>
+</html>

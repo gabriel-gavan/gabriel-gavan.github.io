@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Word Glow – Daily Word Puzzle</title>
+<meta name="description" content="Guess the hidden five-letter word in six tries. A new neon word every day in 8 languages, plus unlimited practice.">
+<style>
+  :root { color-scheme: dark; --hit: #22d3ee; --near: #e879f9; --miss: #1e293b; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: radial-gradient(circle at 50% 0%, #1b1240 0%, #050816 60%);
+    color: #e5e7eb; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-user-select: none; user-select: none; touch-action: manipulation;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 8px 10px 16px; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+  .bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  #backToHub { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(56,189,248,.55); background: rgba(2,6,23,.6); color: #e5e7eb; text-decoration: none; font-weight: 700; font-size: 13px; }
+  .title { font-weight: 900; letter-spacing: .12em; color: #f0abfc; text-shadow: 0 0 12px #d946ef; }
+  .tools { margin-left: auto; display: flex; gap: 6px; }
+  select, .chip { background: rgba(15,23,42,.85); color: #e5e7eb; border: 1px solid rgba(148,163,184,.35); border-radius: 999px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  select option { background: #0f172a; }
+  .modes { display: flex; gap: 6px; justify-content: center; margin: 10px 0 4px; }
+  .chip.on { border-color: var(--hit); color: #a5f3fc; box-shadow: 0 0 10px rgba(34,211,238,.35); }
+  .msg { text-align: center; min-height: 22px; font-weight: 700; color: #fde68a; font-size: 14px; }
+  .board { display: grid; grid-template-rows: repeat(6, 1fr); gap: 6px; margin: 8px auto; width: min(330px, 86vw); }
+  .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .row.shake { animation: shake .4s; }
+  @keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+  .tile {
+    aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+    font-size: clamp(22px, 7vw, 32px); font-weight: 900; text-transform: uppercase;
+    border: 2px solid rgba(148,163,184,.28); border-radius: 10px; background: rgba(2,6,23,.55);
+    transition: transform .15s;
+  }
+  .tile.filled { border-color: rgba(226,232,240,.6); transform: scale(1.04); }
+  .tile.hit { background: rgba(34,211,238,.18); border-color: var(--hit); color: #cffafe; box-shadow: 0 0 14px rgba(34,211,238,.6), inset 0 0 12px rgba(34,211,238,.35); }
+  .tile.near { background: rgba(232,121,249,.16); border-color: var(--near); color: #fae8ff; box-shadow: 0 0 14px rgba(232,121,249,.55), inset 0 0 12px rgba(232,121,249,.3); }
+  .tile.miss { background: var(--miss); border-color: #334155; color: #64748b; }
+  .tile.flip { animation: flip .45s ease both; }
+  @keyframes flip { 0% { transform: rotateX(0); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
+  .kb { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
+  .kr { display: flex; gap: 5px; justify-content: center; }
+  .key {
+    flex: 1; max-width: 44px; height: 52px; border-radius: 8px; border: 1px solid rgba(148,163,184,.3);
+    background: rgba(30,41,59,.9); color: #e5e7eb; font-weight: 800; font-size: 15px; cursor: pointer; text-transform: uppercase;
+  }
+  .key.wide { max-width: 70px; flex: 1.5; font-size: 12px; }
+  .key.hit { background: rgba(34,211,238,.3); border-color: var(--hit); }
+  .key.near { background: rgba(232,121,249,.28); border-color: var(--near); }
+  .key.miss { background: #0f172a; color: #475569; }
+  .overlay { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(2,6,23,.75); z-index: 20; padding: 16px; }
+  .overlay.show { display: flex; }
+  .card { background: #0b1224; border: 1px solid rgba(232,121,249,.45); border-radius: 18px; padding: 20px; width: min(400px, 100%); text-align: center; box-shadow: 0 0 40px rgba(217,70,239,.2); }
+  .card h2 { margin: 0 0 6px; color: #f0abfc; }
+  .answer { font-size: 30px; font-weight: 900; letter-spacing: .2em; color: #67e8f9; text-shadow: 0 0 14px #22d3ee; margin: 6px 0; text-transform: uppercase; }
+  .stats { display: flex; justify-content: space-around; margin: 12px 0; }
+  .stats div { font-size: 11px; color: #94a3b8; } .stats b { display: block; font-size: 22px; color: #e5e7eb; }
+  .dist { text-align: left; font-size: 12px; }
+  .dist .l { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
+  .dist .b { background: #334155; padding: 1px 6px; border-radius: 4px; min-width: 18px; text-align: right; }
+  .dist .b.me { background: #0891b2; }
+  .btn { margin: 12px 4px 0; padding: 10px 18px; border-radius: 999px; border: 0; cursor: pointer; font-weight: 800; background: linear-gradient(135deg, #d946ef, #6366f1); color: #fff; }
+  .btn.ghost { background: transparent; border: 1px solid rgba(148,163,184,.45); }
+  .help p { text-align: left; font-size: 14px; color: #cbd5e1; }
+  .demo { display: inline-flex; gap: 4px; vertical-align: middle; } .demo .tile { width: 28px; font-size: 15px; border-radius: 6px; }
+</style>
+<script src="/js/game-i18n.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a href="/index.html" id="backToHub" data-i18n="g_back">← Back to Hub</a>
+    <span class="title">WORD GLOW</span>
+    <div class="tools">
+      <select id="langSel" aria-label="Word language" data-i18n-aria="wg_word_lang">
+        <option value="en">English</option><option value="ro">Română</option><option value="fr">Français</option>
+        <option value="de">Deutsch</option><option value="it">Italiano</option><option value="es">Español</option>
+        <option value="pt-br">Português</option><option value="sv">Svenska</option>
+      </select>
+      <button class="chip" id="helpBtn" type="button" aria-label="How to play" data-i18n-aria="wg_how">?</button>
+    </div>
+  </div>
+  <div class="modes">
+    <button class="chip on" id="modeDaily" type="button" data-i18n="wg_daily">Daily word</button>
+    <button class="chip" id="modePractice" type="button" data-i18n="wg_practice">Practice</button>
+  </div>
+  <div class="msg" id="msg"></div>
+  <div class="board" id="board"></div>
+  <div class="kb" id="kb"></div>
+</div>
+
+<div class="overlay" id="endOv">
+  <div class="card">
+    <h2 id="endTitle">Solved!</h2>
+    <div data-i18n="wg_word_was">The word was</div>
+    <div class="answer" id="endWord"></div>
+    <div class="stats" id="stats"></div>
+    <div class="dist" id="dist"></div>
+    <div>
+      <button class="btn ghost" id="shareBtn" type="button" data-i18n="wg_copy">Copy result</button>
+      <button class="btn" id="practiceBtn" type="button">Play practice</button>
+    </div>
+    <p id="nextDaily" style="color:#94a3b8;font-size:12px;margin:10px 0 0"></p>
+    <button class="btn ghost" id="closeEnd" type="button" data-i18n="g_close">Close</button>
+  </div>
+</div>
+<div class="overlay" id="helpOv">
+  <div class="card help">
+    <h2 data-i18n="wg_how">How to play</h2>
+    <p data-i18n="wg_help1">Guess the hidden 5-letter word in 6 tries. After each guess the tiles glow:</p>
+    <p><span class="demo"><span class="tile hit">G</span></span> <span data-i18n="wg_help_hit">right letter, right spot</span></p>
+    <p><span class="demo"><span class="tile near">L</span></span> <span data-i18n="wg_help_near">in the word, wrong spot</span></p>
+    <p><span class="demo"><span class="tile miss">W</span></span> <span data-i18n="wg_help_miss">not in the word</span></p>
+    <p data-i18n="wg_help2">Accents don't matter (é = e, ș = s, ü = u). A new daily word appears at midnight; Practice gives unlimited words.</p>
+    <button class="btn" id="closeHelp" type="button" data-i18n="wg_lets_play">Let's play</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const T = (k, v) => (window.GI18N ? GI18N.t(k, v) : k);
+  const adBreak = () => { try { if (window.NeonAds && NeonAds.breakPoint) NeonAds.breakPoint(); } catch (e) { /* ads optional */ } };
+  // Word lists (diacritics are stripped when compared, so every entry is 5 letters A–Z).
+  const WORDS = {
+    en: "amber angel beach berry blaze bloom brave bread brick cabin candy chair charm cloud coral crane crown dance dream eagle earth flame frost fruit ghost giant glass globe grape heart honey horse house jelly juice knife laser lemon light magic maple melon money music night ocean olive panda party pearl piano pilot pizza plant queen radio river robot salad shark sheep smile snake space spark storm sugar table tiger toast tower train water whale world zebra",
+    ro: "carte munte barcă bancă bunic câine cheie ceață frate iarnă mesaj pâine scaun soare stele tigru vulpe zahăr copac desen fruct lapte mască minge nisip panda radio salut sport tunet umbră vapor vesel zebră lampă pește varză pastă glumă inimă săpun cutie metal motor robot pilot ocean",
+    fr: "avion arbre bijou blanc chant chien coeur crabe danse école fleur forêt fruit glace homme jaune livre magie monde neige nuage océan orage plage pomme porte prune radio reine robot rouge salut sucre table tigre train ville verre piano poire pluie sable soupe sport tasse",
+    de: "apfel blume birne engel feuer fisch geist glanz hafen honig insel kerze katze kraut lampe licht liebe maler mauer milch musik nacht nebel ozean pferd pilot pizza radio regen sonne stein stern stuhl sturm tisch traum vogel wagen wolke zebra birke blitz brief dampf eisen fluss gabel glück kugel laser leben markt meter perle platz preis punkt rauch salat schaf segel stadt tiger vater wiese",
+    it: "amico anima barca birra bosco campo carta cielo cuore dente fiore fuoco gatto gioco grano isola lampo latte legno libro mondo monte notte palla pasta piano pesce pizza ponte porta radio regno sedia sogno tazza terra tigre torta treno vento verde vetro zucca zebra festa fiume perla punto scala spada",
+    es: "árbol avión barco bolsa campo carta cielo coche fuego gallo gente globo hielo huevo jugar lápiz leche libro limón mango mundo nieve noche papel perro piano plaza playa queso radio reina rueda salsa silla sueño tigre verde viaje cebra fruta dulce grano hojas lunar monte mujer pluma ratón perla reloj torre",
+    "pt-br": "amigo arroz banco barco beijo bolsa cabra campo carta chuva coisa cofre corpo doces folha fruta globo hotel jogos leite lápis limão livro lugar manga mundo navio noite nuvem papel peixe piano pizza plano porta praia rádio sonho tigre terra verde vento zebra festa lagoa olhos ponte pedra prato sorte sabão tempo touro vidro",
+    sv: "äpple banan dimma fjäll frukt glass kaffe kyrka lampa lejon mjölk musik ocean pizza piano radio skola storm tiger tavla zebra björn blixt druva kanin kudde lycka mango päron penna prins segel skatt slott svamp tårta vante",
+  };
+  const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss").toLowerCase();
+  const LISTS = {};
+  for (const [lang, str] of Object.entries(WORDS)) {
+    LISTS[lang] = str.split(/\s+/).map(w => ({ show: w, key: norm(w) })).filter(w => /^[a-z]{5}$/.test(w.key));
+  }
+
+  // ---------- language ----------
+  const langSel = document.getElementById("langSel");
+  let lang = localStorage.getItem("wordglow_lang") || localStorage.getItem("site-lang") || "en";
+  if (!LISTS[lang]) lang = "en";
+  langSel.value = lang;
+
+  // ---------- daily word: same for everyone on a given local date ----------
+  function dayNumber() {
+    const d = new Date();
+    return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  }
+  function seededOrder(n, seed) { // deterministic shuffle so days don't go alphabetically
+    const a = [...Array(n).keys()];
+    let s = seed >>> 0;
+    const rnd = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  function dailyWord(l) {
+    const list = LISTS[l], cycle = Math.floor(dayNumber() / list.length);
+    const order = seededOrder(list.length, 7919 + cycle * 31 + l.length);
+    return list[order[dayNumber() % list.length]];
+  }
+
+  // ---------- state ----------
+  let mode = "daily", answer, guesses = [], current = "", over = false, keyState = {};
+  const board = document.getElementById("board"), msgEl = document.getElementById("msg");
+  const storeKey = () => `wordglow_${mode}_${lang}`;
+
+  function buildBoard() {
+    board.innerHTML = "";
+    for (let r = 0; r < 6; r++) {
+      const row = document.createElement("div"); row.className = "row";
+      for (let c = 0; c < 5; c++) { const t = document.createElement("div"); t.className = "tile"; row.appendChild(t); }
+      board.appendChild(row);
+    }
+  }
+  const KB = ["qwertyuiop", "asdfghjkl", "+zxcvbnm-"];
+  function buildKeyboard() {
+    const kb = document.getElementById("kb"); kb.innerHTML = "";
+    KB.forEach(r => {
+      const row = document.createElement("div"); row.className = "kr";
+      [...r].forEach(ch => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "key";
+        if (ch === "+") { b.textContent = T("wg_enter"); b.classList.add("wide"); b.onclick = submit; }
+        else if (ch === "-") { b.textContent = "⌫"; b.classList.add("wide"); b.setAttribute("aria-label", T("wg_delete")); b.onclick = back; }
+        else { b.textContent = ch; b.dataset.k = ch; b.onclick = () => type(ch); }
+        row.appendChild(b);
+      });
+      kb.appendChild(row);
+    });
+  }
+  function score(guess, ans) {
+    const res = Array(5).fill("miss"), left = {};
+    for (let i = 0; i < 5; i++) { if (guess[i] === ans[i]) res[i] = "hit"; else left[ans[i]] = (left[ans[i]] || 0) + 1; }
+    for (let i = 0; i < 5; i++) if (res[i] !== "hit" && left[guess[i]] > 0) { res[i] = "near"; left[guess[i]]--; }
+    return res;
+  }
+  const RANK = { miss: 1, near: 2, hit: 3 };
+  function paintRow(r, word, res, animate) {
+    const tiles = board.children[r].children;
+    for (let i = 0; i < 5; i++) {
+      const t = tiles[i]; t.textContent = word[i] || "";
+      t.className = "tile" + (word[i] ? " filled" : "");
+      if (res) {
+        const apply = () => { t.classList.add(res[i]); };
+        if (animate) { t.style.animationDelay = (i * 0.12) + "s"; t.classList.add("flip"); setTimeout(apply, i * 120 + 220); }
+        else apply();
+      }
+    }
+  }
+  function paintKeys() {
+    document.querySelectorAll(".key[data-k]").forEach(k => {
+      k.classList.remove("hit", "near", "miss");
+      if (keyState[k.dataset.k]) k.classList.add(keyState[k.dataset.k]);
+    });
+  }
+  function say(t, ms = 1600) { msgEl.textContent = t; clearTimeout(say.t); if (ms) say.t = setTimeout(() => (msgEl.textContent = ""), ms); }
+
+  function newGame(fresh) {
+    over = false; guesses = []; current = ""; keyState = {};
+    buildBoard();
+    if (mode === "daily") {
+      answer = dailyWord(lang);
+      // restore today's progress
+      try {
+        const saved = JSON.parse(localStorage.getItem(storeKey()) || "null");
+        if (saved && saved.day === dayNumber()) guesses = saved.guesses || [];
+      } catch (e) { /* ignore */ }
+    } else {
+      const list = LISTS[lang];
+      let pick; do { pick = list[Math.floor(Math.random() * list.length)]; } while (!fresh && answer && pick.key === answer.key && list.length > 1);
+      answer = pick;
+    }
+    guesses.forEach((g, r) => {
+      const res = score(g, answer.key); paintRow(r, g, res, false);
+      res.forEach((v, i) => { if (!keyState[g[i]] || RANK[v] > RANK[keyState[g[i]]]) keyState[g[i]] = v; });
+    });
+    paintKeys();
+    const won = guesses.includes(answer.key);
+    if (won || guesses.length >= 6) { over = true; say(won ? T("wg_solved_tomorrow") : T("wg_out_tomorrow"), 0); }
+    else say(mode === "daily" ? T("wg_today", { lang: langSel.options[langSel.selectedIndex].text }) : T("wg_practice_msg"), 2200);
+  }
+  function type(ch) { if (over || current.length >= 5) return; current += ch; paintRow(guesses.length, current); }
+  function back() { if (over || !current) return; current = current.slice(0, -1); paintRow(guesses.length, current); }
+  function submit() {
+    if (over) return;
+    if (current.length < 5) { say(T("wg_short")); shake(); return; }
+    const res = score(current, answer.key), row = guesses.length;
+    guesses.push(current);
+    paintRow(row, current, res, true);
+    res.forEach((v, i) => { const c = current[i]; if (!keyState[c] || RANK[v] > RANK[keyState[c]]) keyState[c] = v; });
+    const won = current === answer.key;
+    current = "";
+    setTimeout(paintKeys, 800);
+    if (mode === "daily") localStorage.setItem(storeKey(), JSON.stringify({ day: dayNumber(), guesses }));
+    if (won || guesses.length >= 6) {
+      over = true;
+      recordStats(won, guesses.length);
+      setTimeout(() => showEnd(won), 1100);
+      say(won ? T("wg_praise" + guesses.length) : "", 0);
+    }
+  }
+  function shake() { const r = board.children[guesses.length]; if (!r) return; r.classList.remove("shake"); void r.offsetWidth; r.classList.add("shake"); }
+
+  // ---------- stats ----------
+  function statsKey() { return `wordglow_stats_${mode}_${lang}`; }
+  function getStats() {
+    try { return Object.assign({ played: 0, wins: 0, streak: 0, best: 0, dist: [0, 0, 0, 0, 0, 0], lastDay: null }, JSON.parse(localStorage.getItem(statsKey()) || "{}")); }
+    catch (e) { return { played: 0, wins: 0, streak: 0, best: 0, dist: [0, 0, 0, 0, 0, 0], lastDay: null }; }
+  }
+  function recordStats(won, n) {
+    const s = getStats();
+    if (mode === "daily" && s.lastDay === dayNumber()) return; // already counted today
+    s.played++;
+    if (won) {
+      s.wins++; s.dist[n - 1]++;
+      s.streak = (mode === "daily" && s.lastDay !== null && s.lastDay !== dayNumber() - 1) ? 1 : s.streak + 1;
+    } else s.streak = 0;
+    s.best = Math.max(s.best, s.streak);
+    if (mode === "daily") s.lastDay = dayNumber();
+    localStorage.setItem(statsKey(), JSON.stringify(s));
+  }
+  function showEnd(won) {
+    const s = getStats();
+    document.getElementById("endTitle").textContent = won ? T("wg_solved") : T("wg_close_one");
+    document.getElementById("endWord").textContent = answer.show;
+    document.getElementById("stats").innerHTML =
+      `<div><b>${s.played}</b>${T("wg_played")}</div><div><b>${s.played ? Math.round(s.wins / s.played * 100) : 0}%</b>${T("wg_wins")}</div><div><b>${s.streak}</b>${T("wg_streak")}</div><div><b>${s.best}</b>${T("g_best")}</div>`;
+    const max = Math.max(1, ...s.dist);
+    document.getElementById("dist").innerHTML = s.dist.map((v, i) =>
+      `<div class="l">${i + 1}<span class="b${won && guesses.length === i + 1 ? " me" : ""}" style="width:${8 + v / max * 80}%">${v}</span></div>`).join("");
+    document.getElementById("nextDaily").textContent = mode === "daily" ? T("wg_next_daily") : "";
+    document.getElementById("practiceBtn").textContent = mode === "daily" ? T("wg_play_practice") : T("wg_next_word");
+    document.getElementById("endOv").classList.add("show");
+    adBreak();
+  }
+  document.getElementById("shareBtn").onclick = async () => {
+    const icon = { hit: "🟦", near: "🟪", miss: "⬛" };
+    const grid = guesses.map(g => score(g, answer.key).map(v => icon[v]).join("")).join("\n");
+    const won = guesses.includes(answer.key);
+    const text = `Word Glow ${mode === "daily" ? "#" + dayNumber() : "practice"} (${lang}) ${won ? guesses.length : "X"}/6\n${grid}`;
+    try { await navigator.clipboard.writeText(text); say(T("wg_copied")); } catch (e) { say(T("wg_copy_fail")); }
+  };
+  document.getElementById("practiceBtn").onclick = () => { document.getElementById("endOv").classList.remove("show"); setMode("practice", true); };
+  document.getElementById("closeEnd").onclick = () => document.getElementById("endOv").classList.remove("show");
+  document.getElementById("helpBtn").onclick = () => document.getElementById("helpOv").classList.add("show");
+  document.getElementById("closeHelp").onclick = () => { document.getElementById("helpOv").classList.remove("show"); localStorage.setItem("wordglow_seen_help", "1"); };
+
+  function setMode(m, fresh) {
+    mode = m;
+    document.getElementById("modeDaily").classList.toggle("on", m === "daily");
+    document.getElementById("modePractice").classList.toggle("on", m === "practice");
+    newGame(fresh);
+  }
+  document.getElementById("modeDaily").onclick = () => setMode("daily");
+  document.getElementById("modePractice").onclick = () => setMode("practice", true);
+  langSel.onchange = () => { lang = langSel.value; localStorage.setItem("wordglow_lang", lang); newGame(true); };
+
+  document.addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (document.querySelector(".overlay.show")) { if (e.key === "Escape") document.querySelectorAll(".overlay").forEach(o => o.classList.remove("show")); return; }
+    if (e.target === langSel) return;
+    if (e.key === "Enter") { e.preventDefault(); submit(); }
+    else if (e.key === "Backspace") back();
+    else { const k = norm(e.key); if (/^[a-z]$/.test(k)) type(k); }
+  });
+
+  const boot = () => {
+    buildKeyboard();
+    setMode("daily");
+    if (!localStorage.getItem("wordglow_seen_help")) document.getElementById("helpOv").classList.add("show");
+  };
+  if (window.GI18N) GI18N.ready.then(boot, boot); else boot();
+})();
+</script>
+<script src="/js/ads.js"></script>
+</body>
+</html>

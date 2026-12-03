@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flipper Nova – Neon Pinball</title>
+<meta name="description" content="Neon pinball in your browser: pop bumpers, slingshots, drop targets and lane bonuses. Tap left or right to flip.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: radial-gradient(circle at 50% 0%, #2a0f3a 0%, #050816 60%); color: #e5e7eb; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow: hidden; -webkit-user-select: none; user-select: none; }
+  .bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; max-width: 720px; margin: 0 auto; padding: 8px 12px; }
+  #backToHub { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(56,189,248,.55); background: rgba(2,6,23,.6); color: #e5e7eb; text-decoration: none; font-weight: 700; font-size: 13px; }
+  .title { font-weight: 900; letter-spacing: .1em; color: #f0abfc; text-shadow: 0 0 12px #d946ef; }
+  .hud { margin-left: auto; display: flex; gap: 8px; font-size: 13px; font-weight: 700; }
+  .pill { padding: 4px 10px; border-radius: 999px; background: rgba(15,23,42,.8); border: 1px solid rgba(148,163,184,.3); }
+  .pill b { color: #facc15; }
+  .icon-btn { background: rgba(15,23,42,.8); border: 1px solid rgba(148,163,184,.3); color: #e5e7eb; border-radius: 999px; padding: 4px 10px; cursor: pointer; font-size: 13px; }
+  .stage { display: flex; justify-content: center; }
+  canvas { display: block; touch-action: none; }
+  .overlay { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(2,6,23,.75); z-index: 20; padding: 16px; }
+  .overlay.show { display: flex; }
+  .card { background: #0b1224; border: 1px solid rgba(217,70,239,.5); border-radius: 18px; padding: 20px; width: min(400px, 100%); text-align: center; box-shadow: 0 0 40px rgba(217,70,239,.25); }
+  .card h2 { margin: 0 0 6px; color: #f0abfc; text-shadow: 0 0 12px #d946ef; }
+  .card p { color: #cbd5e1; margin: 6px 0; font-size: 14px; }
+  .big { font-size: 30px; font-weight: 900; color: #facc15; text-shadow: 0 0 14px #eab308; }
+  .btn { margin-top: 12px; padding: 10px 22px; border-radius: 999px; border: 0; cursor: pointer; font-weight: 800; font-size: 15px; background: linear-gradient(135deg, #d946ef, #6366f1); color: #fff; }
+</style>
+<script src="/js/game-i18n.js"></script>
+</head>
+<body>
+  <div class="bar">
+    <a href="/index.html" id="backToHub" data-i18n="g_back">← Back to Hub</a>
+    <span class="title">FLIPPER NOVA</span>
+    <div class="hud">
+      <span class="pill"><span data-i18n="fn_ball">Ball</span> <b id="hBall">1</b>/3</span>
+      <span class="pill"><span data-i18n="g_best">Best</span> <b id="hBest">0</b></span>
+      <button class="icon-btn" id="muteBtn" type="button" aria-label="Sound on or off" data-i18n-aria="g_sound">🔊</button>
+    </div>
+  </div>
+  <div class="stage"><canvas id="cv" aria-label="Pinball table"></canvas></div>
+
+  <div class="overlay show" id="startOv">
+    <div class="card">
+      <h2>FLIPPER NOVA</h2>
+      <p data-i18n="fn_help_phone">Phone: tap the left or right half to flip. Hold anywhere to pull the plunger, release to launch.</p>
+      <p data-i18n="fn_help_keys">Keyboard: ← / Z left flipper · → / M right flipper · hold Space to launch.</p>
+      <p data-i18n="fn_help_goal">Light N-E-O lanes and drop all targets to raise the multiplier. 3 balls.</p>
+      <button class="btn" id="startBtn" type="button" data-i18n="g_play">Play</button>
+    </div>
+  </div>
+  <div class="overlay" id="endOv">
+    <div class="card">
+      <h2 data-i18n="g_game_over">Game over</h2>
+      <div class="big" id="endScore">0</div>
+      <p id="endInfo"></p>
+      <button class="btn" id="againBtn" type="button" data-i18n="g_again">Play again</button>
+    </div>
+  </div>
+
+<script>
+(() => {
+  "use strict";
+  const T = (k, v) => (window.GI18N ? GI18N.t(k, v) : k);
+  const adBreak = () => { try { if (window.NeonAds && NeonAds.breakPoint) NeonAds.breakPoint(); } catch (e) { /* ads optional */ } };
+  const W = 400, H = 700, BR = 9;
+  const GRAV = 950, MAXV = 1900;
+
+  // ---------- table geometry ----------
+  const walls = []; // [x1,y1,x2,y2,restitution,kick,points]
+  const seg = (x1, y1, x2, y2, e = 0.5, kick = 0, pts = 0) => walls.push([x1, y1, x2, y2, e, kick, pts]);
+  // outer shell: left wall, top arc, right outer wall
+  seg(20, 560, 20, 150);
+  const ARC_C = [200, 150], ARC_R = 180;
+  for (let i = 0; i < 24; i++) {
+    const a1 = Math.PI + (i / 24) * Math.PI, a2 = Math.PI + ((i + 1) / 24) * Math.PI;
+    seg(ARC_C[0] + Math.cos(a1) * ARC_R, ARC_C[1] + Math.sin(a1) * ARC_R, ARC_C[0] + Math.cos(a2) * ARC_R, ARC_C[1] + Math.sin(a2) * ARC_R, 0.6);
+  }
+  seg(380, 150, 380, 700);
+  // shooter lane wall
+  seg(350, 700, 350, 210);
+  // lower guides towards the flippers
+  seg(20, 560, 120, 632); // ends on the flipper's slope so the ball always rolls onto it
+  seg(350, 560, 250, 632);
+  // slingshots (kick the ball away)
+  seg(62, 520, 96, 590, 0.5, 520, 30);
+  seg(308, 520, 274, 590, 0.5, 520, 30);
+  // top lane dividers (N-E-O)
+  seg(165, 70, 165, 100); seg(200, 64, 200, 96); seg(235, 70, 235, 100);
+  const gate = [350, 210, 380, 178]; // one-way: solid once the ball has left the shooter lane
+
+  const BUMPERS = [{ x: 140, y: 255, r: 22 }, { x: 250, y: 245, r: 22 }, { x: 195, y: 325, r: 24 }];
+  const LANES = [{ x: 147, l: "N" }, { x: 182, l: "E" }, { x: 218, l: "O" }].map(o => Object.assign(o, { y: 92, lit: false }));
+  const TARGETS = [{ x: 110, y: 200 }, { x: 110, y: 228 }, { x: 110, y: 256 }].map(o => Object.assign(o, { up: true }));
+
+  const FL = { len: 62, th: 8, rest: 0.5, up: -0.5, speed: 20 };
+  const flippers = [
+    { px: 112, py: 638, side: 1, a: FL.rest, w: 0, pressed: false },
+    { px: 258, py: 638, side: -1, a: FL.rest, w: 0, pressed: false },
+  ];
+  // flipper tip in table coords (right flipper is mirrored)
+  const tipOf = f => [f.px + f.side * Math.cos(f.a) * FL.len, f.py + Math.sin(f.a) * FL.len];
+
+  // ---------- canvas ----------
+  const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+  let scale = 1, dpr = 1;
+  function resize() {
+    const bar = document.querySelector(".bar").offsetHeight;
+    scale = Math.max(0.3, Math.min((window.innerWidth - 12) / W, (window.innerHeight - bar - 12) / H));
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.style.width = Math.round(W * scale) + "px"; cv.style.height = Math.round(H * scale) + "px";
+    cv.width = Math.round(W * scale * dpr); cv.height = Math.round(H * scale * dpr);
+  }
+  window.addEventListener("resize", resize);
+
+  // ---------- sound ----------
+  let actx = null, muted = localStorage.getItem("flippernova_muted") === "1";
+  const muteBtn = document.getElementById("muteBtn");
+  const setMute = () => (muteBtn.textContent = muted ? "🔇" : "🔊"); setMute();
+  muteBtn.onclick = () => { muted = !muted; localStorage.setItem("flippernova_muted", muted ? "1" : "0"); setMute(); };
+  function tone(f, d, type = "square", v = 0.07) {
+    if (muted) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = actx.createOscillator(), g = actx.createGain(); o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(v, actx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + d);
+      o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime + d);
+    } catch (e) { /* no audio */ }
+  }
+
+  // ---------- state ----------
+  let ball, score = 0, balls = 3, ballNo = 1, mult = 1, running = false, plunger = 0, charging = false;
+  let saveT = 0, flash = [], msg = "", msgT = 0, time = 0, inLane = true, targetResetT = 0;
+  let best = parseInt(localStorage.getItem("flippernova_best") || "0", 10);
+  document.getElementById("hBest").textContent = best;
+  function newBall() {
+    ball = { x: 365, y: 660, vx: 0, vy: 0 };
+    inLane = true; plunger = 0; charging = false;
+    document.getElementById("hBall").textContent = ballNo;
+  }
+  function addScore(p) { score += p * mult; }
+  function say(t, s = 1.6) { msg = t; msgT = s; }
+
+  // ---------- collisions ----------
+  function collideSeg(x1, y1, x2, y2, rad, e, kick) {
+    const dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy || 1;
+    let t = ((ball.x - x1) * dx + (ball.y - y1) * dy) / l2; t = Math.max(0, Math.min(1, t));
+    const qx = x1 + dx * t, qy = y1 + dy * t;
+    let nx = ball.x - qx, ny = ball.y - qy; const d = Math.hypot(nx, ny);
+    if (d >= rad || d === 0) return false;
+    nx /= d; ny /= d;
+    ball.x = qx + nx * rad; ball.y = qy + ny * rad;
+    const vn = ball.vx * nx + ball.vy * ny;
+    if (vn < 0) { ball.vx -= (1 + e) * vn * nx; ball.vy -= (1 + e) * vn * ny; }
+    if (kick) { ball.vx += nx * kick; ball.vy += ny * kick; }
+    return true;
+  }
+  function collideFlipper(f) {
+    const [tx, ty] = tipOf(f);
+    const dx = tx - f.px, dy = ty - f.py, l2 = dx * dx + dy * dy;
+    let t = ((ball.x - f.px) * dx + (ball.y - f.py) * dy) / l2; t = Math.max(0, Math.min(1, t));
+    const qx = f.px + dx * t, qy = f.py + dy * t, rad = BR + FL.th * (1 - 0.3 * t);
+    let nx = ball.x - qx, ny = ball.y - qy; const d = Math.hypot(nx, ny);
+    if (d >= rad || d === 0) return;
+    nx /= d; ny /= d;
+    ball.x = qx + nx * rad; ball.y = qy + ny * rad;
+    // surface velocity of the flipper at the contact point (mirrored for the right flipper)
+    const omega = f.w * f.side;
+    const sx = -omega * (qy - f.py), sy = omega * (qx - f.px);
+    let rvx = ball.vx - sx, rvy = ball.vy - sy;
+    const vn = rvx * nx + rvy * ny;
+    if (vn < 0) { rvx -= 1.3 * vn * nx; rvy -= 1.3 * vn * ny; }
+    ball.vx = rvx + sx; ball.vy = rvy + sy;
+  }
+  function step(dt) {
+    // flippers
+    for (const f of flippers) {
+      const target = f.pressed ? FL.up : FL.rest, prev = f.a;
+      if (f.a > target) f.a = Math.max(target, f.a - FL.speed * dt); else f.a = Math.min(target, f.a + FL.speed * dt);
+      f.w = (f.a - prev) / dt;
+    }
+    if (!running) return;
+    if (inLane && ball.y > 640 && Math.abs(ball.vy) < 1) { ball.vy = 0; ball.y = 660; return; } // resting on plunger
+    ball.vy += GRAV * dt;
+    ball.x += ball.vx * dt; ball.y += ball.vy * dt;
+    if (inLane && ball.y < 190) { inLane = false; saveT = 6; }
+    for (const w of walls) {
+      if (collideSeg(w[0], w[1], w[2], w[3], BR, w[4], w[5]) && w[6]) { addScore(w[6]); tone(700, 0.04); }
+    }
+    if (inLane && ball.y > 640) collideSeg(350, 700, 380, 700, BR, 0.2, 0); // plunger tip
+    if (!inLane) collideSeg(gate[0], gate[1], gate[2], gate[3], BR, 0.4, 0);
+    for (const f of flippers) collideFlipper(f);
+    for (const b of BUMPERS) {
+      let nx = ball.x - b.x, ny = ball.y - b.y; const d = Math.hypot(nx, ny);
+      if (d < b.r + BR && d > 0) {
+        nx /= d; ny /= d; ball.x = b.x + nx * (b.r + BR); ball.y = b.y + ny * (b.r + BR);
+        const vn = ball.vx * nx + ball.vy * ny; if (vn < 0) { ball.vx -= 2 * vn * nx; ball.vy -= 2 * vn * ny; }
+        ball.vx += nx * 420; ball.vy += ny * 420;
+        addScore(100); b.hit = 0.15; tone(520 + Math.random() * 80, 0.06, "triangle", 0.1);
+      }
+    }
+    for (const t of TARGETS) {
+      if (!t.up) continue;
+      if (collideSeg(t.x - 4, t.y - 10, t.x - 4, t.y + 10, BR + 2, 0.5, 0)) {
+        t.up = false; addScore(250); tone(880, 0.08);
+        if (TARGETS.every(o => !o.up)) { addScore(1500); mult = Math.min(5, mult + 1); say(T("fn_targets", { m: mult })); targetResetT = 1.5; }
+      }
+    }
+    for (const l of LANES) {
+      if (!l.lit && Math.abs(ball.x - l.x) < 12 && Math.abs(ball.y - l.y) < 12) {
+        l.lit = true; addScore(150); tone(990, 0.07, "sine");
+        if (LANES.every(o => o.lit)) { addScore(1000); mult = Math.min(5, mult + 1); say(T("fn_neo", { m: mult })); LANES.forEach(o => (o.lit = false)); }
+      }
+    }
+    const sp = Math.hypot(ball.vx, ball.vy);
+    if (sp > MAXV) { ball.vx *= MAXV / sp; ball.vy *= MAXV / sp; }
+    if (ball.y > H + 20) drain();
+  }
+  function drain() {
+    if (saveT > 0) { say(T("fn_saved")); newBall(); return; }
+    balls--; ballNo++; mult = 1;
+    if (balls <= 0) return gameOver();
+    say(T("fn_lost")); tone(160, 0.4, "sawtooth"); newBall();
+  }
+  function gameOver() {
+    running = false;
+    const isBest = score > best;
+    if (isBest) { best = score; localStorage.setItem("flippernova_best", String(best)); document.getElementById("hBest").textContent = best; }
+    document.getElementById("endScore").textContent = score.toLocaleString();
+    document.getElementById("endInfo").textContent = isBest ? T("fn_new_high") : T("fn_high", { n: best.toLocaleString() });
+    document.getElementById("endOv").classList.add("show");
+    adBreak();
+  }
+  function start() {
+    score = 0; balls = 3; ballNo = 1; mult = 1; running = true;
+    LANES.forEach(l => (l.lit = false)); TARGETS.forEach(t => (t.up = true));
+    newBall();
+  }
+  function launch() {
+    if (!inLane || ball.y < 640) { charging = false; return; }
+    ball.vy = -(1050 + plunger * 850); ball.vx = 0;
+    charging = false; plunger = 0; tone(300, 0.15, "sawtooth", 0.06);
+  }
+
+  // ---------- input ----------
+  const activePtrs = new Map();
+  function pointerSide(ev) { const r = cv.getBoundingClientRect(); return (ev.clientX - r.left) < r.width / 2 ? 0 : 1; }
+  function syncFlippers() {
+    const sides = [...activePtrs.values()];
+    flippers[0].pressed = keys.left || sides.includes(0);
+    flippers[1].pressed = keys.right || sides.includes(1);
+  }
+  cv.addEventListener("pointerdown", ev => {
+    if (!running) return;
+    cv.setPointerCapture(ev.pointerId);
+    if (inLane && ball.y >= 640) { charging = true; activePtrs.set(ev.pointerId, "plunger"); return; }
+    activePtrs.set(ev.pointerId, pointerSide(ev)); syncFlippers(); tone(200, 0.03);
+  });
+  const up = ev => {
+    if (activePtrs.get(ev.pointerId) === "plunger") launch();
+    activePtrs.delete(ev.pointerId); syncFlippers();
+  };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  const keys = { left: false, right: false };
+  document.addEventListener("keydown", e => {
+    if (!running) return;
+    const k = e.key.toLowerCase();
+    if (k === "arrowleft" || k === "z") { keys.left = true; e.preventDefault(); }
+    if (k === "arrowright" || k === "m" || k === "/") { keys.right = true; e.preventDefault(); }
+    if (k === " " || k === "arrowdown") { e.preventDefault(); if (inLane && ball.y >= 640) charging = true; }
+    syncFlippers();
+  });
+  document.addEventListener("keyup", e => {
+    const k = e.key.toLowerCase();
+    if (k === "arrowleft" || k === "z") keys.left = false;
+    if (k === "arrowright" || k === "m" || k === "/") keys.right = false;
+    if ((k === " " || k === "arrowdown") && charging) launch();
+    syncFlippers();
+  });
+
+  // ---------- drawing ----------
+  function line(x1, y1, x2, y2, c, w = 3, glow = 10) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.shadowColor = c; ctx.shadowBlur = glow; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.shadowBlur = 0; }
+  function draw() {
+    ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0d0a24"); g.addColorStop(1, "#050816");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // playfield glow
+    ctx.fillStyle = "rgba(139,92,246,.05)"; ctx.beginPath(); ctx.arc(ARC_C[0], ARC_C[1], ARC_R, Math.PI, 0); ctx.lineTo(380, 700); ctx.lineTo(20, 700); ctx.closePath(); ctx.fill();
+    for (const w of walls) line(w[0], w[1], w[2], w[3], w[5] ? "#f472b6" : "#8b5cf6", w[5] ? 4 : 3);
+    if (!inLane) line(...gate, "#22d3ee", 2, 6);
+    // plunger
+    const py = 680 + plunger * 18;
+    ctx.fillStyle = "#facc15"; ctx.fillRect(356, py, 18, 700 - py + 20);
+    // lanes
+    LANES.forEach(l => {
+      ctx.beginPath(); ctx.arc(l.x, l.y, 9, 0, Math.PI * 2); ctx.fillStyle = l.lit ? "#22d3ee" : "rgba(34,211,238,.12)";
+      ctx.shadowColor = "#22d3ee"; ctx.shadowBlur = l.lit ? 14 : 0; ctx.fill(); ctx.shadowBlur = 0;
+      ctx.fillStyle = l.lit ? "#04131a" : "#67e8f9"; ctx.font = "800 11px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(l.l, l.x, l.y + 1);
+    });
+    // targets
+    TARGETS.forEach(t => { ctx.fillStyle = t.up ? "#fb923c" : "rgba(251,146,60,.15)"; ctx.shadowColor = "#fb923c"; ctx.shadowBlur = t.up ? 10 : 0; ctx.fillRect(t.x - 6, t.y - 10, 7, 20); ctx.shadowBlur = 0; });
+    // bumpers
+    BUMPERS.forEach(b => {
+      const lit = (b.hit || 0) > 0;
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fillStyle = lit ? "#f472b6" : "#3b0a2a"; ctx.fill();
+      ctx.shadowColor = "#ec4899"; ctx.shadowBlur = lit ? 24 : 12; ctx.strokeStyle = "#f9a8d4"; ctx.lineWidth = 3; ctx.stroke(); ctx.shadowBlur = 0;
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r * 0.4, 0, Math.PI * 2); ctx.fillStyle = "#fdf2f8"; ctx.fill();
+    });
+    // flippers
+    flippers.forEach(f => {
+      const [tx, ty] = tipOf(f);
+      ctx.lineCap = "round"; line(f.px, f.py, tx, ty, "#22d3ee", FL.th * 2, 16); ctx.lineCap = "butt";
+      ctx.beginPath(); ctx.arc(f.px, f.py, 4, 0, Math.PI * 2); ctx.fillStyle = "#04131a"; ctx.fill();
+    });
+    // ball
+    if (running) {
+      ctx.beginPath(); ctx.arc(ball.x, ball.y, BR, 0, Math.PI * 2);
+      const bg = ctx.createRadialGradient(ball.x - 3, ball.y - 3, 1, ball.x, ball.y, BR);
+      bg.addColorStop(0, "#fff"); bg.addColorStop(1, "#94a3b8"); ctx.fillStyle = bg;
+      ctx.shadowColor = "#e0f2fe"; ctx.shadowBlur = 14; ctx.fill(); ctx.shadowBlur = 0;
+    }
+    // score panel
+    ctx.fillStyle = "#facc15"; ctx.font = "900 26px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.shadowColor = "#eab308"; ctx.shadowBlur = 12; ctx.fillText(score.toLocaleString(), 200, 410); ctx.shadowBlur = 0;
+    ctx.fillStyle = "#c4b5fd"; ctx.font = "800 13px system-ui, sans-serif"; ctx.fillText(`×${mult}`, 200, 430);
+    if (saveT > 0 && !inLane) { ctx.fillStyle = `rgba(74,222,128,${0.5 + 0.5 * Math.sin(time * 10)})`; ctx.font = "800 11px system-ui, sans-serif"; ctx.fillText(T("fn_ball_save"), 185, 690); }
+    if (msgT > 0) { ctx.globalAlpha = Math.min(1, msgT); ctx.fillStyle = "#f0abfc"; ctx.font = "900 24px system-ui, sans-serif"; ctx.fillText(msg, 190, 470, 330); ctx.globalAlpha = 1; }
+    if (running && inLane && ball.y >= 640) { ctx.fillStyle = "rgba(250,204,21,.9)"; ctx.font = "700 11px system-ui, sans-serif"; ctx.textAlign = "right"; ctx.fillText(charging ? T("fn_release") : T("fn_hold"), 345, 690, 150); }
+  }
+
+  // ---------- loop ----------
+  let last = performance.now(), acc = 0;
+  const STEP = 1 / 720;
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt;
+    if (charging) plunger = Math.min(1, plunger + dt * 1.2);
+    acc += dt;
+    while (acc >= STEP) { step(STEP); acc -= STEP; }
+    BUMPERS.forEach(b => { if (b.hit > 0) b.hit -= dt; });
+    if (saveT > 0 && !inLane) saveT -= dt;
+    if (msgT > 0) msgT -= dt;
+    if (targetResetT > 0) { targetResetT -= dt; if (targetResetT <= 0) TARGETS.forEach(t => (t.up = true)); }
+    draw();
+    requestAnimationFrame(frame);
+  }
+  document.getElementById("startBtn").onclick = () => { document.getElementById("startOv").classList.remove("show"); start(); };
+  document.getElementById("againBtn").onclick = () => { document.getElementById("endOv").classList.remove("show"); start(); };
+  resize();
+  newBall();
+  requestAnimationFrame(frame);
+})();
+</script>
+<script src="/js/ads.js"></script>
+</body>
+</html>

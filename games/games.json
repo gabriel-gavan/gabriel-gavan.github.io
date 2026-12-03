@@ -113,20 +113,7 @@
       ],
       "category": "top"
     },
-    {
-      "id": "onepiece",
-      "title": "t_game_onepiece",
-      "url": "games/RPG - One Piece-Story Game/index.html",
-      "thumb": "images/thumb1.webp",
-      "desc": "RPG FPS!!!",
-      "tags": [
-        "RPG",
-        "featured",
-        "logic",
-        "skill"
-      ],
-      "category": "top"
-    },
+    
     {
       "id": "neon-sudoku",
       "title": "t_game_neon_sudoku",
@@ -194,21 +181,7 @@
       ],
       "category": "top"
     },
-    {
-      "id": "wednesday",
-      "title": "t_game_wednesday",
-      "url": "games/RPG - Wednesday/index.html",
-      "thumb": "images/thumb1.webp",
-      "desc": "Wednesday!!!",
-      "tags": [
-        "RPG",
-        "featured",
-        "logic",
-        "skill",
-        "classic"
-      ],
-      "category": "top"
-    },
+    
 {
   "id": "nodulus",
   "title": "t_game_nodulus",
@@ -229,7 +202,7 @@
   "title": "t_game_neonminecraft",
   "url": "games/Neon Minecraft/index.html",
   "thumb": "images/thumb1.webp",
-  "desc": "Minecraft with Unity new Design",
+  "desc": "Explore, mine and build in a neon voxel world.",
   "tags": [
     "arcade",
     "featured",
@@ -420,7 +393,7 @@
     "title": "t_game_pacman",
     "url": "games/games-gh-pages/pacman/pacman.html",
     "thumb": "images/pacman.webp",
-    "desc": "Classic Pac-Man arcade game — chase the ghosts and eat the pellets!",
+    "desc": "Neon maze chase — munch every pellet, grab power-ups and outrun the ghosts!",
     "tags": ["arcade", "classic"],
     "category": "classic"
   },
@@ -474,7 +447,7 @@
     "title": "t_game_tetris",
     "url": "games/games-gh-pages/tetris/index.html",
     "thumb": "images/tetris.webp",
-    "desc": "The iconic falling-blocks puzzle game. Rotate, clear lines and chase the high score.",
+    "desc": "Falling-blocks puzzle in neon. Rotate, clear lines and chase the high score.",
     "tags": ["puzzle", "arcade", "classic"],
     "category": "classic"
   },
@@ -503,6 +476,24 @@
     "thumb": "images/whack-a-mole.webp",
     "desc": "Test your reflexes by hitting moles before they vanish from their holes.",
     "tags": ["arcade", "reflex"],
+    "category": "classic"
+  },
+  {
+    "id": "fusion-drop",
+    "title": "t_game_fusion_drop",
+    "url": "games/Fusion Drop/index.html",
+    "thumb": "images/fusion-drop.webp",
+    "desc": "Drop neon orbs into the tank. Two identical orbs fuse into a bigger one — chain fusions all the way to the Nova before the tank overflows.",
+    "tags": ["puzzle", "arcade", "casual"],
+    "category": "classic"
+  },
+  {
+    "id": "flipper-nova",
+    "title": "t_game_flipper_nova",
+    "url": "games/Flipper Nova/index.html",
+    "thumb": "images/flipper-nova.webp",
+    "desc": "Neon pinball with pop bumpers, slingshots, drop targets and N-E-O lane bonuses. Tap left or right to flip, raise the multiplier, beat your high score.",
+    "tags": ["arcade", "classic", "skill"],
     "category": "classic"
   }
 ],
@@ -649,6 +640,24 @@
       "skill"
     ],
     "category": "arcade"
+  },
+  {
+    "id": "neon-putt",
+    "title": "t_game_neon_putt",
+    "url": "games/Neon Putt/index.html",
+    "thumb": "images/neon-putt.webp",
+    "desc": "Neon mini golf: 9 holes with bumpers, water, sand, warp portals and moving gates. Drag back to aim, release to putt and chase par.",
+    "tags": ["skill", "arcade", "sports"],
+    "category": "skill"
+  },
+  {
+    "id": "word-glow",
+    "title": "t_game_word_glow",
+    "url": "games/Word Glow/index.html",
+    "thumb": "images/word-glow.webp",
+    "desc": "Guess the hidden five-letter word in six tries. A new daily word in 8 languages, plus unlimited practice and streak stats.",
+    "tags": ["puzzle", "logic", "word"],
+    "category": "skill"
   }
 ],
  "strategy": [
@@ -704,6 +713,24 @@
     "thumb": "images/beltopolis.webp",
     "desc": "Beltopolis is a cozy factory builder where conveyor belts build themselves. Tap a tree or ore deposit to place a harvester, and a belt runs back to your Hub. Chain workshops, smelters, and assemblers, then grow a tiny mining camp into an industrial city across many eras, with rebirth, new worlds, and island maps linked by belt bridges. Works on desktop and mobile. No ads and no account.",
     "tags": ["strategy", "puzzle"],
+    "category": "strategy"
+  },
+  {
+    "id": "neon-deckrunner",
+    "title": "t_game_neon_deckrunner",
+    "url": "games/Neon Deckrunner/index.html",
+    "thumb": "images/neon-deckrunner.webp",
+    "desc": "Card roguelike: build a deck of neon hacks, choose your path through 7 floors of the grid, read enemy intents and defeat the Core Overlord.",
+    "tags": ["strategy", "cards", "roguelike"],
+    "category": "strategy"
+  },
+  {
+    "id": "neon-heist",
+    "title": "t_game_neon_heist",
+    "url": "games/Neon Heist/index.html",
+    "thumb": "images/neon-heist.webp",
+    "desc": "Turn-based stealth puzzle: sneak past patrolling guards, rotating cameras and blinking lasers, grab the loot and reach the exit unseen. 8 levels, 3 stars each.",
+    "tags": ["strategy", "puzzle", "stealth"],
     "category": "strategy"
   }
 ]
