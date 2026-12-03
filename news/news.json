@@ -1,6 +1,30 @@
 {
-  "updated": "2026-12-03T08:44:05.757Z",
+  "updated": "2026-12-03T09:49:46.279Z",
   "items": [
+    {
+      "title": "PC Gamer magazine's new issue is on sale now: RuneScape, coming with a huge A1 poster and a glossy 2027 calendar",
+      "summary": "Plus, Game of the Year Awards, WH40K: Dawn of War IV, Exterminauts, Tropico 7, Call of Duty: Modern Warfare 4, Soldier of Fortune, PC cases tested, and much more, too",
+      "url": "https://www.pcgamer.com/games/pc-gamer-magazines-new-issue-is-on-sale-now-runescape-coming-with-a-huge-a1-poster-and-a-glossy-2027-calendar/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-03T09:46:14.000Z"
+    },
+    {
+      "title": "Rockstar originally thought GTA 6 should have three protagonists, like GTA 5, before having a game-defining \"a-ha\" moment",
+      "summary": "The love story between Jason and Lucia that's at the heart of Grand Theft Auto 6 is one of the game's most defining aspects - but it wasn't always there. Rockstar has revealed…",
+      "url": "https://www.eurogamer.net/grand-theft-auto-6-almost-had-three-protagonists",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-03T09:32:20.000Z"
+    },
+    {
+      "title": "Port of Rotterdam Authority discloses data breach after cyberattack",
+      "summary": "The Port of Rotterdam Authority says that threat actors have gained access to employees' personal information in a recent cyberattack. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-03T09:08:34.000Z"
+    },
     {
       "title": "Tech giants advise shift to new encryption methods over impending AI threat",
       "summary": "Tech companies and US security agencies are sounding a warning about vulnerabilities in current encryption standards.",
@@ -8,6 +32,14 @@
       "source": "Engadget",
       "topic": "tech",
       "date": "2026-12-03T08:32:47.000Z"
+    },
+    {
+      "title": "Anatomy of an AI Kill Chain",
+      "summary": "",
+      "url": "https://ai-killchain.airwars.org",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-03T08:18:38.000Z"
     },
     {
       "title": "Lab-grown human embryo models have a surprising problem",
@@ -26,14 +58,6 @@
       "date": "2026-12-03T07:25:58.000Z"
     },
     {
-      "title": "Only 22% of new sites run WordPress",
-      "summary": "",
-      "url": "https://joost.blog/share-of-new/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-03T05:54:42.000Z"
-    },
-    {
       "title": "Tiger Global in talks to back India’s BharatPe at a steep valuation cut",
       "summary": "BharatPe is seeking around $100 million in fresh funding at different valuations for existing and new investors.",
       "url": "https://techcrunch.com/2026/12/02/tiger-global-in-talks-to-back-indias-bharatpe-at-a-steep-valuation-cut/",
@@ -42,12 +66,12 @@
       "date": "2026-12-03T05:00:00.000Z"
     },
     {
-      "title": "Show HN: Self-hosted Docker image registry. One container, two simple accounts",
-      "summary": "I wanted somewhere to push my own Docker images and pull them from my other hosts. The registries I tried were either bare cli and complex config file driven or full fruit complex…",
-      "url": "https://github.com/dellarb/registreasy",
+      "title": "Joint statement on transition to post-quantum cryptography",
+      "summary": "",
+      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
       "source": "Hacker News",
       "topic": "dev",
-      "date": "2026-12-03T04:53:34.000Z"
+      "date": "2026-12-03T03:58:00.000Z"
     },
     {
       "title": "Nvidia’s head lawyer just made Jensen Huang look even worse",
@@ -82,14 +106,6 @@
       "date": "2026-12-03T01:06:17.000Z"
     },
     {
-      "title": "GameStop is auctioning off a 'Game Informer Vault' with 14,889 items of videogame memorabilia, hardware, and games collected by the…",
-      "summary": "This belongs in a museum.",
-      "url": "https://www.pcgamer.com/gaming-industry/gamestop-is-auctioning-off-a-game-informer-vault-with-14-889-items-of-videogame-memorabilia-hardware-and-games-collected-by-the-long-running-magazine-and-former-staff-arent-happy-donate-it-or-give-it-back-to-us-so-we-can/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-03T00:59:41.000Z"
-    },
-    {
       "title": "Here's what we know about China's recent test of a space weapon",
       "summary": "The test unfolded several hundred miles above Earth in late October.",
       "url": "https://arstechnica.com/space/2026/12/pentagon-official-confirms-report-of-chinese-space-weapon-demo/",
@@ -114,20 +130,12 @@
       "date": "2026-12-02T23:28:42.000Z"
     },
     {
-      "title": "The iPhone Duo might have more hinge issues",
-      "summary": "Some early iPhone Duo buyers reported cracks to the inner screen that was seemingly due to a hinge problem, with Apple acknowledging an \"issue\" impacting the inner display and…",
-      "url": "https://www.theverge.com/tech/1049165/iphone-duo-hinge-issues-repairs",
+      "title": "GameStop is auctioning off the ‘Game Informer Vault’",
+      "summary": "GameStop, which shut down Game Informer in 2024 (though the magazine has since returned under new ownership), announced today that it's auctioning off the \"Game Informer Vault,\" a…",
+      "url": "https://www.theverge.com/games/1049178/gamestop-game-informer-vault-auction",
       "source": "The Verge",
       "topic": "tech",
-      "date": "2026-12-02T23:04:30.000Z"
-    },
-    {
-      "title": "Osaic Wealth data breach impacts personal info of 3.3 million people",
-      "summary": "Independent broker-dealer and investment adviser Osaic Wealth is notifying customers about a security breach that exposed sensitive personal information. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-02T22:32:39.000Z"
+      "date": "2026-12-02T23:27:44.000Z"
     },
     {
       "title": "Congress Isn’t Going to Be Done With Jensen Huang and Nvidia Anytime Soon",
@@ -152,14 +160,6 @@
       "source": "Eurogamer",
       "topic": "gaming",
       "date": "2026-12-02T20:26:20.000Z"
-    },
-    {
-      "title": "EA is finally giving us a proper look at Marvel's Iron Man tomorrow, \"for real,\" four years after it was first announced",
-      "summary": "Marvel's Iron Man is finally getting its first gameplay trailer tomorrow, EA has announced, four years after the superhero romp's initial reveal and weeks after unfinished footage…",
-      "url": "https://www.eurogamer.net/ea-first-look-marvels-iron-man",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-02T19:09:20.000Z"
     },
     {
       "title": "Thief: The Dark Project Remastered is an elaborate stealth revival, but what makes it essential is the new Tarnished Mirror campaign",

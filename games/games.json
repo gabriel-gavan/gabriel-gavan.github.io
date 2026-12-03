@@ -1,4 +1,15 @@
 {
+  "trendingFirst": [
+    {
+      "id": "grog-siege",
+      "title": "Grog Siege",
+      "url": "https://www.roblox.com/games/137569770118742/Grog-Siege",
+      "external": "roblox",
+      "desc": "Roblox shooter: fight through 10 campaigns in different worlds, pick perks, beat a boss at the end of each campaign and unlock 10 weapons.",
+      "tags": ["arcade", "featured", "skill", "shooter", "roblox"],
+      "category": "best"
+    }
+  ],
   "topPicks": [
     {
       "id": "neondash",
