@@ -1,0 +1,166 @@
+/* Neon Mini Game Hub — leaderboard API (Cloudflare Worker + D1 database bound as "DB").
+
+   POST /score  { game, score, pid, name }  -> saves the player's best for today, this week and all time
+                                              -> { ok, ranks: { day: {rank,total}, week: {...}, all: {...} } }
+   GET  /top?game=fusion-drop&period=day|week|all&pid=...  -> { top: [{ name, score, me }], me: {rank,total,score} }
+   POST /name   { pid, name }               -> renames the player on every board
+
+   Days and weeks are UTC, so everyone shares the same board. Player ids are random strings made by
+   the browser (no accounts, no personal data). IP addresses are only used, hashed, for rate limiting. */
+
+// Games with a leaderboard and the scores they can really produce (anything else is rejected).
+const GAMES = {
+  "fusion-drop":     { min: 1, max: 1000000,  lower: false },
+  "flipper-nova":    { min: 1, max: 50000000, lower: false },
+  "neon-putt":       { min: 9, max: 90,       lower: true  }, // 9 holes, 1 to 10 strokes each
+  "neon-deckrunner": { min: 1, max: 8,        lower: false }, // floor reached
+  "neon-heist":      { min: 1, max: 24,       lower: false }  // stars, 8 levels x 3
+};
+
+const ALLOWED_ORIGINS = [
+  "https://neonminigamehub.com",
+  "https://www.neonminigamehub.com",
+  "http://localhost:8000",
+  "http://127.0.0.1:8000"
+];
+
+const PER_MINUTE = 30; // score/name submissions per IP per minute
+const BANNED = ["fuck", "shit", "bitch", "cunt", "nigg", "fag", "rape", "nazi", "hitler", "porn", "sex", "dick", "pussy", "whore", "slut", "pula", "pizda", "muie", "curva"];
+
+function cors(origin) {
+  const ok = ALLOWED_ORIGINS.includes(origin);
+  return {
+    "Access-Control-Allow-Origin": ok ? origin : ALLOWED_ORIGINS[0],
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400",
+    "Vary": "Origin"
+  };
+}
+function json(data, status, origin, extra) {
+  return new Response(JSON.stringify(data), {
+    status: status || 200,
+    headers: Object.assign({ "Content-Type": "application/json; charset=utf-8" }, cors(origin), extra || {})
+  });
+}
+
+function dayKey(d) { return d.toISOString().slice(0, 10); }
+function weekKey(d) { // Monday of this UTC week
+  const m = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+  m.setUTCDate(m.getUTCDate() - (m.getUTCDay() + 6) % 7);
+  return dayKey(m);
+}
+function periods(now) { return { day: "d:" + dayKey(now), week: "w:" + weekKey(now), all: "all" }; }
+
+function cleanPid(pid) { return typeof pid === "string" && /^[a-z0-9]{12,40}$/i.test(pid) ? pid : null; }
+function cleanName(name, pid) {
+  let n = String(name == null ? "" : name).normalize("NFC").replace(/[^\p{L}\p{N} _.\-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 16);
+  const flat = n.toLowerCase().replace(/[^a-z]/g, "");
+  if (n.length < 2 || BANNED.some(w => flat.includes(w))) n = "Player-" + pid.slice(0, 4).toUpperCase();
+  return n;
+}
+
+async function sha256(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
+}
+async function rateLimited(env, request) {
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const key = await sha256("neon-lb:" + ip);
+  const win = Math.floor(Date.now() / 60000);
+  const row = await env.DB.prepare(
+    `INSERT INTO limits (ip, win, n) VALUES (?1, ?2, 1)
+     ON CONFLICT(ip) DO UPDATE SET n = CASE WHEN limits.win = ?2 THEN limits.n + 1 ELSE 1 END, win = ?2
+     RETURNING n`).bind(key, win).first();
+  return row && row.n > PER_MINUTE;
+}
+
+async function rankOf(env, game, period, score, lower) {
+  const better = lower ? "score < ?3" : "score > ?3";
+  const r = await env.DB.prepare(
+    `SELECT (SELECT COUNT(*) FROM scores WHERE game = ?1 AND period = ?2 AND ${better}) AS above,
+            (SELECT COUNT(*) FROM scores WHERE game = ?1 AND period = ?2) AS total`).bind(game, period, score).first();
+  return { rank: r.above + 1, total: r.total };
+}
+
+async function postScore(env, body, origin) {
+  const cfg = GAMES[body.game];
+  const pid = cleanPid(body.pid);
+  const score = Number(body.score);
+  if (!cfg || !pid || !Number.isInteger(score) || score < cfg.min || score > cfg.max) return json({ ok: false, error: "invalid" }, 400, origin);
+  const name = cleanName(body.name, pid);
+  const now = new Date(), ts = now.getTime(), P = periods(now);
+  const better = cfg.lower ? "excluded.score < scores.score" : "excluded.score > scores.score";
+  const upsert = env.DB.prepare(
+    `INSERT INTO scores (game, period, pid, name, score, ts) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
+     ON CONFLICT(game, period, pid) DO UPDATE SET
+       ts = CASE WHEN ${better} THEN excluded.ts ELSE scores.ts END,
+       score = CASE WHEN ${better} THEN excluded.score ELSE scores.score END,
+       name = excluded.name`);
+  await env.DB.batch(Object.values(P).map(p => upsert.bind(body.game, p, pid, name, score, ts)));
+
+  // the rank of the player's best on each board
+  const ranks = {};
+  for (const [k, p] of Object.entries(P)) {
+    const best = await env.DB.prepare("SELECT score FROM scores WHERE game = ?1 AND period = ?2 AND pid = ?3").bind(body.game, p, pid).first();
+    ranks[k] = Object.assign({ score: best.score }, await rankOf(env, body.game, p, best.score, cfg.lower));
+  }
+  // now and then, drop day and week boards older than 15 days
+  if (Math.random() < 0.02) {
+    const old = new Date(ts - 15 * 864e5);
+    await env.DB.prepare("DELETE FROM scores WHERE (period LIKE 'd:%' AND period < ?1) OR (period LIKE 'w:%' AND period < ?2)")
+      .bind("d:" + dayKey(old), "w:" + weekKey(old)).run();
+  }
+  return json({ ok: true, name, ranks }, 200, origin);
+}
+
+async function getTop(env, url, origin) {
+  const game = url.searchParams.get("game");
+  const cfg = GAMES[game];
+  const which = url.searchParams.get("period") || "day";
+  const period = periods(new Date())[which];
+  if (!cfg || !period) return json({ error: "invalid" }, 400, origin);
+  const pid = cleanPid(url.searchParams.get("pid"));
+  const order = cfg.lower ? "ASC" : "DESC";
+  const rows = await env.DB.prepare(
+    `SELECT name, score, pid = ?3 AS me FROM scores WHERE game = ?1 AND period = ?2 ORDER BY score ${order}, ts ASC LIMIT 10`)
+    .bind(game, period, pid || "").all();
+  const top = rows.results.map(r => ({ name: r.name, score: r.score, me: !!r.me }));
+  let me = null;
+  if (pid) {
+    const mine = await env.DB.prepare("SELECT score FROM scores WHERE game = ?1 AND period = ?2 AND pid = ?3").bind(game, period, pid).first();
+    if (mine) me = Object.assign({ score: mine.score }, await rankOf(env, game, period, mine.score, cfg.lower));
+  }
+  // shared by everyone for 30 seconds at Cloudflare's edge when no player id is asked about
+  return json({ game, period: which, lower: cfg.lower, top, me }, 200, origin, pid ? { "Cache-Control": "no-store" } : { "Cache-Control": "public, max-age=30" });
+}
+
+async function postName(env, body, origin) {
+  const pid = cleanPid(body.pid);
+  if (!pid) return json({ ok: false, error: "invalid" }, 400, origin);
+  const name = cleanName(body.name, pid);
+  await env.DB.prepare("UPDATE scores SET name = ?1 WHERE pid = ?2").bind(name, pid).run();
+  return json({ ok: true, name }, 200, origin);
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const origin = request.headers.get("Origin") || "";
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
+    try {
+      if (request.method === "GET" && url.pathname === "/top") return await getTop(env, url, origin);
+      if (request.method === "POST" && (url.pathname === "/score" || url.pathname === "/name")) {
+        if (!ALLOWED_ORIGINS.includes(origin)) return json({ ok: false, error: "origin" }, 403, origin);
+        if (await rateLimited(env, request)) return json({ ok: false, error: "slow down" }, 429, origin);
+        let body;
+        try { body = await request.json(); } catch (e) { return json({ ok: false, error: "invalid" }, 400, origin); }
+        return url.pathname === "/score" ? await postScore(env, body || {}, origin) : await postName(env, body || {}, origin);
+      }
+      if (url.pathname === "/") return json({ ok: true, service: "neon-leaderboard" }, 200, origin);
+      return json({ error: "not found" }, 404, origin);
+    } catch (e) {
+      return json({ ok: false, error: "server" }, 500, origin);
+    }
+  }
+};

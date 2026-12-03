@@ -39,12 +39,18 @@
       </title>
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <meta name="google-adsense-account" content="ca-pub-5482914432517813">
-      <link rel="preload" href="styles.css?v=20261203v" as="style">
-      <link rel="stylesheet" href="styles.css?v=20261203v" media="print" onload="this.media='all'">
+      <link rel="preload" href="styles.css?v=20261204a" as="style">
+      <link rel="stylesheet" href="styles.css?v=20261204a" media="print" onload="this.media='all'">
       <noscript>
-         <link rel="stylesheet" href="styles.css?v=20261203v">
+         <link rel="stylesheet" href="styles.css?v=20261204a">
       </noscript>
       <link rel="icon" href="data:,">
+      <link rel="manifest" href="/manifest.webmanifest">
+      <meta name="theme-color" content="#020617">
+      <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+      <meta name="apple-mobile-web-app-capable" content="yes">
+      <meta name="mobile-web-app-capable" content="yes">
+      <meta name="apple-mobile-web-app-title" content="Neon Hub">
       <script defer>
          function toggleMobileMenu(){
          const m=document.getElementById('mobileMenu');
@@ -95,8 +101,8 @@
 			}
 			</script>
 <script defer src="js/translation.js"></script>
-	  <script defer src="js/loadgames.js?v=20261203e"></script>
-	  <script defer src="js/neon-progress.js?v=20261203e"></script>
+	  <script defer src="js/loadgames.js?v=20261203h"></script>
+	  <script defer src="js/neon-progress.js?v=20261203h"></script>
 	  <script defer src="js/news.js"></script>
 	<link rel="canonical" href="https://neonminigamehub.com/">
    </head>
@@ -340,8 +346,12 @@
 				Neon Games
 			  </h2>
 
-<!-- ===================== DAILY CHALLENGE (js/neon-progress.js) ===================== -->
+<!-- ===================== NEW GAMES, DAILY + WEEKLY CHALLENGE (js/neon-progress.js) ===================== -->
+<div id="np-new" class="np-new" hidden></div>
 <div id="np-daily" class="np-daily" hidden></div>
+<div id="np-weekly" class="np-weekly" hidden></div>
+<div id="np-word" class="np-word" hidden></div>
+<div id="np-leaders" class="np-leaders" hidden></div>
 <!-- ===================== RETENTION (ANONYMOUS) ===================== -->
 <div id="retention-bar" style="max-width:1300px;margin:16px auto 0;padding:0 12px;">
   <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;">
@@ -366,8 +376,28 @@
   </div>
 </div>
 
-<!-- ===================== ACHIEVEMENTS (js/neon-progress.js) ===================== -->
+<!-- ===================== LEVEL + ACHIEVEMENTS (js/neon-progress.js) ===================== -->
+<div id="np-level" class="np-level" hidden></div>
 <div id="np-achievements" class="np-achievements" hidden></div>
+<div id="np-install" class="np-install" hidden></div>
+
+<!-- ===================== RECENTLY PLAYED (js/loadgames.js; shown from 2 games on) ===================== -->
+<div id="recent-wrap" hidden>
+				<div class="category-title">
+			   <span class="label" data-i18n="np_recent_title">🕹️ Recently played</span>
+			   <span class="sub" data-i18n="np_recent_sub">Jump back into your last games.</span>
+				</div>
+				<div id="grid-recent" class="game-grid"></div>
+</div>
+
+<!-- ===================== MY FAVORITES (js/loadgames.js; hidden while empty) ===================== -->
+<div id="favorites-wrap" hidden>
+				<div class="category-title">
+			   <span class="label" data-i18n="fav_title">❤️ My Favorites</span>
+			   <span class="sub" data-i18n="fav_sub">Tap ♥ on any game to save it here.</span>
+				</div>
+				<div id="grid-favorites" class="game-grid"></div>
+</div>
 
 <!-- ===================== TOP GAMES (BEST + MOST ADDICTIVE) ===================== -->
 				<div class="category-title">
@@ -412,15 +442,19 @@
         localStorage.setItem('gamePlayCounts', JSON.stringify(counts));
 
         localStorage.setItem('nr_last_played_game_id', id);
+        if (window.NeonProgress && window.NeonProgress.pushRecent) window.NeonProgress.pushRecent(id);
         localStorage.setItem('nr_last_played_game_title', card.dataset.title || id);
         localStorage.setItem('nr_last_played_game_url', link.getAttribute('href') || '');
         // tells js/neon-progress.js on the game page that this play is already counted
         try { sessionStorage.setItem('nr_hub_recorded', id); } catch (e2) { }
 
-        // Streak: counts at most once per day; continues only if the last play was yesterday.
+        // Streak: counts at most once per day; continues only if the last play was yesterday
+        // (or a streak freeze covers the missed days — js/neon-progress.js).
         var today = todayKey();
         var prevDate = localStorage.getItem('nr_daily_last_date');
-        if (prevDate !== today) {
+        if (window.NeonProgress && window.NeonProgress.bumpStreak) {
+          window.NeonProgress.bumpStreak();
+        } else if (prevDate !== today) {
           var prevStreak = parseInt(localStorage.getItem('nr_daily_streak') || '0', 10) || 0;
           var streak = prevDate === yesterdayKey() ? prevStreak + 1 : 1;
           localStorage.setItem('nr_daily_last_date', today);
@@ -453,7 +487,17 @@
         }
       }
 
-      if (daily) {
+      if (daily && window.NeonProgress && window.NeonProgress.streakStatus) {
+        var st = window.NeonProgress.streakStatus();
+        if (st.state === 'today') daily.textContent = tr('retention_streak_today', '🔥 {n}-day streak — you played today. Come back tomorrow!', { n: st.n });
+        else if (st.state === 'pending') daily.textContent = tr('retention_streak_pending', '🔥 {n}-day streak — play a game today to keep it going.', { n: st.n });
+        else if (st.state === 'frozen') daily.textContent = tr('retention_streak_frozen', '🧊 You missed a day — play today and a streak freeze saves your {n}-day streak.', { n: st.n });
+        else daily.textContent = tr('retention_streak_none', 'Play any game today to start your streak.');
+        var fz = document.createElement('div');
+        fz.className = 'np-freezes';
+        fz.textContent = tr('np_freezes', '🧊 Streak freezes: {n}/3 — earn one every 7 days in a row', { n: st.freezes });
+        daily.appendChild(fz);
+      } else if (daily) {
         var last = localStorage.getItem('nr_daily_last_date');
         var n = parseInt(localStorage.getItem('nr_daily_streak') || '0', 10) || 0;
         if (last === todayKey() && n > 0) {

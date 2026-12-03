@@ -1,0 +1,10 @@
+# Only needed if you deploy from the command line (npx wrangler deploy).
+# Dashboard deploy: see README.md, this file is not used there.
+name = "neon-leaderboard"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "neon-leaderboard"
+database_id = "PASTE-THE-DATABASE-ID-HERE"

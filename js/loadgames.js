@@ -27,9 +27,97 @@ function normalizeGamesList(games) {
     return list;
 }
 
+// ---------- Favorites (♥ on each card, stored only in this browser) ----------
+let nrGamesData = null;
+
+function trText(key, fallback) {
+    const d = window.translations || {};
+    return d[key] || fallback;
+}
+
+function getFavorites() {
+    const f = safeParseJSON(localStorage.getItem("nr_favorites"), []);
+    return Array.isArray(f) ? f.filter(x => typeof x === "string") : [];
+}
+
+function setFavButton(btn, on) {
+    btn.classList.toggle("on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    const label = on ? trText("fav_remove", "Remove from favorites") : trText("fav_add", "Add to favorites");
+    btn.setAttribute("aria-label", label);
+    btn.title = label;
+}
+
+function gamesById() {
+    const byId = {};
+    Object.keys(nrGamesData || {}).forEach(k => {
+        (Array.isArray(nrGamesData[k]) ? nrGamesData[k] : []).forEach(g => { if (g && g.id && !byId[g.id]) byId[g.id] = g; });
+    });
+    return byId;
+}
+
+// "Recently played" row: last 6 games played on this device (newest first), shown from 2 games on.
+// Filled by js/neon-progress.js on game pages and by the card clicks in index.html.
+function renderRecent() {
+    const wrap = document.getElementById("recent-wrap");
+    if (!wrap || !nrGamesData) return;
+    const byId = gamesById();
+    let ids = safeParseJSON(localStorage.getItem("nr_recent"), []);
+    if (!Array.isArray(ids)) ids = [];
+    const last = localStorage.getItem("nr_last_played_game_id"); // players from before this list existed
+    if (!ids.length && last) ids = [last];
+    const recent = ids.map(id => byId[id]).filter(Boolean).slice(0, 6);
+    fillGrid("grid-recent", recent);
+    wrap.hidden = recent.length < 2;
+}
+
+// "My Favorites" row: newest favorite first; hidden while there are none.
+function renderFavorites() {
+    const wrap = document.getElementById("favorites-wrap");
+    if (!wrap || !nrGamesData) return;
+    const byId = gamesById();
+    const favs = getFavorites().map(id => byId[id]).filter(Boolean);
+    fillGrid("grid-favorites", favs);
+    wrap.hidden = favs.length === 0;
+}
+
+document.addEventListener("click", e => {
+    const btn = e.target.closest && e.target.closest(".fav-btn");
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const id = btn.dataset.fav;
+    const on = !getFavorites().includes(id);
+    const favs = getFavorites().filter(x => x !== id);
+    if (on) favs.unshift(id);
+    try { localStorage.setItem("nr_favorites", JSON.stringify(favs)); } catch { /* storage unavailable */ }
+
+    // The favorites row sits above the other rows: keep the tapped card where it was on screen.
+    const before = btn.getBoundingClientRect().top;
+    renderFavorites();
+    document.querySelectorAll(".fav-btn").forEach(b => { if (b.dataset.fav === id) setFavButton(b, on); });
+    if (document.body.contains(btn)) {
+        window.scrollBy(0, btn.getBoundingClientRect().top - before);
+        btn.classList.remove("pop");
+        void btn.offsetWidth; // restart the animation
+        btn.classList.add("pop");
+    }
+    if (typeof window.nrAfterGamesRendered === "function") window.nrAfterGamesRendered();
+}, true);
+
+// Back button from a game (page restored from the browser's cache): refresh the rows.
+window.addEventListener("pageshow", e => {
+    if (!e.persisted || !nrGamesData) return;
+    renderRecent();
+    if (typeof window.nrAfterGamesRendered === "function") window.nrAfterGamesRendered();
+});
+
 async function loadGames() {
     const res = await fetch("games/games.json", { cache: "no-cache" }); // always pick up new games
     const games = await res.json();
+    nrGamesData = games;
+    renderFavorites();
+    renderRecent();
 
     // Existing sections
     fillGrid("grid-topPicks", games.topPicks);
@@ -85,6 +173,8 @@ function fillGrid(id, list) {
     if (!c) return;
 
     const safeList = Array.isArray(list) ? list : [];
+    const favs = getFavorites();
+    const favAdd = trText("fav_add", "Add to favorites"), favRemove = trText("fav_remove", "Remove from favorites");
     c.innerHTML = safeList.map(g => {
         const title = typeof t === "function" ? t(g.title) : g.title;
         // External games (Roblox) open in a new tab and carry a small badge.
@@ -112,6 +202,9 @@ function fillGrid(id, list) {
                 >
                 <h3>${title}</h3>
             </a>
+            <button type="button" class="fav-btn${favs.includes(g.id) ? " on" : ""}" data-fav="${g.id}"
+                    aria-pressed="${favs.includes(g.id)}" aria-label="${favs.includes(g.id) ? favRemove : favAdd}"
+                    title="${favs.includes(g.id) ? favRemove : favAdd}">♥</button>
 
         </div>
         `;
