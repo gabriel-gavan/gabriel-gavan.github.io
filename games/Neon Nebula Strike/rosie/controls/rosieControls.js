@@ -36,6 +36,11 @@ class PlayerController {
     document.addEventListener('keyup', (e) => {
       this.keys[e.code] = false;
     });
+
+    // Alt-tab / focus loss: release every key so the character doesn't keep running
+    window.addEventListener('blur', () => {
+      for (const k in this.keys) this.keys[k] = false;
+    });
   }
 
   setCameraMode(mode) {

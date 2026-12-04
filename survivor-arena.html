@@ -258,6 +258,7 @@
       .mc-btn { width: 104px; height: 50px; }
     }
   </style>
+<script src="/js/game-i18n.js"></script>
 </head>
 <body>
 
@@ -268,8 +269,8 @@
     <div class="top-banner"><div class="top-banner-inner"></div></div>
 
     <div class="game-header">
-      <div class="title">⚡ Survivor Arena <span style="opacity:.7;font-weight:600;">— Battle Royale Lite</span></div>
-      <div><a href="index.html">⬅ Back to Hub</a></div>
+      <div class="title">⚡ Survivor Arena <span style="opacity:.7;font-weight:600;">— <span data-i18n="sa_subtitle">Battle Royale Lite</span></span></div>
+      <div><a href="index.html" data-i18n="g_back">⬅ Back to Hub</a></div>
     </div>
 
     <div class="game-body">
@@ -277,7 +278,7 @@
 
       <!-- ✅ Mobile controls overlay -->
       <div class="mobile-controls" id="mobileControls" aria-hidden="true">
-        <div class="mc-hint" id="mcHint">Move: joystick • Aim: drag on game • Shoot: hold SHOOT • Dash: DASH • Pause: ⏸</div>
+        <div class="mc-hint" id="mcHint" data-i18n="sa_mc_hint">Move: joystick • Aim: drag on game • Shoot: hold SHOOT • Dash: DASH • Pause: ⏸</div>
 
         <div class="mc-joystick" id="joyBase">
           <div class="mc-knob" id="joyKnob"></div>
@@ -289,10 +290,10 @@
 
         <div class="mc-buttons">
           <div class="mc-row">
-            <button class="mc-btn dash" id="btnDash" type="button">DASH</button>
+            <button class="mc-btn dash" id="btnDash" type="button" data-i18n="sa_dash">DASH</button>
           </div>
           <div class="mc-row">
-            <button class="mc-btn shoot" id="btnShoot" type="button">SHOOT</button>
+            <button class="mc-btn shoot" id="btnShoot" type="button" data-i18n="sa_shoot">SHOOT</button>
           </div>
         </div>
       </div>
@@ -397,6 +398,10 @@ As your kills accumulate, you gain access to new upgrades and powerful abilities
   });
 
   window.addEventListener("keyup", (e) => { keys[e.key.toLowerCase()] = false; });
+  // pause when the tab is hidden; drop held keys so nothing stays pressed
+  window.addEventListener("blur", () => { for (const k in keys) keys[k] = false; });
+  document.addEventListener("visibilitychange", () => { if (document.hidden && game.state === "playing") game.state = "paused"; });
+
 
   // Unified pointer (fix: left click shooting)
   let pDown = false, pMoved = false, pSX = 0, pSY = 0;
@@ -785,6 +790,7 @@ As your kills accumulate, you gain access to new upgrades and powerful abilities
     spawnParticles(player.x, player.y, "#38bdf8", 50);
     game.best = Math.max(game.best, game.score);
     try { localStorage.setItem(BEST_KEY, String(game.best)); } catch(_) {}
+    try { if (window.NeonProgress) NeonProgress.report({ score: game.score, stars: game.score >= 3500 ? 3 : game.score >= 1500 ? 2 : game.score >= 500 ? 1 : 0 }); } catch (e) { /* progress optional */ }
   }
 
   // ---------- Dash ----------
@@ -1009,32 +1015,39 @@ As your kills accumulate, you gain access to new upgrades and powerful abilities
     }
   }
 
+  // translated text (shared game helper); English fallback when a key is missing
+  function L(k, fb, vars) {
+    let v = window.GI18N ? GI18N.t(k, vars) : "";
+    if (!v || v === k) { v = fb; Object.keys(vars || {}).forEach(n => { v = v.split("{" + n + "}").join(vars[n]); }); }
+    return v;
+  }
+
   // ---------- Upgrades ----------
   let currentUpgrades = [];
 
   const upgradePool = [
     {
-      title: "Damage +20%",
+      id: "dmg", title: "Damage +20%",
       desc: "Bullets hit harder.",
       apply: () => { player.dmg = Math.round(player.dmg * 1.2); }
     },
     {
-      title: "Fire Rate +15%",
+      id: "rate", title: "Fire Rate +15%",
       desc: "Shoot faster (lower cooldown).",
       apply: () => { player.fireRate = Math.max(0.06, player.fireRate * 0.85); }
     },
     {
-      title: "Max HP +25",
+      id: "hp", title: "Max HP +25",
       desc: "Bigger health pool (heals +10 now).",
       apply: () => { player.hpMax += 25; player.hp = Math.min(player.hpMax, player.hp + 10); }
     },
     {
-      title: "Move Speed +12%",
+      id: "speed", title: "Move Speed +12%",
       desc: "Dodge better.",
       apply: () => { player.baseSpeed *= 1.12; player.speed = player.baseSpeed; }
     },
     {
-      title: "Multishot +1",
+      id: "multi", title: "Multishot +1",
       desc: "Shoot an extra bullet (small spread).",
       apply: () => {
         player.multishot = Math.min(4, player.multishot + 1);
@@ -1042,17 +1055,17 @@ As your kills accumulate, you gain access to new upgrades and powerful abilities
       }
     },
     {
-      title: "Dash Cooldown -18%",
+      id: "dash", title: "Dash Cooldown -18%",
       desc: "Dash more often.",
       apply: () => { player.dashCooldownMax = Math.max(1.4, player.dashCooldownMax * 0.82); }
     },
     {
-      title: "Regen +1.2/s",
+      id: "regen", title: "Regen +1.2/s",
       desc: "Slowly regenerate HP.",
       apply: () => { player.regen += 1.2; }
     },
     {
-      title: "Bullet Speed +12%",
+      id: "bspeed", title: "Bullet Speed +12%",
       desc: "Shots reach targets faster.",
       apply: () => { player.bulletSpeed *= 1.12; }
     }
@@ -1566,7 +1579,7 @@ As your kills accumulate, you gain access to new upgrades and powerful abilities
     ctx.font = "14px system-ui";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("Main Menu", x + w/2, y1 + h/2);
+    ctx.fillText(L("sr_menu", "Main Menu"), x + w/2, y1 + h/2);
     ctx.restore();
 
     // Main Page
@@ -1582,7 +1595,7 @@ As your kills accumulate, you gain access to new upgrades and powerful abilities
     ctx.font = "14px system-ui";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("Main Page", x + w/2, y2 + h/2);
+    ctx.fillText(L("sa_main_page", "Main Page"), x + w/2, y2 + h/2);
     ctx.restore();
   }
 
@@ -1619,7 +1632,7 @@ As your kills accumulate, you gain access to new upgrades and powerful abilities
     ctx.strokeRect(sx, sy, sw, sh);
     ctx.fillStyle = "#9ca3af";
     ctx.font = "10px system-ui";
-    ctx.fillText("Shield", sx, sy + sh + 10);
+    ctx.fillText(L("no_shield", "Shield"), sx, sy + sh + 10);
 
     // dash
     const dx = 20, dy = 72, dw = 140, dh = 8;
@@ -1631,25 +1644,25 @@ As your kills accumulate, you gain access to new upgrades and powerful abilities
     ctx.strokeStyle = "#111827";
     ctx.strokeRect(dx, dy, dw, dh);
     ctx.fillStyle = "#9ca3af";
-    ctx.fillText(IS_MOBILE ? "Dash (DASH)" : "Dash (Space/Shift)", dx, dy + dh + 10);
+    ctx.fillText(IS_MOBILE ? L("sa_dash_m", "Dash (DASH)") : L("sa_dash_pc", "Dash (Space/Shift)"), dx, dy + dh + 10);
 
     // center info
     ctx.textAlign = "center";
     ctx.fillStyle = "#38bdf8";
     ctx.font = "13px system-ui";
-    ctx.fillText(`Wave ${game.wave}`, W/2, 18);
+    ctx.fillText(L("sa_wave", "Wave {n}", { n: game.wave }), W/2, 18);
 
     ctx.fillStyle = "#9ca3af";
     ctx.font = "11px system-ui";
-    ctx.fillText(`Enemies: ${enemies.length} • Arena: ${Math.round(game.arenaRadius)}`, W/2, 34);
+    ctx.fillText(L("sa_enemies", "Enemies: {e} • Arena: {a}", { e: enemies.length, a: Math.round(game.arenaRadius) }), W/2, 34);
 
     // score panel
     ctx.textAlign = "left";
     ctx.fillStyle = "#e5e7eb";
     ctx.font = "12px system-ui";
-    ctx.fillText(`Score: ${game.score}`, W - 330, 78);
+    ctx.fillText(`${L("g_score", "Score")}: ${game.score}`, W - 330, 78);
     ctx.fillStyle = "#9ca3af";
-    ctx.fillText(`Best: ${game.best}`, W - 330, 94);
+    ctx.fillText(`${L("g_best", "Best")}: ${game.best}`, W - 330, 94);
 
     // XP
     const need = 30 + (player.level-1)*18;
@@ -1663,13 +1676,13 @@ As your kills accumulate, you gain access to new upgrades and powerful abilities
     ctx.strokeRect(xx, xy, xw, xh);
     ctx.fillStyle = "#9ca3af";
     ctx.font = "10px system-ui";
-    ctx.fillText(`Level ${player.level}`, xx, xy + xh + 10);
+    ctx.fillText(L("sa_level", "Level {n}", { n: player.level }), xx, xy + xh + 10);
 
     // burst buff
     if (timed.burst > 0) {
       ctx.fillStyle = "#ec4899";
       ctx.font = "11px system-ui";
-      ctx.fillText(`Burst: ${timed.burst.toFixed(1)}s`, 20, 108);
+      ctx.fillText(L("sa_burst", "Burst: {t}s", { t: timed.burst.toFixed(1) }), 20, 108);
     }
 
     ctx.restore();
@@ -1689,23 +1702,10 @@ As your kills accumulate, you gain access to new upgrades and powerful abilities
     ctx.fillStyle = "#e5e7eb";
     ctx.font = "11px system-ui";
     ctx.textAlign = "left";
-    const lines = IS_MOBILE ? [
-      "Mobile:",
-      "Move: joystick (left)",
-      "Aim: drag on game screen",
-      "Shoot: hold SHOOT",
-      "Dash: DASH • Pause: ⏸",
-      "Upgrade: tap a card",
-      "Toggle help: H"
-    ] : [
-      "Controls:",
-      "Move: WASD / Arrow Keys",
-      "Aim: Mouse • Shoot: Left Click (hold)",
-      "Dash: Space / Shift • Pause: P",
-      "Stay in the arena ring!",
-      "Pickups: HP / Shield / Burst / XP",
-      "Toggle help: H"
-    ];
+    const lines = (IS_MOBILE
+      ? L("sa_help_m", "Mobile:\nMove: joystick (left)\nAim: drag on game screen\nShoot: hold SHOOT\nDash: DASH • Pause: ⏸\nUpgrade: tap a card\nToggle help: H")
+      : L("sa_help_pc", "Controls:\nMove: WASD / Arrow Keys\nAim: Mouse • Shoot: Left Click (hold)\nDash: Space / Shift • Pause: P\nStay in the arena ring!\nPickups: HP / Shield / Burst / XP\nToggle help: H")
+    ).split("\n");
 
     let ty = y + 16;
     for (const line of lines) {
@@ -1733,7 +1733,7 @@ As your kills accumulate, you gain access to new upgrades and powerful abilities
 
     ctx.font = "14px system-ui";
     ctx.fillStyle = "#cbd5f5";
-    ctx.fillText("Battle Royale Lite • Survive waves • Level up • Grab upgrades", W/2, H/2 - 56);
+    ctx.fillText(L("sa_tagline", "Battle Royale Lite • Survive waves • Level up • Grab upgrades"), W/2, H/2 - 56);
 
     // buttons
     const bw = 260, bh = 48, gap = 14;
@@ -1756,7 +1756,7 @@ As your kills accumulate, you gain access to new upgrades and powerful abilities
     ctx.fill(); ctx.stroke();
     ctx.fillStyle = "#e5e7eb";
     ctx.font = "17px system-ui";
-    ctx.fillText("▶ Start Run", x + bw/2, y1 + bh/2);
+    ctx.fillText("▶ " + L("sa_start_run", "Start Run"), x + bw/2, y1 + bh/2);
     ctx.restore();
 
     // Neon Core
@@ -1771,16 +1771,16 @@ As your kills accumulate, you gain access to new upgrades and powerful abilities
     ctx.fill(); ctx.stroke();
     ctx.fillStyle = "#e5e7eb";
     ctx.font = "17px system-ui";
-    ctx.fillText("⚡ Neon Core", x + bw/2, y2 + bh/2);
+    ctx.fillText("⚡ " + L("sa_core", "Neon Core"), x + bw/2, y2 + bh/2);
     ctx.restore();
 
     ctx.fillStyle = "#9ca3af";
     ctx.font = "12px system-ui";
-    ctx.fillText("Neon Core = stronger start (shockwave + multishot).", W/2, y2 + bh + 18);
+    ctx.fillText(L("sa_core_desc", "Neon Core = stronger start (shockwave + multishot)."), W/2, y2 + bh + 18);
 
     ctx.fillStyle = "#9ca3af";
     ctx.font = "11px system-ui";
-    ctx.fillText(IS_MOBILE ? "Tip: hold SHOOT and drag to aim." : "Tip: hold Left Click to shoot.", W/2, H - 26);
+    ctx.fillText(IS_MOBILE ? L("sa_tip_m", "Tip: hold SHOOT and drag to aim.") : L("sa_tip_pc", "Tip: hold Left Click to shoot."), W/2, H - 26);
 
     ctx.restore();
 
@@ -1805,11 +1805,11 @@ As your kills accumulate, you gain access to new upgrades and powerful abilities
     ctx.textBaseline = "top";
     ctx.fillStyle = "#e5e7eb";
     ctx.font = "28px system-ui";
-    ctx.fillText("Choose an Upgrade", W/2, 46);
+    ctx.fillText(L("sa_choose", "Choose an Upgrade"), W/2, 46);
 
     ctx.fillStyle = "#9ca3af";
     ctx.font = "12px system-ui";
-    ctx.fillText("Tap a card (or press ENTER for the first). Next wave spawns after you pick.", W/2, 80);
+    ctx.fillText(L("sa_choose_hint", "Tap a card (or press ENTER for the first). Next wave spawns after you pick."), W/2, 80);
 
     // cards
     const cards = currentUpgrades;
@@ -1839,15 +1839,15 @@ As your kills accumulate, you gain access to new upgrades and powerful abilities
       ctx.font = "16px system-ui";
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
-      ctx.fillText(cards[i].title, x + 14, y + 14);
+      ctx.fillText(L("sa_up_" + cards[i].id, cards[i].title), x + 14, y + 14);
 
       ctx.fillStyle = "#cbd5f5";
       ctx.font = "12px system-ui";
-      ctx.fillText(cards[i].desc, x + 14, y + 44);
+      ctx.fillText(L("sa_up_" + cards[i].id + "_d", cards[i].desc), x + 14, y + 44);
 
       ctx.fillStyle = "#9ca3af";
       ctx.font = "11px system-ui";
-      ctx.fillText("Click / Tap to select", x + 14, y + ch - 26);
+      ctx.fillText(L("sa_select", "Click / Tap to select"), x + 14, y + ch - 26);
 
       // little icon
       ctx.globalAlpha = 0.16;
@@ -1877,23 +1877,23 @@ As your kills accumulate, you gain access to new upgrades and powerful abilities
     ctx.textBaseline = "middle";
     ctx.fillStyle = "#fb7185";
     ctx.font = "34px system-ui";
-    ctx.fillText("YOU GOT WIPED", W/2, H/2 - 68);
+    ctx.fillText(L("sa_wiped", "YOU GOT WIPED"), W/2, H/2 - 68);
 
     ctx.fillStyle = "#e5e7eb";
     ctx.font = "16px system-ui";
-    ctx.fillText(`Score: ${game.score}`, W/2, H/2 - 28);
+    ctx.fillText(`${L("g_score", "Score")}: ${game.score}`, W/2, H/2 - 28);
 
     ctx.fillStyle = "#9ca3af";
     ctx.font = "13px system-ui";
-    ctx.fillText(`Best: ${game.best}`, W/2, H/2);
+    ctx.fillText(`${L("g_best", "Best")}: ${game.best}`, W/2, H/2);
 
     ctx.fillStyle = "#e5e7eb";
     ctx.font = "14px system-ui";
-    ctx.fillText("Tap / click to restart", W/2, H/2 + 38);
+    ctx.fillText(L("sa_restart", "Tap / click to restart"), W/2, H/2 + 38);
 
     ctx.fillStyle = "#9ca3af";
     ctx.font = "11px system-ui";
-    ctx.fillText("Tip: stay inside the arena ring. Collect shield + HP.", W/2, H/2 + 62);
+    ctx.fillText(L("sa_tip_ring", "Tip: stay inside the arena ring. Collect shield + HP."), W/2, H/2 + 62);
 
     ctx.restore();
 
@@ -1921,10 +1921,10 @@ As your kills accumulate, you gain access to new upgrades and powerful abilities
       ctx.textBaseline = "middle";
       ctx.fillStyle = "#e5e7eb";
       ctx.font = "30px system-ui";
-      ctx.fillText("PAUSED", W/2, H/2 - 10);
+      ctx.fillText(L("neo_paused", "PAUSED"), W/2, H/2 - 10);
       ctx.font = "13px system-ui";
       ctx.fillStyle = "#9ca3af";
-      ctx.fillText(IS_MOBILE ? "Tap ⏸ to resume" : "Press P to resume", W/2, H/2 + 22);
+      ctx.fillText(IS_MOBILE ? L("neo_tap_resume", "Tap ⏸ to resume") : L("neo_p_resume", "Press P to resume"), W/2, H/2 + 22);
       ctx.restore();
     }
   }

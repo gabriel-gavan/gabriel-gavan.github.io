@@ -270,6 +270,7 @@ class Game {
                 const completedLevelIdx = this.world.currentLevel;
                 const stars = this.calculateStars(elapsedTime, this.player.coins);
                 this.saveStars(completedLevelIdx, stars);
+                try { if (window.NeonProgress) NeonProgress.report({ win: true, stars: stars }); } catch (e) { /* progress optional */ }
                 
                 this.checkPrizes(completedLevelIdx + 1);
 
@@ -314,4 +315,5 @@ class Game {
     }
 }
 
-new Game();
+// the menus are built once, in the UI constructor: wait (briefly) for the translations first
+Promise.race([window.GI18N ? window.GI18N.ready : Promise.resolve(), new Promise(r => setTimeout(r, 2500))]).then(() => new Game());

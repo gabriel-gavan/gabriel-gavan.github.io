@@ -1,4 +1,5 @@
 import React from 'react';
+import { T } from './i18n.js';
 import html from './html.js';
 import audioService from '../utils/AudioService.js';
 
@@ -62,7 +63,7 @@ const MainScreen = ({ onStart }) => {
             letterSpacing: '2px'
           }}
         >
-          CRACK THE CODE. OVERRIDE THE SYSTEM.
+          ${T('pdz_tagline', 'CRACK THE CODE. OVERRIDE THE SYSTEM.')}
         </div>
 
         <button 
@@ -91,11 +92,11 @@ const MainScreen = ({ onStart }) => {
             e.target.style.boxShadow = 'none';
           }}
         >
-          INITIALIZE CONNECTION
+          ${T('pdz_init_conn', 'INITIALIZE CONNECTION')}
         </button>
         
         <div style=${{ marginTop: '30px', fontSize: '0.8rem', opacity: 0.6, display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <div>VERSION 1.8.0 - SECURE ENCRYPTION ACTIVE</div>
+          <div>${T('pdz_version', 'VERSION 1.8.0 - SECURE ENCRYPTION ACTIVE')}</div>
           <a 
             href="/index.html" 
             style=${{ 
@@ -105,7 +106,7 @@ const MainScreen = ({ onStart }) => {
               opacity: 0.8
             }}
           >
-            REFRESH HUB [/index.html]
+            ${T('pdz_refresh_hub', 'REFRESH HUB [/index.html]')}
           </a>
         </div>
       </div>

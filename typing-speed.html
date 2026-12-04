@@ -552,8 +552,8 @@
 
     finished = true;
     const elapsed = (performance.now() - startTime) / 1000;
-    const words = TEXT.trim().split(/\s+/).filter(Boolean).length || 1;
-    const wpm = Math.round((words / Math.max(0.1, elapsed)) * 60);
+    // standard WPM: 5 characters = 1 word (counting whole words made 2-word sentences worth 200+ WPM)
+    const wpm = Math.round((TEXT.length / 5) / Math.max(0.5, elapsed) * 60);
 
     const { acc } = computeAccuracyAndMistakes(val);
 
@@ -572,6 +572,10 @@
 
     const overall = getOverallBest();
     if (!overall || wpm > overall) setOverallBest(wpm);
+    // very short sentences are too noisy for the hub best and the leaderboard
+    if (TEXT.length >= 25) {
+      try { if (window.NeonProgress) NeonProgress.report({ score: wpm, stars: wpm >= 70 ? 3 : wpm >= 50 ? 2 : wpm >= 30 ? 1 : 0 }); } catch (e) { /* progress optional */ }
+    }
 
     updateBestPills();
   }
@@ -629,7 +633,13 @@
 
   // init
   // init AFTER translations load
-	setTimeout(() => {
+	// wait for the language file (up to 6 s) instead of a fixed 200 ms, or a slow connection
+	// would leave only the 3 fallback sentences for the whole session
+	function whenSentences(cb, tries) {
+	  const v = t("typing_sentences");
+	  if (Array.isArray(v) || (tries || 0) >= 60) cb(); else setTimeout(() => whenSentences(cb, (tries || 0) + 1), 100);
+	}
+	whenSentences(() => {
 
 	  RAW_SENTENCES = getTypingSentences();
 
@@ -641,17 +651,16 @@
 		.forEach(s => SENTENCES_ASC.push(s));
 
 	  randomToggle.checked = getModeRandom();
-	  setSentenceByIndex(0);
+	  if (randomToggle.checked) setSentenceRandom(); else setSentenceByIndex(0);
 
-	}, 200);
-	setTimeout(() => {
-	  accPill.textContent =	t("typing_accuracy").replace("{idx}", String(sentenceIndex + 1)).replace("{total}", String(SENTENCES_ASC.length));
-	  timePill.textContent =	t("typing_time").replace("{idx}", String(sentenceIndex + 1)).replace("{total}", String(SENTENCES_ASC.length));
-	  idxPill.textContent =	t("typing_sentence").replace("{idx}", String(sentenceIndex + 1)).replace("{total}", String(SENTENCES_ASC.length));
-	  wpmPill.textContent =	t("typing_wpm").replace("{idx}", String(sentenceIndex + 1)).replace("{total}", String(SENTENCES_ASC.length));
-	  bestSentencePill.textContent =	t("typing_best_this").replace("{idx}", String(sentenceIndex + 1)).replace("{total}", String(SENTENCES_ASC.length));
-	  bestOverallPill.textContent =	t("typing_best_overall").replace("{idx}", String(sentenceIndex + 1)).replace("{total}", String(SENTENCES_ASC.length));
-	}, 200);
+	});
+	whenSentences(() => {
+	  accPill.textContent = t("typing_accuracy").replace("{acc}", "—");
+	  timePill.textContent = t("typing_time").replace("{time}", "0.0");
+	  idxPill.textContent = t("typing_sentence").replace("{idx}", String(sentenceIndex + 1)).replace("{total}", String(SENTENCES_ASC.length));
+	  wpmPill.textContent = t("typing_wpm").replace("{wpm}", "—");
+	  updateBestPills();
+	});
 })();
 </script>
 

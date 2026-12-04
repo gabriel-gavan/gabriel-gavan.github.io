@@ -698,6 +698,7 @@ ins.adsbygoogle,
 }
 
 </style>
+<script src="/js/game-i18n.js"></script>
 </head>
 <body>
 <div class="page-wrap">
@@ -707,7 +708,7 @@ ins.adsbygoogle,
 <div class="game-header">
 <div class="game-title">Neon Dungeon Auto Shooter</div>
 
-<div><a href="index.html">⬅ Back to Hub</a></div>
+<div><a href="index.html" data-i18n="g_back">⬅ Back to Hub</a></div>
 </div>
 <div class="game-body">
 
@@ -724,24 +725,22 @@ ins.adsbygoogle,
 </div>
 <div class="right-controls">
 <div class="pill" id="hudPill">
-  <span title="HP (Health Points)">❤️ <b id="hudHP">0</b></span>
-  <span title="Damage per shot">🔫 <b id="hudDmg">0</b></span>
-  <span title="Fire Rate (shots per second)">⚡ <b id="hudRate">0</b></span>
-  <span title="Current Room Number">🏛 <b id="hudRoom">0</b></span>
-  <span title="Gold collected this run">💰 <b id="hudGold">0</b></span>
+  <span title="HP (Health Points)" data-i18n-title="nd_t_hp">❤️ <b id="hudHP">0</b></span>
+  <span title="Damage per shot" data-i18n-title="nd_t_dmg">🔫 <b id="hudDmg">0</b></span>
+  <span title="Fire Rate (shots per second)" data-i18n-title="nd_t_rate">⚡ <b id="hudRate">0</b></span>
+  <span title="Current Room Number" data-i18n-title="nd_t_room">🏛 <b id="hudRoom">0</b></span>
+  <span title="Gold collected this run" data-i18n-title="nd_t_gold">💰 <b id="hudGold">0</b></span>
   
-  <span title="Current Weapon Equipped">🔰 <b id="hudWpn">—</b></span>
-  <span title="Weapon Rarity">⭐ <b id="hudRar">—</b></span>
+  <span title="Current Weapon Equipped" data-i18n-title="nd_t_wpn">🔰 <b id="hudWpn">—</b></span>
+  <span title="Weapon Rarity" data-i18n-title="nd_t_rar">⭐ <b id="hudRar">—</b></span>
 </div>
 
 </div>
 </div>
 </div>
-<div class="hint">
-<b>Controls:</b> <b>WASD / Arrows</b> move. Auto-shoots nearest enemy.<br/>
-<b>Doors</b> open when you clear a room. Pick up <b>loot drops</b> (weapons &amp; coins).<br/>
-<b>Mobile:</b> drag on canvas to move (virtual stick). Tap buttons for shop/sound.
-      </div>
+<div class="hint" data-i18n="nd_hint" style="white-space:pre-line">Controls: WASD / Arrows move. Auto-shoots nearest enemy.
+Doors open when you clear a room. Pick up loot drops (weapons &amp; coins).
+Mobile: drag on the game to move (virtual stick). Tap buttons for shop/sound.</div>
 	  
 	 <!-- ===========================
      PC-ONLY LONG SEO TEXT
@@ -849,7 +848,7 @@ function handleMenuClick(mx, my){
         audio.chime();
       } else {
         audio.hurt();
-        floater(W/2, py-10, "Locked (Meta Shop)", theme.sub);
+        floater(W/2, py-10, L("nd_f_locked", "Locked (Meta Shop)"), theme.sub);
       }
       return;
     }
@@ -1020,6 +1019,27 @@ function drawSpriteCentered(img, x, y, size){
   const hudWpn  = document.getElementById("hudWpn");
   const hudRar  = document.getElementById("hudRar");
 
+  // translated text (shared game helper); English fallback when a key is missing
+  function L(k, fb, vars){
+    let v = window.GI18N ? GI18N.t(k, vars) : "";
+    if (!v || v === k) { v = fb; Object.keys(vars || {}).forEach(n => { v = v.split("{" + n + "}").join(vars[n]); }); }
+    return v;
+  }
+  // the Start button's role lives in data-kind; the label is translated, so code never reads it
+  function setStartLabel(kind){
+    btnStart.dataset.kind = kind;
+    btnStart.textContent = kind === "pause" ? "⏸ " + L("nrr_pause", "Pause")
+      : kind === "resume" ? "▶ " + L("nrr_resume", "Resume")
+      : "▶ " + L("g_start", "Start");
+  }
+  function labelStaticButtons(){
+    setStartLabel(btnStart.dataset.kind || "start");
+    btnRetry.textContent = "♻ " + L("nrr_retry", "Retry");
+    btnMeta.textContent = "🧬 " + L("nd_meta_btn", "Meta Shop");
+    btnSound.textContent = audio.enabled ? "🔊 " + L("nd_sound_on", "Sound: On") : "🔇 " + L("nd_sound_off", "Sound: Off");
+    document.querySelectorAll("[data-i18n-title]").forEach(el => { el.title = L(el.dataset.i18nTitle, el.title); });
+  }
+  if (window.GI18N) GI18N.ready.then(() => { try { labelStaticButtons(); } catch (e) { /* not ready yet */ } });
   const btnStart = document.getElementById("btnStart");
   const btnRetry = document.getElementById("btnRetry");
   const btnMeta  = document.getElementById("btnMeta");
@@ -1133,7 +1153,7 @@ function angleToDir8(a){
     const alpha = Math.min(1, rb.t / 0.2);
     ctx.save();
     ctx.globalAlpha = alpha;
-    const txt = "⚡ SECOND CHANCE! ⚡";
+    const txt = "⚡ " + L("nd_second_chance", "SECOND CHANCE!") + " ⚡";
     ctx.font = "900 32px system-ui";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -1661,7 +1681,7 @@ roomClearMsg: { active:false, t:0, duration:5, skipped:false },
     const p = state.player || { x: W/2, y: H/2 };
     if (state.gold < cost){
       audio.hurt();
-      floater(p.x, p.y-22, "Not enough gold", theme.warn);
+      floater(p.x, p.y-22, L("nd_f_gold", "Not enough gold"), theme.warn);
       return false;
     }
     state.gold -= cost;
@@ -1701,7 +1721,7 @@ roomClearMsg: { active:false, t:0, duration:5, skipped:false },
     if (!p) return;
     if (!roomIsSafeToShop()){
       audio.hurt();
-      floater(p.x, p.y-22, "Clear room to shop", theme.sub);
+      floater(p.x, p.y-22, L("nd_f_clear_shop", "Clear room to shop"), theme.sub);
       return;
     }
 
@@ -1712,7 +1732,7 @@ roomClearMsg: { active:false, t:0, duration:5, skipped:false },
       p.hp = clamp(p.hp + 25, 0, p.hpMax);
       audio.pickup();
       setHUD();
-      floater(p.x, p.y-22, `+${Math.floor(p.hp - before)} HP (-${cost}g)`, theme.good);
+      floater(p.x, p.y-22, L("nd_f_heal", "+{n} HP (-{c}g)", { n: Math.floor(p.hp - before), c: cost }), theme.good);
       return;
     }
 
@@ -1723,7 +1743,7 @@ roomClearMsg: { active:false, t:0, duration:5, skipped:false },
       p.hp = p.hpMax;
       audio.pickup();
       setHUD();
-      floater(p.x, p.y-22, `Full Heal +${Math.floor(gained)} (-${cost}g)`, theme.good);
+      floater(p.x, p.y-22, L("nd_f_fullheal", "Full Heal +{n} (-{c}g)", { n: Math.floor(gained), c: cost }), theme.good);
       return;
     }
 
@@ -1734,7 +1754,7 @@ roomClearMsg: { active:false, t:0, duration:5, skipped:false },
       applyRunShopBuffsToPlayer(p);
       audio.pickup();
       setHUD();
-      floater(p.x, p.y-22, `Max HP +10 (-${cost}g)`, theme.good);
+      floater(p.x, p.y-22, L("nd_f_maxhp", "Max HP +10 (-{c}g)", { c: cost }), theme.good);
       return;
     }
 
@@ -1744,7 +1764,7 @@ roomClearMsg: { active:false, t:0, duration:5, skipped:false },
       state.runShop.dmgUp += 1;
       audio.pickup();
       setHUD();
-      floater(p.x, p.y-22, `Damage +2 (-${cost}g)`, theme.neonA);
+      floater(p.x, p.y-22, L("nd_f_dmg", "Damage +2 (-{c}g)", { c: cost }), theme.neonA);
       return;
     }
 
@@ -1754,7 +1774,7 @@ roomClearMsg: { active:false, t:0, duration:5, skipped:false },
       state.runShop.rateUp += 1;
       audio.pickup();
       setHUD();
-      floater(p.x, p.y-22, `Fire rate +5% (-${cost}g)`, theme.neonB);
+      floater(p.x, p.y-22, L("nd_f_rate", "Fire rate +5% (-{c}g)", { c: cost }), theme.neonB);
       return;
     }
 
@@ -1764,7 +1784,7 @@ roomClearMsg: { active:false, t:0, duration:5, skipped:false },
       state.runShop.wpnUp += 1;
       audio.pickup();
       setHUD();
-      floater(p.x, p.y-22, `Weapon Upgrade Lv${state.runShop.wpnUp} (-${cost}g)`, theme.warn);
+      floater(p.x, p.y-22, L("nd_f_wpn", "Weapon Upgrade Lv{n} (-{c}g)", { n: state.runShop.wpnUp, c: cost }), theme.warn);
       return;
     }
 
@@ -1782,13 +1802,13 @@ roomClearMsg: { active:false, t:0, duration:5, skipped:false },
         // refund
         state.gold += cost;
         audio.hurt();
-        floater(p.x, p.y-22, "No weapon drop", theme.sub);
+        floater(p.x, p.y-22, L("nd_f_nodrop", "No weapon drop"), theme.sub);
         return;
       }
       best.weapon = rollWeapon();
       audio.pickup();
       setHUD();
-      floater(best.x, best.y-20, "Rerolled!", theme.warn);
+      floater(best.x, best.y-20, L("nd_f_reroll", "Rerolled!"), theme.warn);
       return;
     }
   }
@@ -2179,7 +2199,7 @@ roomBg.src = "images/neondungeonautoshooter/bg_room_01.png";
 
     if (run + bank < cost){
       audio.hurt();
-      floater(p.x, p.y-22, "Not enough diamonds", theme.warn);
+      floater(p.x, p.y-22, L("nd_f_gems", "Not enough diamonds"), theme.warn);
       return false;
     }
 
@@ -2210,12 +2230,12 @@ roomBg.src = "images/neondungeonautoshooter/bg_room_01.png";
         const delta = newMax - p.hpMax;
         p.hpMax = newMax;
         p.hp = clamp(p.hp + delta, 0, p.hpMax);
-        floater(p.x, p.y-22, "+Max HP (Meta)", theme.good);
+        floater(p.x, p.y-22, L("nd_f_meta_hp", "+Max HP (Meta)"), theme.good);
       } else {
         const base = WEAPON_BASE.find(w=>w.id===p.weapon.id) || WEAPON_BASE[0];
         const rar = RARITIES.find(r=>r.id===p.weapon.rarity) || RARITIES[0];
         p.weapon = makeWeapon(rar, base);
-        floater(p.x, p.y-22, "Weapon updated (Meta)", theme.good);
+        floater(p.x, p.y-22, L("nd_f_meta_wpn", "Weapon updated (Meta)"), theme.good);
       }
     }
 
@@ -2234,7 +2254,7 @@ roomBg.src = "images/neondungeonautoshooter/bg_room_01.png";
     audio.pickup();
 
     const p = state.player || { x: W/2, y: H/2 };
-    floater(p.x, p.y-22, "Character unlocked!", theme.good);
+    floater(p.x, p.y-22, L("nd_f_char", "Character unlocked!"), theme.good);
     setHUD();
   }
 
@@ -2405,7 +2425,7 @@ if (state.mode === "menu"){
 		audio.chime();
       } else {
         audio.hurt();
-        floater(W/2, H*0.76 - 10, "Locked (Meta Shop)", theme.sub);
+        floater(W/2, H*0.76 - 10, L("nd_f_locked", "Locked (Meta Shop)"), theme.sub);
       }
       break;
     }
@@ -2512,14 +2532,14 @@ if (state.mode === "menu"){
     audio.init();
     if (state.mode === "play"){
       state.mode = "menu";
-      btnStart.textContent = "▶ Resume";
+      setStartLabel("resume");
     } else if (state.mode === "menu"){
-      if (btnStart.textContent.includes("Resume")){
+      if (btnStart.dataset.kind === "resume"){
         // recreate player on resume
         state.player = makePlayer(state.selectedChar);
         loadPlayerSprites();
         state.mode = "play";
-        btnStart.textContent = "⏸ Pause";
+        setStartLabel("pause");
       } else {
         startGame();
       }
@@ -2527,7 +2547,7 @@ if (state.mode === "menu"){
       startGame();
     } else if (state.mode === "meta"){
       closeMeta();
-      btnStart.textContent = "▶ Resume";
+      setStartLabel("resume");
     }
   });
 
@@ -2538,11 +2558,11 @@ if (state.mode === "menu"){
     if (state.mode === "play"){
       state.modeBeforeMeta = "play";
       openMeta();
-      btnStart.textContent = "▶ Resume";
+      setStartLabel("resume");
     } else if (state.mode === "menu"){
       state.modeBeforeMeta = "menu";
       openMeta();
-      btnStart.textContent = "▶ Start";
+      setStartLabel("start");
     } else if (state.mode === "meta"){
       closeMeta();
     } else if (state.mode === "dead"){
@@ -2562,7 +2582,7 @@ if (state.mode === "menu"){
     bgMusic.pause();
   }
 
-  btnSound.textContent = audio.enabled ? "🔊 Sound: On" : "🔇 Sound: Off";
+  btnSound.textContent = audio.enabled ? "🔊 " + L("nd_sound_on", "Sound: On") : "🔇 " + L("nd_sound_off", "Sound: Off");
 });
 
 
@@ -2586,7 +2606,7 @@ if (state.mode === "menu"){
     }
     resetRun();
     state.mode = "play";
-    btnStart.textContent = "⏸ Pause";
+    setStartLabel("pause");
 	fxStartCinematic();
   }
 
@@ -2595,8 +2615,9 @@ if (state.mode === "menu"){
   state.trans.active = false;   // 🔒 kill transitions
   state.ad.active = false;      // 🔒 kill ads
   state.shake = 0;
-  btnStart.textContent = "▶ Start";
+  setStartLabel("start");
   recordRun();
+  try { if (window.NeonProgress) NeonProgress.report({ score: state.roomN, stars: state.roomN >= 20 ? 3 : state.roomN >= 10 ? 2 : state.roomN >= 5 ? 1 : 0 }); } catch (e) { /* progress optional */ }
 }
 
   function update(dt){
@@ -2879,7 +2900,7 @@ state.ad.cooldown = Math.max(0, state.ad.cooldown - dt);
           floater(d.x, d.y-22, d.weapon.rarity+" "+d.weapon.id, d.weapon.rColor);
           // drop old weapon on the floor (optional) but keep it simple: convert to coins
           state.gold += 6;
-          floater(p.x, p.y+20, "+6g (scrap)", theme.warn);
+          floater(p.x, p.y+20, L("nd_f_scrap", "+6g (scrap)"), theme.warn);
         }
         state.drops.splice(i,1);
         continue;
@@ -3032,11 +3053,11 @@ function drawRoomClearMessage(){
   ctx.shadowBlur = 22 * pulse;
   ctx.font = "900 28px system-ui";
   ctx.fillStyle = "#22c55e";
-  ctx.fillText("ROOM CLEARED", W/2, H/2 - 12);
+  ctx.fillText(L("nd_room_cleared", "ROOM CLEARED"), W/2, H/2 - 12);
   ctx.shadowBlur = 0;
   ctx.font = "14px system-ui";
   ctx.fillStyle = "#cbd5f5";
-  ctx.fillText("Move to other rooms using the doors", W/2, H/2 + 14);
+  ctx.fillText(L("nd_use_doors", "Move to other rooms using the doors"), W/2, H/2 + 14);
   ctx.restore();
 }
 
@@ -3451,7 +3472,7 @@ if (r.boss) {
     ctx.font = "11px system-ui";
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText("MAP", x0+12, y0+10);
+    ctx.fillText(L("nd_map", "MAP"), x0+12, y0+10);
     ctx.restore();
   }
 
@@ -3485,13 +3506,13 @@ function drawIntroPanel() {
     ctx.shadowBlur = 0;
     ctx.fillStyle = "#e2e8f0";
     ctx.font = "18px 'Segoe UI'";
-    ctx.fillText("Auto-shooter roguelike.", W/2, y + 120);
-    ctx.fillText("Pick character, loot weapons, clear rooms.", W/2, y + 145);
-    ctx.fillText("Press Start or tap canvas.", W/2, y + 170);
+    ctx.fillText(L("nd_intro1", "Auto-shooter roguelike."), W/2, y + 120);
+    ctx.fillText(L("nd_intro2", "Pick character, loot weapons, clear rooms."), W/2, y + 145);
+    ctx.fillText(L("nd_intro3", "Press Start or tap the game."), W/2, y + 170);
 
     ctx.font = "14px 'Segoe UI'";
     ctx.fillStyle = "#94a3b8";
-    ctx.fillText("Tip: Clear rooms to open doors. Loot drops weapons and gems.", W/2, y + 205);
+    ctx.fillText(L("nd_tip", "Tip: Clear rooms to open doors. Loot drops weapons and gems."), W/2, y + 205);
     ctx.restore();
 }
 
@@ -3508,8 +3529,8 @@ function drawOverlays(){
       drawMiniButtonsMenu();
     } else if (state.mode === "dead"){
       const leads = loadLeads() || [];
-      const top = leads[0] ? `Best: ${leads[0].rooms} rooms • ${leads[0].gems}💎` : "No runs yet";
-      drawCenterPanel("YOU DIED", `Rooms: ${state.roomN} • Kills: ${state.kills} • Boss: ${state.bossKills}\nGained: ${state.gemsRun}💎 (saved)\n${top}\nTap / Start to play again.`);
+      const top = leads[0] ? L("nd_best_line", "Best: {r} rooms • {g}💎", { r: leads[0].rooms, g: leads[0].gems }) : L("nd_no_runs", "No runs yet");
+      drawCenterPanel(L("nd_died", "YOU DIED"), L("nd_died_body", "Rooms: {r} • Kills: {k} • Boss: {b}\nGained: {g}💎 (saved)\n{top}\nTap / Start to play again.", { r: state.roomN, k: state.kills, b: state.bossKills, g: state.gemsRun, top }));
     } else if (state.mode === "meta"){
       drawMetaUI();
     } 
@@ -3539,7 +3560,7 @@ function drawOverlays(){
 
     ctx.fillStyle = "rgba(156,163,175,0.95)";
     ctx.font = "12px system-ui";
-    ctx.fillText("Tip: Clear rooms to open doors. Loot drops weapons and gems.", W/2, H*0.60);
+    ctx.fillText(L("nd_tip", "Tip: Clear rooms to open doors. Loot drops weapons and gems."), W/2, H*0.60);
     ctx.restore();
   }
 
@@ -3556,7 +3577,7 @@ function drawOverlays(){
     ctx.font = "12px system-ui";
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText("Character:", px+16, py+18);
+    ctx.fillText(L("nd_character", "Character:"), px+16, py+18);
 
     const cards = menuCharCards(px+60, py+30);
     for(const c of cards){
@@ -3640,7 +3661,7 @@ function drawOverlays(){
 
       ctx.font = "11px system-ui";
       ctx.fillStyle = unlocked ? "rgba(203,213,245,0.9)" : "rgba(156,163,175,0.9)";
-      ctx.fillText(unlocked ? (`HP ${hpShown} • SPD ${c.speed}`) : "Locked (Meta)", c.x + c.w/2, c.y + c.h/2 + 10);
+      ctx.fillText(unlocked ? (`HP ${hpShown} • SPD ${c.speed}`) : L("nd_locked_meta", "Locked (Meta)"), c.x + c.w/2, c.y + c.h/2 + 10);
 
       ctx.restore();
 }
@@ -3685,18 +3706,18 @@ function drawOverlays(){
     ctx.font = "22px system-ui";
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText("Meta Shop (Persistent)", px+20, py+28);
+    ctx.fillText(L("nd_meta_title", "Meta Shop (Persistent)"), px+20, py+28);
 
     ctx.fillStyle = "rgba(203,213,245,0.92)";
     ctx.font = "12px system-ui";
-    ctx.fillText(`Wallet: ${meta.gems + (state.gemsRun||0)}💎 (bank ${meta.gems} + run ${state.gemsRun||0})  •  Best Rooms: ${meta.best.rooms}`, px+20, py+52);
+    ctx.fillText(L("nd_wallet", "Wallet: {w}💎 (bank {b} + run {r})  •  Best Rooms: {best}", { w: meta.gems + (state.gemsRun||0), b: meta.gems, r: state.gemsRun||0, best: meta.best.rooms }), px+20, py+52);
 
     // Tabs
     const tabs = [
-      { id:"meta", label:"Upgrades" },
-      { id:"run", label:"Run Shop" },
-      { id:"char", label:"Characters" },
-      { id:"leader", label:"Leaderboards" }
+      { id:"meta", label:L("nd_tab_up", "Upgrades") },
+      { id:"run", label:L("nd_tab_run", "Run Shop") },
+      { id:"char", label:L("nd_tab_char", "Characters") },
+      { id:"leader", label:L("nd_tab_lead", "Leaderboards") }
     ];
     let tx = px+20;
     for(const t of tabs){
@@ -3719,7 +3740,7 @@ function drawOverlays(){
     }
 
     // Close button
-    drawSmallButton(px+pw-120-18, py+18, 120, 20, "Close", theme.neonB, true);
+    drawSmallButton(px+pw-120-18, py+18, 120, 20, L("g_close", "Close"), theme.neonB, true);
     metaUI.buttons.push({ type:"close", x:px+pw-120-18, y:py+18, w:120, h:30, enabled:true });
 
     ctx.restore();
@@ -3731,14 +3752,14 @@ function drawOverlays(){
     const rowH = 78;
 
     const upgrades = [
-      { k:"hp", label:"Max HP", val:meta.up_hp, desc:"+15 HP per level", icon:"❤️" },
-      { k:"dmg", label:"Damage", val:meta.up_dmg, desc:"+2 base dmg per level", icon:"💥" },
-      { k:"rate", label:"Fire Rate", val:meta.up_rate, desc:"-0.02s fire cooldown", icon:"⚡" },
+      { k:"hp", label:L("nd_up_hp", "Max HP"), val:meta.up_hp, desc:L("nd_up_hp_d", "+15 HP per level"), icon:"❤️" },
+      { k:"dmg", label:L("nd_up_dmg", "Damage"), val:meta.up_dmg, desc:L("nd_up_dmg_d", "+2 base dmg per level"), icon:"💥" },
+      { k:"rate", label:L("nd_up_rate", "Fire Rate"), val:meta.up_rate, desc:L("nd_up_rate_d", "-0.02s fire cooldown"), icon:"⚡" },
     ];
 
     ctx.fillStyle = "rgba(203,213,245,0.92)";
     ctx.font = "13px system-ui";
-    ctx.fillText("Spend 💎 gems to upgrade future runs:", boxX, boxY-15);
+    ctx.fillText(L("nd_spend", "Spend 💎 gems to upgrade future runs:"), boxX, boxY-15);
 
     for(let i=0;i<upgrades.length;i++){
       const u = upgrades[i];
@@ -3752,7 +3773,7 @@ function drawOverlays(){
 
       ctx.fillStyle = theme.text;
       ctx.font = "14px system-ui";
-      ctx.fillText(`${u.icon} ${u.label}  (Lv ${u.val})`, boxX+14, y+20);
+      ctx.fillText(`${u.icon} ${u.label}  (${L("nd_lv", "Lv")} ${u.val})`, boxX+14, y+20);
 
       ctx.fillStyle = "rgba(203,213,245,0.85)";
       ctx.font = "12px system-ui";
@@ -3761,7 +3782,7 @@ function drawOverlays(){
       const cost = costFor(u.val);
       const can = meta.gems >= cost;
       const bx = boxX + (pw-40) - 160;
-      drawSmallButton(bx, y+16, 140, 30, `Buy (${cost}💎)`, can ? theme.warn : "rgba(148,163,184,0.22)", can);
+      drawSmallButton(bx, y+16, 140, 30, L("nd_buy_gems", "Buy ({n}💎)", { n: cost }), can ? theme.warn : "rgba(148,163,184,0.22)", can);
       metaUI.buttons.push({ type:"buy", k:u.k, x:bx, y:y+16, w:140, h:30, enabled:can });
     }
   }
@@ -3816,10 +3837,10 @@ function drawOverlays(){
 
     // text
     ctx.fillStyle = theme.text;
-    ctx.fillText(it.label, x+12, y+18);
+    ctx.fillText(L("nd_shop_" + it.id, it.label), x+12, y+18);
     ctx.fillStyle = theme.sub;
     ctx.font = "11px system-ui";
-    ctx.fillText(it.desc, x+12, y+36);
+    ctx.fillText(L("nd_shop_" + it.id + "_d", it.desc), x+12, y+36);
     ctx.font = "13px system-ui";
 
     // buy button
@@ -3832,7 +3853,7 @@ function drawOverlays(){
 
     ctx.fillStyle = canBuy ? "#052e16" : theme.sub;
     ctx.textAlign = "center";
-    ctx.fillText(`Buy (${it.cost}g)`, bx + btnW/2, by + 14);
+    ctx.fillText(L("nd_buy_gold", "Buy ({n}g)", { n: it.cost }), bx + btnW/2, by + 14);
     ctx.textAlign = "left";
 
     metaUI.buttons.push({
@@ -3851,7 +3872,7 @@ function drawOverlays(){
   function drawCharShop(px,py,pw,ph){
     ctx.fillStyle = "rgba(203,213,245,0.92)";
     ctx.font = "13px system-ui";
-    ctx.fillText("Unlock characters with unique stats:", px+20, py+112);
+    ctx.fillText(L("nd_unlock_chars", "Unlock characters with unique stats:"), px+20, py+112);
 
     const startX = px+20, startY = py+122;
     const cardW = (pw-40 - 20)/2;
@@ -3879,16 +3900,16 @@ function drawOverlays(){
 
       ctx.fillStyle = "rgba(203,213,245,0.85)";
       ctx.font = "12px system-ui";
-      ctx.fillText(c.desc, x+14, y+44);
-      ctx.fillText(`HP ${c.baseHP} • Speed ${c.speed} • Perk: ${c.perk}`, x+14, y+66);
+      ctx.fillText(L("nd_c_" + c.id, c.desc), x+14, y+44);
+      ctx.fillText(L("nd_c_stats", "HP {hp} • Speed {s} • Perk: {p}", { hp: c.baseHP, s: c.speed, p: L("nd_c_" + c.id + "_perk", c.perk) }), x+14, y+66);
 
       if (unlocked){
-        drawSmallButton(x+cardW-150, y+20, 136, 28, selected ? "Selected" : "Select", selected?theme.good:theme.warn, !selected);
+        drawSmallButton(x+cardW-150, y+20, 136, 28, selected ? L("nd_selected", "Selected") : L("nd_select", "Select"), selected?theme.good:theme.warn, !selected);
         metaUI.buttons.push({ type:"selectChar", id:c.id, x:x+cardW-150, y:y+20, w:136, h:28, enabled:!selected });
       } else {
         const cost = 18;
         const can = meta.gems >= cost;
-        drawSmallButton(x+cardW-150, y+20, 136, 28, `Unlock (${cost}💎)`, can?theme.warn:"rgba(148,163,184,0.22)", can);
+        drawSmallButton(x+cardW-150, y+20, 136, 28, L("nd_unlock_gems", "Unlock ({n}💎)", { n: cost }), can?theme.warn:"rgba(148,163,184,0.22)", can);
         metaUI.buttons.push({ type:"unlockChar", id:c.id, x:x+cardW-150, y:y+20, w:136, h:28, enabled:can });
       }
 
@@ -3900,7 +3921,7 @@ function drawOverlays(){
     const leads = loadLeads() || [];
     ctx.fillStyle = "rgba(203,213,245,0.92)";
     ctx.font = "13px system-ui";
-    ctx.fillText("Local Top Runs (this browser):", px+20, py+112);
+    ctx.fillText(L("nd_local_top", "Local Top Runs (this browser):"), px+20, py+112);
 
     const x0 = px+20, y0 = py+126;
     ctx.fillStyle = "rgba(15,23,42,0.62)";
@@ -3910,7 +3931,7 @@ function drawOverlays(){
 
     ctx.font = "12px system-ui";
     ctx.fillStyle = "rgba(203,213,245,0.9)";
-    const headers = ["#", "Rooms", "Gems", "Kills", "Boss", "Char"];
+    const headers = ["#", L("nd_h_rooms", "Rooms"), L("nd_h_gems", "Gems"), L("nd_h_kills", "Kills"), L("nd_h_boss", "Boss"), L("nd_h_char", "Char")];
     const cols = [x0+16, x0+70, x0+150, x0+220, x0+290, x0+360];
     headers.forEach((h,i)=> ctx.fillText(h, cols[i], y0+18));
 
@@ -3928,7 +3949,7 @@ function drawOverlays(){
 
     // reset button
     const can = leads.length>0;
-    drawSmallButton(px+pw-140, py+100, 120, 20, "Reset Scores", can?theme.danger:"rgba(148,163,184,0.22)", can);
+    drawSmallButton(px+pw-140, py+100, 120, 20, L("nd_reset_scores", "Reset Scores"), can?theme.danger:"rgba(148,163,184,0.22)", can);
     metaUI.buttons.push({ type:"resetLead", x:px+pw-160, y:py+102, w:140, h:28, enabled:can });
   }
 
@@ -3966,11 +3987,11 @@ function handleMetaClick(x, y){
 
       if (b.type === "runBuy"){
         // Run shop is gated by room clear + gold affordability
-        floater(pp.x, pp.y - 22, roomIsSafeToShop() ? "Not enough gold" : "Clear room first", theme.warn);
+        floater(pp.x, pp.y - 22, roomIsSafeToShop() ? L("nd_f_gold", "Not enough gold") : L("nd_f_clear_first", "Clear room first"), theme.warn);
       } else if (b.type === "buy" || b.type === "unlockChar"){
-        floater(pp.x, pp.y - 22, "Not enough diamonds", theme.warn);
+        floater(pp.x, pp.y - 22, L("nd_f_gems", "Not enough diamonds"), theme.warn);
       } else {
-        floater(pp.x, pp.y - 22, "Unavailable", theme.sub);
+        floater(pp.x, pp.y - 22, L("nd_f_unavail", "Unavailable"), theme.sub);
       }
       return;
     }
@@ -4092,7 +4113,7 @@ function handleMetaClick(x, y){
     loadPlayerSprites();
   computeDoors();
 
-  btnSound.textContent = audio.enabled ? "🔊 Sound: On" : "🔇 Sound: Off";
+  btnSound.textContent = audio.enabled ? "🔊 " + L("nd_sound_on", "Sound: On") : "🔇 " + L("nd_sound_off", "Sound: Off");
   setHUD();
   requestAnimationFrame(loop);
 /* ===== NEON FX PACK – JS ENGINE ===== */
@@ -4338,7 +4359,7 @@ function drawLeaderboardTab(){
     ctx.textAlign="center";
     ctx.fillStyle="#9cf";
     ctx.font="26px system-ui";
-    ctx.fillText("GLOBAL LEADERBOARD (Top 10)", W/2, H*0.16);
+    ctx.fillText(L("nd_global_lb", "GLOBAL LEADERBOARD (Top 10)"), W/2, H*0.16);
 
     const top = getTop10();
     ctx.font="14px system-ui";
@@ -4346,7 +4367,7 @@ function drawLeaderboardTab(){
 
     for(const e of top){
         const row =
-          `${e.rank}. ${e.name} | Score:${e.score} | Rooms:${e.rooms} | Gems:${e.gems} | Kills:${e.kills} | Boss:${e.boss} | ${e.char}`;
+          `${e.rank}. ${e.name} | ${L("g_score", "Score")}:${e.score} | ${L("nd_h_rooms", "Rooms")}:${e.rooms} | ${L("nd_h_gems", "Gems")}:${e.gems} | ${L("nd_h_kills", "Kills")}:${e.kills} | ${L("nd_h_boss", "Boss")}:${e.boss} | ${e.char}`;
         ctx.fillText(row, W/2, y);
         y += 24;
     }

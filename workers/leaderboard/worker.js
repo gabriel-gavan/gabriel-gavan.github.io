@@ -11,10 +11,32 @@
 // Games with a leaderboard and the scores they can really produce (anything else is rejected).
 const GAMES = {
   "fusion-drop":     { min: 1, max: 1000000,  lower: false },
+  "fusion-drop-daily": { min: 1, max: 1000000, lower: false }, // today's Daily Drop (same drops for everyone)
   "flipper-nova":    { min: 1, max: 50000000, lower: false },
-  "neon-putt":       { min: 9, max: 90,       lower: true  }, // 9 holes, 1 to 10 strokes each
-  "neon-deckrunner": { min: 1, max: 8,        lower: false }, // floor reached
-  "neon-heist":      { min: 1, max: 24,       lower: false }  // stars, 8 levels x 3
+  "neon-putt":       { min: 9, max: 90,       lower: true  }, // front 9, 1 to 10 strokes each
+  "neon-putt-18":    { min: 18, max: 180,     lower: true  }, // full 18 holes
+  "neon-deckrunner": { min: 1, max: 100000,   lower: false }, // run score: floors, boss, HP left, speed, heat
+  "neon-heist":      { min: 1, max: 90,       lower: false }, // stars, 30 levels x 3
+  "neon-heist-daily": { min: 3, max: 400,     lower: true  }, // moves on today's Daily Heist
+  "neondash":        { min: 1, max: 10000000, lower: false }, // Neon Dash (Soldier Runner) score
+  "neon-runner-rush": { min: 1, max: 10000000, lower: false },
+  "survivor-arena":  { min: 1, max: 10000000, lower: false },
+  "neon-beat-tap":   { min: 1, max: 10000000, lower: false },
+  "starfall-squadron": { min: 1, max: 10000000, lower: false },
+  "neon-orbit-collector": { min: 1, max: 10000000, lower: false },
+  "neon-arena":      { min: 1, max: 10000000, lower: false },
+  "neo-runner":      { min: 1, max: 10000000, lower: false },
+  "tetris":          { min: 1, max: 100000000, lower: false },
+  "pacman":          { min: 1, max: 100000000, lower: false },
+  "snake-classic":   { min: 1, max: 10000000, lower: false },
+  "snake":           { min: 1, max: 100000,   lower: false },
+  "typing-speed":    { min: 5, max: 250,      lower: false }, // words per minute
+  "reaction-test":   { min: 100, max: 2000,   lower: true  }, // milliseconds; under 100 ms is not a human reaction
+  "whack-a-mole":    { min: 1, max: 2000,     lower: false }, // 30 s round with combos
+  "simon":           { min: 1, max: 300,      lower: false }, // levels (Reverse mode counts 1.5x)
+  "pattern-lock":    { min: 1, max: 100,      lower: false }, // levels cleared
+  "timer-bomb":      { min: 1, max: 200,      lower: false }, // bombs defused in one chain
+  "higher-lower":    { min: 1, max: 20000,    lower: false }  // streak points over one deck
 };
 
 const ALLOWED_ORIGINS = [

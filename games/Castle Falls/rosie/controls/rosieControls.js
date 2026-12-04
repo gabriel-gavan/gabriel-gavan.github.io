@@ -38,6 +38,11 @@ class PlayerController {
       this.keys[e.code] = false;
     });
 
+    // Alt-tab / focus loss: release every key so the character doesn't keep running
+    window.addEventListener('blur', () => {
+      for (const k in this.keys) this.keys[k] = false;
+    });
+
     document.addEventListener('mousedown', () => {
       this.mouseDown = true;
     });

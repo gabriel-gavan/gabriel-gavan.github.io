@@ -730,9 +730,11 @@ making battles feel lively without overwhelming players.
       if(playerAlive && !enemyAlive){
         state.message = `✅ ${t("autobattler_victory")} +5 ${t("autobattler_gold")}`;
         state.gold += 5;
+        hubReport(false);
       } else {
         state.message = `❌ ${t("autobattler_defeat")} -1 ${t("autobattler_hp")}`;
         state.hp -= 1;
+        if (state.hp === 0) hubReport(true);
       }
       updateHUD();
     }
@@ -757,6 +759,12 @@ making battles feel lively without overwhelming players.
     state.particles = [];
     state.mode = "fight";
     state.message = t("autobattler_place_unit_first");
+  }
+
+  // Neon Minigame Hub progress: the round reached is the score (final only when the run ends)
+  function hubReport(final){
+    const n = state.round;
+    try { if (window.NeonProgress) NeonProgress.report({ score: n, final, stars: n >= 30 ? 3 : n >= 18 ? 2 : n >= 8 ? 1 : 0 }); } catch (e) {}
   }
 
   function nextPrep(){

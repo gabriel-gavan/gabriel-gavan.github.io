@@ -1,6 +1,6 @@
 import { GameScene } from './GameScene.js';
 import { TriviaEngine } from './TriviaEngine.js';
-import { UIController } from './UIController.js';
+import { UIController, L } from './UIController.js';
 import { AudioManager } from './AudioManager.js';
 import { LeaderboardManager } from './LeaderboardManager.js';
 import { DailyManager } from './DailyManager.js';
@@ -44,6 +44,10 @@ class TriviaGame {
         });
 
         this.showWelcome();
+        // the welcome screen is drawn before the translations arrive: redraw it once (no ad call)
+        if (window.GI18N) window.GI18N.ready.then(() => {
+            if (document.getElementById('show-categories-btn')) this.uiController.initWelcomeScreen(this.leaderboard.getScores(), this.dailyManager.canPlayToday(), this.dailyManager.getStreak());
+        });
         requestAnimationFrame(this.animate);
     }
 
@@ -124,7 +128,7 @@ class TriviaGame {
             background: rgba(0,0,0,0.8); padding: 30px; border-radius: 15px; border: 2px solid #00ffcc;
             text-align: center; pointer-events: none; z-index: 1000;
         `;
-        loadingDiv.innerHTML = "PREPARING STAGE...<br><span style='font-size: 1rem; opacity: 0.7;'>LOADING 1000+ QUESTIONS</span>";
+        loadingDiv.innerHTML = L("tb_preparing", "PREPARING STAGE...") + "<br><span style='font-size: 1rem; opacity: 0.7;'>" + L("tb_loading_q", "LOADING 1000+ QUESTIONS") + "</span>";
         document.body.appendChild(loadingDiv);
 
         await this.triviaEngine.fetchQuestions(categoryId, amount);
@@ -199,6 +203,7 @@ class TriviaGame {
         
         const isHighScore = this.leaderboard.isHighScore(this.triviaEngine.score);
         this.showInterstitialAd(true, 'game_over');
+        try { if (window.NeonProgress) NeonProgress.report({ score: this.triviaEngine.score, stars: this.triviaEngine.score >= 2000 ? 3 : this.triviaEngine.score >= 1000 ? 2 : this.triviaEngine.score >= 300 ? 1 : 0 }); } catch (e) { /* progress optional */ }
         this.uiController.showGameOver(this.triviaEngine.score, isHighScore);
         this.isDailyMode = false;
     }

@@ -189,6 +189,12 @@ bkcore.hexgl.HexGL.prototype.displayScore = function(f, l)
 		bkcore.Timer.msToTimeString(l[2])
 	];
 
+	// report a finished race to the game hub: best time in seconds (fewer is better)
+	try {
+		if(window.NeonProgress && this.gameplay && this.gameplay.result == this.gameplay.results.FINISH)
+			window.NeonProgress.report({ score: Math.round(f / 10) / 100, lower: true, win: true, stars: this.difficulty == 0 ? 2 : 3, final: true });
+	} catch(e) {}
+
 	if(this.gameover !== null)
 	{
 		this.gameover.style.display = "block";

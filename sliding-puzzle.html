@@ -10,7 +10,7 @@
   gtag('config', 'AW-18053605335');
 </script>
 <meta charset="UTF-8">
-<title data-i18n="puzzle_title">Sliding Puzzle 3×3</title>
+<title data-i18n="puzzle_title">Sliding Puzzle</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
 <style>
@@ -27,29 +27,43 @@ a{ color:#a5b4fc; }
 
 #grid{
 display:inline-grid;
-grid-template-columns:repeat(3,70px);
-gap:4px;
+gap:5px;
 margin-top:10px;
+padding:8px;
+border-radius:16px;
+background:rgba(2,6,23,.7);
+border:1px solid rgba(165,180,252,.3);
+box-shadow:0 0 30px rgba(99,102,241,.2);
+touch-action:manipulation;
+user-select:none;-webkit-user-select:none;
 }
-
 .tile{
-width:70px;
-height:70px;
 display:flex;
 align-items:center;
 justify-content:center;
-background:#111827;
-border-radius:.6rem;
-border:1px solid #374151;
-font-size:20px;
+background:linear-gradient(145deg,#1e1b4b,#111827);
+border-radius:.7rem;
+border:1px solid rgba(129,140,248,.45);
+font-weight:800;
+color:#e0e7ff;
 cursor:pointer;
+transition:background .15s, box-shadow .15s;
 }
-
+.tile.home{border-color:rgba(34,211,238,.8);box-shadow:0 0 10px rgba(34,211,238,.35) inset;color:#67e8f9;}
 .empty{
 background:transparent;
-border:none;
+border:1px dashed rgba(148,163,184,.25);
+box-shadow:none;
 cursor:default;
 }
+.sizes{display:flex;gap:8px;justify-content:center;margin:8px 0;}
+.sizes button,.spbtn{padding:7px 16px;border-radius:999px;border:1px solid rgba(165,180,252,.5);background:rgba(15,23,42,.8);color:#e5e7eb;font-weight:700;cursor:pointer;}
+.sizes button.on{background:linear-gradient(135deg,#06b6d4,#6366f1);border-color:transparent;color:#fff;}
+.sphud{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0;}
+.sphud span{padding:4px 12px;border-radius:999px;background:rgba(15,23,42,.85);border:1px solid rgba(148,163,184,.3);font-size:14px;font-variant-numeric:tabular-nums;}
+#spBest{color:#facc15;}
+#msg{min-height:1.4em;font-weight:700;}
+.spbtn{margin-top:10px;background:linear-gradient(135deg,#ec4899,#8b5cf6);border:0;color:#fff;}
 
 /* PC-only SEO text container */
 .pc-only{
@@ -67,19 +81,20 @@ display:none !important;
 
 <body>
 
-<h2 data-i18n="puzzle_heading">🧩 Sliding Puzzle (3×3)</h2>
+<h2 data-i18n="puzzle_heading">🧩 Sliding Puzzle</h2>
 
 <a href="index.html" data-i18n="puzzle_back">⬅ Back</a>
 
-<p data-i18n="puzzle_description">
-Click tiles next to the empty space to slide them. Order 1–8.
-</p>
+<p data-i18n="puzzle_description2">Put the tiles in order. Tap a tile in the empty space's row or column to slide it (and the tiles between). Arrow keys work too.</p>
+
+<div class="sizes"><button type="button" data-n="3">3×3</button><button type="button" data-n="4">4×4</button><button type="button" data-n="5">5×5</button></div>
+<div class="sphud"><span id="spMoves"></span><span id="spTime"></span><span id="spBest"></span></div>
 
 <div id="grid"></div>
 
 <p id="msg"></p>
 
-<button onclick="shuffle()" data-i18n="puzzle_shuffle">Shuffle</button>
+<button class="spbtn" id="spShuffle" type="button" data-i18n="puzzle_shuffle">Shuffle</button>
 
 
 <div class="pc-only" style="max-width:1200px;margin:40px auto;padding:20px;color:#e5e7eb;font-size:12px;line-height:1.65;">
@@ -115,110 +130,100 @@ is fully solved.
 </div>
 
 <script>
-
-let tiles=[];
-
-const grid=document.getElementById("grid");
-
-
+(function(){
+// Neon Sliding Puzzle: 3x3, 4x4 or 5x5. The shuffle is a long random walk of legal moves, so every
+// board is solvable. Tap any tile in the empty slot's row or column to slide the whole line.
+const tr=(k,fb,vars)=>{ let v=(typeof t==="function")?t(k):k; if(!v||v===k) v=fb; Object.keys(vars||{}).forEach(n=>{ v=v.split("{"+n+"}").join(vars[n]); }); return v; };
+const grid=document.getElementById("grid"), msg=document.getElementById("msg");
+let N=parseInt(localStorage.getItem("sliding_size")||"3",10); if(![3,4,5].includes(N)) N=3;
+let tiles=[], moves=0, startAt=0, solved=false, timer=0;
+const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+function bestOf(n){ try{ return JSON.parse(localStorage.getItem("sliding_best_"+n)||"null"); }catch(e){ return null; } }
+function hud(){
+  document.getElementById("spMoves").textContent=tr("puzzle_moves","Moves: {n}",{n:moves});
+  const sec=startAt&&!solved?(Date.now()-startAt)/1000:(solved?lastTime:0);
+  document.getElementById("spTime").textContent="⏱ "+fmt(sec);
+  const b=bestOf(N), be=document.getElementById("spBest");
+  be.textContent=b?tr("puzzle_best","Best: {m} moves · {t}",{m:b.moves,t:fmt(b.time)}):""; be.hidden=!b;
+}
+let lastTime=0;
 function render(){
-
-grid.innerHTML="";
-
-tiles.forEach((v,idx)=>{
-
-const d=document.createElement("div");
-
-d.className="tile";
-
-if(v===null){
-
-d.classList.add("empty");
-
-}else{
-
-d.innerText=v;
-
-d.onclick=()=>move(idx);
-
+  const px=Math.floor(Math.min(window.innerWidth*0.86,360)/N)-5;
+  grid.style.gridTemplateColumns=`repeat(${N},${px}px)`;
+  grid.innerHTML="";
+  tiles.forEach((v,idx)=>{
+    const d=document.createElement("div");
+    d.className="tile"; d.style.width=d.style.height=px+"px"; d.style.fontSize=Math.round(px*0.38)+"px";
+    if(v===0) d.classList.add("empty");
+    else { d.textContent=v; if(v===idx+1) d.classList.add("home"); d.addEventListener("pointerdown",e=>{ e.preventDefault(); tap(idx); }); }
+    grid.appendChild(d);
+  });
 }
-
-grid.appendChild(d);
-
-});
-
+// slide every tile between the tapped one and the empty slot (same row or column)
+function slideFrom(i, count){
+  const e=tiles.indexOf(0), er=Math.floor(e/N), ec=e%N, r=Math.floor(i/N), c=i%N;
+  if(i===e || (r!==er && c!==ec)) return false;
+  const step = r===er ? (c<ec?-1:1) : (r<er?-N:N);
+  let cur=e;
+  while(cur!==i){ const nx=cur+step; tiles[cur]=tiles[nx]; tiles[nx]=0; cur=nx; if(count) moves++; }
+  return true;
 }
-
-
-function neighbors(i){
-
-const row=Math.floor(i/3);
-
-const col=i%3;
-
-const list=[];
-
-if(row>0) list.push(i-3);
-
-if(row<2) list.push(i+3);
-
-if(col>0) list.push(i-1);
-
-if(col<2) list.push(i+1);
-
-return list;
-
+function tap(i){
+  if(solved) return;
+  if(!slideFrom(i,true)) return;
+  if(!startAt){ startAt=Date.now(); timer=setInterval(hud,250); }
+  render(); hud(); checkWin();
 }
-
-
-function move(i){
-
-const emptyIndex=tiles.indexOf(null);
-
-if(neighbors(i).includes(emptyIndex)){
-
-[tiles[i],tiles[emptyIndex]]=[tiles[emptyIndex],tiles[i]];
-
-render();
-
-checkWin();
-
-}
-
-}
-
-
 function checkWin(){
-
-const ok=tiles.slice(0,8).every((v,i)=>v===i+1)&&tiles[8]===null;
-
-if(ok)
-document.getElementById("msg").innerText=t("puzzle_solved");
-
-else
-document.getElementById("msg").innerText="";
-
+  for(let i=0;i<N*N-1;i++) if(tiles[i]!==i+1) return;
+  solved=true; clearInterval(timer);
+  lastTime=(Date.now()-startAt)/1000;
+  const b=bestOf(N), better=!b||moves<b.moves||(moves===b.moves&&lastTime<b.time);
+  const nb={ moves: b?Math.min(b.moves,moves):moves, time: b?Math.min(b.time,lastTime):lastTime };
+  localStorage.setItem("sliding_best_"+N, JSON.stringify(nb));
+  msg.textContent=tr("puzzle_solved2","🎉 Solved in {m} moves and {t}!",{m:moves,t:fmt(lastTime)})+(better&&b?" "+tr("puzzle_new_best","🏆 New best!"):"");
+  hud();
+  // stars: bigger boards earn more; the hub keeps the best stars
+  const stars=N===5?3:N===4?2:1;
+  try { if (window.NeonProgress) NeonProgress.report({ win: true, stars }); } catch (e) { /* progress optional */ }
+  setTimeout(() => window.NeonGameBreak && window.NeonGameBreak(), 900);
 }
-
-
 function shuffle(){
-
-tiles=[1,2,3,4,5,6,7,8,null];
-
-for(let i=0;i<50;i++){
-
-move(Math.floor(Math.random()*9));
-
+  tiles=[...Array(N*N-1).keys()].map(i=>i+1).concat(0);
+  let prev=-1;
+  for(let k=0;k<N*N*40;k++){
+    const e=tiles.indexOf(0), opts=[];
+    if(e>=N) opts.push(e-N); if(e<N*N-N) opts.push(e+N); if(e%N) opts.push(e-1); if(e%N<N-1) opts.push(e+1);
+    const pick=opts.filter(o=>o!==prev); const o=pick[(Math.random()*pick.length)|0];
+    tiles[e]=tiles[o]; tiles[o]=0; prev=e;
+  }
+  // never start already solved
+  if(tiles.every((v,i)=>i===N*N-1?v===0:v===i+1)) return shuffle();
+  moves=0; startAt=0; solved=false; lastTime=0; clearInterval(timer);
+  msg.textContent="";
+  render(); hud();
 }
-
-document.getElementById("msg").innerText="";
-
-render();
-
+function setSize(n){
+  N=n; localStorage.setItem("sliding_size",String(n));
+  document.querySelectorAll(".sizes button").forEach(b=>b.classList.toggle("on",+b.dataset.n===n));
+  shuffle();
 }
-
-shuffle();
-
+document.querySelectorAll(".sizes button").forEach(b=>b.onclick=()=>setSize(+b.dataset.n));
+document.getElementById("spShuffle").onclick=shuffle;
+// arrow keys move the tile next to the gap into it
+window.addEventListener("keydown",e=>{
+  const map={ArrowUp:N,ArrowDown:-N,ArrowLeft:1,ArrowRight:-1};
+  if(!(e.key in map)) return;
+  e.preventDefault();
+  const gap=tiles.indexOf(0), i=gap+map[e.key];
+  if(i<0||i>=N*N) return;
+  if((e.key==="ArrowLeft"||e.key==="ArrowRight") && Math.floor(i/N)!==Math.floor(gap/N)) return;
+  tap(i);
+});
+window.addEventListener("resize",()=>render());
+setSize(N);
+setTimeout(hud,700);
+})();
 </script>
 
 

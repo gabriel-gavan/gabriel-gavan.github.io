@@ -227,6 +227,7 @@
       .mc-btn.pause { width: 92px; }
     }
   </style>
+  <script src="js/translation.js?v=5"></script>
 </head>
 
 <body>
@@ -414,85 +415,127 @@ Enemy patterns are inspired by retro arcade classics but optimized for mobile pe
     });
   }
 
+  // ========= STARFALL SQUADRON ENGINE =========
+  // Side-scrolling shooter: waves of asteroids, weaving drones and gunships that shoot back, a boss every
+  // 5th wave, power-ups (spread shot, shield, repair) and a kill-chain multiplier.
+  const tr = (k, fb, vars) => { let v = (typeof t === "function") ? t(k) : k; if (!v || v === k) v = fb; Object.keys(vars || {}).forEach(n => { v = v.split("{" + n + "}").join(vars[n]); }); return v; };
+  const TOP = 60; // HUD band height
+  const WAVE_SECONDS = 22;
+  const BEST_KEY = "starfall_best";
+
   window.addEventListener("keydown", (e) => {
-    keys[e.key.toLowerCase()] = true;
-
-    if (e.key === "p" || e.key === "P") {
-      if (game.state === "playing") game.state = "paused";
-      else if (game.state === "paused") game.state = "playing";
-    }
-
-    if (e.key === "enter") {
-      if (game.state === "menu" || game.state === "gameover") startRun();
+    const k = e.key.toLowerCase();
+    keys[k] = true;
+    if (game.state === "playing" && [" ", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(k)) e.preventDefault();
+    if (k === "p" || k === "escape") togglePause();
+    if (k === "enter" || (k === " " && game.state !== "playing" && game.state !== "paused")) {
+      if (game.state === "menu" || (game.state === "gameover" && performance.now() - deadAt > 700)) { e.preventDefault(); startRun(); }
     }
   });
-
   window.addEventListener("keyup", (e) => { keys[e.key.toLowerCase()] = false; });
+  window.addEventListener("blur", () => { for (const k in keys) keys[k] = false; });
+  document.addEventListener("visibilitychange", () => { if (document.hidden && game.state === "playing") game.state = "paused"; });
+  function togglePause() {
+    if (game.state === "playing") game.state = "paused";
+    else if (game.state === "paused") game.state = "playing";
+  }
 
   // Tap on canvas: start / fire
   let pDown = false, pStartX = 0, pStartY = 0, pMoved = false;
-
   canvas.addEventListener("pointerdown", (e) => {
     pDown = true; pMoved = false;
     pStartX = e.clientX; pStartY = e.clientY;
-    canvas.setPointerCapture(e.pointerId);
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) { }
     e.preventDefault();
   }, { passive: false });
-
   canvas.addEventListener("pointermove", (e) => {
     if (!pDown) return;
     if (Math.hypot(e.clientX - pStartX, e.clientY - pStartY) > 10) pMoved = true;
     e.preventDefault();
   }, { passive: false });
-
   canvas.addEventListener("pointerup", (e) => {
     if (!pDown) return;
     pDown = false;
-
     if (!pMoved) {
-      if (game.state === "menu" || game.state === "gameover") startRun();
-      else if (game.state === "playing") {
-        virtual.fireQueued = true;
-      }
+      if (game.state === "menu" || (game.state === "gameover" && performance.now() - deadAt > 700)) startRun();
+      else if (game.state === "paused") game.state = "playing";
+      else if (game.state === "playing") virtual.fireQueued = true;
     }
     e.preventDefault();
   }, { passive: false });
-
   canvas.addEventListener("pointercancel", () => { pDown = false; });
 
-  // ========= SIMPLE STARFALL GAME (placeholder engine) =========
-  // NOTE: this keeps your requested UI change consistent.
-  // If you paste your existing Starfall Squadron game logic here,
-  // keep the controls section above and remove any DASH button logic.
+  const ship = { x: 120, y: HEIGHT / 2, w: 46, h: 28, vx: 0, vy: 0, speed: 360, hp: 100, inv: 0, shield: false, spread: 1, spreadT: 0 };
+  let bullets = [], foes = [], shots = [], drops = [], parts = [], banners = [];
+  let score = 0, wave = 1, waveT = 0, spawnT = 0, fireCd = 0, chain = 0, chainT = 0, kills = 0, shake = 0, deadAt = 0, bossAlive = false, newBest = false;
+  let best = parseInt(localStorage.getItem(BEST_KEY) || "0", 10) || 0;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const mult = () => 1 + Math.min(4, Math.floor(chain / 5)); // x1 .. x5
 
-  const ship = { x: 120, y: HEIGHT/2, w: 46, h: 28, vx: 0, vy: 0, speed: 360, hp: 100 };
-  const bullets = [];
-  const asteroids = [];
-  let spawnT = 0;
-  let score = 0;
-
-  function lerp(a, b, t) { return a + (b - a) * t; }
+  function lerp(a, b, k) { return a + (b - a) * k; }
+  function banner(text, color) { banners.push({ text, color: color || "#38bdf8", life: 2 }); }
 
   function startRun() {
     game.state = "playing";
-    ship.x = 120; ship.y = HEIGHT/2; ship.vx = 0; ship.vy = 0; ship.hp = 100;
-    bullets.length = 0;
-    asteroids.length = 0;
-    spawnT = 0;
-    score = 0;
+    Object.assign(ship, { x: 120, y: HEIGHT / 2, vx: 0, vy: 0, hp: 100, inv: 1, shield: false, spread: 1, spreadT: 0 });
+    bullets = []; foes = []; shots = []; drops = []; parts = []; banners = [];
+    score = 0; wave = 1; waveT = 0; spawnT = 0.6; fireCd = 0; chain = 0; chainT = 0; kills = 0; shake = 0; bossAlive = false; newBest = false;
+    banner(tr("sf_wave", "WAVE {n}", { n: 1 }));
   }
 
   function fire() {
-    bullets.push({ x: ship.x + ship.w, y: ship.y + ship.h/2, vx: 820, r: 3 });
+    const cx = ship.x + ship.w, cy = ship.y + ship.h / 2;
+    const angles = ship.spread >= 3 ? [-0.16, -0.06, 0.06, 0.16] : ship.spread === 2 ? [-0.1, 0, 0.1] : [0];
+    for (const a of angles) bullets.push({ x: cx, y: cy, vx: Math.cos(a) * 860, vy: Math.sin(a) * 860, r: 3 });
   }
 
-  function rectsOverlap(a, b) {
-    return (a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y);
+  function spawnFoe(type) {
+    const y = rnd(TOP + 30, HEIGHT - 50);
+    const sp = 1 + (wave - 1) * 0.07;
+    if (type === "rock") { const r = rnd(14, 34); foes.push({ type, x: WIDTH + 40, y, r, hp: r > 26 ? 3 : r > 19 ? 2 : 1, vx: -rnd(170, 300) * sp, vy: rnd(-20, 20), pts: 10, spin: rnd(-2, 2), a: 0 }); }
+    else if (type === "drone") foes.push({ type, x: WIDTH + 30, y, y0: y, r: 15, hp: 1, vx: -rnd(230, 290) * sp, ph: rnd(0, 6), pts: 25 });
+    else if (type === "gunner") foes.push({ type, x: WIDTH + 40, y, r: 22, hp: 4 + Math.floor(wave / 3), vx: -200, stopX: rnd(WIDTH * 0.62, WIDTH * 0.8), shotT: rnd(0.8, 1.6), stay: 7, pts: 60 });
+    else if (type === "boss") { foes.push({ type, x: WIDTH + 90, y: HEIGHT / 2, r: 62, hp: 50 + wave * 10, max: 50 + wave * 10, vx: -120, stopX: WIDTH - 170, shotT: 1.5, ph: 0, pts: 600 }); bossAlive = true; banner(tr("sf_boss", "⚠ BOSS INCOMING"), "#f97316"); }
+  }
+
+  function explode(x, y, color, n) {
+    for (let i = 0; i < n; i++) { const a = rnd(0, Math.PI * 2), s = rnd(60, 320); parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: rnd(0.3, 0.8), color }); }
+  }
+
+  function hitShip(dmg) {
+    if (ship.inv > 0) return;
+    if (ship.shield) { ship.shield = false; ship.inv = 0.8; explode(ship.x + ship.w / 2, ship.y + ship.h / 2, "#38bdf8", 14); return; }
+    ship.hp = Math.max(0, ship.hp - dmg); ship.inv = 1.1; chain = 0; shake = 0.35;
+    explode(ship.x + ship.w / 2, ship.y + ship.h / 2, "#f97373", 16);
+    if (ship.hp <= 0) gameOver();
+  }
+
+  function gameOver() {
+    game.state = "gameover"; deadAt = performance.now();
+    explode(ship.x + ship.w / 2, ship.y + ship.h / 2, "#f97316", 60);
+    if (score > best) { newBest = best > 0; best = score; try { localStorage.setItem(BEST_KEY, String(best)); } catch (e) { } }
+    const stars = wave >= 10 ? 3 : wave >= 6 ? 2 : wave >= 3 ? 1 : 0;
+    try { if (window.NeonProgress) NeonProgress.report({ score: score, stars: stars, win: wave > 5 }); } catch (e) { /* progress optional */ }
+  }
+
+  function kill(f, i) {
+    foes.splice(i, 1);
+    kills++; chain++; chainT = 1.6;
+    score += f.pts * mult();
+    explode(f.x, f.y, f.type === "rock" ? "#f97316" : f.type === "boss" ? "#facc15" : "#a855f7", f.type === "boss" ? 80 : 18);
+    if (f.type === "boss") { bossAlive = false; shake = 0.5; drops.push({ x: f.x, y: f.y, kind: "repair" }); drops.push({ x: f.x, y: f.y + 40, kind: "spread" }); }
+    else if (Math.random() < (f.type === "gunner" ? 0.35 : 0.07)) drops.push({ x: f.x, y: f.y, kind: ["spread", "shield", "repair"][Math.floor(Math.random() * 3)] });
+  }
+
+  function overlap(f, x, y, w, h) { // circle foe vs rect
+    const cx = clamp(f.x, x, x + w), cy = clamp(f.y, y, y + h);
+    return (f.x - cx) ** 2 + (f.y - cy) ** 2 < f.r * f.r;
   }
 
   function update(dt) {
-    if (game.state === "paused") return;
-
+    for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.94; p.vy *= 0.94; if ((p.life -= dt) <= 0) parts.splice(i, 1); }
+    for (let i = banners.length - 1; i >= 0; i--) if ((banners[i].life -= dt) <= 0) banners.splice(i, 1);
+    shake = Math.max(0, shake - dt);
     if (game.state !== "playing") return;
 
     // movement: keyboard + joystick
@@ -501,191 +544,238 @@ Enemy patterns are inspired by retro arcade classics but optimized for mobile pe
     if (keys["arrowright"] || keys["d"]) mx += 1;
     if (keys["arrowup"] || keys["w"]) my -= 1;
     if (keys["arrowdown"] || keys["s"]) my += 1;
-
-    mx += virtual.joyX; my += virtual.joyY;
-    mx = clamp(mx, -1, 1); my = clamp(my, -1, 1);
-
+    mx = clamp(mx + virtual.joyX, -1, 1); my = clamp(my + virtual.joyY, -1, 1);
     ship.vx = lerp(ship.vx, mx * ship.speed, 0.16);
     ship.vy = lerp(ship.vy, my * ship.speed, 0.16);
-    ship.x += ship.vx * dt;
-    ship.y += ship.vy * dt;
+    ship.x = clamp(ship.x + ship.vx * dt, 0, WIDTH - ship.w);
+    ship.y = clamp(ship.y + ship.vy * dt, TOP, HEIGHT - ship.h);
+    ship.inv = Math.max(0, ship.inv - dt);
+    if (ship.spreadT > 0 && (ship.spreadT -= dt) <= 0) ship.spread = 1;
 
-    ship.x = clamp(ship.x, 0, WIDTH - ship.w);
-    ship.y = clamp(ship.y, 60, HEIGHT - ship.h);
+    // fire: hold Space / K / FIRE for auto-fire with a cooldown; a tap fires once
+    fireCd -= dt;
+    if ((keys[" "] || keys["k"] || keys["j"] || virtual.fireHeld || virtual.fireQueued) && fireCd <= 0) { fire(); fireCd = 0.13; virtual.fireQueued = false; }
 
-    // fire: space or FIRE button
-    const wantFire = keys[" "] || keys["k"];
-    if (wantFire || virtual.fireQueued) {
-      fire();
-      virtual.fireQueued = false;
+    // waves
+    waveT += dt;
+    if (waveT >= WAVE_SECONDS && !bossAlive) {
+      waveT = 0; wave++;
+      banner(tr("sf_wave", "WAVE {n}", { n: wave }));
+      if (wave % 5 === 0) spawnFoe("boss");
+    }
+    chainT -= dt; if (chainT <= 0) chain = 0;
+
+    spawnT -= dt;
+    if (spawnT <= 0 && waveT < WAVE_SECONDS - 2) {
+      const rate = Math.max(0.28, 0.95 - wave * 0.06) * (bossAlive ? 2.2 : 1);
+      spawnT = rate * rnd(0.7, 1.3);
+      const r = Math.random();
+      spawnFoe(wave >= 2 && r < 0.18 + wave * 0.015 ? "gunner" : r < 0.5 ? "drone" : "rock");
     }
 
     // bullets
-    for (let i = bullets.length - 1; i >= 0; i--) {
-      bullets[i].x += bullets[i].vx * dt;
-      if (bullets[i].x > WIDTH + 40) bullets.splice(i, 1);
+    for (let i = bullets.length - 1; i >= 0; i--) { const b = bullets[i]; b.x += b.vx * dt; b.y += b.vy * dt; if (b.x > WIDTH + 20 || b.y < TOP - 10 || b.y > HEIGHT + 10) bullets.splice(i, 1); }
+    // enemy shots
+    for (let i = shots.length - 1; i >= 0; i--) {
+      const s = shots[i]; s.x += s.vx * dt; s.y += s.vy * dt;
+      if (s.x < -20 || s.x > WIDTH + 20 || s.y < TOP - 20 || s.y > HEIGHT + 20) { shots.splice(i, 1); continue; }
+      if (s.x > ship.x + 4 && s.x < ship.x + ship.w - 4 && s.y > ship.y + 3 && s.y < ship.y + ship.h - 3) { shots.splice(i, 1); hitShip(14); }
     }
-
-    // spawn asteroids
-    spawnT -= dt;
-    if (spawnT <= 0) {
-      spawnT = 0.45 + Math.random() * 0.55;
-      const r = 14 + Math.random() * 26;
-      asteroids.push({
-        x: WIDTH + 40, y: 80 + Math.random() * (HEIGHT - 140),
-        w: r * 2, h: r * 2,
-        vx: -(220 + Math.random() * 220),
-        r
-      });
-    }
-
-    // asteroids + collisions
-    for (let i = asteroids.length - 1; i >= 0; i--) {
-      const a = asteroids[i];
-      a.x += a.vx * dt;
-
-      // ship hit
-      if (rectsOverlap({x:ship.x, y:ship.y, w:ship.w, h:ship.h}, {x:a.x, y:a.y, w:a.w, h:a.h})) {
-        ship.hp -= 30;
-        asteroids.splice(i, 1);
-        if (ship.hp <= 0) game.state = "gameover";
-        continue;
-      }
-
-      // bullet hit
-      let destroyed = false;
-      for (let j = bullets.length - 1; j >= 0; j--) {
-        const b = bullets[j];
-        const br = { x: b.x - b.r, y: b.y - b.r, w: b.r*2, h: b.r*2 };
-        if (rectsOverlap(br, {x:a.x, y:a.y, w:a.w, h:a.h})) {
-          bullets.splice(j, 1);
-          asteroids.splice(i, 1);
-          score += 10;
-          destroyed = true;
-          break;
+    // foes
+    for (let i = foes.length - 1; i >= 0; i--) {
+      const f = foes[i];
+      if (f.type === "rock") { f.x += f.vx * dt; f.y += f.vy * dt; f.a += f.spin * dt; }
+      else if (f.type === "drone") { f.x += f.vx * dt; f.ph += dt * 3; f.y = clamp(f.y0 + Math.sin(f.ph) * 60, TOP + 16, HEIGHT - 16); }
+      else if (f.type === "gunner" || f.type === "boss") {
+        if (f.x > f.stopX) f.x += f.vx * dt;
+        else if (f.type === "gunner" && (f.stay -= dt) <= 0) f.x -= 260 * dt; // leaves after a while
+        if (f.type === "boss") { f.ph += dt; f.y = HEIGHT / 2 + 20 + Math.sin(f.ph * 0.9) * (HEIGHT / 2 - TOP - 70); }
+        if ((f.shotT -= dt) <= 0 && f.x < WIDTH - 10) {
+          const dx = ship.x + ship.w / 2 - f.x, dy = ship.y + ship.h / 2 - f.y, d = Math.hypot(dx, dy) || 1;
+          if (f.type === "gunner") { f.shotT = Math.max(0.9, 1.8 - wave * 0.06); shots.push({ x: f.x - f.r, y: f.y, vx: dx / d * 300, vy: dy / d * 300 }); }
+          else { f.shotT = 1.1; for (let k = -2; k <= 2; k++) { const a = Math.atan2(dy, dx) + k * 0.2; shots.push({ x: f.x - f.r, y: f.y, vx: Math.cos(a) * 260, vy: Math.sin(a) * 260 }); } }
         }
       }
-      if (destroyed) continue;
-
-      if (a.x < -80) asteroids.splice(i, 1);
+      if (overlap(f, ship.x + 4, ship.y + 3, ship.w - 8, ship.h - 6)) {
+        hitShip(f.type === "boss" ? 40 : 25);
+        if (f.type !== "boss") { foes.splice(i, 1); explode(f.x, f.y, "#f97316", 14); }
+        if (game.state !== "playing") return;
+        continue;
+      }
+      let dead = false;
+      for (let j = bullets.length - 1; j >= 0; j--) {
+        const b = bullets[j];
+        if ((b.x - f.x) ** 2 + (b.y - f.y) ** 2 < (f.r + b.r) ** 2) {
+          bullets.splice(j, 1);
+          f.flash = 0.08;
+          if (--f.hp <= 0) { kill(f, i); dead = true; break; }
+        }
+      }
+      if (dead) continue;
+      if (f.flash) f.flash = Math.max(0, f.flash - dt);
+      if (f.x < -90) foes.splice(i, 1);
+    }
+    // power-ups
+    for (let i = drops.length - 1; i >= 0; i--) {
+      const p = drops[i]; p.x -= 120 * dt;
+      if (p.x < -20) { drops.splice(i, 1); continue; }
+      if (p.x > ship.x - 12 && p.x < ship.x + ship.w + 12 && p.y > ship.y - 14 && p.y < ship.y + ship.h + 14) {
+        drops.splice(i, 1);
+        if (p.kind === "spread") { ship.spread = Math.min(3, ship.spread + 1); ship.spreadT = 12; banner(tr("sf_pu_spread", "SPREAD SHOT"), "#facc15"); }
+        else if (p.kind === "shield") { ship.shield = true; banner(tr("sf_pu_shield", "SHIELD"), "#38bdf8"); }
+        else { ship.hp = Math.min(100, ship.hp + 30); banner(tr("sf_pu_repair", "REPAIR +30"), "#22c55e"); }
+      }
     }
   }
 
   function drawBackground() {
     ctx.fillStyle = "#020617";
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
-
-    // stars
-    ctx.globalAlpha = 0.55;
-    for (let i = 0; i < 120; i++) {
-      const x = (i * 97.3 + performance.now() * 0.02) % WIDTH;
-      const y = (i * 53.1) % HEIGHT;
-      ctx.fillRect(x, y, 1, 1);
+    const tt = performance.now();
+    for (let layer = 1; layer <= 3; layer++) {
+      ctx.globalAlpha = 0.2 * layer;
+      for (let i = 0; i < 50; i++) {
+        const x = WIDTH - ((i * 97.3 * layer + tt * 0.03 * layer * layer) % WIDTH);
+        const y = TOP + (i * 53.1 * layer) % (HEIGHT - TOP);
+        ctx.fillStyle = "#e5e7eb";
+        ctx.fillRect(x, y, layer, layer);
+      }
     }
     ctx.globalAlpha = 1;
+  }
 
-    // top HUD band
-    ctx.fillStyle = "rgba(15,23,42,0.88)";
-    ctx.fillRect(0, 0, WIDTH, 60);
+  function drawShip() {
+    if (ship.inv > 0 && Math.floor(ship.inv * 14) % 2 === 0 && game.state === "playing") return;
+    const x = ship.x, y = ship.y, w = ship.w, h = ship.h;
+    ctx.save();
+    ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 14;
+    ctx.fillStyle = "#0f172a"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x + w, y + h / 2); ctx.lineTo(x + 8, y); ctx.lineTo(x, y + h / 2); ctx.lineTo(x + 8, y + h); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "rgba(249,115,22," + (0.6 + Math.random() * 0.4) + ")";
+    ctx.beginPath(); ctx.moveTo(x + 2, y + h / 2 - 5); ctx.lineTo(x - 10 - Math.random() * 8, y + h / 2); ctx.lineTo(x + 2, y + h / 2 + 5); ctx.fill();
+    if (ship.shield) { ctx.strokeStyle = "rgba(56,189,248,0.8)"; ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, w * 0.75, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.restore();
+  }
+
+  function drawFoe(f) {
+    ctx.save();
+    ctx.translate(f.x, f.y);
+    const flash = f.flash > 0;
+    if (f.type === "rock") {
+      ctx.rotate(f.a);
+      ctx.fillStyle = flash ? "#fde68a" : "#111827"; ctx.strokeStyle = "#f97316"; ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let k = 0; k < 9; k++) { const a = k / 9 * Math.PI * 2, rr = f.r * (0.8 + ((k * 37) % 5) * 0.06); ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (f.type === "drone") {
+      ctx.shadowColor = "#a855f7"; ctx.shadowBlur = 12;
+      ctx.fillStyle = flash ? "#fff" : "#2e1065"; ctx.strokeStyle = "#a855f7"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-f.r, 0); ctx.lineTo(0, -f.r); ctx.lineTo(f.r, 0); ctx.lineTo(0, f.r); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else {
+      const col = f.type === "boss" ? "#facc15" : "#f43f5e";
+      ctx.shadowColor = col; ctx.shadowBlur = 16;
+      ctx.fillStyle = flash ? "#fff" : "#1f0a12"; ctx.strokeStyle = col; ctx.lineWidth = f.type === "boss" ? 4 : 2;
+      ctx.beginPath(); ctx.moveTo(-f.r, 0); ctx.lineTo(f.r * 0.6, -f.r * 0.8); ctx.lineTo(f.r, 0); ctx.lineTo(f.r * 0.6, f.r * 0.8); ctx.closePath(); ctx.fill(); ctx.stroke();
+      if (f.type === "boss") {
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "rgba(148,163,184,0.3)"; ctx.fillRect(-f.r, -f.r - 16, f.r * 2, 6);
+        ctx.fillStyle = col; ctx.fillRect(-f.r, -f.r - 16, f.r * 2 * Math.max(0, f.hp / f.max), 6);
+      }
+    }
+    ctx.restore();
   }
 
   function draw() {
+    ctx.save();
+    if (shake > 0) ctx.translate(rnd(-6, 6) * shake * 2, rnd(-6, 6) * shake * 2);
     drawBackground();
-
-    // HUD
-    ctx.fillStyle = "#e5e7eb";
-    ctx.font = "13px system-ui";
-    ctx.textBaseline = "top";
-    ctx.fillText(`HP: ${ship.hp}`, 16, 10);
-    ctx.fillText(`Score: ${score}`, 16, 28);
-
-    ctx.textAlign = "right";
-    ctx.fillText(
-      IS_MOBILE ? "Move: Joystick below · Fire: FIRE / tap · Pause: ⏸" : "Move: WASD/Arrows · Fire: Space · Pause: P",
-      WIDTH - 16, 18
-    );
-    ctx.textAlign = "left";
-
-    // ship
-    ctx.fillStyle = "#0f172a";
-    ctx.strokeStyle = "#38bdf8";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.roundRect(ship.x, ship.y, ship.w, ship.h, 8);
-    ctx.fill(); ctx.stroke();
-
-    ctx.fillStyle = "#38bdf8";
-    ctx.fillRect(ship.x + ship.w - 10, ship.y + 8, 6, 12);
-
-    // bullets
-    ctx.fillStyle = "#e5e7eb";
-    for (const b of bullets) {
-      ctx.beginPath();
-      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-      ctx.fill();
+    for (const p of drops) {
+      ctx.save(); ctx.shadowBlur = 14;
+      const col = p.kind === "spread" ? "#facc15" : p.kind === "shield" ? "#38bdf8" : "#22c55e";
+      ctx.shadowColor = col; ctx.strokeStyle = col; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 11, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = col; ctx.font = "bold 12px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(p.kind === "spread" ? "S" : p.kind === "shield" ? "◎" : "+", p.x, p.y + 1);
+      ctx.restore();
     }
+    for (const f of foes) drawFoe(f);
+    ctx.fillStyle = "#e0f2fe";
+    for (const b of bullets) { ctx.fillRect(b.x - 6, b.y - 1.5, 12, 3); }
+    ctx.fillStyle = "#fb7185";
+    for (const s of shots) { ctx.beginPath(); ctx.arc(s.x, s.y, 4, 0, Math.PI * 2); ctx.fill(); }
+    if (game.state !== "gameover") drawShip();
+    for (const p of parts) { ctx.globalAlpha = Math.min(1, p.life * 2); ctx.fillStyle = p.color; ctx.fillRect(p.x - 1.5, p.y - 1.5, 3, 3); }
+    ctx.globalAlpha = 1;
+    ctx.restore();
 
-    // asteroids
-    ctx.fillStyle = "#111827";
-    ctx.strokeStyle = "#f97316";
-    for (const a of asteroids) {
-      ctx.beginPath();
-      ctx.arc(a.x + a.r, a.y + a.r, a.r, 0, Math.PI * 2);
-      ctx.fill(); ctx.stroke();
-    }
+    // HUD band
+    ctx.fillStyle = "rgba(15,23,42,0.9)";
+    ctx.fillRect(0, 0, WIDTH, TOP);
+    ctx.textBaseline = "middle"; ctx.textAlign = "left"; ctx.font = "bold 14px system-ui";
+    ctx.fillStyle = "#94a3b8"; ctx.fillText(tr("sf_hp", "HP"), 16, 20);
+    ctx.fillStyle = "rgba(148,163,184,0.25)"; ctx.fillRect(50, 14, 140, 12);
+    ctx.fillStyle = ship.hp > 50 ? "#22c55e" : ship.hp > 25 ? "#facc15" : "#ef4444"; ctx.fillRect(50, 14, 140 * ship.hp / 100, 12);
+    if (ship.shield) { ctx.fillStyle = "#38bdf8"; ctx.fillText("◎", 198, 20); }
+    ctx.fillStyle = "#e5e7eb";
+    ctx.fillText(tr("sf_score", "Score") + ": " + score + (mult() > 1 ? "   ×" + mult() : ""), 16, 44);
+    ctx.textAlign = "center";
+    ctx.fillText(tr("sf_wave", "WAVE {n}", { n: wave }), WIDTH / 2, 20);
+    ctx.fillStyle = "rgba(148,163,184,0.25)"; ctx.fillRect(WIDTH / 2 - 80, 38, 160, 4);
+    ctx.fillStyle = "#38bdf8"; ctx.fillRect(WIDTH / 2 - 80, 38, 160 * Math.min(1, waveT / WAVE_SECONDS), 4);
+    ctx.textAlign = "right"; ctx.fillStyle = "#94a3b8"; ctx.font = "13px system-ui";
+    ctx.fillText(tr("sf_best", "Best") + ": " + best, WIDTH - 16, 20);
+    ctx.fillText(IS_MOBILE ? tr("sf_hint_mobile", "Joystick + FIRE · ⏸ pause") : tr("sf_hint_desktop", "WASD/Arrows · hold Space to fire · P pause"), WIDTH - 16, 44);
+
+    // banners
+    ctx.textAlign = "center";
+    banners.forEach((b, i) => {
+      ctx.globalAlpha = Math.min(1, b.life);
+      ctx.fillStyle = b.color; ctx.font = "bold 26px system-ui";
+      ctx.fillText(b.text, WIDTH / 2, TOP + 50 + i * 34);
+    });
+    ctx.globalAlpha = 1;
 
     // overlays
     if (game.state === "menu" || game.state === "gameover" || game.state === "paused") {
       ctx.fillStyle = "rgba(15,23,42,0.75)";
-      ctx.fillRect(0, 0, WIDTH, HEIGHT);
-
-      ctx.fillStyle = "#e5e7eb";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-
-      const cx = WIDTH / 2, cy = HEIGHT / 2;
-
+      ctx.fillRect(0, TOP, WIDTH, HEIGHT - TOP);
+      ctx.fillStyle = "#e5e7eb"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      const cx = WIDTH / 2, cy = HEIGHT / 2 + 20;
       if (game.state === "menu") {
-        ctx.font = "32px system-ui";
-        ctx.fillText("STARFALL SQUADRON", cx, cy - 40);
-        ctx.font = "15px system-ui";
-        ctx.fillText(IS_MOBILE ? "Joystick below + FIRE" : "WASD + Space", cx, cy + 4);
-        ctx.font = "13px system-ui";
-        ctx.fillStyle = "#9ca3af";
-        ctx.fillText(IS_MOBILE ? "Tap to start" : "Press ENTER to start", cx, cy + 40);
+        ctx.font = "bold 34px system-ui"; ctx.fillText(tr("sf_title", "STARFALL SQUADRON"), cx, cy - 50);
+        ctx.font = "15px system-ui"; ctx.fillStyle = "#cbd5e1";
+        ctx.fillText(tr("sf_menu_goal", "Survive the waves, chain kills for a multiplier, beat the boss every 5th wave."), cx, cy - 6);
+        ctx.fillText(IS_MOBILE ? tr("sf_menu_mobile", "Joystick below to move · hold FIRE") : tr("sf_menu_desktop", "WASD / Arrows to move · hold Space to fire"), cx, cy + 20);
+        ctx.font = "13px system-ui"; ctx.fillStyle = "#9ca3af";
+        ctx.fillText(IS_MOBILE ? tr("sf_start_mobile", "Tap to start") : tr("sf_start_desktop", "Press ENTER or click to start"), cx, cy + 56);
       } else if (game.state === "paused") {
-        ctx.font = "26px system-ui";
-        ctx.fillStyle = "#e5e7eb";
-        ctx.fillText("PAUSED", cx, cy);
-        ctx.font = "13px system-ui";
-        ctx.fillStyle = "#9ca3af";
-        ctx.fillText(IS_MOBILE ? "Tap ⏸ to resume" : "Press P to resume", cx, cy + 30);
+        ctx.font = "bold 26px system-ui"; ctx.fillText(tr("sf_paused", "PAUSED"), cx, cy);
+        ctx.font = "13px system-ui"; ctx.fillStyle = "#9ca3af";
+        ctx.fillText(IS_MOBILE ? tr("sf_resume_mobile", "Tap to resume") : tr("sf_resume_desktop", "Press P or click to resume"), cx, cy + 30);
       } else {
-        ctx.font = "28px system-ui";
-        ctx.fillStyle = "#f97373";
-        ctx.fillText("SQUADRON DOWN", cx, cy - 20);
-        ctx.font = "14px system-ui";
-        ctx.fillStyle = "#e5e7eb";
-        ctx.fillText(`Score: ${score}`, cx, cy + 14);
-        ctx.font = "13px system-ui";
-        ctx.fillStyle = "#9ca3af";
-        ctx.fillText(IS_MOBILE ? "Tap to retry" : "Press ENTER to retry", cx, cy + 44);
+        ctx.font = "bold 30px system-ui"; ctx.fillStyle = newBest ? "#facc15" : "#f97373";
+        ctx.fillText(newBest ? tr("sf_new_best", "🏆 NEW BEST!") : tr("sf_down", "SQUADRON DOWN"), cx, cy - 30);
+        ctx.font = "15px system-ui"; ctx.fillStyle = "#e5e7eb";
+        ctx.fillText(tr("sf_final", "Score {s} · Wave {w} · {k} kills", { s: score, w: wave, k: kills }), cx, cy + 6);
+        ctx.font = "13px system-ui"; ctx.fillStyle = "#9ca3af";
+        ctx.fillText(IS_MOBILE ? tr("sf_retry_mobile", "Tap to retry") : tr("sf_retry_desktop", "Press ENTER or click to retry"), cx, cy + 40);
       }
-
-      ctx.textAlign = "left";
-      ctx.textBaseline = "top";
     }
+    ctx.textAlign = "left"; ctx.textBaseline = "top";
   }
 
+  window.__sf = () => ({ state: game.state, score, wave, hp: ship.hp, foes: foes.length, bullets: bullets.length, shots: shots.length, kills, spread: ship.spread });
+  window.__sfDebug = { setWave(n) { wave = n; waveT = WAVE_SECONDS; }, hit(d) { ship.inv = 0; hitShip(d); } };
+
   let last = performance.now();
-  function loop(t) {
-    const dt = Math.min(0.033, (t - last) / 1000);
-    last = t;
+  function loop(ts) {
+    const dt = Math.min(0.033, Math.max(0, (ts - last) / 1000));
+    last = ts;
     update(dt);
     draw();
     requestAnimationFrame(loop);
   }
-
   requestAnimationFrame(loop);
 })();
 </script>

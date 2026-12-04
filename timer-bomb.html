@@ -43,6 +43,31 @@ cursor:pointer;
 margin-left:.3rem;
 }
 
+.tb{max-width:420px;margin:0 auto;}
+.tbhud{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0;}
+.tbhud span{padding:4px 12px;border-radius:999px;background:rgba(15,23,42,.85);border:1px solid rgba(148,163,184,.3);font-size:14px;}
+#tbBest{color:#facc15;}
+#tbTimer{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;color:#f87171;text-shadow:0 0 18px #ef4444;margin:4px 0;}
+#tbTimer.calm{color:#67e8f9;text-shadow:0 0 18px #22d3ee;}
+#tbTimer.tick{animation:tbPulse .5s ease-out;}
+@keyframes tbPulse{from{transform:scale(1.12);}to{transform:scale(1);}}
+.digits{display:flex;gap:8px;justify-content:center;margin:10px 0;}
+.digits div{width:46px;height:58px;border-radius:12px;border:2px solid #475569;background:#0f172a;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;}
+.digits div.cur{border-color:#a78bfa;box-shadow:0 0 14px rgba(167,139,250,.6);}
+#tbHistory{display:flex;flex-direction:column;gap:4px;align-items:center;min-height:30px;margin:6px 0;max-height:190px;overflow:auto;}
+.hrow{display:flex;gap:6px;}
+.hrow span{width:34px;height:34px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:15px;line-height:1;}
+.hrow span small{font-size:11px;}
+.hrow .ok{background:rgba(34,197,94,.25);color:#4ade80;}
+.hrow .up{background:rgba(56,189,248,.18);color:#7dd3fc;}
+.hrow .down{background:rgba(244,114,182,.18);color:#f9a8d4;}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:260px;margin:8px auto;}
+.pad button{margin:0;padding:12px 0;font-size:20px;font-weight:800;border-radius:12px;background:#1e1b4b;border:1px solid rgba(165,180,252,.35);}
+.pad button.go{background:linear-gradient(135deg,#22c55e,#16a34a);}
+.pad button.del{background:#334155;}
+#tbStart{margin-top:8px;padding:10px 26px;font-size:16px;font-weight:800;background:linear-gradient(135deg,#ef4444,#f97316);}
+#tbMsg{min-height:1.4em;font-weight:700;}
+
 /* PC-only SEO text container */
 .pc-only{
 display:block;
@@ -63,17 +88,16 @@ display:none !important;
 
 <a href="index.html" data-i18n="bomb_back">⬅ Back</a>
 
-<p data-i18n="bomb_description">
-Defuse the bomb in 20 seconds by guessing the secret 3-digit code (100–999).
-</p>
-
-<p id="time"></p>
-
-<input id="code" type="number" data-i18n-placeholder="bomb_placeholder" placeholder="Enter code">
-
-<button onclick="tryCode()" data-i18n="bomb_submit">Submit</button>
-
-<p id="hint"></p>
+<div class="tb">
+<p data-i18n="bomb_description2">Defuse a chain of bombs. Every digit tells you ▲ higher, ▼ lower or ✓ right. Codes get longer and the clock gets shorter – and wrong guesses cost 2 seconds!</p>
+<div class="tbhud"><span id="tbBomb"></span><span id="tbBest"></span></div>
+<div id="tbTimer" class="calm">--</div>
+<div class="digits" id="tbDigits"></div>
+<div id="tbHistory"></div>
+<p id="tbMsg"></p>
+<div class="pad" id="tbPad"></div>
+<button id="tbStart" type="button" data-i18n="bomb_start">Start</button>
+</div>
 
 
 <div class="pc-only" style="max-width:1200px;margin:40px auto;padding:20px;color:#e5e7eb;font-size:12px;line-height:1.65;">
@@ -108,85 +132,99 @@ timer expires.
 </div>
 
 <script>
+(function(){
+// Neon Timer Bomb: a chain of bombs. Each guess shows per digit whether the right one is higher,
+// lower or correct. Codes grow from 3 to 5 digits, each bomb has less time, a wrong guess costs 2 s.
+const tr=(k,fb,vars)=>{ let v=(typeof t==="function")?t(k):k; if(!v||v===k) v=fb; Object.keys(vars||{}).forEach(n=>{ v=v.split("{"+n+"}").join(vars[n]); }); return v; };
+const $=id=>document.getElementById(id);
+let bomb=0, code=[], entry=[], timeLeft=0, endAt=0, running=false, raf=0, lastShown=-1, guesses=0;
+const best=()=>parseInt(localStorage.getItem("timerbomb_best")||"0",10);
+const lenFor=n=>n<=3?3:n<=6?4:5;
+const timeFor=n=>Math.max(14, 32-(n-1)*2);
+let actx=null;
+function beep(f,d,type){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); const o=actx.createOscillator(),g=actx.createGain(); o.type=type||"square"; o.frequency.value=f; g.gain.setValueAtTime(.07,actx.currentTime); g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d); o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime+d);}catch(e){} }
 
-let target = Math.floor(Math.random()*900)+100;
-let time = 20;
-let timer;
-let gameOver=false;
-
-const timeEl=document.getElementById("time");
-const hintEl=document.getElementById("hint");
-
-function updateTime(){
-timeEl.innerText =
-t("bomb_time").replace("{time}",time);
+function hud(){
+  $("tbBomb").textContent=bomb?tr("bomb_n","Bomb {n}",{n:bomb}):tr("bomb_ready_hud","Ready");
+  const b=best(); $("tbBest").textContent=tr("bomb_best","Best: {n} defused",{n:b}); $("tbBest").hidden=!b;
 }
-
-function tick(){
-
-time--;
-
-updateTime();
-
-if(time<=0){
-
-clearInterval(timer);
-
-if(!gameOver){
-
-gameOver=true;
-
-hintEl.innerText =
-t("bomb_boom").replace("{code}",target);
-
+function drawDigits(){
+  const L=code.length||3; $("tbDigits").innerHTML="";
+  for(let i=0;i<L;i++){ const d=document.createElement("div"); d.textContent=entry[i]!=null?entry[i]:""; if(i===entry.length&&running) d.className="cur"; $("tbDigits").appendChild(d); }
 }
-
+// keypad
+const KEYS=["1","2","3","4","5","6","7","8","9","del","0","go"];
+KEYS.forEach(k=>{ const b=document.createElement("button"); b.type="button"; b.textContent=k==="del"?"⌫":k==="go"?"✓":k; if(k==="go")b.className="go"; if(k==="del")b.className="del"; b.onclick=()=>key(k); $("tbPad").appendChild(b); });
+function key(k){
+  if(!running) return;
+  if(k==="del"){ entry.pop(); drawDigits(); return; }
+  if(k==="go"){ submit(); return; }
+  if(entry.length<code.length){ entry.push(+k); drawDigits(); beep(700,.03); if(entry.length===code.length) submit(); }
 }
-
+function submit(){
+  if(entry.length<code.length){ $("tbMsg").textContent=tr("bomb_need_digits","Enter all {n} digits!",{n:code.length}); return; }
+  guesses++;
+  const row=document.createElement("div"); row.className="hrow";
+  let right=0;
+  entry.forEach((v,i)=>{ const sp=document.createElement("span"), c=code[i];
+    if(v===c){ sp.className="ok"; sp.innerHTML=v+"<small>✓</small>"; right++; }
+    else if(c>v){ sp.className="up"; sp.innerHTML=v+"<small>▲</small>"; }
+    else { sp.className="down"; sp.innerHTML=v+"<small>▼</small>"; }
+    row.appendChild(sp); });
+  $("tbHistory").prepend(row);
+  entry=[]; drawDigits();
+  if(right===code.length){ defused(); return; }
+  endAt-=2000; beep(180,.15,"sawtooth");
+  $("tbMsg").textContent=tr("bomb_penalty","Wrong code: −2 s");
 }
-
-function tryCode(){
-
-if(gameOver) return;
-
-const val=parseInt(document.getElementById("code").value,10);
-
-if(isNaN(val)){
-
-hintEl.innerText=t("bomb_enter_number");
-
-return;
-
+function defused(){
+  running=false; cancelAnimationFrame(raf);
+  if(bomb>best()) localStorage.setItem("timerbomb_best",String(bomb));
+  $("tbMsg").textContent=tr("bomb_defused_n","🧯 Bomb {n} defused! Next one...",{n:bomb});
+  beep(880,.12,"triangle"); setTimeout(()=>beep(1320,.18,"triangle"),120);
+  hud();
+  setTimeout(nextBomb,1300);
 }
-
-if(val===target){
-
-gameOver=true;
-
-clearInterval(timer);
-
-hintEl.innerText=t("bomb_defused");
-
+function boom(){
+  running=false; cancelAnimationFrame(raf);
+  const done=bomb-1;
+  $("tbTimer").textContent="0.0";
+  $("tbMsg").textContent=tr("bomb_boom_chain","💥 Boom! The code was {code}. You defused {n} bombs.",{code:code.join(""),n:done});
+  beep(90,.6,"sawtooth");
+  $("tbStart").textContent=tr("bomb_again","Play again"); $("tbStart").hidden=false;
+  hud();
+  try { if (window.NeonProgress) NeonProgress.report({ score: done, win: done>=3, stars: done>=10?3:done>=6?2:done>=3?1:0 }); } catch (e) { /* progress optional */ }
 }
-
-else if(val<target){
-
-hintEl.innerText=t("bomb_too_low");
-
+function loop(now){
+  if(!running) return;
+  timeLeft=Math.max(0,(endAt-now)/1000);
+  const el=$("tbTimer"); el.textContent=timeLeft.toFixed(1);
+  el.classList.toggle("calm",timeLeft>8);
+  const whole=Math.ceil(timeLeft);
+  if(whole!==lastShown){ lastShown=whole; if(timeLeft<=8&&timeLeft>0){ el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick"); beep(timeLeft<=3?1000:600,.05); } }
+  if(timeLeft<=0){ boom(); return; }
+  raf=requestAnimationFrame(loop);
 }
-
-else{
-
-hintEl.innerText=t("bomb_too_high");
-
+function nextBomb(){
+  bomb++; guesses=0;
+  const L=lenFor(bomb);
+  code=Array.from({length:L},(_,i)=>i===0?1+((Math.random()*9)|0):(Math.random()*10)|0);
+  entry=[]; $("tbHistory").innerHTML="";
+  $("tbMsg").textContent=tr("bomb_new","New bomb: {n}-digit code, {s} seconds!",{n:L,s:timeFor(bomb)});
+  endAt=performance.now()+timeFor(bomb)*1000; lastShown=-1;
+  running=true; hud(); drawDigits();
+  raf=requestAnimationFrame(loop);
 }
-
-}
-
-updateTime();
-
-timer=setInterval(tick,1000);
-
+function start(){ cancelAnimationFrame(raf); bomb=0; $("tbStart").hidden=true; nextBomb(); }
+$("tbStart").onclick=start;
+window.addEventListener("keydown",e=>{
+  if(/^[0-9]$/.test(e.key)){ key(e.key); return; }
+  if(e.key==="Backspace"){ e.preventDefault(); key("del"); return; }
+  if(e.key==="Enter"){ e.preventDefault(); if(running) key("go"); else if(!$("tbStart").hidden) start(); }
+});
+drawDigits(); hud();
+setTimeout(()=>{ hud(); if(!running) $("tbMsg").textContent=tr("bomb_ready","Press Start – the first bomb is already ticking..."); },700);
+})();
 </script>
 
 

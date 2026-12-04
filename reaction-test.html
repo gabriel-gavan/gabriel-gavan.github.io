@@ -182,6 +182,12 @@
     .btn:active { transform: translateY(1px); opacity: 1; }
     .btn.primary { border-color: rgba(56,189,248,0.6); }
 
+    .dots { display:flex; gap:8px; justify-content:center; margin:12px 0 2px; flex-wrap:wrap; }
+    .dot { min-width:58px; padding:5px 8px; border-radius:10px; border:1px solid #334155; background:rgba(2,6,23,0.5); font-size:12px; font-weight:900; color:#64748b; }
+    .dot.done { color:#e0f2fe; border-color:rgba(56,189,248,0.6); }
+    .dot.fast { color:#22c55e; border-color:rgba(34,197,94,0.7); }
+    .dot.cur { border-color:#facc15; color:#facc15; }
+    .rating { font-size:13px; color:#a5b4fc; font-weight:800; min-height:18px; }
     .pill-row {
       display: flex;
       gap: 10px;
@@ -275,15 +281,13 @@
 			START
 		</button>
 
+        <div class="dots" id="dots"></div>
         <div class="pill-row">
-          <div class="pill" id="lastPill" data-i18n="reaction.last">
-			Last: —
-			</div>
-
-			<div class="pill" id="bestPill" data-i18n="reaction.best">
-			Best: —
-			</div>
+          <div class="pill" id="lastPill">Last: —</div>
+          <div class="pill" id="avgPill">Best avg: —</div>
+          <div class="pill" id="bestPill">Best: —</div>
         </div>
+        <div class="rating" id="rating"></div>
 
         <div class="msg" id="msg"></div>
         <div class="hint" data-i18n="reaction.hint">
@@ -358,133 +362,125 @@ down to the millisecond for consistent results.
 </div>
 
 <script>
+// Reaction Test: a set is 5 valid taps and its average is the score, so one lucky guess cannot top the board.
+// A tap under 100 ms is anticipation, not reaction, and counts as a false start (the round is replayed).
 (() => {
-  const pad = document.getElementById("pad");
-  const msg = document.getElementById("msg");
-  const lastPill = document.getElementById("lastPill");
-  const bestPill = document.getElementById("bestPill");
-  const btnStart = document.getElementById("btnStart");
-  const btnRestart = document.getElementById("btnRestart");
-
-  let state = "idle"; // idle | waiting | go | done
-  let startTime = 0;
-  let timer = null;
-
-  let best = Number.isFinite(parseInt(localStorage.getItem("reaction_best") || "", 10))
-    ? parseInt(localStorage.getItem("reaction_best"), 10)
-    : null;
+  const tr = (k, fb, vars) => { let v = (typeof t === "function") ? t(k) : k; if (!v || v === k) v = fb; Object.keys(vars || {}).forEach(n => { v = v.split("{" + n + "}").join(vars[n]); }); return v; };
+  const $ = id => document.getElementById(id);
+  const pad = $("pad"), msg = $("msg");
+  const ROUNDS = 5;
+  let state = "idle"; // idle | waiting | go | between | done
+  let startTime = 0, timer = null, times = [], falseStarts = 0;
+  const num = k => { const v = parseInt(localStorage.getItem(k) || "", 10); return Number.isFinite(v) ? v : null; };
 
   function setPad(mode, text) {
     pad.classList.remove("waiting", "go", "toosoon");
     if (mode) pad.classList.add(mode);
     pad.textContent = text;
   }
-
   function setMessage(text, kind) {
     msg.textContent = text || "";
-    if (kind === "win") msg.style.color = "#22c55e";
-    else if (kind === "warn") msg.style.color = "#facc15";
-    else if (kind === "bad") msg.style.color = "#f97373";
-    else msg.style.color = "#e5e7eb";
+    msg.style.color = kind === "win" ? "#22c55e" : kind === "warn" ? "#facc15" : kind === "bad" ? "#f97373" : "#e5e7eb";
   }
-
-  function updateBestUI() {
-    bestPill.textContent = (best == null)  ? t("reaction.best_empty")  : t("reaction.best_ms", { value: best });
+  function rating(ms) {
+    if (ms < 200) return tr("reaction.r_elite", "🏆 Elite reflexes");
+    if (ms < 250) return tr("reaction.r_great", "⚡ Great — faster than most players");
+    if (ms < 300) return tr("reaction.r_good", "👍 Good — about average");
+    if (ms < 400) return tr("reaction.r_ok", "🙂 A bit slow — keep practising");
+    return tr("reaction.r_slow", "🐢 Wake up! Try again");
   }
-
-  function clearTimer() {
-    if (timer) { clearTimeout(timer); timer = null; }
+  function hud() {
+    const b = num("reaction_best"), a = num("reaction_best_avg");
+    $("bestPill").textContent = b == null ? tr("reaction.best_empty", "Best: —") : tr("reaction.best_ms", "Best: {value} ms", { value: b });
+    $("avgPill").textContent = tr("reaction.best_avg", "Best avg: {value}", { value: a == null ? "—" : a + " ms" });
+    let html = "";
+    for (let i = 0; i < ROUNDS; i++) {
+      const v = times[i];
+      const cls = v != null ? (v < 250 ? "dot done fast" : "dot done") : (i === times.length && (state === "waiting" || state === "go") ? "dot cur" : "dot");
+      html += '<span class="' + cls + '">' + (v != null ? v + " ms" : "#" + (i + 1)) + "</span>";
+    }
+    $("dots").innerHTML = html;
   }
-
+  function clearTimer() { if (timer) { clearTimeout(timer); timer = null; } }
   function hardReset() {
     clearTimer();
-    state = "idle";
-    startTime = 0;
-    setPad("", t("reaction.start_button"));
-    setMessage(t("reaction.wait_start"), "");
-    lastPill.textContent = t("reaction.last_empty");
-    updateBestUI();
+    state = "idle"; startTime = 0; times = []; falseStarts = 0;
+    setPad("", tr("reaction.start_button", "START"));
+    setMessage(tr("reaction.wait_start5", "Press Start, then tap the moment it turns GREEN. 5 taps make a set."), "");
+    $("lastPill").textContent = tr("reaction.last_empty", "Last: —");
+    $("rating").textContent = "";
+    hud();
   }
-
   function startRound() {
     clearTimer();
+    if (state === "idle" || state === "done") { times = []; falseStarts = 0; $("rating").textContent = ""; }
     state = "waiting";
-    setPad("waiting", t("reaction.wait"));
-    setMessage(t("reaction.wait_green"), "warn");
-
-    const delay = 1000 + Math.random() * 3000;
+    setPad("waiting", tr("reaction.wait", "WAIT…"));
+    setMessage(tr("reaction.round_of", "Round {n}/{total} — wait for GREEN…", { n: times.length + 1, total: ROUNDS }), "warn");
+    hud();
     timer = setTimeout(() => {
       state = "go";
       startTime = performance.now();
-      setPad("go", t("reaction.tap"));
-      setMessage(t("reaction.go_now"), "win");
-    }, delay);
+      setPad("go", tr("reaction.tap", "TAP!"));
+      setMessage(tr("reaction.go_now", "GO! Tap/click now!"), "win");
+    }, 1200 + Math.random() * 2800);
   }
-
-  function finishRound(ms) {
-    state = "done";
-    lastPill.textContent = t("reaction.last_ms", { value: ms });
-
-    if (best == null || ms < best) {
-      best = ms;
-      localStorage.setItem("reaction_best", String(best));
-      updateBestUI();
-      setMessage(`⚡ ${ms} ms — New best!`, "win");
-    } else {
-      setMessage(`⏱ ${ms} ms`, "");
+  function tooSoon(anticipated) {
+    clearTimer();
+    falseStarts++;
+    state = "between";
+    setPad("toosoon", tr("reaction.too_soon", "TOO SOON!"));
+    setMessage(anticipated ? tr("reaction.anticipated", "Under 100 ms is a guess, not a reaction — round replayed.") : tr("reaction.too_soon_replay", "Too soon 😅 That round will be replayed."), "bad");
+    timer = setTimeout(() => { if (state === "between") setPad("", tr("reaction.continue", "TAP TO CONTINUE")); }, 650);
+  }
+  function hit(ms) {
+    times.push(ms);
+    $("lastPill").textContent = tr("reaction.last_ms", "Last: {value} ms", { value: ms });
+    const b = num("reaction_best");
+    if (b == null || ms < b) localStorage.setItem("reaction_best", String(ms));
+    if (times.length < ROUNDS) {
+      state = "between";
+      setPad("", tr("reaction.continue", "TAP TO CONTINUE"));
+      setMessage("⏱ " + ms + " ms" + (b == null || ms < b ? " — " + tr("reaction.new_best_single", "fastest ever!") : ""), b == null || ms < b ? "win" : "");
+      hud();
+      return;
     }
-
-    setPad("", t("reaction.start_button"));
+    finishSet();
+  }
+  function finishSet() {
+    state = "done";
+    const avg = Math.round(times.reduce((x, y) => x + y, 0) / times.length);
+    const a = num("reaction_best_avg"), isBest = a == null || avg < a;
+    if (isBest) localStorage.setItem("reaction_best_avg", String(avg));
+    setPad("", tr("reaction.again", "AGAIN"));
+    setMessage(tr("reaction.set_avg", "Average of 5: {value} ms", { value: avg }) + (isBest && a != null ? " — 🏆 " + tr("reaction.new_best_avg", "new best!") : "") + (falseStarts ? "  (" + tr("reaction.false_starts", "{n} false starts", { n: falseStarts }) + ")" : ""), "win");
+    $("rating").textContent = rating(avg);
+    hud();
+    try { if (window.NeonProgress) NeonProgress.report({ score: avg, lower: true, win: avg < 300, stars: avg <= 250 ? 3 : avg <= 320 ? 2 : avg <= 420 ? 1 : 0 }); } catch (e) { /* progress optional */ }
     setTimeout(() => window.NeonGameBreak && window.NeonGameBreak(), 350);
   }
-
-  function tooSoon() {
-    clearTimer();
-    state = "done";
-    setPad("toosoon", t("reaction.too_soon"));
-    setMessage(t("reaction.too_soon_msg"), "bad");
-    lastPill.textContent = t("reaction.last_empty");
-    setTimeout(() => { if (state === "done") setPad("", t("reaction.start_button")); }, 650);
-  }
-
   function onPadAction() {
-    if (state === "idle" || state === "done") {
-      startRound();
-      return;
-    }
-    if (state === "waiting") {
-      tooSoon();
-      return;
-    }
+    if (state === "idle" || state === "done" || state === "between") { startRound(); return; }
+    if (state === "waiting") { tooSoon(false); return; }
     if (state === "go") {
       const ms = Math.max(0, Math.round(performance.now() - startTime));
-      finishRound(ms);
-      return;
+      if (ms < 100) { tooSoon(true); return; }
+      hit(ms);
     }
   }
-
-  // pad click/tap
-  pad.addEventListener("click", (e) => { e.preventDefault(); onPadAction(); });
-
-  // Start/Restart buttons
-  btnStart.addEventListener("click", (e) => { e.preventDefault(); startRound(); });
-  btnRestart.addEventListener("click", (e) => { e.preventDefault(); hardReset(); });
-
-  // Spacebar support (desktop)
-  window.addEventListener("keydown", (e) => {
-    if (e.key === " " || e.code === "Space") {
+  // pointerdown, not click: click only fires on release and would add 50-100 ms to every result
+  pad.addEventListener("pointerdown", e => { e.preventDefault(); onPadAction(); });
+  $("btnStart").addEventListener("click", e => { e.preventDefault(); if (state === "idle" || state === "done") startRound(); });
+  $("btnRestart").addEventListener("click", e => { e.preventDefault(); hardReset(); });
+  window.addEventListener("keydown", e => {
+    if (e.key === " " || e.code === "Space" || e.key === "Enter") {
       e.preventDefault();
-      onPadAction();
-    }
-    if (e.key === "r" || e.key === "R") {
-      hardReset();
-    }
+      if (!e.repeat) onPadAction(); // a held key must not fire the instant the pad turns green
+    } else if (e.key === "r" || e.key === "R") hardReset();
   });
-
   hardReset();
-setTimeout(() => {
-  setMessage(t("reaction.wait_start"), "");
-}, 200);
+  document.addEventListener("i18n-ready", () => { if (state === "idle") hardReset(); else hud(); });
+  setTimeout(() => { if (state === "idle") hardReset(); }, 700);
 })();
 </script>
 

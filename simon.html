@@ -33,24 +33,37 @@ margin-top:15px;
 }
 
 .btn{
-width:80px;
-height:80px;
-border-radius:10px;
+width:min(38vw,140px);
+height:min(38vw,140px);
+border-radius:22px;
 border:none;
 cursor:pointer;
-opacity:0.9;
-transition:transform .1s, filter .1s;
+opacity:0.55;
+transition:transform .08s, filter .08s, opacity .08s, box-shadow .08s;
+touch-action:manipulation;
 }
 
 .btn.active{
-transform:scale(1.05);
-filter:brightness(1.4);
+transform:scale(1.06);
+filter:brightness(1.5);
+opacity:1;
+box-shadow:0 0 34px currentColor, 0 0 8px #fff inset;
 }
 
-#b0{ background:#ef4444; }
-#b1{ background:#22c55e; }
-#b2{ background:#3b82f6; }
-#b3{ background:#eab308; }
+#b0{ background:#ef4444; color:#ef4444; }
+#b1{ background:#22c55e; color:#22c55e; }
+#b2{ background:#3b82f6; color:#3b82f6; }
+#b3{ background:#eab308; color:#eab308; }
+
+.modes{ display:flex; justify-content:center; gap:8px; margin:10px 0 4px; }
+.modes button, #start{
+padding:8px 16px; border-radius:999px; border:1px solid rgba(165,180,252,.5);
+background:rgba(15,23,42,.8); color:#e5e7eb; font-weight:700; cursor:pointer;
+}
+.modes button.on{ background:linear-gradient(135deg,#06b6d4,#6366f1); border-color:transparent; color:#fff; }
+#start{ background:linear-gradient(135deg,#ec4899,#8b5cf6); border:0; color:#fff; font-size:16px; padding:10px 26px; }
+#best{ color:#facc15; font-weight:700; }
+.hintkeys{ font-size:12px; color:#94a3b8; }
 
 /* PC-only SEO text container */
 .pc-only{
@@ -77,9 +90,16 @@ display:none !important;
 Watch the flashing sequence, then repeat it by clicking the colors.
 </p>
 
+<div class="modes">
+<button id="modeClassic" type="button" class="on" data-i18n="simon_mode_classic">Classic</button>
+<button id="modeReverse" type="button" data-i18n="simon_mode_reverse">Reverse</button>
+</div>
+<p class="hintkeys" id="modeHint" data-i18n="simon_hint_classic">Repeat the sequence in the same order.</p>
+
 <button id="start" data-i18n="simon_start">Start</button>
 
 <p id="info" data-i18n="simon_level_0">Level: 0</p>
+<p id="best"></p>
 
 <p id="msg"></p>
 
@@ -92,6 +112,7 @@ Watch the flashing sequence, then repeat it by clicking the colors.
 <button id="b2" class="btn" data-i="2"></button>
 <button id="b3" class="btn" data-i="3"></button>
 </div>
+<p class="hintkeys" data-i18n="simon_keys">Keys: 1 2 3 4 (or Q W A S)</p>
 
 
 <div class="pc-only" style="max-width:1200px;margin:40px auto;padding:20px;color:#e5e7eb;font-size:12px;line-height:1.65;">
@@ -134,123 +155,106 @@ Tap the glowing pads in sequence.
 
 
 <script>
-
-let seq=[];
-let step=0;
-let accepting=false;
-let level=0;
-
+(function(){
+// Neon Simon: every pad has its own tone, the playback speeds up with the level,
+// and Reverse mode asks for the sequence backwards. Best level is kept per mode.
+let seq=[], step=0, accepting=false, level=0, playing=false, timers=[];
+let mode=localStorage.getItem("simon_mode")==="reverse"?"reverse":"classic";
 const buttons=[...document.querySelectorAll(".btn")];
-
-const info=document.getElementById("info");
-const msg=document.getElementById("msg");
-
-
-function randomColor(){
-return Math.floor(Math.random()*4);
+const info=document.getElementById("info"), msg=document.getElementById("msg"), bestEl=document.getElementById("best");
+const TONES=[329.63, 261.63, 220.00, 164.81];
+const tr=(k,fb)=>{ const v=(typeof t==="function")?t(k):k; return v&&v!==k?v:fb; };
+let actx=null;
+function tone(i, dur, wrong){
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==="suspended") actx.resume();
+    const o=actx.createOscillator(), g=actx.createGain();
+    o.type=wrong?"sawtooth":"triangle"; o.frequency.value=wrong?110:TONES[i];
+    g.gain.setValueAtTime(0.18, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime+dur);
+    o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime+dur);
+  }catch(e){}
 }
-
-
-function flash(i){
-const b=buttons[i];
-b.classList.add("active");
-
-setTimeout(()=>b.classList.remove("active"),400);
+function bestKey(){ return mode==="reverse"?"simon_best_reverse":"simon_best"; }
+function showBest(){ const b=parseInt(localStorage.getItem(bestKey())||"0",10); bestEl.textContent=b?tr("simon_best","Best: {n}").replace("{n}",b):""; }
+function setMode(m){
+  if(playing) return;
+  mode=m; localStorage.setItem("simon_mode",m);
+  document.getElementById("modeClassic").classList.toggle("on",m==="classic");
+  document.getElementById("modeReverse").classList.toggle("on",m==="reverse");
+  document.getElementById("modeHint").textContent=m==="reverse"?tr("simon_hint_reverse","Repeat the sequence backwards – last colour first!"):tr("simon_hint_classic","Repeat the sequence in the same order.");
+  showBest();
 }
-
-
+document.getElementById("modeClassic").onclick=()=>setMode("classic");
+document.getElementById("modeReverse").onclick=()=>setMode("reverse");
+function flash(i, ms){
+  const b=buttons[i];
+  b.classList.add("active"); tone(i, ms/1000+0.05);
+  timers.push(setTimeout(()=>b.classList.remove("active"), ms));
+}
+// faster every level: 600 ms between lights at level 1, down to 260 ms
+function gap(){ return Math.max(260, 620-level*24); }
 function playSequence(){
-
-accepting=false;
-step=0;
-
-msg.innerText=t("simon_watch");
-
-let i=0;
-
-const interval=setInterval(()=>{
-
-flash(seq[i]);
-
-i++;
-
-if(i>=seq.length){
-
-clearInterval(interval);
-
-accepting=true;
-
-msg.innerText=t("simon_repeat");
-
+  accepting=false; step=0;
+  msg.innerText=tr("simon_watch","Watch...");
+  let i=0; const g=gap();
+  const tick=()=>{
+    flash(seq[i], g*0.62); i++;
+    if(i>=seq.length){ timers.push(setTimeout(()=>{ accepting=true; msg.innerText=tr(mode==="reverse"?"simon_repeat_reverse":"simon_repeat", mode==="reverse"?"Now repeat it backwards!":"Now repeat!"); }, g*0.62)); return; }
+    timers.push(setTimeout(tick,g));
+  };
+  timers.push(setTimeout(tick,250));
 }
-
-},600);
-
-}
-
-
 function nextLevel(){
-
-level++;
-
-info.innerText=t("simon_level").replace("{level}",level);
-
-seq.push(randomColor());
-
-setTimeout(playSequence,400);
-
+  level++;
+  info.innerText=tr("simon_level","Level: {level}").replace("{level}",level);
+  seq.push(Math.floor(Math.random()*4));
+  timers.push(setTimeout(playSequence,400));
 }
-
-
-document.getElementById("start").onclick=()=>{
-
-seq=[];
-level=0;
-
-msg.innerText="";
-
-nextLevel();
-
-};
-
-
-buttons.forEach(b=>{
-
-b.onclick=()=>{
-
-if(!accepting) return;
-
-const i=parseInt(b.dataset.i,10);
-
-flash(i);
-
-if(i===seq[step]){
-
-step++;
-
-if(step===seq.length){
-
-msg.innerText=t("simon_good_next");
-
-accepting=false;
-
-setTimeout(nextLevel,700);
-
+function start(){
+  timers.forEach(clearTimeout); timers=[];
+  buttons.forEach(b=>b.classList.remove("active"));
+  seq=[]; level=0; playing=true; msg.innerText="";
+  nextLevel();
 }
-
-}else{
-
-msg.innerText=
-t("simon_wrong_level").replace("{level}",level);
-
-accepting=false;
-
+document.getElementById("start").onclick=start;
+function expected(){ return mode==="reverse"?seq[seq.length-1-step]:seq[step]; }
+function press(i){
+  if(!accepting) return;
+  flash(i, 220);
+  if(i===expected()){
+    step++;
+    if(step===seq.length){
+      accepting=false;
+      msg.innerText=tr("simon_good_next","✅ Good! Next level...");
+      timers.push(setTimeout(nextLevel,650));
+    }
+    return;
+  }
+  accepting=false; playing=false;
+  tone(0,0.5,true);
+  const reached=Math.max(0,level-1);
+  const best=parseInt(localStorage.getItem(bestKey())||"0",10);
+  if(reached>best) localStorage.setItem(bestKey(), String(reached));
+  msg.innerText=tr("simon_wrong_level","❌ Wrong! You reached level {level}. Press Start to try again.").replace("{level}",level)+(reached>best&&reached>0?" 🏆":"");
+  // show the right pad
+  const right=expected(); timers.push(setTimeout(()=>flash(right,500),250));
+  showBest();
+  // the hub keeps one best for Simon: Reverse levels count 1.5x, being harder
+  const score=mode==="reverse"?Math.floor(reached*1.5):reached;
+  try { if (window.NeonProgress) NeonProgress.report({ score, stars: score >= 15 ? 3 : score >= 10 ? 2 : score >= 5 ? 1 : 0 }); } catch (e) { /* progress optional */ }
 }
-
-};
-
+buttons.forEach(b=>{ b.addEventListener("pointerdown",e=>{ e.preventDefault(); press(parseInt(b.dataset.i,10)); }); });
+const KEYS={"1":0,"2":1,"3":2,"4":3,"q":0,"w":1,"a":2,"s":3};
+window.addEventListener("keydown",e=>{
+  const k=e.key.toLowerCase();
+  if(k in KEYS){ press(KEYS[k]); return; }
+  if((k===" "||k==="enter") && !playing){ e.preventDefault(); start(); }
 });
-
+setMode(mode);
+setTimeout(()=>setMode(mode),800); // after the language file has loaded
+})();
 </script>
 
 

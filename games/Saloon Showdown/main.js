@@ -2,6 +2,13 @@ import * as THREE from 'three';
 import { GameScene } from './GameScene.js';
 import * as Tone from 'tone';
 
+// translated text (shared game helper loaded by index.html); English fallback when a key is missing
+const L = (k, fb, vars) => {
+    let v = window.GI18N ? window.GI18N.t(k, vars) : '';
+    if (!v || v === k) { v = fb; Object.keys(vars || {}).forEach(n => { v = v.split('{' + n + '}').join(vars[n]); }); }
+    return v;
+};
+
 let scene, camera, renderer, game;
 
 function init() {
@@ -174,20 +181,20 @@ function init() {
     const updateLivesUI = (lives) => {
         let hearts = "";
         for (let i = 0; i < 3; i++) hearts += i < lives ? "❤️" : "🖤";
-        livesBoard.innerText = `Lives: ${hearts}`;
+        livesBoard.innerText = `${L('ss_lives', 'Lives')}: ${hearts}`;
     };
 
     const updateLevelUI = (level) => {
-        levelBoard.innerText = `Level: ${level}`;
+        levelBoard.innerText = `${L('ss_level', 'Level')}: ${level}`;
     };
 
     const updateInnocentsUI = (count) => {
-        innocentsBoard.innerText = `Innocents: ${count}/5`;
+        innocentsBoard.innerText = `${L('ss_innocents', 'Innocents')}: ${count}/5`;
         innocentsBoard.style.color = count >= 4 ? '#e74c3c' : '#f39c12';
     };
 
     game.onScoreUpdate = (score) => {
-        scoreBoard.innerText = `Score: ${score}`;
+        scoreBoard.innerText = `${L('g_score', 'Score')}: ${score}`;
     };
 
     game.onLevelUpdate = (level) => {
@@ -198,7 +205,7 @@ function init() {
         playLevelUpSound();
 
         const levelMsg = document.createElement('div');
-        levelMsg.innerText = `LEVEL ${level}`;
+        levelMsg.innerText = L('ss_level_up', 'LEVEL {n}', { n: level });
         levelMsg.style.position = 'fixed';
         levelMsg.style.top = '50%';
         levelMsg.style.left = '50%';
@@ -247,17 +254,25 @@ function init() {
     game.onLivesUpdate = (lives) => updateLivesUI(lives);
     game.onInnocentsUpdate = (count) => updateInnocentsUI(count);
     game.onProgressUpdate = (killed, total) => {
-        progressBoard.innerText = `Progress: ${killed}/${total}`;
+        progressBoard.innerText = `${L('ss_progress', 'Progress')}: ${killed}/${total}`;
     };
 
     game.onComboUpdate = (combo) => {
         if (combo > 1) {
             comboBoard.style.display = 'block';
-            comboBoard.innerText = `COMBO X${combo}`;
+            comboBoard.innerText = L('ss_combo', 'COMBO X{n}', { n: combo });
         } else {
             comboBoard.style.display = 'none';
         }
     };
+
+    // the HUD starts with the English labels from the page: relabel it in the player's language
+    updateLivesUI(3);
+    updateLevelUI(1);
+    updateInnocentsUI(0);
+    scoreBoard.innerText = `${L('g_score', 'Score')}: 0`;
+    { const m = progressBoard.textContent.match(/(\d+)\/(\d+)/); if (m) progressBoard.innerText = `${L('ss_progress', 'Progress')}: ${m[1]}/${m[2]}`; }
+    nameInput.placeholder = L('ss_sheriff_name', 'SHERIFF NAME');
 
     game.onDryFire = () => playDryFireSound();
     game.onAutoReload = () => playReloadSound();
@@ -267,7 +282,7 @@ function init() {
         const scores = JSON.parse(localStorage.getItem('wwbb_leaderboard') || '[]');
 
         if (scores.length === 0) {
-            leaderboardList.innerHTML = "No legends yet...";
+            leaderboardList.textContent = L('ss_no_legends', 'No legends yet...');
             return;
         }
 
@@ -275,7 +290,7 @@ function init() {
             .map((entry, index) => `
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px opacity 0.2 solid #fff; padding: 2px 0;">
                     <span>${index + 1}. ${entry.name}</span>
-                    <span style="color: #f1c40f;">${entry.score} pts (Lvl ${entry.level})</span>
+                    <span style="color: #f1c40f;">${L('ss_pts', '{n} pts (Lvl {l})', { n: entry.score, l: entry.level })}</span>
                 </div>
             `).join('');
     };
@@ -290,7 +305,7 @@ function init() {
         nameInput.focus();
 
         const handleSubmit = () => {
-            const playerName = nameInput.value.trim() || "Anonymous Outlaw";
+            const playerName = nameInput.value.trim() || L('ss_anon', 'Anonymous Outlaw');
             scores.push({ name: playerName, score, level, date: new Date().toISOString() });
             scores.sort((a, b) => b.score - a.score || b.level - a.level);
             const topScores = scores.slice(0, 5);
@@ -313,26 +328,29 @@ function init() {
         crosshair.style.display = 'none';
 
         const currentHighscore = parseInt(localStorage.getItem('wwbb_highscore') || '0');
-        if (score > currentHighscore) {
+        const isRecord = score > currentHighscore;
+        // first line: the score (a record or against the best); second line depends on how the run ended
+        const scoreLine = isRecord ? L('ss_new_record', 'NEW RECORD! Score: {n}', { n: score }) : L('ss_score_best', 'Score: {n} (Best: {b})', { n: score, b: currentHighscore });
+        if (isRecord) {
             localStorage.setItem('wwbb_highscore', score);
-            messageSubtitle.innerHTML = `NEW RECORD! Score: ${score}<br>The law's comin' for ya!`;
+            messageSubtitle.innerHTML = `${scoreLine}<br>${L('ss_law', "The law's comin' for ya!")}`;
         } else {
-            messageSubtitle.innerHTML = `Score: ${score} (Best: ${currentHighscore})<br>Don't be a yellow-belly!`;
+            messageSubtitle.innerHTML = `${scoreLine}<br>${L('ss_yellow', "Don't be a yellow-belly!")}`;
         }
 
         saveToLeaderboard(score, game.level);
         updateLeaderboardUI();
 
-        if (type === 'bandit_shot_you') messageTitle.innerText = "BANDIT GOT YOU!";
+        if (type === 'bandit_shot_you') messageTitle.innerText = L('ss_t_shot', 'BANDIT GOT YOU!');
         else if (type === 'boss') {
-            messageTitle.innerText = "THE BOSS GOT YOU!";
-            messageSubtitle.innerHTML = `NEW RECORD! Score: ${score}<br>The Big Bad Boss was too fast!`;
+            messageTitle.innerText = L('ss_t_boss', 'THE BOSS GOT YOU!');
+            messageSubtitle.innerHTML = `${scoreLine}<br>${L('ss_boss_fast', 'The Big Bad Boss was too fast!')}`;
         } else if (type === 'victory') {
-            messageTitle.innerText = "LEGENDARY SHERIFF!";
+            messageTitle.innerText = L('ss_t_victory', 'LEGENDARY SHERIFF!');
             messageTitle.style.textShadow = '4px 4px #2ecc71';
-            messageSubtitle.innerHTML = `YOU CLEANED UP THE TOWN!<br>Final Score: ${score}<br>A true hero of the West!`;
-        } else if (type === 'bandit') messageTitle.innerText = "BANDIT GOT AWAY!";
-        else messageTitle.innerText = "OUTLAW!";
+            messageSubtitle.innerHTML = `${L('ss_cleaned', 'YOU CLEANED UP THE TOWN!')}<br>${L('ss_final', 'Final Score: {n}', { n: score })}<br>${L('ss_hero', 'A true hero of the West!')}`;
+        } else if (type === 'bandit') messageTitle.innerText = L('ss_t_away', 'BANDIT GOT AWAY!');
+        else messageTitle.innerText = L('ss_t_outlaw', 'OUTLAW!');
 
         stopAmbience();
         playGameOverSound();
@@ -352,7 +370,7 @@ function init() {
     const highscore = localStorage.getItem('wwbb_highscore') || 0;
     if (highscore > 0) {
         const hsDisplay = document.createElement('p');
-        hsDisplay.innerText = `BEST SCORE: ${highscore}`;
+        hsDisplay.innerText = L('ss_best', 'BEST SCORE: {n}', { n: highscore });
         hsDisplay.style.color = '#f1c40f';
         hsDisplay.style.fontSize = '24px';
         startScreen.insertBefore(hsDisplay, startBtn.parentElement);
@@ -664,4 +682,5 @@ function playLevelUpSound() {
     }
 }
 
-init();
+// the HUD and start screen are labelled in init(): wait (briefly) for the translations first
+Promise.race([window.GI18N ? window.GI18N.ready : Promise.resolve(), new Promise(r => setTimeout(r, 2500))]).then(init);

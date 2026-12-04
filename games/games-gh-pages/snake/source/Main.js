@@ -68,6 +68,7 @@ function finishGame() {
  * @returns {Void}
  */
 function gameOver() {
+    try { if (window.NeonProgress) NeonProgress.report({ score: score.score, stars: score.score >= 3000 ? 3 : score.score >= 1000 ? 2 : score.score >= 300 ? 1 : 0 }); } catch (e) { /* progress optional */ }
     cancelAnimation();
     display.set("gameOver").show();
     scores.setInput();

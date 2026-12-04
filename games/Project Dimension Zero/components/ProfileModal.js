@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { T } from './i18n.js';
 import html from './html.js';
 import { User, X, Shield, Award, Edit2 } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -92,7 +93,7 @@ const ProfileModal = ({ profile, completedCount, onClose, onUpdateProfile }) => 
                     onChange=${(e) => setNewName(e.target.value)}
                     style=${{ background: '#000', border: '1px solid #ff00ff', color: '#fff', padding: '5px', fontFamily: 'inherit' }}
                   />
-                  <button onClick=${handleNameSave} style=${{ background: '#ff00ff', color: '#fff', border: 'none', padding: '5px 10px', cursor: 'pointer' }}>SAVE</button>
+                  <button onClick=${handleNameSave} style=${{ background: '#ff00ff', color: '#fff', border: 'none', padding: '5px 10px', cursor: 'pointer' }}>${T('pdz_save', 'SAVE')}</button>
                 </div>
               ` : html`
                 <h2 style=${{ margin: 0, color: '#ff00ff', fontSize: '2rem' }}>${profile.name}</h2>
@@ -100,15 +101,15 @@ const ProfileModal = ({ profile, completedCount, onClose, onUpdateProfile }) => 
               `}
             </div>
             <div style=${{ display: 'flex', gap: '20px', opacity: 0.7 }}>
-              <span>RANK: AGENT</span>
-              <span>SOLVED: ${completedCount}</span>
+              <span>${T('pdz_rank_agent', 'RANK: AGENT')}</span>
+              <span>${T('pdz_solved', 'SOLVED')}: ${completedCount}</span>
             </div>
           </div>
         </div>
 
         <div>
           <h3 style=${{ borderBottom: '1px solid rgba(255, 0, 255, 0.3)', paddingBottom: '10px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <${Award} size=${20} /> NEON BADGES
+            <${Award} size=${20} /> ${T('pdz_neon_badges', 'NEON BADGES')}
           </h3>
           <div style=${{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', gap: '15px', marginTop: '20px' }}>
             ${BADGES.map(badge => {

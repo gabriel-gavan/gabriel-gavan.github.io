@@ -17,9 +17,22 @@
 		linear-gradient(135deg, rgba(0,0,0,0.8), rgba(15,23,42,0.9)),
 		url("images/hub-bg.jpg") center center / cover no-repeat fixed;color:#fff;text-align:center; }
     a { color:#a5b4fc; }
-    .card-row { display:flex;justify-content:center;gap:1rem;margin:1rem 0; }
-    .card { padding:.5rem 1rem;border-radius:.6rem;border:1px solid #374151;background:#111827;font-size:1.4rem;min-width:70px; }
-    button { padding:.4rem .9rem;border-radius:999px;border:none;background:#6366f1;color:#fff;cursor:pointer;margin:0 .3rem; }
+    .card-row { display:flex;justify-content:center;gap:1.2rem;margin:1rem 0; }
+    .card { width:96px;height:136px;border-radius:12px;border:2px solid rgba(165,180,252,.5);background:linear-gradient(160deg,#f8fafc,#e2e8f0);
+      color:#0f172a;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:2.4rem;line-height:1;
+      box-shadow:0 0 24px rgba(99,102,241,.35);position:relative; }
+    .card small { font-size:1.6rem; }
+    .card.red { color:#dc2626; }
+    .card.back { background:repeating-linear-gradient(45deg,#312e81 0 10px,#1e1b4b 10px 20px);color:#a5b4fc;font-size:2rem; }
+    .card.flip { animation:hlFlip .25s ease-out; }
+    .card.win { box-shadow:0 0 28px #22c55e; } .card.lose { box-shadow:0 0 28px #ef4444; }
+    @keyframes hlFlip { from { transform:rotateY(90deg); } to { transform:rotateY(0); } }
+    button { padding:.6rem 1.3rem;border-radius:999px;border:none;background:#6366f1;color:#fff;cursor:pointer;margin:0 .3rem;font-weight:800;font-size:1rem; }
+    #hlHigher { background:linear-gradient(135deg,#22c55e,#16a34a); } #hlLower { background:linear-gradient(135deg,#ef4444,#db2777); }
+    #hlStart { background:linear-gradient(135deg,#06b6d4,#6366f1); margin-top:.6rem; }
+    .hlhud { display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0; }
+    .hlhud span { padding:4px 12px;border-radius:999px;background:rgba(15,23,42,.85);border:1px solid rgba(148,163,184,.3);font-size:14px; }
+    #hlBest { color:#facc15; } #msg { min-height:1.4em;font-weight:700; }
 	
 	.pc-only { display: block; }
 
@@ -35,20 +48,20 @@
 
 <a href="index.html" data-i18n="back_button">⬅ Back</a>
 
-<p data-i18n="hl_description">
-Guess if the next number (1–100) will be higher or lower than the current one.
-</p>
+<p data-i18n="hl_description2">One deck of 52 cards. Will the next card be higher or lower? Each right guess scores your streak, equal ranks are a free push, and you have 3 lives. Remember what has gone!</p>
+
+<div class="hlhud"><span id="score"></span><span id="hlStreak"></span><span id="hlLives"></span><span id="hlDeck"></span><span id="hlBest"></span></div>
 
 <div class="card-row">
   <div class="card" id="current">?</div>
-  <div class="card" id="next">?</div>
+  <div class="card back" id="next">?</div>
 </div>
 
-<button onclick="guess('higher')" data-i18n="hl_higher_btn">Higher</button>
-<button onclick="guess('lower')" data-i18n="hl_lower_btn">Lower</button>
+<button id="hlHigher" type="button" data-i18n="hl_higher_btn">Higher</button>
+<button id="hlLower" type="button" data-i18n="hl_lower_btn">Lower</button>
+<br><button id="hlStart" type="button" hidden data-i18n="hl_again">Play again</button>
 
 <p id="msg"></p>
-<p id="score" data-i18n="hl_score">Score: 0</p>
 
 <div class="pc-only" style="max-width:1200px;margin:40px auto;padding:20px;color:#e5e7eb;font-size:12px;line-height:1.65;">
   
@@ -103,35 +116,72 @@ desktop and touch devices.
 </div>
 
 <script>
-let current=0, score=0;
-
-function newRound(){
-  current = Math.floor(Math.random()*100)+1;
-  document.getElementById("current").innerText=current;
-  document.getElementById("next").innerText="?";
-  document.getElementById("msg").innerText="";
+(function(){
+// Neon Higher/Lower: a real 52-card deck dealt without replacement, so counting cards pays off.
+// Right guess: +streak points. Equal rank: push. Wrong: lose a life. Clear the deck for +10 per life left.
+const tr=(k,fb,vars)=>{ let v=(typeof t==="function")?t(k):k; if(!v||v===k) v=fb; Object.keys(vars||{}).forEach(n=>{ v=v.split("{"+n+"}").join(vars[n]); }); return v; };
+const $=id=>document.getElementById(id);
+const RANKS=["2","3","4","5","6","7","8","9","10","J","Q","K","A"], SUITS=["♠","♥","♦","♣"];
+let deck=[], cur=null, score=0, streak=0, lives=3, over=false, busy=false;
+const best=()=>parseInt(localStorage.getItem("hl_best")||"0",10);
+function showCard(el,c){
+  el.className="card flip"+(c.s==="♥"||c.s==="♦"?" red":"");
+  el.innerHTML=RANKS[c.r]+"<small>"+c.s+"</small>";
 }
-
+function hideNext(){ const n=$("next"); n.className="card back"; n.textContent="?"; }
+function hud(){
+  $("score").textContent=tr("hl_score_label","Score")+": "+score;
+  $("hlStreak").textContent=tr("hl_streak","Streak {n}",{n:streak});
+  $("hlLives").textContent="❤".repeat(lives)+"♡".repeat(3-lives);
+  $("hlDeck").textContent=tr("hl_deck","🂠 {n} left",{n:deck.length});
+  const b=best(); $("hlBest").textContent=tr("hl_best","Best: {n}",{n:b}); $("hlBest").hidden=!b;
+}
+function start(){
+  deck=[]; for(let r=0;r<13;r++) for(const s of SUITS) deck.push({r,s});
+  for(let i=deck.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; [deck[i],deck[j]]=[deck[j],deck[i]]; }
+  cur=deck.pop(); score=0; streak=0; lives=3; over=false; busy=false;
+  showCard($("current"),cur); hideNext();
+  $("msg").textContent=""; $("hlStart").hidden=true;
+  $("hlHigher").disabled=$("hlLower").disabled=false;
+  hud();
+}
 function guess(type){
-  const next = Math.floor(Math.random()*100)+1;
-  document.getElementById("next").innerText=next;
-  const correct = type==="higher" ? next>current : next<current;
-
-if(correct){
-	  score++;
-	  document.getElementById("msg").innerText = t("hl_correct");
-	} else {
-	  score = 0;
-	  document.getElementById("msg").innerText = t("hl_wrong");
-	}
-
-	document.getElementById("score").innerText = t("hl_score_label") + ": " + score;	
-  current=next;
-  document.getElementById("current").innerText=current;
-  document.getElementById("next").innerText="?";
+  if(over||busy||!deck.length) return;
+  busy=true;
+  const nx=deck.pop(), n=$("next");
+  showCard(n,nx);
+  let res;
+  if(nx.r===cur.r){ res="push"; $("msg").textContent=tr("hl_push","🤝 Same rank – push!"); }
+  else if((type==="higher")===(nx.r>cur.r)){ res="win"; streak++; score+=streak; $("msg").textContent=tr("hl_right","✅ +{n}",{n:streak}); }
+  else { res="lose"; streak=0; lives--; $("msg").textContent=tr("hl_wrong","❌ Wrong!"); }
+  n.classList.add(res==="win"?"win":res==="lose"?"lose":"flip");
+  hud();
+  setTimeout(()=>{
+    cur=nx; showCard($("current"),cur); hideNext(); busy=false;
+    if(lives<=0) end(false); else if(!deck.length) end(true);
+  },650);
 }
-
-newRound();
+function end(cleared){
+  over=true;
+  if(cleared) score+=lives*10;
+  const b=best(), isBest=score>b; if(isBest) localStorage.setItem("hl_best",String(score));
+  $("msg").textContent=(cleared?tr("hl_cleared","🏁 Deck cleared! +{n} bonus.",{n:lives*10})+" ":"")+tr("hl_final","Final score: {n}",{n:score})+(isBest&&score>0?" 🏆":"");
+  $("hlHigher").disabled=$("hlLower").disabled=true;
+  $("hlStart").hidden=false;
+  hud();
+  try { if (window.NeonProgress) NeonProgress.report({ score, win: cleared, stars: score>=120?3:score>=60?2:score>=25?1:0 }); } catch (e) { /* progress optional */ }
+}
+$("hlHigher").onclick=()=>guess("higher");
+$("hlLower").onclick=()=>guess("lower");
+$("hlStart").onclick=start;
+window.addEventListener("keydown",e=>{
+  if(e.key==="ArrowUp"||e.key==="w"){ e.preventDefault(); guess("higher"); }
+  else if(e.key==="ArrowDown"||e.key==="s"){ e.preventDefault(); guess("lower"); }
+  else if(e.key==="Enter"&&over){ start(); }
+});
+start();
+setTimeout(hud,700);
+})();
 </script>
 
 

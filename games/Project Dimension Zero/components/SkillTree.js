@@ -1,4 +1,5 @@
 import React from 'react';
+import { T } from './i18n.js';
 import html from './html.js';
 import { X, Cpu, Zap, Lock, Unlock, TrendingUp } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -43,7 +44,7 @@ const SkillTree = ({ userSkills, shards, onUpgrade, onClose }) => {
         <div style=${{ textAlign: 'center', marginBottom: '40px' }}>
           <div style=${{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '15px', marginBottom: '10px' }}>
             <${Cpu} color="#39ff14" size=${40} />
-            <h2 style=${{ color: '#39ff14', margin: 0, fontFamily: "'Orbitron', sans-serif", fontSize: '1.8rem' }}>SKILL TREE</h2>
+            <h2 style=${{ color: '#39ff14', margin: 0, fontFamily: "'Orbitron', sans-serif", fontSize: '1.8rem' }}>${T('pdz_skill_tree', 'SKILL TREE')}</h2>
           </div>
           <div style=${{ display: 'inline-flex', alignItems: 'center', gap: '10px', background: 'rgba(57, 255, 20, 0.1)', padding: '5px 15px', borderRadius: '20px', border: '1px solid #39ff14' }}>
             <span style=${{ color: '#39ff14' }}>NEON SHARDS: ${shards}</span>
@@ -110,7 +111,7 @@ const SkillTree = ({ userSkills, shards, onUpgrade, onClose }) => {
                   </button>
                 ` : html`
                   <div style=${{ marginTop: '10px', color: '#fefe33', fontSize: '0.8rem', textAlign: 'center', fontWeight: 'bold' }}>
-                    MAX LEVEL REACHED
+                    ${T('pdz_max_level', 'MAX LEVEL REACHED')}
                   </div>
                 `}
               </div>
@@ -121,7 +122,7 @@ const SkillTree = ({ userSkills, shards, onUpgrade, onClose }) => {
         <div style=${{ marginTop: '40px', padding: '15px', background: 'rgba(57, 255, 20, 0.05)', borderRadius: '3px', fontSize: '0.8rem', opacity: 0.8 }}>
           <div style=${{ display: 'flex', alignItems: 'center', gap: '10px', color: '#39ff14' }}>
             <${TrendingUp} size=${16} />
-            <span>SOLVE PUZZLES AND HACK NODES TO EARN NEON SHARDS.</span>
+            <span>${T('pdz_skill_note', 'SOLVE PUZZLES AND HACK NODES TO EARN NEON SHARDS.')}</span>
           </div>
         </div>
       </${motion.div}>

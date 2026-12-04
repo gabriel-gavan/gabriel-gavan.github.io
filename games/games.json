@@ -10,13 +10,14 @@
       "category": "best"
     }
   ],
+  "trendingIds": ["word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
   "topPicks": [
     {
       "id": "neondash",
       "title": "t_game_neondash",
       "url": "games/Soldier Runner/index.html",
       "thumb": "images/thumb1.webp",
-      "desc": "Shooter FPS!!!",
+      "desc": "3D lane runner: switch lanes, jump over holes, blades and laser gates, grab shields and coins. It gets faster the further you run.",
       "tags": [
         "arcade",
         "featured",
@@ -26,12 +27,12 @@
       ],
       "category": "top"
     },
-	{
+    {
       "id": "neonnebulastrike",
       "title": "t_game_neonnebula_strike",
       "url": "games/Neon Nebula Strike/index.html",
       "thumb": "images/thumb1.webp",
-      "desc": "Shooter FPS!!!",
+      "desc": "3D sci-fi shooter: explore alien worlds, collect energy cores, clear each zone and take down the Overmind.",
       "tags": [
         "arcade",
         "featured",
@@ -46,7 +47,7 @@
       "title": "t_game_neon_obby_legend",
       "url": "games/Neon Obby Legend/index.html",
       "thumb": "images/thumb1.webp",
-      "desc": "Racing Arcade!!!",
+      "desc": "3D obstacle course: jump across floating platforms, time the moving traps and reach the end without falling.",
       "tags": [
         "arcade",
         "featured",
@@ -60,7 +61,7 @@
       "title": "t_game_neon_castle_falls",
       "url": "games/Castle Falls/index.html",
       "thumb": "images/thumb1.webp",
-      "desc": "Racing Arcade!!!",
+      "desc": "Endless 3D obby in a crumbling castle: keep climbing, dodge the traps and see how high you get.",
       "tags": [
         "arcade",
         "featured",
@@ -74,7 +75,7 @@
       "title": "t_game_NeonRunnerVelocity",
       "url": "games/Neon Rush Velocity/index.html",
       "thumb": "images/thumb1.webp",
-      "desc": "Racing Arcade!!!",
+      "desc": "Fast 3D neon racer with missions: dodge traffic, boost through the city and complete challenges for rewards.",
       "tags": [
         "Racing",
         "featured",
@@ -103,7 +104,7 @@
       "title": "t_game_NeonRacingCarGame",
       "url": "NeonRacingCarGame.html",
       "thumb": "images/thumb1.webp",
-      "desc": "Racing Arcade!!!",
+      "desc": "Top-down neon street racer: steer through traffic, use nitro and survive as long as you can. Arrow keys or WASD, Shift for nitro.",
       "tags": [
         "Racing",
         "featured",
@@ -116,7 +117,7 @@
       "title": "t_game_NeonVelocityCyberRacers",
       "url": "games/Neon Velocity Cyber Racers/index.html",
       "thumb": "images/thumb1.webp",
-      "desc": "Racing Arcade!!!",
+      "desc": "3D cyber racing campaign: race rivals on neon tracks, win events and work through the campaign.",
       "tags": [
         "Racing",
         "featured",
@@ -124,7 +125,6 @@
       ],
       "category": "top"
     },
-    
     {
       "id": "neon-sudoku",
       "title": "t_game_neon_sudoku",
@@ -143,7 +143,7 @@
       "title": "t_game_neon_mystery_files",
       "url": "games/Project Dimension Zero/index.html",
       "thumb": "images/thumb1.webp",
-      "desc": "Unlock puzzles to move to next levels",
+      "desc": "Weekly neon puzzle files: crack codes and logic puzzles to unlock the next case. Try solving them without hints.",
       "tags": [
         "logic",
         "puzzle",
@@ -156,7 +156,7 @@
       "title": "t_game_neon_trivia_blitz_3000",
       "url": "games/Neon Trivia Blitz 3000/index.html",
       "thumb": "images/thumb1.webp",
-      "desc": "Unlock puzzles to move to next levels",
+      "desc": "Fast trivia blitz: answer questions against the clock across many topics and build a streak.",
       "tags": [
         "logic",
         "puzzle",
@@ -169,7 +169,7 @@
       "title": "t_game_cybershard_neon_protocol",
       "url": "games/Cybershard - The Neon Protocol/index.html",
       "thumb": "images/thumb1.webp",
-      "desc": "Unlock puzzles to move to next levels",
+      "desc": "Cyberpunk puzzle adventure: solve the protocol's puzzles to unlock each new level.",
       "tags": [
         "logic",
         "puzzle",
@@ -182,7 +182,7 @@
       "title": "t_game_HexGL",
       "url": "games/HexGL-master/index.html",
       "thumb": "images/thumb1.webp",
-      "desc": "Spaceship race through skycrapers. Really engaging!!!",
+      "desc": "Futuristic anti-gravity racer: fly your ship through a neon city track at high speed, boost on the pads and beat your best lap.",
       "tags": [
         "arcade",
         "featured",
@@ -192,8 +192,7 @@
       ],
       "category": "top"
     },
-    
-{
+    {
   "id": "nodulus",
   "title": "t_game_nodulus",
   "url": "games/Neon Nodulus/index.html",
@@ -208,7 +207,7 @@
   ],
   "category": "top"
 },
-{
+    {
   "id": "neonminecraft",
   "title": "t_game_neonminecraft",
   "url": "games/Neon Minecraft/index.html",
@@ -223,12 +222,12 @@
   ],
   "category": "top"
 },
-{
+    {
   "id": "restaurant",
   "title": "t_game_restaurant",
   "url": "games/Restaurant3DGame/index.html",
   "thumb": "images/restaurant.webp",
-  "desc": "Prepare food. Really nice game in the kitchen!!!",
+  "desc": "3D kitchen game: take orders, cook and serve the dishes before your customers run out of patience.",
   "tags": [
     "featured",
     "logic",
@@ -236,7 +235,7 @@
   ],
   "category": "top"
 },
-{
+    {
   "id": "neon-dungeon-auto-shooter",
   "title": "t_game_neon_dungeon_auto_shooter",
   "url": "neon-dungeon-auto-shooter-core1.html",
@@ -250,7 +249,7 @@
   ],
   "category": "top"
 },
-{
+    {
   "id": "neon-beat-tap",
   "title": "t_game_neon_beat_tap",
   "url": "neon-beat-tap.html",
@@ -264,12 +263,12 @@
   ],
   "category": "top"
 },
-{
+    {
   "id": "game_hero_background",
   "title": "t_game_game_hero_background",
   "url": "games/Chamber Breach/index.html",
   "thumb": "images/thumb1.webp",
-  "desc": "Shooter FPS!!!",
+  "desc": "3D sci-fi FPS: infiltrate the facility, fight through the security chambers and reach the extraction portal.",
   "tags": [
     "FPS",
     "featured",
@@ -278,7 +277,7 @@
   ],
   "category": "top"
 },
-{
+    {
   "id": "neon-auto-battler",
   "title": "t_game_neon_auto_battler",
   "url": "neon-auto-battler.html",
@@ -292,7 +291,7 @@
   ],
   "category": "top"
 },
-{
+    {
   "id": "neon-runner-rush",
   "title": "t_game_neon_runner_rush",
   "url": "neon-runner-rush.html",
@@ -305,7 +304,7 @@
   ],
   "category": "top"
 },
-{
+    {
   "id": "neon-orbit-collector",
   "title": "t_game_neon_orbit_collector",
   "url": "games/neon-orbit-collector/neon-orbit-collector.html",
@@ -320,7 +319,7 @@
   ],
   "category": "top"
 },
-{
+    {
   "id": "survivor-arena",
   "title": "t_game_survivor_arena",
   "url": "survivor-arena.html",
@@ -334,7 +333,7 @@
   ],
   "category": "top"
 },
-{
+    {
   "id": "neon-arena",
   "title": "t_game_neon_arena",
   "url": "neon-arena.html",
@@ -348,12 +347,12 @@
   ],
   "category": "top"
 },
-{
+    {
   "id": "neo-runner",
   "title": "t_game_neo_runner",
   "url": "neo-runner.html",
   "thumb": "images/neo-runner.webp",
-  "desc": "Run over obstacles and avoid enemies.",
+  "desc": "Side-scrolling cyber runner: plan your jumps and chain safe paths through the enemy-filled district.",
   "tags": [
     "arcade",
     "strategy",
@@ -361,12 +360,12 @@
   ],
   "category": "top"
 },
-{
+    {
   "id": "starfall-squadron",
   "title": "t_game_starfall_squadron",
   "url": "starfall-squadron.html",
   "thumb": "images/starfall-squadron.webp",
-  "desc": "Vertical shmup: dodge bullets, grab powerups, defeat bosses.",
+  "desc": "Side-scrolling neon shooter: survive the waves, chain kills for up to ×5 score, grab spread shot, shields and repairs, and beat the boss every 5th wave.",
   "tags": [
     "arcade",
     "shooter",
@@ -374,12 +373,12 @@
   ],
   "category": "top"
 },
-{
+    {
   "id": "stargrid-defense-top",
   "title": "t_game_stargrid_defense_top",
   "url": "stargrid-defense.html",
   "thumb": "images/stargrid-defense-top.webp",
-  "desc": "Build towers along the path and stop enemy waves.",
+  "desc": "Tower defense on a neon grid: place Gun, Cryo and Pulse towers, upgrade or sell them, and hold out through 12 waves.",
   "tags": [
     "strategy",
     "tower defense",
@@ -390,106 +389,7 @@
 }
   ],
   "classic": [
-  {
-    "id": "rps",
-    "title": "t_game_rps",
-    "url": "rps.html",
-    "thumb": "images/rps.webp",
-    "desc": "Pick your move and try to outsmart the computer in this timeless mini duel.",
-    "tags": ["classic"],
-    "category": "classic"
-  },
-  {
-    "id": "pacman",
-    "title": "t_game_pacman",
-    "url": "games/games-gh-pages/pacman/pacman.html",
-    "thumb": "images/pacman.webp",
-    "desc": "Neon maze chase — munch every pellet, grab power-ups and outrun the ghosts!",
-    "tags": ["arcade", "classic"],
-    "category": "classic"
-  },
-  {
-    "id": "bounce",
-    "title": "t_game_bounce",
-    "url": "games/games-gh-pages/bounce/bounce.html",
-    "thumb": "images/bounce.webp",
-    "desc": "Classic brick-breaker style game. Move the paddle, keep the ball alive, break bricks and chase high scores.",
-    "tags": ["arcade", "classic", "skill"],
-    "category": "classic"
-  },
-  {
-    "id": "defender",
-    "title": "t_game_defender",
-    "url": "games/games-gh-pages/defender/index.html",
-    "thumb": "images/defender.webp",
-    "desc": "Side-scrolling retro shooter — protect your base and survive waves of enemies.",
-    "tags": ["arcade", "classic", "shooter"],
-    "category": "classic"
-  },
-  {
-    "id": "puzzle",
-    "title": "t_game_puzzle",
-    "url": "games/games-gh-pages/puzzle/index.html",
-    "thumb": "images/puzzle.webp",
-    "desc": "A clean and simple logic puzzle game with relaxing gameplay.",
-    "tags": ["logic", "puzzle", "classic"],
-    "category": "classic"
-  },
-  {
-    "id": "snake-classic",
-    "title": "t_game_snake_classic",
-    "url": "games/games-gh-pages/snake/index.html",
-    "thumb": "images/snake-classic.webp",
-    "desc": "Retro Snake — eat food, grow longer and avoid crashing.",
-    "tags": ["arcade", "classic"],
-    "category": "classic"
-  },
-  {
-    "id": "spider",
-    "title": "t_game_spider",
-    "url": "games/games-gh-pages/spider/index.html",
-    "thumb": "images/spider.webp",
-    "desc": "Classic spider-style arcade challenge with traps and tight movement.",
-    "tags": ["arcade", "classic", "skill"],
-    "category": "classic"
-  },
-  {
-    "id": "tetris",
-    "title": "t_game_tetris",
-    "url": "games/games-gh-pages/tetris/index.html",
-    "thumb": "images/tetris.webp",
-    "desc": "Falling-blocks puzzle in neon. Rotate, clear lines and chase the high score.",
-    "tags": ["puzzle", "arcade", "classic"],
-    "category": "classic"
-  },
-  {
-    "id": "snake",
-    "title": "t_game_snake",
-    "url": "snake.html",
-    "thumb": "images/snake.webp",
-    "desc": "Eat the food, grow longer and don’t crash into walls or your own tail.",
-    "tags": ["arcade", "classic"],
-    "category": "classic"
-  },
-  {
-    "id": "tictactoe-ai",
-    "title": "t_game_tictactoe_ai",
-    "url": "tictactoe-ai.html",
-    "thumb": "images/tictactoe-ai.webp",
-    "desc": "Play against an AI in this simple but tricky 3×3 grid battle.",
-    "tags": ["classic", "AI"],
-    "category": "classic"
-  },
-  {
-    "id": "whack-a-mole",
-    "title": "t_game_whack_a_mole",
-    "url": "whack-a-mole.html",
-    "thumb": "images/whack-a-mole.webp",
-    "desc": "Test your reflexes by hitting moles before they vanish from their holes.",
-    "tags": ["arcade", "reflex"],
-    "category": "classic"
-  },
-  {
+    {
     "id": "fusion-drop",
     "title": "t_game_fusion_drop",
     "url": "games/Fusion Drop/index.html",
@@ -499,7 +399,7 @@
     "tags": ["puzzle", "arcade", "casual"],
     "category": "classic"
   },
-  {
+    {
     "id": "flipper-nova",
     "title": "t_game_flipper_nova",
     "url": "games/Flipper Nova/index.html",
@@ -508,141 +408,129 @@
     "desc": "Neon pinball with pop bumpers, slingshots, drop targets and N-E-O lane bonuses. Tap left or right to flip, raise the multiplier, beat your high score.",
     "tags": ["arcade", "classic", "skill"],
     "category": "classic"
+  },
+    {
+    "id": "tetris",
+    "title": "t_game_tetris",
+    "url": "games/games-gh-pages/tetris/index.html",
+    "thumb": "images/tetris.webp",
+    "desc": "Falling-blocks puzzle in neon. Rotate, clear lines and chase the high score.",
+    "tags": ["puzzle", "arcade", "classic"],
+    "category": "classic"
+  },
+    {
+    "id": "pacman",
+    "title": "t_game_pacman",
+    "url": "games/games-gh-pages/pacman/pacman.html",
+    "thumb": "images/pacman.webp",
+    "desc": "Neon maze chase — munch every pellet, grab power-ups and outrun the ghosts!",
+    "tags": ["arcade", "classic"],
+    "category": "classic"
+  },
+    {
+    "id": "snake-classic",
+    "title": "t_game_snake_classic",
+    "url": "games/games-gh-pages/snake/index.html",
+    "thumb": "images/snake-classic.webp",
+    "desc": "Retro Snake — eat food, grow longer and avoid crashing.",
+    "tags": ["arcade", "classic"],
+    "category": "classic"
+  },
+    {
+    "id": "whack-a-mole",
+    "title": "t_game_whack_a_mole",
+    "url": "whack-a-mole.html",
+    "thumb": "images/whack-a-mole.webp",
+    "desc": "30 frantic seconds: whack moles, chase golden ones and extra time, dodge the bombs and build x3 combos.",
+    "tags": ["arcade", "reflex"],
+    "category": "classic"
+  },
+    {
+    "id": "snake",
+    "title": "t_game_snake",
+    "url": "snake.html",
+    "thumb": "images/snake.webp",
+    "desc": "Classic neon snake: eat orbs, grab the timed gold orbs for +50 and don’t crash into the walls or your own tail. Tight turn buffering, pause anytime.",
+    "tags": ["arcade", "classic"],
+    "category": "classic"
+  },
+    {
+    "id": "rps",
+    "title": "t_game_rps",
+    "url": "rps.html",
+    "thumb": "images/rps.webp",
+    "desc": "First to 5 against a CPU that learns your habits. Stay unpredictable and read it back to win the duel.",
+    "tags": ["classic"],
+    "category": "classic"
+  },
+    {
+    "id": "bounce",
+    "title": "t_game_bounce",
+    "url": "games/games-gh-pages/bounce/bounce.html",
+    "thumb": "images/bounce.webp",
+    "desc": "Classic brick-breaker style game. Move the paddle, keep the ball alive, break bricks and chase high scores.",
+    "tags": ["arcade", "classic", "skill"],
+    "category": "classic"
+  },
+    {
+    "id": "defender",
+    "title": "t_game_defender",
+    "url": "games/games-gh-pages/defender/index.html",
+    "thumb": "images/defender.webp",
+    "desc": "Side-scrolling retro shooter — protect your base and survive waves of enemies.",
+    "tags": ["arcade", "classic", "shooter"],
+    "category": "classic"
+  },
+    {
+    "id": "spider",
+    "title": "t_game_spider",
+    "url": "games/games-gh-pages/spider/index.html",
+    "thumb": "images/spider.webp",
+    "desc": "Classic spider-style arcade challenge with traps and tight movement.",
+    "tags": ["arcade", "classic", "skill"],
+    "category": "classic"
+  },
+    {
+    "id": "puzzle",
+    "title": "t_game_puzzle",
+    "url": "games/games-gh-pages/puzzle/index.html",
+    "thumb": "images/puzzle.webp",
+    "desc": "A clean and simple logic puzzle game with relaxing gameplay.",
+    "tags": ["logic", "puzzle", "classic"],
+    "category": "classic"
+  },
+    {
+    "id": "tictactoe-ai",
+    "title": "t_game_tictactoe_ai",
+    "url": "tictactoe-ai.html",
+    "thumb": "images/tictactoe-ai.webp",
+    "desc": "Tic Tac Toe against an AI with three levels: Easy, Normal and Impossible. Turns alternate who starts; can you beat Normal or hold Impossible to a draw?",
+    "tags": ["classic", "AI"],
+    "category": "classic"
   }
-],
+  ],
   "skill": [
-  {
-    "id": "guess-number",
-    "title": "t_game_guess_number",
-    "url": "guess-number.html",
-    "thumb": "images/guess-number.webp",
-    "desc": "Pick a number range and try to guess it in as few tries as possible.",
-    "tags": [
-      "logic",
-      "numbers"
-    ],
+    {
+    "id": "word-glow",
+    "title": "t_game_word_glow",
+    "url": "games/Word Glow/index.html",
+    "added": "2026-12-03",
+    "thumb": "images/word-glow.webp",
+    "desc": "Guess the hidden five-letter word in six tries. A new daily word in 8 languages, plus unlimited practice and streak stats.",
+    "tags": ["puzzle", "logic", "word"],
     "category": "skill"
   },
-  {
-    "id": "reaction-test",
-    "title": "t_game_reaction_test",
-    "url": "reaction-test.html",
-    "thumb": "images/reaction-test.webp",
-    "desc": "Wait for the screen to flash, then click as fast as you can.",
-    "tags": [
-      "speed",
-      "reflex"
-    ],
+    {
+    "id": "neon-putt",
+    "title": "t_game_neon_putt",
+    "url": "games/Neon Putt/index.html",
+    "added": "2026-12-03",
+    "thumb": "images/neon-putt.webp",
+    "desc": "Neon mini golf: 18 holes (play the front 9 or the full course) with bumpers, water, sand, warp portals and moving gates. Drag back to aim, release to putt and chase par.",
+    "tags": ["skill", "arcade", "sports"],
     "category": "skill"
   },
-  {
-    "id": "memory-grid",
-    "title": "t_game_memory_grid",
-    "url": "memory-grid.html",
-    "thumb": "images/memory-grid.webp",
-    "desc": "Memorize the highlighted tiles and repeat the pattern.",
-    "tags": [
-      "memory",
-      "logic"
-    ],
-    "category": "skill"
-  },
-  {
-    "id": "typing-speed",
-    "title": "t_game_typing_speed",
-    "url": "typing-speed.html",
-    "thumb": "images/typing-speed.webp",
-    "desc": "Type the shown text as fast and accurately as you can.",
-    "tags": [
-      "typing",
-      "skill"
-    ],
-    "category": "skill"
-  },
-  {
-    "id": "higher-lower",
-    "title": "t_game_higher_lower",
-    "url": "higher-lower.html",
-    "thumb": "images/higher-lower.webp",
-    "desc": "Guess if the next number will be higher or lower.",
-    "tags": [
-      "guessing",
-      "logic"
-    ],
-    "category": "skill"
-  },
-  {
-    "id": "minesweeper",
-    "title": "t_game_minesweeper",
-    "url": "minesweeper.html",
-    "thumb": "images/minesweeper.webp",
-    "desc": "Clear the field without detonating any hidden mines.",
-    "tags": [
-      "logic",
-      "puzzle"
-    ],
-    "category": "skill"
-  },
-  {
-    "id": "simon",
-    "title": "t_game_simon",
-    "url": "simon.html",
-    "thumb": "images/simon.webp",
-    "desc": "Watch the color sequence and repeat it flawlessly.",
-    "tags": [
-      "memory"
-    ],
-    "category": "skill"
-  },
-  {
-    "id": "quiz",
-    "title": "t_game_quiz",
-    "url": "quiz.html",
-    "thumb": "images/quiz.webp",
-    "desc": "Answer quick questions across random topics.",
-    "tags": [
-      "trivia",
-      "logic"
-    ],
-    "category": "skill"
-  },
-  {
-    "id": "timer-bomb",
-    "title": "t_game_timer_bomb",
-    "url": "timer-bomb.html",
-    "thumb": "images/timer-bomb.webp",
-    "desc": "Defuse the bomb before the countdown hits zero.",
-    "tags": [
-      "pressure",
-      "logic"
-    ],
-    "category": "skill"
-  },
-  {
-    "id": "pattern-lock",
-    "title": "t_game_pattern_lock",
-    "url": "pattern-lock.html",
-    "thumb": "images/pattern-lock.webp",
-    "desc": "Recreate the shown lock pattern without mistakes.",
-    "tags": [
-      "pattern",
-      "logic"
-    ],
-    "category": "skill"
-  },
-  {
-    "id": "sliding-puzzle",
-    "title": "t_game_sliding_puzzle",
-    "url": "sliding-puzzle.html",
-    "thumb": "images/sliding-puzzle.webp",
-    "desc": "Rearrange the tiles until the image is complete.",
-    "tags": [
-      "puzzle",
-      "logic"
-    ],
-    "category": "skill"
-  },
-  {
+    {
     "id": "sketch-rush",
     "title": "t_sketch_rush",
     "url": "games/Sketch Rush/index.html",
@@ -655,84 +543,150 @@
     ],
     "category": "arcade"
   },
-  {
-    "id": "neon-putt",
-    "title": "t_game_neon_putt",
-    "url": "games/Neon Putt/index.html",
-    "added": "2026-12-03",
-    "thumb": "images/neon-putt.webp",
-    "desc": "Neon mini golf: 9 holes with bumpers, water, sand, warp portals and moving gates. Drag back to aim, release to putt and chase par.",
-    "tags": ["skill", "arcade", "sports"],
+    {
+    "id": "minesweeper",
+    "title": "t_game_minesweeper",
+    "url": "minesweeper.html",
+    "thumb": "images/minesweeper.webp",
+    "desc": "Classic Minesweeper in neon: the first click always opens an area, chord on numbers to clear fast, and beat your best time on Beginner, Intermediate and Expert.",
+    "tags": [
+      "logic",
+      "puzzle"
+    ],
     "category": "skill"
   },
-  {
-    "id": "word-glow",
-    "title": "t_game_word_glow",
-    "url": "games/Word Glow/index.html",
-    "added": "2026-12-03",
-    "thumb": "images/word-glow.webp",
-    "desc": "Guess the hidden five-letter word in six tries. A new daily word in 8 languages, plus unlimited practice and streak stats.",
-    "tags": ["puzzle", "logic", "word"],
+    {
+    "id": "timer-bomb",
+    "title": "t_game_timer_bomb",
+    "url": "timer-bomb.html",
+    "thumb": "images/timer-bomb.webp",
+    "desc": "Crack a chain of bomb codes: every digit says higher, lower or right. Codes grow longer, the clock gets shorter and wrong guesses cost time.",
+    "tags": [
+      "pressure",
+      "logic"
+    ],
+    "category": "skill"
+  },
+    {
+    "id": "pattern-lock",
+    "title": "t_game_pattern_lock",
+    "url": "pattern-lock.html",
+    "thumb": "images/pattern-lock.webp",
+    "desc": "Watch a lock pattern light up, then draw it from memory. Every level adds a dot, the grid grows to 4x4 and you only have 3 lives.",
+    "tags": [
+      "pattern",
+      "logic"
+    ],
+    "category": "skill"
+  },
+    {
+    "id": "typing-speed",
+    "title": "t_game_typing_speed",
+    "url": "typing-speed.html",
+    "thumb": "images/typing-speed.webp",
+    "desc": "Type the shown sentence as fast and accurately as you can. Real WPM, accuracy and best scores, with a leaderboard.",
+    "tags": [
+      "typing",
+      "skill"
+    ],
+    "category": "skill"
+  },
+    {
+    "id": "simon",
+    "title": "t_game_simon",
+    "url": "simon.html",
+    "thumb": "images/simon.webp",
+    "desc": "Watch the glowing sequence and repeat it — each pad has its own tone and playback speeds up. Try Reverse mode for 1.5× points.",
+    "tags": [
+      "memory"
+    ],
+    "category": "skill"
+  },
+    {
+    "id": "memory-grid",
+    "title": "t_game_memory_grid",
+    "url": "memory-grid.html",
+    "thumb": "images/memory-grid.webp",
+    "desc": "Flip neon cards and match the pairs in as few moves as you can. Three board sizes (4×4, 5×4, 6×6), a timer and match streaks.",
+    "tags": [
+      "memory",
+      "logic"
+    ],
+    "category": "skill"
+  },
+    {
+    "id": "sliding-puzzle",
+    "title": "t_game_sliding_puzzle",
+    "url": "sliding-puzzle.html",
+    "thumb": "images/sliding-puzzle.webp",
+    "desc": "Classic 15-style sliding puzzle in 3x3, 4x4 and 5x5. Slide whole rows at once and beat your best moves and time.",
+    "tags": [
+      "puzzle",
+      "logic"
+    ],
+    "category": "skill"
+  },
+    {
+    "id": "higher-lower",
+    "title": "t_game_higher_lower",
+    "url": "higher-lower.html",
+    "thumb": "images/higher-lower.webp",
+    "desc": "Higher or lower with a real 52-card deck: streaks multiply your points, you have 3 lives, and counting cards pays off near the end.",
+    "tags": [
+      "guessing",
+      "logic"
+    ],
+    "category": "skill"
+  },
+    {
+    "id": "reaction-test",
+    "title": "t_game_reaction_test",
+    "url": "reaction-test.html",
+    "thumb": "images/reaction-test.webp",
+    "desc": "Wait for green, then tap. Five taps make a set and your average goes on the leaderboard — false starts get replayed, so no lucky guesses.",
+    "tags": [
+      "speed",
+      "reflex"
+    ],
+    "category": "skill"
+  },
+    {
+    "id": "quiz",
+    "title": "t_game_quiz",
+    "url": "quiz.html",
+    "thumb": "images/quiz.webp",
+    "desc": "15 quick questions per round from 200+ across science, history, geography, games, music and more. Beat your best score.",
+    "tags": [
+      "trivia",
+      "logic"
+    ],
+    "category": "skill"
+  },
+    {
+    "id": "guess-number",
+    "title": "t_game_guess_number",
+    "url": "guess-number.html",
+    "thumb": "images/guess-number.webp",
+    "desc": "Find the hidden number in as few tries as possible. Three ranges up to 1–1000, a live range bar and a par to beat.",
+    "tags": [
+      "logic",
+      "numbers"
+    ],
     "category": "skill"
   }
-],
+  ],
  "strategy": [
-  {
-    "id": "stargrid-defense-top",
-    "title": "t_game_stargrid_defense_top",
-    "url": "stargrid-defense.html",
-    "thumb": "images/stargrid-defense.webp",
-    "desc": "Place and upgrade towers strategically to stop endless waves of enemies.",
-    "tags": ["tower defense", "strategy"],
+    {
+    "id": "neon-heist",
+    "title": "t_game_neon_heist",
+    "url": "games/Neon Heist/index.html",
+    "added": "2026-12-03",
+    "thumb": "images/neon-heist.webp",
+    "desc": "Turn-based stealth puzzle: sneak past patrolling guards, rotating cameras and blinking lasers, grab the loot and reach the exit unseen. 30 levels with 3 stars each, plus a new Daily Heist every day with its own leaderboard.",
+    "tags": ["strategy", "puzzle", "stealth"],
     "category": "strategy"
   },
-  {
-    "id": "neon-arena",
-    "title": "t_game_neon_arena",
-    "url": "neon-arena.html",
-    "thumb": "images/neon-arena.webp",
-    "desc": "A fast-paced arena where positioning, timing and upgrades matter for survival.",
-    "tags": ["arcade", "shooter"],
-    "category": "strategy"
-  },
-  {
-    "id": "p2e-command",
-    "title": "t_p2e_command",
-    "url": "games/P2E Command/index.html",
-    "thumb": "images/p2e-command.webp",
-    "desc": "P2E Command is a no-signup HTML5 browser playtest for a mobile-first strategy and idle resource loop. Players run short rocket-mining sessions, upgrade equipment, and test early progression pacing directly in the browser. This review build requires no wallet connection, deposit, wagering, purchase, or real-money reward claims. Demo and press kit: https://xcoin-ipo.com/p2e/demo.html?utm_source=neonminigamehub&utm_medium=html5_zip_upload&utm_campaign=test_pilot_sprint&utm_content=no_signup_demo and https://xcoin-ipo.com/p2e/press-kit.html",
-    "tags": ["arcade", "shooter"],
-    "category": "strategy"
-  },
-  {
-    "id": "neo-runner",
-    "title": "t_game_neo_runner",
-    "url": "neo-runner.html",
-    "thumb": "images/neo-runner.webp",
-    "desc": "Plan your jumps and movement to chain safe paths through enemy-infested levels.",
-    "tags": ["arcade", "strategy"],
-    "category": "strategy"
-  },
-  {
-    "id": "starfall-squadron",
-    "title": "t_game_starfall_squadron",
-    "url": "starfall-squadron.html",
-    "thumb": "images/starfall-squadron.webp",
-    "desc": "Pick the right powerups and flight path to survive bullet patterns and boss fights.",
-    "tags": ["arcade", "shooter"],
-    "category": "strategy"
-  },
-  {
-    "id": "beltopolis",
-    "title": "t_beltopolis",
-    "url": "games/Beltopolis/index.html",
-    "added": "2026-12-02",
-    "thumb": "images/beltopolis.webp",
-    "desc": "Beltopolis is a cozy factory builder where conveyor belts build themselves. Tap a tree or ore deposit to place a harvester, and a belt runs back to your Hub. Chain workshops, smelters, and assemblers, then grow a tiny mining camp into an industrial city across many eras, with rebirth, new worlds, and island maps linked by belt bridges. Works on desktop and mobile. No ads and no account.",
-    "tags": ["strategy", "puzzle"],
-    "category": "strategy"
-  },
-  {
+    {
     "id": "neon-deckrunner",
     "title": "t_game_neon_deckrunner",
     "url": "games/Neon Deckrunner/index.html",
@@ -742,16 +696,61 @@
     "tags": ["strategy", "cards", "roguelike"],
     "category": "strategy"
   },
-  {
-    "id": "neon-heist",
-    "title": "t_game_neon_heist",
-    "url": "games/Neon Heist/index.html",
-    "added": "2026-12-03",
-    "thumb": "images/neon-heist.webp",
-    "desc": "Turn-based stealth puzzle: sneak past patrolling guards, rotating cameras and blinking lasers, grab the loot and reach the exit unseen. 8 levels, 3 stars each.",
-    "tags": ["strategy", "puzzle", "stealth"],
+    {
+    "id": "beltopolis",
+    "title": "t_beltopolis",
+    "url": "games/Beltopolis/index.html",
+    "added": "2026-12-02",
+    "thumb": "images/beltopolis.webp",
+    "desc": "Beltopolis is a cozy factory builder where conveyor belts build themselves. Tap a tree or ore deposit to place a harvester, and a belt runs back to your Hub. Chain workshops, smelters, and assemblers, then grow a tiny mining camp into an industrial city across many eras, with rebirth, new worlds, and island maps linked by belt bridges. Works on desktop and mobile. No ads and no account.",
+    "tags": ["strategy", "puzzle"],
+    "category": "strategy"
+  },
+    {
+    "id": "stargrid-defense-top",
+    "title": "t_game_stargrid_defense_top",
+    "url": "stargrid-defense.html",
+    "thumb": "images/stargrid-defense.webp",
+    "desc": "Tower defense on a neon grid: place Gun, Cryo and Pulse towers, upgrade or sell them, and hold out through 12 waves.",
+    "tags": ["tower defense", "strategy"],
+    "category": "strategy"
+  },
+    {
+    "id": "starfall-squadron",
+    "title": "t_game_starfall_squadron",
+    "url": "starfall-squadron.html",
+    "thumb": "images/starfall-squadron.webp",
+    "desc": "Side-scrolling neon shooter: survive the waves, chain kills for up to ×5 score, grab spread shot, shields and repairs, and beat the boss every 5th wave.",
+    "tags": ["arcade", "shooter"],
+    "category": "strategy"
+  },
+    {
+    "id": "neon-arena",
+    "title": "t_game_neon_arena",
+    "url": "neon-arena.html",
+    "thumb": "images/neon-arena.webp",
+    "desc": "A fast-paced arena where positioning, timing and upgrades matter for survival.",
+    "tags": ["arcade", "shooter"],
+    "category": "strategy"
+  },
+    {
+    "id": "neo-runner",
+    "title": "t_game_neo_runner",
+    "url": "neo-runner.html",
+    "thumb": "images/neo-runner.webp",
+    "desc": "Plan your jumps and movement to chain safe paths through enemy-infested levels.",
+    "tags": ["arcade", "strategy"],
+    "category": "strategy"
+  },
+    {
+    "id": "p2e-command",
+    "title": "t_p2e_command",
+    "url": "games/P2E Command/index.html",
+    "thumb": "images/p2e-command.webp",
+    "desc": "P2E Command is a no-signup HTML5 browser playtest for a mobile-first strategy and idle resource loop. Players run short rocket-mining sessions, upgrade equipment, and test early progression pacing directly in the browser. This review build requires no wallet connection, deposit, wagering, purchase, or real-money reward claims. Demo and press kit: https://xcoin-ipo.com/p2e/demo.html?utm_source=neonminigamehub&utm_medium=html5_zip_upload&utm_campaign=test_pilot_sprint&utm_content=no_signup_demo and https://xcoin-ipo.com/p2e/press-kit.html",
+    "tags": ["arcade", "shooter"],
     "category": "strategy"
   }
-]
+  ]
 
 }

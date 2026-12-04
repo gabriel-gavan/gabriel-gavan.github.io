@@ -326,7 +326,7 @@
             <div class="bullet-icon"></div>
             <div class="bullet-icon"></div>
         </div>
-        <button id="reload-btn" class="btn">RELOAD!</button>
+        <button id="reload-btn" class="btn" data-i18n="ss_reload">RELOAD!</button>
     </div>
 
     <div id="gun-container">
@@ -342,42 +342,44 @@
         <h1 id="message-title">GAME OVER</h1>
         <p id="message-subtitle">You shot an innocent! Don't be a yellow-belly!</p>
         <div id="leaderboard-container" style="margin: 20px 0; background: rgba(0,0,0,0.5); padding: 15px; border-radius: 10px; border: 2px solid #f1c40f;">
-            <h3 style="color: #f1c40f; margin-top: 0;">TOP GUNSLINGERS</h3>
+            <h3 style="color: #f1c40f; margin-top: 0;" data-i18n="ss_top">TOP GUNSLINGERS</h3>
             <div id="leaderboard-list" style="font-size: 18px; line-height: 1.4;"></div>
         </div>
         <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-            <button class="btn" onclick="location.reload()">RETRY</button>
+            <button class="btn" onclick="location.reload()" data-i18n="ss_retry">RETRY</button>
             <button
               id="play-next-btn"
               class="btn"
               style="background: #16a34a; box-shadow: 0 5px #0f766e;"
+              data-i18n="ss_another"
             >
               Play Another Game →
             </button>
-            <button class="btn" onclick="window.location.href='/index.html'" style="background: #34495e; box-shadow: 0 5px #2c3e50;">BACK TO HUB</button>
+            <button class="btn" onclick="window.location.href='/index.html'" style="background: #34495e; box-shadow: 0 5px #2c3e50;" data-i18n="g_back">BACK TO HUB</button>
         </div>
     </div>
 
     <div id="start-screen">
         <h1>BANG BANG!</h1>
-        <p>Shoot the Bandits. DO NOT shoot the innocents.</p>
+        <p data-i18n="ss_intro">Shoot the Bandits. DO NOT shoot the innocents.</p>
         <div style="margin: 15px 0; display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.5); padding: 10px 20px; border-radius: 8px; border: 1px solid #f1c40f;">
             <input type="checkbox" id="auto-reload-toggle" style="width: 25px; height: 25px; cursor: pointer;">
-            <label for="auto-reload-toggle" style="font-size: 20px; cursor: pointer; color: #f1c40f;">AUTO RELOAD</label>
+            <label for="auto-reload-toggle" style="font-size: 20px; cursor: pointer; color: #f1c40f;" data-i18n="ss_auto_reload">AUTO RELOAD</label>
         </div>
         <div style="display: flex; gap: 10px; margin-top: 10px;">
-            <button id="start-btn" class="btn">START GAME</button>
-            <button class="btn" onclick="window.location.href='/index.html'" style="background: #34495e; box-shadow: 0 5px #2c3e50;">BACK TO HUB</button>
+            <button id="start-btn" class="btn" data-i18n="ss_start">START GAME</button>
+            <button class="btn" onclick="window.location.href='/index.html'" style="background: #34495e; box-shadow: 0 5px #2c3e50;" data-i18n="g_back">BACK TO HUB</button>
         </div>
     </div>
 
     <div id="damage-flash"></div>
 	    <div id="name-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 200; align-items: center; justify-content: center; flex-direction: column; color: #fff; text-align: center;">
-        <h1 style="color: #f1c40f; font-size: 60px; margin-bottom: 10px; text-shadow: 3px 3px #c0392b;">NEW LEGEND!</h1>
-        <p style="font-size: 24px; margin-bottom: 20px;">The West will remember your name, Sheriff.</p>
+        <h1 style="color: #f1c40f; font-size: 60px; margin-bottom: 10px; text-shadow: 3px 3px #c0392b;" data-i18n="ss_new_legend">NEW LEGEND!</h1>
+        <p style="font-size: 24px; margin-bottom: 20px;" data-i18n="ss_remember">The West will remember your name, Sheriff.</p>
         <input type="text" id="player-name-input" maxlength="15" placeholder="SHERIFF NAME" style="padding: 15px; font-size: 30px; border: 4px solid #f1c40f; background: #2c1e11; color: #f1c40f; font-family: 'Rye', cursive; text-align: center; border-radius: 10px; margin-bottom: 20px; outline: none; width: 80%; max-width: 400px;">
-        <button id="submit-score-btn" class="btn">SAVE SCORE</button>
+        <button id="submit-score-btn" class="btn" data-i18n="ss_save">SAVE SCORE</button>
     </div>
+    <script src="/js/game-i18n.js"></script>
     <script type="module" src="main.js"></script>
     <script src="https://storage.googleapis.com/rosebud_staticfiles/ChatManager.js"></script>
     <script src="https://storage.googleapis.com/rosebud_staticfiles/ImageGenerator.js"></script>

@@ -105,6 +105,7 @@
       }
     }
   </style>
+  <script src="js/translation.js?v=5"></script>
 </head>
 
 <body>
@@ -192,6 +193,9 @@ requiring smart tower placement and efficient upgrades.
     y: t.r * TILE_SIZE + TILE_SIZE / 2 + 80
   }));
 
+  const tr = (k, fb, vars) => { let v = (typeof t === "function") ? t(k) : k; if (!v || v === k) v = fb; Object.keys(vars || {}).forEach(n => { v = v.split("{" + n + "}").join(vars[n]); }); return v; };
+  let toastText = "", toastT = 0;
+  function sgToast(text) { toastText = text; toastT = 2; }
   function lerp(a, b, t) { return a + (b - a) * t; }
   function clamp(v, min, max) { return v < min ? min : v > max ? max : v; }
   function dist(a, b) {
@@ -375,6 +379,7 @@ requiring smart tower placement and efficient upgrades.
   function startNextWave() {
     if (game.wave >= game.maxWaves) return;
     game.wave++;
+    game.waveActive = true;
     const baseCount = 8;
     const count = baseCount + game.wave * 2;
     game.enemiesToSpawn = count;
@@ -432,6 +437,7 @@ requiring smart tower placement and efficient upgrades.
     game.lives--;
     if (game.lives <= 0) {
       game.state = "gameover";
+      try { if (window.NeonProgress) NeonProgress.report({ score: game.wave, stars: game.wave >= 8 ? 2 : game.wave >= 4 ? 1 : 0, max: game.maxWaves }); } catch (e) { /* progress optional */ }
     }
   }
 
@@ -440,6 +446,7 @@ requiring smart tower placement and efficient upgrades.
         game.enemiesToSpawn <= 0 &&
         enemies.length === 0) {
       game.state = "victory";
+      try { if (window.NeonProgress) NeonProgress.report({ score: game.maxWaves, stars: game.lives >= 10 ? 3 : 2, max: game.maxWaves, win: true }); } catch (e) { /* progress optional */ }
     }
   }
 
@@ -460,6 +467,13 @@ requiring smart tower placement and efficient upgrades.
     if (my < 80) {
       handleTopUIClick(mx, my);
       return;
+    }
+
+    if (game.state === "playing" && selectedTower) {
+      const pb = panelButtons();
+      if (mx >= pb.up.x && mx <= pb.up.x + pb.up.w && my >= pb.up.y && my <= pb.up.y + pb.up.h) { upgradeSelectedTower(); return; }
+      if (mx >= pb.sell.x && mx <= pb.sell.x + pb.sell.w && my >= pb.sell.y && my <= pb.sell.y + pb.sell.h) { sellSelectedTower(); return; }
+      if (mx >= pb.panel.x && my >= pb.panel.y) return; // clicks on the panel do not reach the grid
     }
 
     if (game.state !== "playing") return;
@@ -552,6 +566,25 @@ requiring smart tower placement and efficient upgrades.
     });
   }
 
+  function panelButtons() {
+    const panelW = 240, panelH = 112;
+    const x = WIDTH - panelW - 16, y = HEIGHT - panelH - 16;
+    return { panel: { x, y, w: panelW, h: panelH }, up: { x: x + 10, y: y + 76, w: 130, h: 28 }, sell: { x: x + 150, y: y + 76, w: 80, h: 28 } };
+  }
+  function towerValue(tw) {
+    const tType = getTowerTypeById(tw.typeId);
+    let spent = tType.baseCost;
+    for (let l = 1; l < tw.level; l++) spent += tType.upgradeCost * l;
+    return Math.floor(spent * 0.6);
+  }
+  function sellSelectedTower() {
+    if (!selectedTower) return;
+    const refund = towerValue(selectedTower);
+    game.money += refund;
+    towers.splice(towers.indexOf(selectedTower), 1);
+    selectedTower = null;
+    sgToast(tr("sg_sold", "Sold for {m} credits", { m: refund }));
+  }
   function upgradeSelectedTower() {
     if (!selectedTower) return;
     const tType = getTowerTypeById(selectedTower.typeId);
@@ -575,6 +608,10 @@ requiring smart tower placement and efficient upgrades.
     if (keys["u"]) {
       upgradeSelectedTower();
       keys["u"] = false;
+    }
+    if (keys["s"] && selectedTower) {
+      sellSelectedTower();
+      keys["s"] = false;
     }
 
     if (game.enemiesToSpawn > 0) {
@@ -661,6 +698,11 @@ requiring smart tower placement and efficient upgrades.
 
     for (let i = projectiles.length - 1; i >= 0; i--) {
       const p = projectiles[i];
+      const tgt = p.targetId ? enemies.find(e => e._id === p.targetId) : null;
+      if (tgt) {
+        const sp = Math.hypot(p.vx, p.vy), a = Math.atan2(tgt.y - p.y, tgt.x - p.x);
+        p.vx = Math.cos(a) * sp; p.vy = Math.sin(a) * sp;
+      }
       p.x += p.vx * scaledDt;
       p.y += p.vy * scaledDt;
       p.life -= scaledDt;
@@ -693,20 +735,23 @@ requiring smart tower placement and efficient upgrades.
           }
         } else {
           const eIndex = hitIndex;
-          applyDamageToEnemy(eIndex, p.damage);
-
-          if (p.slowFactor && p.slowDuration > 0) {
-            const e = enemies[eIndex];
-            if (e) {
-              applySlow(e, p.slowFactor, p.slowDuration);
-            }
-          }
+          if (p.slowFactor && p.slowDuration > 0) applySlow(enemies[eIndex], p.slowFactor, p.slowDuration);
+          // shield drones shrug off 35% of direct hits; Pulse splash ignores the shield
+          applyDamageToEnemy(eIndex, enemies[eIndex].id === "shield" ? p.damage * 0.65 : p.damage);
         }
 
         projectiles.splice(i, 1);
       }
     }
 
+    if (game.waveActive && game.enemiesToSpawn <= 0 && enemies.length === 0) {
+      game.waveActive = false;
+      if (game.wave < game.maxWaves) {
+        const bonus = 15 + game.wave * 5;
+        game.money += bonus;
+        sgToast(tr("sg_wave_clear", "Wave {n} cleared! +{m} credits", { n: game.wave, m: bonus }));
+      }
+    }
     checkVictoryCondition();
   }
 
@@ -979,44 +1024,56 @@ requiring smart tower placement and efficient upgrades.
   }
 
   function drawTowerInfoPanel() {
+    if (toastT > 0) {
+      toastT -= 1 / 60;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, toastT);
+      ctx.fillStyle = "#facc15"; ctx.font = "bold 16px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(toastText, WIDTH / 2, 104);
+      ctx.restore();
+    }
     if (!selectedTower) return;
     const tType = getTowerTypeById(selectedTower.typeId);
     if (!tType) return;
+    const pb = panelButtons(), x = pb.panel.x, y = pb.panel.y;
 
     ctx.save();
-    const panelW = 220;
-    const panelH = 80;
-    const x = WIDTH - panelW - 16;
-    const y = HEIGHT - panelH - 16;
+    // range ring around the selected tower
+    ctx.strokeStyle = tType.color; ctx.globalAlpha = 0.5; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(selectedTower.x, selectedTower.y, tType.range * (1 + (selectedTower.level - 1) * 0.15), 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = 1;
 
     ctx.fillStyle = "rgba(15,23,42,0.95)";
-    ctx.fillRect(x, y, panelW, panelH);
+    ctx.fillRect(x, y, pb.panel.w, pb.panel.h);
     ctx.strokeStyle = "#1f2937";
-    ctx.strokeRect(x, y, panelW, panelH);
+    ctx.strokeRect(x, y, pb.panel.w, pb.panel.h);
 
     ctx.fillStyle = tType.color;
     ctx.font = "13px system-ui";
     ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
     ctx.fillText(`${tType.name} (Lv.${selectedTower.level}/${tType.maxLevel})`, x + 10, y + 20);
 
     ctx.fillStyle = "#9ca3af";
     ctx.font = "11px system-ui";
-    ctx.fillText(`Damage: ~${Math.round(tType.damage * (1 + (selectedTower.level - 1) * 0.5))}`, x + 10, y + 38);
-
+    ctx.fillText(`Damage: ~${Math.round(tType.damage * (1 + (selectedTower.level - 1) * 0.5))}`, x + 10, y + 40);
     let extra = "";
     if (tType.id === "slow") extra = `Slow: ${(tType.slowFactor * 100) | 0}% · ${tType.slowDuration}s`;
     else if (tType.id === "aoe") extra = `Splash radius: ${tType.splashRadius}px`;
-    if (extra) ctx.fillText(extra, x + 10, y + 54);
+    if (extra) ctx.fillText(extra, x + 10, y + 58);
 
-    if (selectedTower.level < tType.maxLevel) {
-      const cost = tType.upgradeCost * selectedTower.level;
-      ctx.fillStyle = "#e5e7eb";
-      ctx.fillText(`U: Upgrade (${cost})`, x + 10, y + 70);
-    } else {
-      ctx.fillStyle = "#9ca3af";
-      ctx.fillText(`Max level reached`, x + 10, y + 70);
-    }
-
+    const canUp = selectedTower.level < tType.maxLevel;
+    const cost = tType.upgradeCost * selectedTower.level;
+    const afford = canUp && game.money >= cost;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = "12px system-ui";
+    ctx.fillStyle = afford ? "rgba(22,163,74,0.9)" : "rgba(31,41,55,0.9)";
+    ctx.fillRect(pb.up.x, pb.up.y, pb.up.w, pb.up.h);
+    ctx.fillStyle = afford ? "#e5e7eb" : "#9ca3af";
+    ctx.fillText(canUp ? tr("sg_upgrade", "⬆ Upgrade ({c})", { c: cost }) : tr("sg_max", "Max level"), pb.up.x + pb.up.w / 2, pb.up.y + pb.up.h / 2);
+    ctx.fillStyle = "rgba(127,29,29,0.85)";
+    ctx.fillRect(pb.sell.x, pb.sell.y, pb.sell.w, pb.sell.h);
+    ctx.fillStyle = "#fecaca";
+    ctx.fillText(tr("sg_sell", "Sell {m}", { m: towerValue(selectedTower) }), pb.sell.x + pb.sell.w / 2, pb.sell.y + pb.sell.h / 2);
     ctx.restore();
   }
 
@@ -1033,7 +1090,7 @@ requiring smart tower placement and efficient upgrades.
       ctx.font = "16px system-ui";
       ctx.fillText("Build towers along the grid to stop enemy waves.", WIDTH / 2, HEIGHT / 2 - 10);
       ctx.fillText("Click to start. Use the top bar to place towers.", WIDTH / 2, HEIGHT / 2 + 20);
-      ctx.fillText("Press U over a tower to upgrade it. ESC to cancel selection.", WIDTH / 2, HEIGHT / 2 + 50);
+      ctx.fillText(tr("sg_menu_help", "Tap a tower to upgrade or sell it (keys: U / S). ESC cancels the selection."), WIDTH / 2, HEIGHT / 2 + 50);
       ctx.restore();
     } else if (game.state === "gameover") {
       ctx.save();
@@ -1077,13 +1134,14 @@ requiring smart tower placement and efficient upgrades.
 
   let lastTime = performance.now();
   function loop(ts) {
-    const dt = (ts - lastTime) / 1000;
+    const dt = Math.min(0.05, Math.max(0, (ts - lastTime) / 1000));
     lastTime = ts;
     update(dt);
     draw();
     requestAnimationFrame(loop);
   }
 
+  window.__sg = { game, towers, enemies, handleClick, tryPlaceTower, update, pathTiles };
   requestAnimationFrame(loop);
 })();
 </script>

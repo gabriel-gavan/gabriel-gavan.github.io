@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Neon Heist – Stealth Puzzle</title>
-<meta name="description" content="Turn-based neon stealth puzzle: sneak past guards, cameras and lasers, grab the loot and reach the exit unseen.">
+<meta name="description" content="Turn-based neon stealth puzzle: sneak past guards, cameras and lasers, grab the loot and reach the exit unseen. 30 levels and a new Daily Heist every day.">
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -31,13 +31,20 @@
   .stars { font-size: 32px; letter-spacing: 6px; margin: 6px 0; }
   .btn { margin: 12px 4px 0; padding: 10px 20px; border-radius: 999px; border: 0; cursor: pointer; font-weight: 800; font-size: 15px; background: linear-gradient(135deg, #14b8a6, #6366f1); color: #fff; }
   .btn.ghost { background: transparent; border: 1px solid rgba(148,163,184,.45); }
-  .levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  .levels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 12px; }
+  .daily { display: block; width: 100%; margin: 10px 0 12px; padding: 12px; border-radius: 14px; cursor: pointer; text-align: center;
+    border: 1px solid rgba(250,204,21,.6); background: linear-gradient(135deg, rgba(250,204,21,.16), rgba(20,184,166,.16)); color: #e5e7eb;
+    box-shadow: 0 0 18px rgba(250,204,21,.18); }
+  .daily b { display: block; font-size: 17px; color: #fde68a; }
+  .daily span { font-size: 13px; color: #cbd5e1; }
+  @media (max-width: 420px) { .levels { grid-template-columns: repeat(5, 1fr); } }
   .levels button { padding: 10px 0; border-radius: 12px; border: 1px solid rgba(45,212,191,.4); background: rgba(15,23,42,.9); color: #e5e7eb; font-weight: 800; cursor: pointer; }
   .levels button:disabled { opacity: .35; cursor: default; }
   .levels small { display: block; color: #facc15; font-size: 11px; }
   .legend { text-align: left; font-size: 13px; color: #cbd5e1; line-height: 1.6; }
 </style>
 <script src="/js/game-i18n.js"></script>
+<script src="heist-core.js"></script>
 </head>
 <body>
   <div class="bar">
@@ -142,112 +149,311 @@
       "#############"],
       guards: [{ path: [[3, 7], [9, 7]] }, { path: [[11, 1], [11, 9]] }],
       cams: [{ x: 6, y: 3, dirs: ["L", "D", "R", "D"], every: 2 }], walls: [[6, 3]] },
+    // 9-30: made with HeistCore.generate and checked by the solver (see heist-core.js)
+    { name: "Back Door", map: [
+      "#########",
+      "#...$.#.#",
+      "###...#E#",
+      "#.....#.#",
+      "#.#.#.#a#",
+      "#S#.....#",
+      "#########"],
+      guards: [{path:[[5,5],[5,1]]}] },
+    { name: "Night Shift", map: [
+      "#########",
+      "#...#...#",
+      "#..$#.#E#",
+      "#...#.b.#",
+      "#..##.#.#",
+      "#S......#",
+      "#########"],
+      guards: [{path:[[7,1],[7,5]]},{path:[[5,1],[5,5]]}] },
+    { name: "Server Farm", map: [
+      "###########",
+      "#........S#",
+      "#.$.#.#.###",
+      "#.....#...#",
+      "#.#.#.###.#",
+      "#.....#.a.#",
+      "#.#####.#.#",
+      "#...E...#.#",
+      "###########"],
+      guards: [{path:[[1,7],[1,1]]}] },
+    { name: "Crossfire", map: [
+      "###########",
+      "#E#$b.....#",
+      "#.#.###...#",
+      "#.#...#...#",
+      "#a#.#.###.#",
+      "#.$......S#",
+      "###########"],
+      guards: [{path:[[9,1],[3,1]]},{path:[[3,5],[3,1]]}],
+      cams: [{x:5,y:2,dirs:["D","U","D","U"],every:1}] },
+    { name: "Glass Gallery", map: [
+      "###########",
+      "#....$#..S#",
+      "#.#.#.###.#",
+      "#.........#",
+      "#.##......#",
+      "#.........#",
+      "#E###.###.#",
+      "#...b..$..#",
+      "###########"],
+      guards: [{path:[[9,7],[1,7]]},{path:[[5,1],[1,1]]}],
+      cams: [{x:4,y:2,dirs:["R","L","D","U"],every:1}] },
+    { name: "Patrol Route", map: [
+      "###########",
+      "#.#...$...#",
+      "#.#..####.#",
+      "#.........#",
+      "#.#.#.....#",
+      "#.a.a.....#",
+      "#.#.#.....#",
+      "#E..#....S#",
+      "###########"],
+      guards: [{path:[[3,7],[3,1]]}] },
+    { name: "The Archive", map: [
+      "#############",
+      "#.#...b...#.#",
+      "#.#.###...#.#",
+      "#..E#$......#",
+      "#b###.#...#.#",
+      "#...#.....#.#",
+      "###.#####.#.#",
+      "#..........S#",
+      "#############"],
+      guards: [{path:[[9,5],[5,5]]},{path:[[5,3],[11,3]]}],
+      cams: [{x:4,y:2,dirs:["L","U","L","U"],every:2}] },
+    { name: "Double Shift", map: [
+      "###########",
+      "#$b.#.b..S#",
+      "###.#.#.#.#",
+      "#.........#",
+      "#.#...#.#.#",
+      "#.......#.#",
+      "#.###.#.#.#",
+      "#E......#.#",
+      "###########"],
+      guards: [{path:[[5,1],[5,7]]},{path:[[1,7],[7,7]]}],
+      cams: [{x:6,y:4,dirs:["R","L","D","U"],every:1}] },
+    { name: "Neon Alley", map: [
+      "#########",
+      "#..$...S#",
+      "#.......#",
+      "#.......#",
+      "#E#.#.#a#",
+      "#.....$.#",
+      "#########"],
+      guards: [{path:[[3,5],[3,1]]},{path:[[7,5],[1,5]]}],
+      cams: [{x:6,y:4,dirs:["R","L","D","U"],every:2}] },
+    { name: "Blind Spot", map: [
+      "###########",
+      "#$#.....a.#",
+      "#.##..#.#E#",
+      "#....$#...#",
+      "#.#...#.#.#",
+      "#.#.#a#.#.#",
+      "#.#...#.#.#",
+      "#.........#",
+      "#.#...###.#",
+      "#S........#",
+      "###########"],
+      guards: [{path:[[4,4],[4,1]]},{path:[[7,1],[7,7]]}],
+      cams: [{x:6,y:2,dirs:["R","L","U"],every:1}] },
+    { name: "Rooftop Run", map: [
+      "###########",
+      "#.E.#..$..#",
+      "#...#.#.#.#",
+      "#.....b.b.#",
+      "#....##.#.#",
+      "#.....#...#",
+      "#.#.#####.#",
+      "#.#.....#.#",
+      "#.#.#.#.#.#",
+      "#........S#",
+      "###########"],
+      guards: [{path:[[2,5],[2,1]]},{path:[[3,9],[3,1]]}] },
+    { name: "Data Vault", map: [
+      "###########",
+      "#.$......E#",
+      "###.#.###.#",
+      "#.........#",
+      "#.#...#.#.#",
+      "#.....$...#",
+      "###.#.#b#.#",
+      "#S....#...#",
+      "###########"],
+      guards: [{path:[[9,3],[1,3]]},{path:[[9,1],[1,1]]}],
+      cams: [{x:6,y:4,dirs:["R","L","D","U"],every:1}] },
+    { name: "Red Room", map: [
+      "###########",
+      "#....$..#S#",
+      "#...###.#.#",
+      "#...#.....#",
+      "#.#.#.#b#.#",
+      "#.#.......#",
+      "#.#.###.###",
+      "#E#.#.....#",
+      "#.#.#####$#",
+      "#......b..#",
+      "###########"],
+      guards: [{path:[[3,9],[3,1]]},{path:[[5,7],[9,7]]}],
+      cams: [{x:8,y:4,dirs:["R","L","D","U"],every:1}] },
+    { name: "Clockwork", map: [
+      "#############",
+      "#S#........$#",
+      "#.#......##.#",
+      "#.........#.#",
+      "#.#.#.....###",
+      "#...#.......#",
+      "#.#a#.#####.#",
+      "#.......a...#",
+      "#.#.#.#.###.#",
+      "#...#...#E..#",
+      "#############"],
+      guards: [{path:[[8,5],[8,1]]},{path:[[11,5],[11,9]]}],
+      cams: [{x:4,y:9,dirs:["R","L","R","L"],every:1}] },
+    { name: "Safehouse", map: [
+      "#############",
+      "#E..#......S#",
+      "#.#.#....####",
+      "#.#.#.......#",
+      "#.#.#.#.###.#",
+      "#.#.#.....#.#",
+      "#.#.###.#.#.#",
+      "#...#....$..#",
+      "#...#.#a###.#",
+      "#...b......$#",
+      "#############"],
+      guards: [{path:[[5,5],[9,5]]},{path:[[5,1],[5,5]]},{path:[[3,9],[3,1]]}],
+      cams: [{x:8,y:6,dirs:["R","L","D","U"],every:1}] },
+    { name: "Panopticon", map: [
+      "###########",
+      "#........S#",
+      "#.#.#.#####",
+      "#$#.......#",
+      "#.#...#.#.#",
+      "#.......#b#",
+      "#.#.###.#.#",
+      "#...$a....#",
+      "#.#.#####.#",
+      "#.......E.#",
+      "###########"],
+      guards: [{path:[[5,5],[5,1]]},{path:[[1,9],[9,9]]},{path:[[1,1],[1,9]]}],
+      cams: [{x:4,y:6,dirs:["L","D","U"],every:1}] },
+    { name: "Mirror Maze", map: [
+      "###########",
+      "#$......b.#",
+      "#.#.#.###E#",
+      "#.#.......#",
+      "#a##..#.#.#",
+      "#$........#",
+      "###...###.#",
+      "#.........#",
+      "#.#.#######",
+      "#S......a.#",
+      "###########"],
+      guards: [{path:[[4,7],[4,3]]},{path:[[1,5],[9,5]]}],
+      cams: [{x:2,y:2,dirs:["R","L","U"],every:2},{x:6,y:4,dirs:["R","L","D","U"],every:1}] },
+    { name: "Deep Storage", map: [
+      "#############",
+      "#$..#......S#",
+      "###.#.#.#...#",
+      "#.#..$#a#...#",
+      "#.#.###.#...#",
+      "#...a.......#",
+      "#.#.#.#$#.#.#",
+      "#.b.#.....#.#",
+      "#E###.#b#.#.#",
+      "#.........#.#",
+      "#############"],
+      guards: [{path:[[1,5],[11,5]]},{path:[[9,9],[1,9]]},{path:[[5,7],[9,7]]}],
+      cams: [{x:6,y:4,dirs:["R","D","R","D"],every:1}] },
+    { name: "Lockdown", map: [
+      "###########",
+      "#$b......S#",
+      "#.#######.#",
+      "#.a.......#",
+      "###a#...#.#",
+      "#.......#.#",
+      "#.#.#.#.#.#",
+      "#.E.....#$#",
+      "###########"],
+      guards: [{path:[[5,3],[5,7]]},{path:[[1,7],[7,7]]},{path:[[3,3],[3,7]]}],
+      cams: [{x:2,y:4,dirs:["R","D","U"],every:1},{x:4,y:2,dirs:["D","U","D","U"],every:1}] },
+    { name: "The Labyrinth", map: [
+      "###########",
+      "#.#.E.....#",
+      "#.#b###.#$#",
+      "#.#...#...#",
+      "#.###.#.###",
+      "#.......$.#",
+      "#....##.#.#",
+      "#S...a....#",
+      "###########"],
+      guards: [{path:[[7,1],[7,7]]},{path:[[3,1],[9,1]]}],
+      cams: [{x:6,y:2,dirs:["R","U","R","U"],every:1}] },
+    { name: "Black Ice", map: [
+      "#############",
+      "#a$.a....$..#",
+      "###.#.#.#b#.#",
+      "#....$..#...#",
+      "#.#####.#.#.#",
+      "#.........#.#",
+      "####..#.###.#",
+      "#.....#.#...#",
+      "#.#.#.#.#.###",
+      "#S......#.E.#",
+      "#############"],
+      guards: [{path:[[11,1],[1,1]]},{path:[[5,9],[5,5]]},{path:[[9,5],[1,5]]}],
+      cams: [{x:8,y:6,dirs:["L","U","L","U"],every:1}] },
+    { name: "Crown Jewels", map: [
+      "#############",
+      "#$....#...E.#",
+      "#.#.#.#...#.#",
+      "#...#.......#",
+      "###.###...#.#",
+      "#...#.b.....#",
+      "#.#.#.#.#.#.#",
+      "#.#...#.b...#",
+      "#.#b#.###.#.#",
+      "#S#..$....a.#",
+      "#############"],
+      guards: [{path:[[8,1],[8,5]]},{path:[[11,1],[11,9]]},{path:[[7,7],[7,1]]}],
+      cams: [{x:4,y:6,dirs:["R","L","D"],every:1},{x:6,y:8,dirs:["L","D","L","D"],every:2}] }
   ];
-  const DIRS = { U: [0, -1], D: [0, 1], L: [-1, 0], R: [1, 0] };
-
-  // ---------- level compilation ----------
-  function compile(def) {
-    const grid = def.map.map(r => r.split(""));
-    (def.walls || []).forEach(([x, y]) => (grid[y][x] = "#"));
-    const H = grid.length, W = grid[0].length;
-    let start = null, exit = null; const loot = [];
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const c = grid[y][x];
-      if (c === "S") { start = [x, y]; grid[y][x] = "."; }
-      else if (c === "E") { exit = [x, y]; grid[y][x] = "."; }
-      else if (c === "$") { loot.push([x, y]); grid[y][x] = "."; }
-    }
-    const guards = (def.guards || []).map(g => {
-      const tiles = [];
-      const pts = g.loop ? [...g.path, g.path[0]] : g.path;
-      for (let i = 0; i < pts.length - 1; i++) {
-        let [x, y] = pts[i]; const [tx, ty] = pts[i + 1];
-        while (x !== tx || y !== ty) { tiles.push([x, y]); x += Math.sign(tx - x); y += Math.sign(ty - y); }
-      }
-      if (!g.loop) { tiles.push(pts[pts.length - 1]); for (let i = tiles.length - 2; i > 0; i--) tiles.push(tiles[i]); }
-      return { route: tiles };
-    });
-    const cams = (def.cams || []).map(c => Object.assign({}, c));
-    const lcm = (a, b) => { const g = (x, y) => (y ? g(y, x % y) : x); return a / g(a, b) * b; };
-    let period = 4;
-    guards.forEach(g => (period = lcm(period, g.route.length)));
-    cams.forEach(c => (period = lcm(period, c.dirs.length * c.every)));
-    return { def, grid, W, H, start, exit, loot, guards, cams, period };
-  }
-  const isWall = (L, x, y) => x < 0 || y < 0 || x >= L.W || y >= L.H || L.grid[y][x] === "#";
-  const laserOn = (c, t) => (c === "a" && t % 4 < 2) || (c === "b" && t % 4 >= 2);
-  function guardAt(g, t) {
-    const n = g.route.length, p = g.route[t % n], q = g.route[(t - 1 + n) % n];
-    let d = [p[0] - q[0], p[1] - q[1]];
-    if (!d[0] && !d[1]) d = [1, 0];
-    return { x: p[0], y: p[1], d };
-  }
-  function camDir(c, t) { return DIRS[c.dirs[Math.floor(t / c.every) % c.dirs.length]]; }
-  function clearLine(L, x0, y0, x1, y1) {
-    const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
-    for (let i = 1; i < n; i++) {
-      const x = Math.round(x0 + (x1 - x0) * i / n), y = Math.round(y0 + (y1 - y0) * i / n);
-      if (isWall(L, x, y)) return false;
-    }
-    return true;
-  }
-  // tiles seen by an observer at (x,y) facing d: a cone that widens with distance
-  function vision(L, x, y, d, range, widen) {
-    const seen = [];
-    for (let dist = 1; dist <= range; dist++) {
-      const w = Math.floor(dist / widen);
-      for (let s = -w; s <= w; s++) {
-        const tx = x + d[0] * dist + (d[1] ? s : 0), ty = y + d[1] * dist + (d[0] ? s : 0);
-        if (isWall(L, tx, ty)) continue;
-        if (clearLine(L, x, y, tx, ty)) seen.push(tx + "," + ty);
-      }
-    }
-    return seen;
-  }
-  function dangerSet(L, t) {
-    const set = new Set();
-    L.guards.forEach(g => { const p = guardAt(g, t); set.add(p.x + "," + p.y); vision(L, p.x, p.y, p.d, 4, 2).forEach(k => set.add(k)); });
-    L.cams.forEach(c => vision(L, c.x, c.y, camDir(c, t), 4, 3).forEach(k => set.add(k)));
-    return set;
-  }
-  function caughtAt(L, x, y, t) {
-    if (laserOn(L.grid[y][x], t)) return "laser";
-    return dangerSet(L, t).has(x + "," + y) ? "seen" : null;
-  }
-  // BFS over (position, time mod period, loot taken) for the optimal number of moves (par)
-  function solve(L) {
-    const key = (x, y, t, m) => ((y * L.W + x) * L.period + t) * 16 + m;
-    const full = (1 << L.loot.length) - 1;
-    const seen = new Set([key(L.start[0], L.start[1], 0, 0)]);
-    let frontier = [[L.start[0], L.start[1], 0, 0]];
-    for (let moves = 1; moves < 400 && frontier.length; moves++) {
-      const next = [];
-      for (const [x, y, t, m] of frontier) {
-        for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) {
-          const nx = x + dx, ny = y + dy, nt = (t + 1) % L.period;
-          if (isWall(L, nx, ny) || caughtAt(L, nx, ny, t + 1 === L.period ? L.period : t + 1)) continue;
-          let nm = m; L.loot.forEach((l, i) => { if (l[0] === nx && l[1] === ny) nm |= 1 << i; });
-          if (nm === full && nx === L.exit[0] && ny === L.exit[1]) return moves;
-          const k = key(nx, ny, nt, nm); if (seen.has(k)) continue; seen.add(k); next.push([nx, ny, nt, nm]);
-        }
-      }
-      frontier = next;
-    }
-    return null;
-  }
+  const { compile, isWall, laserOn, guardAt, camDir, dangerSet, caughtAt, solve } = window.HeistCore;
 
   // ---------- state ----------
-  let L, li = 0, pos, t, moves, taken, state = "menu", flashT = 0, caughtBy = null, trail = [];
+  let L, li = 0, pos, t, moves, taken, state = "menu", flashT = 0, caughtBy = null, trail = [], daily = false;
+  const DAILY_KEY = "neonheist_daily", DAILY_BOARD = "neon-heist-daily";
+  let dailyDef = null;
+  const dailyState = () => {
+    let s = null;
+    try { s = JSON.parse(localStorage.getItem(DAILY_KEY)); } catch (e) { /* ignore */ }
+    const day = HeistCore.utcDay();
+    return s && s.day === day ? s : { day, best: null, tries: 0 };
+  };
+  const dailyNo = () => HeistCore.utcDay() - 20789; // #1 = the day the Daily Heist started (2026-12-03)
   const progress = JSON.parse(localStorage.getItem("neonheist_progress") || "{}"); // { "0": stars }
   const unlocked = i => i === 0 || progress[i - 1] > 0;
-  function load(i) {
-    li = i; L = compile(LEVELS[i]);
-    if (L.par == null) L.par = solve(L);
+  function start(def, par) {
+    L = compile(def);
+    L.par = par != null ? par : solve(L);
     pos = [...L.start]; t = 0; moves = 0; taken = new Set(); caughtBy = null; trail = [];
     state = "play"; hideOv(); resize(); hud();
   }
+  function load(i) { daily = false; li = i; start(LEVELS[i]); }
+  function loadDaily() {
+    if (!dailyDef || dailyDef.day !== HeistCore.utcDay()) dailyDef = HeistCore.daily();
+    if (!dailyDef) return showMenu();
+    daily = true;
+    const s = dailyState(); s.tries++; try { localStorage.setItem(DAILY_KEY, JSON.stringify(s)); } catch (e) { /* ignore */ }
+    start(dailyDef, dailyDef.par);
+  }
+  function retry() { if (daily) loadDaily(); else load(li); }
   function hud() {
-    document.getElementById("hLevel").textContent = li + 1;
+    document.getElementById("hLevel").textContent = daily ? "🗓 #" + dailyNo() : li + 1;
     document.getElementById("hMoves").textContent = moves;
     document.getElementById("hPar").textContent = L.par ?? "?";
     document.getElementById("hLoot").textContent = `${taken.size}/${L.loot.length}`;
@@ -286,6 +492,7 @@
   function showWin() {
     adBreak();
     const s = starsFor(moves, L.par);
+    if (daily) return showDailyWin(s);
     if (!progress[li] || s > progress[li]) { progress[li] = s; localStorage.setItem("neonheist_progress", JSON.stringify(progress)); }
     const last = li === LEVELS.length - 1;
     const totalStars = Object.keys(progress).reduce((a, k) => a + (progress[k] || 0), 0);
@@ -297,21 +504,52 @@
     document.getElementById("oRetry").onclick = () => load(li);
     document.getElementById("oNext").onclick = () => (last ? showMenu() : load(li + 1));
   }
+  function showDailyWin(s) {
+    const d = dailyState(), first = d.best == null, better = first || moves < d.best;
+    if (better) d.best = moves;
+    try { localStorage.setItem(DAILY_KEY, JSON.stringify(d)); } catch (e) { /* ignore */ }
+    reportProgress({ score: moves, lower: true, board: DAILY_BOARD, boardName: T("nh_daily"), stars: s, win: true });
+    const text = T("nh_daily_share", { n: dailyNo(), m: moves, p: L.par }) + " " + "★".repeat(s) + "☆".repeat(3 - s);
+    showOv(`<h2>${T("nh_win")}</h2><div class="stars">${"★".repeat(s)}<span style="opacity:.25">${"★".repeat(3 - s)}</span></div>
+      <p>${T("nh_result", { m: moves, p: L.par })}${s < 3 ? " — " + T("nh_beat_par") : ""}</p>
+      <p>${better && !first ? "🏆 " : ""}${T("nh_daily_best", { n: d.best })}</p>
+      <button class="btn ghost" id="oRetry" type="button">${T("nh_retry")}</button>
+      <button class="btn ghost" id="oBoard" type="button">🏆 ${T("nh_board")}</button>
+      <button class="btn" id="oShare" type="button">📤 ${T("nh_share")}</button>
+      <button class="btn ghost" id="oMenu" type="button">${T("nh_levels")}</button>`);
+    document.getElementById("oRetry").onclick = loadDaily;
+    document.getElementById("oMenu").onclick = showMenu;
+    document.getElementById("oBoard").onclick = openDailyBoard;
+    const sh = document.getElementById("oShare");
+    sh.onclick = () => {
+      const url = location.origin + location.pathname + "?daily=1";
+      if (navigator.share) { navigator.share({ text, url }).catch(() => {}); return; }
+      const all = text + "\n" + url;
+      (navigator.clipboard ? navigator.clipboard.writeText(all) : Promise.reject()).then(() => { sh.textContent = "✓ " + T("nh_copied"); }).catch(() => window.prompt("", all));
+    };
+  }
+  function openDailyBoard() {
+    if (window.NeonProgress && NeonProgress.openBoard) NeonProgress.openBoard({ id: DAILY_BOARD, name: T("nh_daily") }, "day");
+  }
   function showCaught() {
     adBreak();
     showOv(`<h2>${caughtBy === "laser" ? T("nh_laser") : T("nh_spotted")}</h2>
       <p>${caughtBy === "laser" ? T("nh_laser_tip") : T("nh_spotted_tip")}</p>
       <button class="btn" id="oRetry" type="button">${T("nh_try_again")}</button>`);
-    document.getElementById("oRetry").onclick = () => load(li);
+    document.getElementById("oRetry").onclick = retry;
   }
   function showMenu() {
     state = "menu";
     const total = Object.values(progress).reduce((a, b) => a + b, 0);
+    const ds = dailyState();
     showOv(`<h2>NEON HEIST</h2>
+      <button class="daily" id="oDaily" type="button"><b>🗓 ${T("nh_daily")} #${dailyNo()}</b>
+        <span>${ds.best != null ? T("nh_daily_best", { n: ds.best }) : T("nh_daily_desc")}</span></button>
       <div class="legend">${T("nh_legend1")}<br>${T("nh_legend2")}<br>${T("nh_legend3")}<br>${T("nh_legend4")}</div>
       <p>${T("nh_stars", { n: total, max: LEVELS.length * 3 })}</p>
       <div class="levels">${LEVELS.map((l, i) => `<button type="button" data-l="${i}" ${unlocked(i) ? "" : "disabled"}>${i + 1}<small>${progress[i] ? "★".repeat(progress[i]) : unlocked(i) ? T("nh_new") : "🔒"}</small></button>`).join("")}</div>`);
     card.querySelectorAll("[data-l]").forEach(b => (b.onclick = () => load(+b.dataset.l)));
+    document.getElementById("oDaily").onclick = loadDaily;
   }
 
   // ---------- input ----------
@@ -319,14 +557,14 @@
   document.addEventListener("keydown", e => {
     const k = e.key.toLowerCase();
     const map = { arrowup: "up", w: "up", arrowdown: "down", s: "down", arrowleft: "left", a: "left", arrowright: "right", d: "right", " ": "wait", ".": "wait" };
-    if (k === "r" && L) { load(li); return; }
+    if (k === "r" && L && state !== "menu") { retry(); return; }
     if (map[k]) { e.preventDefault(); act(...ACT[map[k]]); }
   });
   document.getElementById("pad").addEventListener("click", e => {
     const a = e.target.closest("button")?.dataset.a; if (!a) return;
-    if (a === "restart") { if (L) load(li); } else act(...ACT[a]);
+    if (a === "restart") { if (L && state !== "menu") retry(); } else act(...ACT[a]);
   });
-  document.getElementById("restartBtn").onclick = () => L && load(li);
+  document.getElementById("restartBtn").onclick = () => { if (L && state !== "menu") retry(); };
   document.getElementById("menuBtn").onclick = showMenu;
   const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
   let sw = null;
@@ -411,7 +649,8 @@
   // first visit: open the first level behind the menu so the board isn't empty
   L = compile(LEVELS[0]); L.par = solve(L); pos = [...L.start]; t = 0; moves = 0; taken = new Set();
   resize(); hud();
-  if (window.GI18N) GI18N.ready.then(showMenu, showMenu); else showMenu();
+  const first = () => (/[?&]daily=1/.test(location.search) ? loadDaily() : showMenu());
+  if (window.GI18N) GI18N.ready.then(first, first); else first();
   requestAnimationFrame(frame);
 })();
 </script>

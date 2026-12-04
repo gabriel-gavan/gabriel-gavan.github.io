@@ -324,37 +324,37 @@
     </style>
   </head>
   <body>
-    <a href="/index.html" class="btn small" style="position: absolute; top: 20px; right: 20px; pointer-events: auto; text-decoration: none; z-index: 200;">BACK TO HUB</a>
+    <a href="/index.html" class="btn small" style="position: absolute; top: 20px; right: 20px; pointer-events: auto; text-decoration: none; z-index: 200;" data-i18n="g_back">BACK TO HUB</a>
 
     <div id="ui-overlay">
       <div class="hud-top">
         <div class="stat-box">
-          <span class="stat-label">Protocol</span>
+          <span class="stat-label" data-i18n="cs_protocol">Protocol</span>
           <span id="protocol-text" class="stat-value">---</span>
         </div>
         <div class="stat-box">
-          <span class="stat-label">Moves</span>
+          <span class="stat-label" data-i18n="cs_moves">Moves</span>
           <span id="moves-text" class="stat-value">0</span>
         </div>
         <div class="stat-box">
-          <span class="stat-label">Time</span>
+          <span class="stat-label" data-i18n="cs_time">Time</span>
           <span id="timer-text" class="stat-value">00:00</span>
         </div>
       </div>
 
       <div id="progress-container" style="padding: 0 20px; pointer-events: auto;">
-        <div class="stat-label" style="text-align: center; margin-bottom: 5px;">Decryption Progress</div>
+        <div class="stat-label" style="text-align: center; margin-bottom: 5px;" data-i18n="cs_progress">Decryption Progress</div>
         <div class="progress-bar-bg">
           <div id="progress-fill" class="progress-bar-fill"></div>
         </div>
       </div>
 
       <div class="hud-bottom">
-        <button id="hint-btn" class="btn small">Hint</button>
+        <button id="hint-btn" class="btn small" data-i18n="cs_hint">Hint</button>
         <div id="zoom-preview" class="zoom-preview">
           <img id="preview-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Target">
         </div>
-        <a href="index.html" class="btn small" style="text-decoration: none; display: inline-block;">BACK TO MAIN PAGE</a>
+        <a href="index.html" class="btn small" style="text-decoration: none; display: inline-block;" data-i18n="cs_back_main">BACK TO MAIN PAGE</a>
       </div>
     </div>
 
@@ -371,28 +371,29 @@
         <div id="puzzle-grid" class="puzzle-grid">
           <!-- Populated by main.js -->
         </div>
-        <button class="btn" id="start-btn">Initiate Decryption</button>
+        <button class="btn" id="start-btn" data-i18n="cs_initiate">Initiate Decryption</button>
       </div>
 
       <!-- Win Menu -->
       <div id="win-menu" class="menu-card hidden">
-        <h1 style="color: #22c55e; text-shadow: 0 0 20px #22c55e;">Hack Success</h1>
-        <p class="subtitle">Image Data Reconstructed</p>
+        <h1 style="color: #22c55e; text-shadow: 0 0 20px #22c55e;" data-i18n="cs_success">Hack Success</h1>
+        <p class="subtitle" data-i18n="cs_reconstructed">Image Data Reconstructed</p>
         <div style="margin: 20px 0;">
-          <p>Time: <span id="final-time">00:00</span></p>
-          <p>Moves: <span id="final-moves">0</span></p>
+          <p><span data-i18n="cs_time">Time</span>: <span id="final-time">00:00</span></p>
+          <p><span data-i18n="cs_moves">Moves</span>: <span id="final-moves">0</span></p>
         </div>
-        <button class="btn success" id="next-btn">Next Protocol</button>
+        <button class="btn success" id="next-btn" data-i18n="cs_next">Next Protocol</button>
       </div>
 
       <!-- Lose Menu -->
       <div id="lose-menu" class="menu-card hidden">
-        <h1 style="color: #f43f5e; text-shadow: 0 0 20px #f43f5e;">Access Denied</h1>
-        <p class="subtitle">Data Corruption Detected</p>
-        <button class="btn" id="retry-btn">Retry Protocol</button>
+        <h1 style="color: #f43f5e; text-shadow: 0 0 20px #f43f5e;" data-i18n="cs_denied">Access Denied</h1>
+        <p class="subtitle" data-i18n="cs_corruption">Data Corruption Detected</p>
+        <button class="btn" id="retry-btn" data-i18n="cs_retry">Retry Protocol</button>
       </div>
     </div>
 
+    <script src="/js/game-i18n.js"></script>
     <script type="module" src="main.js"></script>
 	<script src="/js/neon-progress.js"></script>
 <script src="/js/ads.js"></script>

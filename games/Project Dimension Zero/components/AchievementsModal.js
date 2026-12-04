@@ -1,4 +1,5 @@
 import React from 'react';
+import { T } from './i18n.js';
 import { motion } from 'framer-motion';
 import { X, Trophy, Lock } from 'lucide-react';
 import html from './html.js';
@@ -48,7 +49,7 @@ const AchievementsModal = ({ ownedBadges, onClose }) => {
         }}>
           <div>
             <h2 style=${{ margin: 0, fontFamily: "'Orbitron', sans-serif", fontSize: '1.5rem', color: 'var(--neon-cyan)' }}>
-              GRID ACHIEVEMENTS
+              ${T('pdz_grid_ach', 'GRID ACHIEVEMENTS')}
             </h2>
             <p style=${{ margin: '5px 0 0', fontSize: '0.8rem', opacity: 0.7, letterSpacing: '1px' }}>
               ${ownedBadges.length} / ${BADGES.length} MILESTONES RECOGNIZED
@@ -124,7 +125,7 @@ const AchievementsModal = ({ ownedBadges, onClose }) => {
           textAlign: 'center',
           borderTop: '1px solid rgba(255, 255, 255, 0.05)',
         }}>
-          ACHIEVEMENTS ARE PERMANENTLY RECORDED IN THE NEON ENCRYPTED LEDGER
+          ${T('pdz_ach_note', 'ACHIEVEMENTS ARE PERMANENTLY RECORDED IN THE NEON ENCRYPTED LEDGER')}
         </div>
       </${motion.div}>
     </div>

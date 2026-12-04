@@ -588,16 +588,16 @@
     <!-- Operator Registration Screen -->
     <div id="operator-screen" class="screen" style="display: none; background: #000; flex-direction: column; justify-content: flex-start; align-items: center; padding: 80px 40px 40px 40px; overflow-y: auto;">
       <div class="scanline"></div>
-      <div class="title glitch" style="font-size: 42px; margin-bottom: 10px; flex-shrink: 0;">OPERATOR REGISTRATION</div>
-      <div class="subtitle" style="margin-bottom: 40px; font-size: 14px; letter-spacing: 2px; flex-shrink: 0;">INITIALIZE NEURAL LINK IDENTITY</div>
+      <div class="title glitch" style="font-size: 42px; margin-bottom: 10px; flex-shrink: 0;" data-i18n="cb_reg">OPERATOR REGISTRATION</div>
+      <div class="subtitle" style="margin-bottom: 40px; font-size: 14px; letter-spacing: 2px; flex-shrink: 0;" data-i18n="cb_reg_sub">INITIALIZE NEURAL LINK IDENTITY</div>
       
       <div style="width: 100%; max-width: 400px; background: rgba(0, 208, 255, 0.05); border: 1px solid rgba(0, 208, 255, 0.3); padding: 40px; box-shadow: 0 0 30px rgba(0, 208, 255, 0.1); flex-shrink: 0; z-index: 2;">
-        <div style="color: #00d0ff; font-size: 10px; margin-bottom: 10px; letter-spacing: 3px;">ENTER OPERATOR ID</div>
+        <div style="color: #00d0ff; font-size: 10px; margin-bottom: 10px; letter-spacing: 3px;" data-i18n="cb_enter_id">ENTER OPERATOR ID</div>
         <input type="text" id="operator-name-input" placeholder="DESIGNATION-X" maxlength="15" style="width: 100%; padding: 15px; background: rgba(0, 0, 0, 0.8); border: 1px solid #00d0ff; color: #00d0ff; font-family: 'Orbitron', sans-serif; font-size: 18px; letter-spacing: 2px; outline: none; box-sizing: border-box; margin-bottom: 20px;">
-        <button id="register-operator-btn" class="deploy-btn" style="width: 100%; font-size: 16px;">LINK IDENTITY</button>
+        <button id="register-operator-btn" class="deploy-btn" style="width: 100%; font-size: 16px;" data-i18n="cb_link_id">LINK IDENTITY</button>
       </div>
       
-      <div style="margin-top: 40px; color: #00d0ff; opacity: 0.4; font-size: 10px; letter-spacing: 1px; flex-shrink: 0;">WARNING: IDENTITY WILL BE LOGGED IN THE MERIDIAN NETWORK</div>
+      <div style="margin-top: 40px; color: #00d0ff; opacity: 0.4; font-size: 10px; letter-spacing: 1px; flex-shrink: 0;" data-i18n="cb_id_warn">WARNING: IDENTITY WILL BE LOGGED IN THE MERIDIAN NETWORK</div>
     </div>
 
     <!-- Intro Screen -->
@@ -605,20 +605,20 @@
       <div id="intro-text" style="width: 80%; max-width: 800px; font-size: 18px; line-height: 1.8; color: #00d0ff; text-shadow: 0 0 10px rgba(0, 208, 255, 0.3); font-family: monospace;">
         <!-- Text injected via script -->
       </div>
-      <button id="skip-intro-btn" class="deploy-btn" style="position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); font-size: 14px; padding: 15px 40px; opacity: 0.8; border-color: rgba(0, 208, 255, 0.5);">SKIP INTRO [SPACE]</button>
+      <button id="skip-intro-btn" class="deploy-btn" style="position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); font-size: 14px; padding: 15px 40px; opacity: 0.8; border-color: rgba(0, 208, 255, 0.5);" data-i18n="cb_skip_space">SKIP INTRO [SPACE]</button>
     </div>
 
     <!-- Facility Selection Screen -->
     <div id="facility-screen" class="screen" style="display: none; background: #000; overflow: hidden;">
       <div class="scanline"></div>
       <div style="position: absolute; top: 40px; left: 40px; z-index: 10;">
-        <div class="title" style="font-size: 32px; text-align: left; margin-bottom: 0;">GLOBAL NETWORK INTERFACE</div>
-        <div class="subtitle" style="text-align: left; font-size: 12px; letter-spacing: 2px;">SELECT TARGET NODE FOR INFILTRATION</div>
+        <div class="title" style="font-size: 32px; text-align: left; margin-bottom: 0;" data-i18n="cb_net_iface">GLOBAL NETWORK INTERFACE</div>
+        <div class="subtitle" style="text-align: left; font-size: 12px; letter-spacing: 2px;" data-i18n="cb_select_node">SELECT TARGET NODE FOR INFILTRATION</div>
         <div id="global-meta-credits" style="color: #ffff00; font-size: 14px; margin-top: 10px; letter-spacing: 2px;">META-CREDITS: 0</div>
       </div>
 
       <div style="position: absolute; top: 40px; right: 40px; z-index: 10;">
-          <button id="open-meta-store-btn" class="deploy-btn" style="font-size: 12px; padding: 10px 30px; border-color: #ffff00; color: #ffff00;">UPGRADE ARCHITECTURE</button>
+          <button id="open-meta-store-btn" class="deploy-btn" style="font-size: 12px; padding: 10px 30px; border-color: #ffff00; color: #ffff00;" data-i18n="cb_upg_arch">UPGRADE ARCHITECTURE</button>
       </div>
       
       <div id="facility-map-container" style="position: relative; width: 100%; height: 100%; cursor: crosshair;">
@@ -631,15 +631,15 @@
       <div id="meta-store-panel" style="position: absolute; left: 0; top: 0; height: 100%; width: 450px; background: rgba(5, 5, 10, 0.98); border-right: 1px solid #ffff00; padding: 60px 40px; transform: translateX(-100%); transition: transform 0.25s ease-out; z-index: 30; box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column;">
           <button id="meta-store-x-btn" style="position: absolute; top: 20px; right: 20px; background: none; border: 1px solid rgba(255, 255, 0, 0.3); color: #ffff00; font-family: monospace; cursor: pointer; padding: 5px 10px; font-size: 16px; transition: all 0.2s;">X</button>
           <div style="flex-shrink: 0;">
-              <div style="font-size: 28px; color: #ffff00; margin-bottom: 10px; border-bottom: 2px solid #ffff00; padding-bottom: 10px;">CORE UPGRADES</div>
-              <div style="font-size: 10px; color: #ffff00; opacity: 0.6; margin-bottom: 30px; letter-spacing: 4px;">PERSISTENT ARCHITECTURE MODIFICATION</div>
+              <div style="font-size: 28px; color: #ffff00; margin-bottom: 10px; border-bottom: 2px solid #ffff00; padding-bottom: 10px;" data-i18n="cb_core_upg">CORE UPGRADES</div>
+              <div style="font-size: 10px; color: #ffff00; opacity: 0.6; margin-bottom: 30px; letter-spacing: 4px;" data-i18n="cb_persist_mod">PERSISTENT ARCHITECTURE MODIFICATION</div>
           </div>
           
           <div id="meta-upgrades-list" style="flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; margin-bottom: 20px; padding: 0 10px 20px 0;">
               <!-- Meta upgrades injected via JS -->
           </div>
           
-          <button id="meta-store-close-btn" class="deploy-btn" style="flex-shrink: 0; width: 100%; font-size: 14px; padding: 15px; border-color: #555; color: #555;">RETURN TO MAP</button>
+          <button id="meta-store-close-btn" class="deploy-btn" style="flex-shrink: 0; width: 100%; font-size: 14px; padding: 15px; border-color: #555; color: #555;" data-i18n="cb_return_map">RETURN TO MAP</button>
       </div>
 
       <!-- Facility Detail Sidebar -->
@@ -653,11 +653,11 @@
             <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: #00d0ff; box-shadow: 0 0 10px #00d0ff;"></div>
           </div>
 
-          <div style="color: #00d0ff; font-size: 12px; margin-bottom: 10px; letter-spacing: 2px; text-transform: uppercase;">Node Overview</div>
+          <div style="color: #00d0ff; font-size: 12px; margin-bottom: 10px; letter-spacing: 2px; text-transform: uppercase;" data-i18n="cb_node_overview">Node Overview</div>
           <div id="detail-desc" style="font-size: 14px; color: #aaa; line-height: 1.6; margin-bottom: 30px; height: 100px; overflow-y: auto;">Description goes here...</div>
           
           <div style="background: rgba(0, 208, 255, 0.05); border: 1px dashed rgba(0, 208, 255, 0.3); padding: 20px; margin-bottom: 40px;">
-              <div style="color: #00d0ff; font-size: 10px; margin-bottom: 15px; text-align: center; letter-spacing: 3px;">TACTICAL SCAN DATA</div>
+              <div style="color: #00d0ff; font-size: 10px; margin-bottom: 15px; text-align: center; letter-spacing: 3px;" data-i18n="cb_scan_data">TACTICAL SCAN DATA</div>
               <div id="detail-stats" style="font-family: monospace; font-size: 12px; line-height: 2.0; color: #fff;">
                   SECURITY CLASS: TITAN-IV<br>
                   ROOM COUNT: 50<br>
@@ -666,21 +666,21 @@
               </div>
           </div>
           
-          <button id="detail-confirm-btn" class="deploy-btn" style="width: 100%; font-size: 18px; padding: 20px;">INITIATE BREACH</button>
-          <div style="margin-top: 20px; text-align: center; font-size: 10px; color: #00d0ff; opacity: 0.4;">WARNING: DEPLOYMENT IS PERMANENT FOR MISSION DURATION</div>
+          <button id="detail-confirm-btn" class="deploy-btn" style="width: 100%; font-size: 18px; padding: 20px;" data-i18n="cb_initiate">INITIATE BREACH</button>
+          <div style="margin-top: 20px; text-align: center; font-size: 10px; color: #00d0ff; opacity: 0.4;" data-i18n="cb_deploy_warn">WARNING: DEPLOYMENT IS PERMANENT FOR MISSION DURATION</div>
       </div>
 
-      <button id="facility-back-btn" class="deploy-btn" style="position: absolute; bottom: 40px; left: 40px; font-size: 12px; padding: 10px 30px; border-color: #555; color: #555; z-index: 10;">ABORT MISSION</button>
+      <button id="facility-back-btn" class="deploy-btn" style="position: absolute; bottom: 40px; left: 40px; font-size: 12px; padding: 10px 30px; border-color: #555; color: #555; z-index: 10;" data-i18n="cb_abort">ABORT MISSION</button>
     </div>
 
     <!-- Start Screen -->
     <div id="start-screen" class="screen" style="display: none;">
       <div class="scanline"></div>
       <div class="title glitch">CHAMBER BREACH</div>
-      <div class="subtitle">DATA CENTER INFILTRATION PROTOCOL</div>
+      <div class="subtitle" data-i18n="cb_subtitle">DATA CENTER INFILTRATION PROTOCOL</div>
       <div style="display: flex; gap: 20px; z-index: 2;">
-        <button id="start-btn" class="deploy-btn">INITIALIZE</button>
-        <button id="skip-all-btn" class="deploy-btn" style="font-size: 14px; border-color: #555; color: #888;">SKIP INTRO</button>
+        <button id="start-btn" class="deploy-btn" data-i18n="cb_initialize">INITIALIZE</button>
+        <button id="skip-all-btn" class="deploy-btn" style="font-size: 14px; border-color: #555; color: #888;" data-i18n="cb_skip">SKIP INTRO</button>
       </div>
     </div>
 
@@ -705,20 +705,20 @@
     <!-- Extraction Screen -->
     <div id="extraction-screen" class="screen screen-scrollable" style="display: none; background: #000; padding: 40px; text-align: center;">
       <div class="scanline"></div>
-      <div class="title glitch" style="color: #00ffff; text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);">EXTRACTION SUCCESSFUL</div>
-      <div class="subtitle">NEURAL LINK SEVERED - DATA SECURED</div>
+      <div class="title glitch" style="color: #00ffff; text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);" data-i18n="cb_extract_ok">EXTRACTION SUCCESSFUL</div>
+      <div class="subtitle" data-i18n="cb_severed">NEURAL LINK SEVERED - DATA SECURED</div>
       
       <div style="width: 80%; max-width: 600px; margin: 40px auto; border: 1px solid #00ffff; background: rgba(0, 40, 50, 0.3); padding: 30px;">
         <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
-          <span style="color: #aaa;">CHAMBERS BREACHED:</span>
+          <span style="color: #aaa;" data-i18n="cb_chambers_breached">CHAMBERS BREACHED:</span>
           <span id="extract-chambers" style="color: #00ffff;">50 / 50</span>
         </div>
         <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
-          <span style="color: #aaa;">DATA PACKETS COLLECTED:</span>
+          <span style="color: #aaa;" data-i18n="cb_packets">DATA PACKETS COLLECTED:</span>
           <span id="extract-score" style="color: #00ffff;">12,500</span>
         </div>
         <div style="display: flex; justify-content: space-between; margin-bottom: 20px; border-top: 1px solid rgba(0, 255, 255, 0.3); padding-top: 20px;">
-          <span style="color: #ffff00; font-weight: bold;">META-CREDITS EARNED:</span>
+          <span style="color: #ffff00; font-weight: bold;" data-i18n="cb_meta_earned">META-CREDITS EARNED:</span>
           <span id="extract-meta" style="color: #ffff00; font-weight: bold;">+ 500</span>
         </div>
       </div>
@@ -727,15 +727,15 @@
       
       <!-- Architectural Sync Breakdown -->
       <div style="width: 80%; max-width: 600px; margin: 0 auto 40px auto; padding: 20px; border: 1px dashed rgba(0, 255, 255, 0.3); background: rgba(0, 255, 255, 0.02);">
-        <div style="color: #00ffff; font-size: 10px; letter-spacing: 3px; margin-bottom: 15px; opacity: 0.6;">PERSISTENT ARCHITECTURE STATUS</div>
+        <div style="color: #00ffff; font-size: 10px; letter-spacing: 3px; margin-bottom: 15px; opacity: 0.6;" data-i18n="cb_persist_status">PERSISTENT ARCHITECTURE STATUS</div>
         <div id="extract-meta-breakdown" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 11px; text-align: left; font-family: monospace;">
           <!-- Injected via JS -->
         </div>
       </div>
       
       <div style="display: flex; gap: 20px; justify-content: center;">
-        <button id="extract-leaderboard-btn" class="deploy-btn" style="border-color: #ffff00; color: #ffff00;">LEADERBOARD</button>
-        <button id="extract-return-btn" class="deploy-btn" style="border-color: #00ffff; color: #00ffff;">RETURN TO NETWORK MAP</button>
+        <button id="extract-leaderboard-btn" class="deploy-btn" style="border-color: #ffff00; color: #ffff00;" data-i18n="cb_leaderboard">LEADERBOARD</button>
+        <button id="extract-return-btn" class="deploy-btn" style="border-color: #00ffff; color: #00ffff;" data-i18n="cb_return_net">RETURN TO NETWORK MAP</button>
       </div>
     </div>
 
@@ -743,35 +743,35 @@
     <div id="death-screen" class="screen screen-scrollable" style="display: none; background: #000; text-align: center; border: 15px solid rgba(255, 0, 0, 0.1);">
       <div id="death-glitch-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 0, 0, 0.05); pointer-events: none; z-index: -1;"></div>
       <div class="scanline" style="background: linear-gradient(to bottom, transparent, rgba(255, 0, 0, 0.1), transparent);"></div>
-      <div class="title glitch" style="color: #ff3300; text-shadow: 0 0 20px rgba(255, 51, 0, 0.5);">SYSTEM FATAL ERROR</div>
-      <div class="subtitle" style="color: #ff3300; letter-spacing: 10px;">NEURAL LINK COLLAPSED - OPERATOR FLATLINED</div>
+      <div class="title glitch" style="color: #ff3300; text-shadow: 0 0 20px rgba(255, 51, 0, 0.5);" data-i18n="cb_fatal">SYSTEM FATAL ERROR</div>
+      <div class="subtitle" style="color: #ff3300; letter-spacing: 10px;" data-i18n="cb_flatlined">NEURAL LINK COLLAPSED - OPERATOR FLATLINED</div>
       
       <!-- Rewarded Ad Revive Section -->
       <div id="revive-container" style="display: none; margin-bottom: 30px; border: 2px solid #00ffff; background: rgba(0, 40, 50, 0.4); padding: 20px; animation: pulse 1s infinite;">
-        <div style="color: #00ffff; font-size: 18px; margin-bottom: 10px; letter-spacing: 2px;">NEURAL BUFFER DETECTED</div>
-        <div style="color: #fff; font-size: 12px; margin-bottom: 20px; opacity: 0.8;">SYNC SECONDARY LINK TO RESUME BREACH</div>
-        <button id="revive-ad-btn" class="deploy-btn" style="border-color: #00ffff; color: #00ffff; font-size: 14px;">ACTIVATE SECONDARY LINK [AD]</button>
+        <div style="color: #00ffff; font-size: 18px; margin-bottom: 10px; letter-spacing: 2px;" data-i18n="cb_buffer">NEURAL BUFFER DETECTED</div>
+        <div style="color: #fff; font-size: 12px; margin-bottom: 20px; opacity: 0.8;" data-i18n="cb_sync_resume">SYNC SECONDARY LINK TO RESUME BREACH</div>
+        <button id="revive-ad-btn" class="deploy-btn" style="border-color: #00ffff; color: #00ffff; font-size: 14px;" data-i18n="cb_second_link">ACTIVATE SECONDARY LINK [AD]</button>
       </div>
 
       <div style="width: 80%; max-width: 600px; margin: 40px auto; border: 1px solid #ff3300; background: rgba(50, 0, 0, 0.3); padding: 30px; font-family: monospace; text-align: left; position: relative;">
         <div style="position: absolute; top: 0; right: 0; padding: 10px; font-size: 10px; color: #ff3300; opacity: 0.5;">ERROR_CODE: 0xDEADBEEF</div>
-        <div style="color: #ff3300; margin-bottom: 20px; font-size: 18px; border-bottom: 1px solid rgba(255, 51, 0, 0.3); padding-bottom: 10px;">POST-MORTEM DIAGNOSTICS:</div>
+        <div style="color: #ff3300; margin-bottom: 20px; font-size: 18px; border-bottom: 1px solid rgba(255, 51, 0, 0.3); padding-bottom: 10px;" data-i18n="cb_postmortem">POST-MORTEM DIAGNOSTICS:</div>
         <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
-          <span style="color: #880000;">BREACH DEPTH:</span>
+          <span style="color: #880000;" data-i18n="cb_depth">BREACH DEPTH:</span>
           <span id="death-chambers" style="color: #ff3300; font-weight: bold;">12 / 50</span>
         </div>
         <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
-          <span style="color: #880000;">DATA RECOVERED:</span>
+          <span style="color: #880000;" data-i18n="cb_recovered">DATA RECOVERED:</span>
           <span id="death-score" style="color: #ff3300; font-weight: bold;">4,200</span>
         </div>
         <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
-          <span style="color: #880000;">SCRAP LOST:</span>
+          <span style="color: #880000;" data-i18n="cb_scrap_lost">SCRAP LOST:</span>
           <span id="death-scrap-lost" style="color: #ff3300;">0</span>
         </div>
         <div style="margin-top: 20px; color: #ff3300; font-size: 12px; line-height: 1.5; opacity: 0.8; border-top: 1px dashed rgba(255, 0, 0, 0.2); padding-top: 15px;">
-          CRITICAL: BIO-SIGNATURE LOST. DATA BUFFER PURGED. MISSION CREDITS NULLIFIED.<br><br>
-          <span style="color: #ffaa00;">PERSISTENT ARCHITECTURE REMAINS INTACT.</span><br>
-          RE-INITIALIZING CLONE SEQUENCE IN SECTOR 0...
+          <span data-i18n="cb_bio_lost">CRITICAL: BIO-SIGNATURE LOST. DATA BUFFER PURGED. MISSION CREDITS NULLIFIED.</span><br><br>
+          <span style="color: #ffaa00;" data-i18n="cb_persist_intact">PERSISTENT ARCHITECTURE REMAINS INTACT.</span><br>
+          <span data-i18n="cb_clone">RE-INITIALIZING CLONE SEQUENCE IN SECTOR 0...</span>
         </div>
 
         <!-- Persistent Status in Death Screen -->
@@ -781,9 +781,9 @@
       </div>
       
       <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-        <button id="death-leaderboard-btn" class="deploy-btn" style="border-color: #ffff00; color: #ffff00;">LEADERBOARD</button>
-        <button id="death-back-to-map-btn" class="deploy-btn" style="border-color: #00d0ff; color: #00d0ff;">NETWORK MAP</button>
-        <button id="death-restart-btn" class="deploy-btn" style="border-color: #ff3300; color: #ff3300;">RE-INITIALIZE LINK</button>
+        <button id="death-leaderboard-btn" class="deploy-btn" style="border-color: #ffff00; color: #ffff00;" data-i18n="cb_leaderboard">LEADERBOARD</button>
+        <button id="death-back-to-map-btn" class="deploy-btn" style="border-color: #00d0ff; color: #00d0ff;" data-i18n="cb_net_map">NETWORK MAP</button>
+        <button id="death-restart-btn" class="deploy-btn" style="border-color: #ff3300; color: #ff3300;" data-i18n="cb_reinit">RE-INITIALIZE LINK</button>
       </div>
     </div>
 
@@ -807,7 +807,7 @@
       <div style="width: 80%; max-width: 900px; border: 1px solid #00d0ff; background: rgba(0, 10, 20, 0.8); padding: 40px; box-shadow: 0 0 40px rgba(0, 208, 255, 0.2); position: relative;">
         <!-- Top Navigation -->
         <div style="position: absolute; top: -30px; left: 0; display: flex; gap: 10px;">
-            <button id="brief-top-back-btn" style="background: rgba(0,0,0,0.6); border: 1px solid #00d0ff; color: #00d0ff; font-family: 'Orbitron', sans-serif; font-size: 10px; padding: 5px 15px; cursor: pointer;">&lt; BACK TO NETWORK MAP</button>
+            <button id="brief-top-back-btn" style="background: rgba(0,0,0,0.6); border: 1px solid #00d0ff; color: #00d0ff; font-family: 'Orbitron', sans-serif; font-size: 10px; padding: 5px 15px; cursor: pointer;" data-i18n="cb_back_netmap">&lt; BACK TO NETWORK MAP</button>
         </div>
 
         <div id="brief-facility-name" class="title" style="font-size: 36px; margin-bottom: 30px; border-bottom: 2px solid #00d0ff; padding-bottom: 10px; text-align: left;">FACILITY NAME</div>
@@ -818,16 +818,16 @@
               <img id="brief-image" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8; filter: brightness(1.1) contrast(1.1);">
               <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: #00d0ff; box-shadow: 0 0 10px #00d0ff;"></div>
             </div>
-            <div style="color: #00d0ff; font-size: 14px; margin-bottom: 15px; letter-spacing: 2px;">TACTICAL INTEL</div>
+            <div style="color: #00d0ff; font-size: 14px; margin-bottom: 15px; letter-spacing: 2px;" data-i18n="cb_intel">TACTICAL INTEL</div>
             <div id="brief-desc" style="font-size: 13px; line-height: 1.6; color: #aaa; margin-bottom: 20px;">Facility description goes here.</div>
             
-            <div style="color: #00d0ff; font-size: 14px; margin-bottom: 10px; letter-spacing: 2px;">PRIMARY OBJECTIVE</div>
+            <div style="color: #00d0ff; font-size: 14px; margin-bottom: 10px; letter-spacing: 2px;" data-i18n="cb_primary_obj">PRIMARY OBJECTIVE</div>
             <div id="brief-objective" style="font-size: 14px; color: #fff; font-weight: bold; padding: 10px; border-left: 3px solid #ffff00; background: rgba(255, 255, 0, 0.05);">NEUTRALIZE CORE SYSTEMS</div>
           </div>
 
           <!-- Network Map Column -->
           <div style="background: rgba(0, 208, 255, 0.02); border: 1px solid rgba(0, 208, 255, 0.1); position: relative; height: 250px; overflow: hidden;">
-            <div style="color: #00d0ff; font-size: 10px; padding: 5px; text-align: center; border-bottom: 1px solid rgba(0, 208, 255, 0.1);">MERIDIAN NETWORK MAP</div>
+            <div style="color: #00d0ff; font-size: 10px; padding: 5px; text-align: center; border-bottom: 1px solid rgba(0, 208, 255, 0.1);" data-i18n="cb_meridian_map">MERIDIAN NETWORK MAP</div>
             <div id="brief-map-container" style="position: relative; width: 100%; height: 215px; background: radial-gradient(circle, rgba(0,208,255,0.05) 0%, transparent 70%);">
               <!-- Nodes will be injected here -->
               <div id="map-grid-overlay" style="position: absolute; width: 100%; height: 100%; background-image: radial-gradient(rgba(0, 208, 255, 0.1) 1px, transparent 1px); background-size: 20px 20px;"></div>
@@ -835,7 +835,7 @@
           </div>
           
           <div style="background: rgba(0, 0, 0, 0.5); padding: 15px; border: 1px dashed rgba(0, 208, 255, 0.3);">
-            <div style="color: #00d0ff; font-size: 10px; margin-bottom: 15px; text-align: center; letter-spacing: 3px;">FACILITY SCAN DATA</div>
+            <div style="color: #00d0ff; font-size: 10px; margin-bottom: 15px; text-align: center; letter-spacing: 3px;" data-i18n="cb_fac_scan">FACILITY SCAN DATA</div>
             <div id="brief-stats" style="font-family: monospace; font-size: 11px; line-height: 1.8;">
               SECURITY CLASS: [REDACTED]<br>
               ROOM COUNT: --<br>
@@ -892,9 +892,9 @@
         <div style="display: flex; justify-content: space-between; align-items: flex-end;">
           <div style="font-size: 10px; color: #00d0ff; opacity: 0.5;">SECURE LINE ESTABLISHED | ENCRYPTION: 4096-BIT RSA</div>
           <div style="display: flex; gap: 20px;">
-            <button id="open-achievement-gallery-btn" class="deploy-btn" style="font-size: 12px; padding: 10px 30px; border-color: #ffff00; color: #ffff00;">TACTICAL MILESTONES</button>
-            <button id="brief-back-btn" class="deploy-btn" style="font-size: 12px; padding: 10px 30px; border-color: #555; color: #555;">BACK TO MAP</button>
-            <button id="brief-proceed-btn" class="deploy-btn" style="font-size: 12px; padding: 10px 30px;">PROCEED TO ARMORY</button>
+            <button id="open-achievement-gallery-btn" class="deploy-btn" style="font-size: 12px; padding: 10px 30px; border-color: #ffff00; color: #ffff00;" data-i18n="cb_milestones">TACTICAL MILESTONES</button>
+            <button id="brief-back-btn" class="deploy-btn" style="font-size: 12px; padding: 10px 30px; border-color: #555; color: #555;" data-i18n="cb_back_map">BACK TO MAP</button>
+            <button id="brief-proceed-btn" class="deploy-btn" style="font-size: 12px; padding: 10px 30px;" data-i18n="cb_to_armory">PROCEED TO ARMORY</button>
           </div>
         </div>
       </div>
@@ -903,21 +903,21 @@
     <!-- Achievement Gallery Panel -->
     <div id="achievement-gallery-panel" class="screen" style="display: none; background: rgba(0, 0, 0, 0.95); padding: 40px;">
         <div style="width: 80%; max-width: 800px; border: 1px solid #ffff00; background: rgba(20, 20, 0, 0.9); padding: 40px; box-shadow: 0 0 40px rgba(255, 255, 0, 0.2); position: relative;">
-            <div class="title" style="font-size: 32px; color: #ffff00; margin-bottom: 30px; border-bottom: 2px solid #ffff00; padding-bottom: 10px; text-align: left;">TACTICAL MILESTONES</div>
+            <div class="title" style="font-size: 32px; color: #ffff00; margin-bottom: 30px; border-bottom: 2px solid #ffff00; padding-bottom: 10px; text-align: left;" data-i18n="cb_milestones">TACTICAL MILESTONES</div>
             
             <div id="achievement-list" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; max-height: 500px; overflow-y: auto; padding-right: 15px;">
                 <!-- Achievements injected via JS -->
             </div>
             
-            <button id="achievement-gallery-close-btn" class="deploy-btn" style="margin-top: 30px; width: 100%; border-color: #ffff00; color: #ffff00;">CLOSE RECORDS</button>
+            <button id="achievement-gallery-close-btn" class="deploy-btn" style="margin-top: 30px; width: 100%; border-color: #ffff00; color: #ffff00;" data-i18n="cb_close_records">CLOSE RECORDS</button>
         </div>
     </div>
 
     <!-- Loadout Screen -->
     <div id="loadout-screen" class="screen screen-scrollable" style="display: none;">
-      <div class="title" style="font-size: 48px;">ARMORY ACCESS</div>
+      <div class="title" style="font-size: 48px;" data-i18n="cb_armory">ARMORY ACCESS</div>
       <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 30px;">
-        <div class="subtitle" style="margin-bottom: 0;">ALLOCATE MISSION CREDITS</div>
+        <div class="subtitle" style="margin-bottom: 0;" data-i18n="cb_allocate">ALLOCATE MISSION CREDITS</div>
         <div id="mission-credits" style="font-size: 24px; color: #ffff00; text-shadow: 0 0 10px rgba(255, 255, 0, 0.5);">CREDITS: 500</div>
       </div>
       
@@ -957,8 +957,8 @@
       </div>
 
       <div style="display: flex; gap: 20px; margin-top: 30px; z-index: 2;">
-        <button id="loadout-back-btn" class="deploy-btn" style="font-size: 14px; border-color: #555; color: #888;">BACK TO BRIEFING</button>
-        <button id="deploy-btn" class="deploy-btn">DEPLOY TO CHAMBER 1</button>
+        <button id="loadout-back-btn" class="deploy-btn" style="font-size: 14px; border-color: #555; color: #888;" data-i18n="cb_back_briefing">BACK TO BRIEFING</button>
+        <button id="deploy-btn" class="deploy-btn" data-i18n="cb_deploy">DEPLOY TO CHAMBER 1</button>
       </div>
     </div>
 
@@ -993,7 +993,7 @@
 
     <!-- Achievement Notification -->
     <div id="achievement-ui" style="display:none; position: fixed; top: 20px; right: 20px; width: 300px; background: rgba(0, 40, 30, 0.9); border: 2px solid #ffff00; padding: 15px; z-index: 2000; font-family: 'Orbitron', sans-serif; box-shadow: 0 0 20px rgba(255, 255, 0, 0.3); animation: slideInRight 0.5s ease-out;">
-        <div style="color: #ffff00; font-size: 10px; letter-spacing: 2px; margin-bottom: 5px;">ACHIEVEMENT UNLOCKED</div>
+        <div style="color: #ffff00; font-size: 10px; letter-spacing: 2px; margin-bottom: 5px;" data-i18n="cb_achievement">ACHIEVEMENT UNLOCKED</div>
         <div id="achievement-name" style="color: #fff; font-size: 16px; font-weight: bold; margin-bottom: 5px;">TITAN SLAYER</div>
         <div id="achievement-desc" style="color: #aaa; font-size: 11px; line-height: 1.4;">Defeat the Heavy Security Titan in Room 50.</div>
     </div>
@@ -1011,8 +1011,8 @@
 
     <!-- Perk Selection Menu -->
     <div id="perk-screen" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:2000; flex-direction:column; align-items:center; justify-content:center; color:#00d0ff;">
-        <h1 style="text-shadow: 0 0 15px #00d0ff; margin-bottom: 30px; letter-spacing: 5px; font-size: 36px;">TECH UPGRADE DETECTED</h1>
-        <p style="margin-bottom: 40px; color:#fff; font-size: 14px; opacity: 0.8;">SELECT A NEURAL ENHANCEMENT TO STABILIZE THE LINK</p>
+        <h1 style="text-shadow: 0 0 15px #00d0ff; margin-bottom: 30px; letter-spacing: 5px; font-size: 36px;" data-i18n="cb_tech_upg">TECH UPGRADE DETECTED</h1>
+        <p style="margin-bottom: 40px; color:#fff; font-size: 14px; opacity: 0.8;" data-i18n="cb_select_enh">SELECT A NEURAL ENHANCEMENT TO STABILIZE THE LINK</p>
         <div id="perk-options" style="display:flex; gap:30px;">
             <!-- Perks will be injected here -->
         </div>
@@ -1109,7 +1109,7 @@
     <div id="radial-blur-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 480; opacity: 0;"></div>
     <div id="heat-vignette"></div>
     <div id="heat-glitch-overlay"></div>
-    <div id="malfunction-warning">NEURAL LINK CRITICAL FAILURE</div>
+    <div id="malfunction-warning" data-i18n="cb_critical_fail">NEURAL LINK CRITICAL FAILURE</div>
 
     <!-- SVG Filters for Post-Processing -->
     <svg style="display: none;" width="0" height="0">
@@ -1139,14 +1139,14 @@
         <div style="width: 100%; height: 12px; background: #330000; border: 1px solid #ff3300; position: relative; overflow: hidden;">
             <div id="boss-health-bar" style="width: 100%; height: 100%; background: #ff3300; box-shadow: 0 0 10px #ff3300; transition: width 0.3s ease-out;"></div>
         </div>
-        <div style="font-size: 10px; margin-top: 8px; text-align: right; opacity: 0.7; letter-spacing: 1px;">THREAT LEVEL: OMEGA</div>
+        <div style="font-size: 10px; margin-top: 8px; text-align: right; opacity: 0.7; letter-spacing: 1px;" data-i18n="cb_omega">THREAT LEVEL: OMEGA</div>
     </div>
 
     <!-- Neural Sync Hacking UI -->
     <div id="neural-sync-ui" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 600; background: rgba(0, 0, 0, 0.85); pointer-events: auto;">
         <div class="sync-glitch-layer"></div>
         <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 500px; height: 500px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-            <div style="color: #00d0ff; font-size: 24px; letter-spacing: 8px; margin-bottom: 40px; text-shadow: 0 0 10px #00d0ff; font-weight: bold;">NEURAL FREQUENCY SYNC</div>
+            <div style="color: #00d0ff; font-size: 24px; letter-spacing: 8px; margin-bottom: 40px; text-shadow: 0 0 10px #00d0ff; font-weight: bold;" data-i18n="cb_freq_sync">NEURAL FREQUENCY SYNC</div>
             
             <div style="position: relative; width: 300px; height: 300px;">
                 <!-- Central Core -->
@@ -1163,7 +1163,7 @@
             </div>
 
             <div id="sync-status" style="margin-top: 40px; color: #00d0ff; font-size: 14px; font-family: monospace;">ALIGNMENT: STAGE 1 / 3</div>
-            <div style="margin-top: 10px; color: #00d0ff; opacity: 0.5; font-size: 10px;">PRESS [SPACE] TO LOCK FREQUENCY</div>
+            <div style="margin-top: 10px; color: #00d0ff; opacity: 0.5; font-size: 10px;" data-i18n="cb_lock_freq">PRESS [SPACE] TO LOCK FREQUENCY</div>
         </div>
     </div>
 
@@ -1181,23 +1181,23 @@
         }
     </style>
     <!-- Back to Hub Button (Global) -->
-    <button id="back-to-hub-btn" style="position: fixed; top: 10px; left: 10px; padding: 10px 15px; background: rgba(0, 0, 0, 0.5); border: 1px solid #00d0ff; color: #00d0ff; font-family: 'Orbitron', sans-serif; font-size: 10px; letter-spacing: 1px; cursor: pointer; pointer-events: auto; z-index: 2100; transition: all 0.2s; display: none;">&lt; BACK TO HUB</button>
+    <button id="back-to-hub-btn" style="position: fixed; top: 10px; left: 10px; padding: 10px 15px; background: rgba(0, 0, 0, 0.5); border: 1px solid #00d0ff; color: #00d0ff; font-family: 'Orbitron', sans-serif; font-size: 10px; letter-spacing: 1px; cursor: pointer; pointer-events: auto; z-index: 2100; transition: all 0.2s; display: none;" data-i18n="cb_back_hub">&lt; BACK TO HUB</button>
     
     <!-- Mobile Controls -->
     <div id="mobile-game-controls">
       <div id="mobile-joystick-container">
         <div id="mobile-joystick-knob"></div>
       </div>
-      <div id="mobile-fire-btn" class="mobile-btn">FIRE</div>
-      <div id="mobile-jump-btn" class="mobile-btn">JUMP</div>
-      <div id="mobile-reload-btn" class="mobile-btn">RELOAD</div>
-      <div id="mobile-swap-btn" class="mobile-btn">SWAP</div>
-      <div id="mobile-interact-btn" class="mobile-btn">USE</div>
-      <div id="mobile-melee-btn" class="mobile-btn">MELEE</div>
-      <div id="mobile-util-btn" class="mobile-btn">UTIL</div>
-      <div id="mobile-cycle-btn" class="mobile-btn">CYCLE</div>
-      <div id="mobile-ability-btn" class="mobile-btn">ABILITY</div>
-      <div id="mobile-command-btn" class="mobile-btn">COMMANDS</div>
+      <div id="mobile-fire-btn" class="mobile-btn" data-i18n="cb_b_fire">FIRE</div>
+      <div id="mobile-jump-btn" class="mobile-btn" data-i18n="cb_b_jump">JUMP</div>
+      <div id="mobile-reload-btn" class="mobile-btn" data-i18n="cb_b_reload">RELOAD</div>
+      <div id="mobile-swap-btn" class="mobile-btn" data-i18n="cb_b_swap">SWAP</div>
+      <div id="mobile-interact-btn" class="mobile-btn" data-i18n="cb_b_use">USE</div>
+      <div id="mobile-melee-btn" class="mobile-btn" data-i18n="cb_b_melee">MELEE</div>
+      <div id="mobile-util-btn" class="mobile-btn" data-i18n="cb_b_util">UTIL</div>
+      <div id="mobile-cycle-btn" class="mobile-btn" data-i18n="cb_b_cycle">CYCLE</div>
+      <div id="mobile-ability-btn" class="mobile-btn" data-i18n="cb_b_ability">ABILITY</div>
+      <div id="mobile-command-btn" class="mobile-btn" data-i18n="cb_commands">COMMANDS</div>
     </div>
     
     <div id="ui">
@@ -1214,7 +1214,7 @@
               ACTIVATE EMERGENCY SHIELD [AD]
           </button>
           <div id="shield-active-timer" style="display: none; color: #00ffff; font-size: 12px; margin-top: 5px; text-align: center; text-shadow: 0 0 5px #00ffff;">
-              SHIELD ACTIVE: <span id="shield-time-val">10</span>s
+              <span data-i18n="cb_shield_active">SHIELD ACTIVE:</span> <span id="shield-time-val">10</span>s
           </div>
       </div>
       
@@ -1239,16 +1239,16 @@
 
       <!-- Hacking Minigame UI -->
       <div id="hacking-ui" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 300px; height: 300px; background: rgba(0, 10, 20, 0.9); border: 2px solid #00d0ff; border-radius: 50%; z-index: 100; box-shadow: 0 0 20px #00d0ff;">
-          <div style="position: absolute; top: 10px; width: 100%; text-align: center; color: #00d0ff; font-size: 14px;">DRONE OVERRIDE IN PROGRESS</div>
+          <div style="position: absolute; top: 10px; width: 100%; text-align: center; color: #00d0ff; font-size: 14px;" data-i18n="cb_override_prog">DRONE OVERRIDE IN PROGRESS</div>
           <div id="hacking-target-zone" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 15px solid transparent; border-top-color: #00d0ff; border-radius: 50%; transform: rotate(0deg);"></div>
           <div id="hacking-needle" style="position: absolute; top: 50%; left: 50%; width: 2px; height: 140px; background: #ffffff; transform-origin: bottom center; transform: translate(-50%, -100%) rotate(0deg); box-shadow: 0 0 10px #ffffff;"></div>
           <div id="hacking-progress" style="position: absolute; bottom: 40px; width: 100%; text-align: center; color: #00d0ff; font-size: 20px;">0 / 3</div>
-          <div style="position: absolute; bottom: 15px; width: 100%; text-align: center; color: #00d0ff; font-size: 10px;">PRESS [SPACE] IN ZONE</div>
+          <div style="position: absolute; bottom: 15px; width: 100%; text-align: center; color: #00d0ff; font-size: 10px;" data-i18n="cb_space_zone">PRESS [SPACE] IN ZONE</div>
       </div>
-      <div id="hack-prompt" style="display: none; position: absolute; top: 60%; left: 50%; transform: translateX(-50%); color: #00d0ff; font-size: 18px; text-shadow: 0 0 10px #000;">PRESS [E] TO OVERRIDE DRONE</div>
-      <div id="shop-prompt" style="display: none; position: absolute; top: 60%; left: 50%; transform: translateX(-50%); color: #ffaa00; font-size: 18px; text-shadow: 0 0 10px #000;">PRESS [E] TO ACCESS SHOP</div>
-      <div id="terminal-prompt" style="display: none; position: absolute; top: 60%; left: 50%; transform: translateX(-50%); color: #00d0ff; font-size: 18px; text-shadow: 0 0 10px #000;">PRESS [E] TO ACCESS TERMINAL</div>
-      <div id="lore-prompt" style="display: none; position: absolute; top: 60%; left: 50%; transform: translateX(-50%); color: #00ffff; font-size: 18px; text-shadow: 0 0 10px #000; letter-spacing: 2px;">PRESS [E] TO READ DATA LOG</div>
+      <div id="hack-prompt" style="display: none; position: absolute; top: 60%; left: 50%; transform: translateX(-50%); color: #00d0ff; font-size: 18px; text-shadow: 0 0 10px #000;" data-i18n="cb_e_drone">PRESS [E] TO OVERRIDE DRONE</div>
+      <div id="shop-prompt" style="display: none; position: absolute; top: 60%; left: 50%; transform: translateX(-50%); color: #ffaa00; font-size: 18px; text-shadow: 0 0 10px #000;" data-i18n="cb_e_shop">PRESS [E] TO ACCESS SHOP</div>
+      <div id="terminal-prompt" style="display: none; position: absolute; top: 60%; left: 50%; transform: translateX(-50%); color: #00d0ff; font-size: 18px; text-shadow: 0 0 10px #000;" data-i18n="cb_e_terminal">PRESS [E] TO ACCESS TERMINAL</div>
+      <div id="lore-prompt" style="display: none; position: absolute; top: 60%; left: 50%; transform: translateX(-50%); color: #00ffff; font-size: 18px; text-shadow: 0 0 10px #000; letter-spacing: 2px;" data-i18n="cb_e_log">PRESS [E] TO READ DATA LOG</div>
 
       <!-- Lore Overlay -->
       <div id="lore-ui" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 700; background: rgba(0, 10, 20, 0.9); align-items: center; justify-content: center; pointer-events: auto;">
@@ -1259,24 +1259,24 @@
                   Loading encrypted data stream...
               </div>
               <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
-                  <button class="deploy-btn" onclick="document.getElementById('lore-ui').style.display='none'; document.body.dispatchEvent(new Event('click'));" style="padding: 10px 30px; font-size: 14px; border-color: #00ffff; color: #00ffff;">CLOSE ARCHIVE</button>
+                  <button class="deploy-btn" onclick="document.getElementById('lore-ui').style.display='none'; document.body.dispatchEvent(new Event('click'));" style="padding: 10px 30px; font-size: 14px; border-color: #00ffff; color: #00ffff;" data-i18n="cb_close_archive">CLOSE ARCHIVE</button>
               </div>
           </div>
       </div>
-      <div id="turret-prompt" style="display: none; position: absolute; top: 60%; left: 50%; transform: translateX(-50%); color: #00ffaa; font-size: 18px; text-shadow: 0 0 10px #000;">PRESS [E] TO SERVICE TURRET</div>
+      <div id="turret-prompt" style="display: none; position: absolute; top: 60%; left: 50%; transform: translateX(-50%); color: #00ffaa; font-size: 18px; text-shadow: 0 0 10px #000;" data-i18n="cb_e_turret">PRESS [E] TO SERVICE TURRET</div>
 
       <!-- Terminal Main Menu UI -->
       <div id="terminal-menu-ui" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 450; background: rgba(0, 0, 0, 0.7); pointer-events: auto;">
           <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 450px; background: rgba(5, 10, 5, 0.95); border: 2px solid #00ffaa; padding: 30px; box-shadow: 0 0 40px rgba(0, 255, 170, 0.3);">
               <div style="text-align: center; border-bottom: 1px solid #00ffaa; padding-bottom: 15px; margin-bottom: 25px;">
-                  <div style="font-size: 28px; color: #00ffaa; letter-spacing: 4px;">TERMINAL ACCESS</div>
-                  <div id="term-status" style="font-size: 12px; color: #00ffaa; opacity: 0.6; margin-top: 5px;">ENCRYPTED CONNECTION ESTABLISHED</div>
+                  <div style="font-size: 28px; color: #00ffaa; letter-spacing: 4px;" data-i18n="cb_term_access">TERMINAL ACCESS</div>
+                  <div id="term-status" style="font-size: 12px; color: #00ffaa; opacity: 0.6; margin-top: 5px;" data-i18n="cb_encrypted">ENCRYPTED CONNECTION ESTABLISHED</div>
               </div>
               
               <div style="display: flex; flex-direction: column; gap: 15px;">
-                  <button id="term-hack-btn" class="terminal-btn-main" style="background: rgba(0, 255, 170, 0.15);">SECURITY OVERRIDE</button>
-                  <button id="term-shop-btn" class="terminal-btn-main" style="background: rgba(255, 170, 0, 0.1);">BLACK MARKET ACCESS</button>
-                  <button id="term-close-btn" class="terminal-btn-main" style="background: rgba(255, 50, 50, 0.05); border-color: #552222; color: #aa5555; font-size: 12px; margin-top: 10px;">DISCONNECT</button>
+                  <button id="term-hack-btn" class="terminal-btn-main" style="background: rgba(0, 255, 170, 0.15);" data-i18n="cb_sec_override">SECURITY OVERRIDE</button>
+                  <button id="term-shop-btn" class="terminal-btn-main" style="background: rgba(255, 170, 0, 0.1);" data-i18n="cb_bm_access">BLACK MARKET ACCESS</button>
+                  <button id="term-close-btn" class="terminal-btn-main" style="background: rgba(255, 50, 50, 0.05); border-color: #552222; color: #aa5555; font-size: 12px; margin-top: 10px;" data-i18n="cb_disconnect">DISCONNECT</button>
               </div>
           </div>
       </div>
@@ -1285,7 +1285,7 @@
       <div id="terminal-shop-ui" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 460; background: rgba(0, 0, 0, 0.8); pointer-events: auto;">
           <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 700px; background: rgba(10, 8, 5, 0.98); border: 2px solid #ffaa00; padding: 30px; box-shadow: 0 0 50px rgba(255, 170, 0, 0.25);">
               <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ffaa00; padding-bottom: 15px; margin-bottom: 20px;">
-                  <div style="font-size: 24px; color: #ffaa00;">BLACK MARKET TRADING</div>
+                  <div style="font-size: 24px; color: #ffaa00;" data-i18n="cb_bm_trading">BLACK MARKET TRADING</div>
                   <div id="shop-currency-hud" style="text-align: right;">
                       <div id="shop-scrap-val" style="color: #00ffaa; font-size: 16px;">SCRAP: 0</div>
                       <div id="shop-cores-val" style="color: #ffff00; font-size: 16px;">CORES: 0</div>
@@ -1297,8 +1297,8 @@
               </div>
 
               <div style="margin-top: 25px; display: flex; justify-content: space-between; align-items: center;">
-                  <div style="font-size: 10px; color: #ffaa00; opacity: 0.6;">*ALL SALES ARE FINAL. REFUNDS NOT AVAILABLE IN SECURITY ZONES.</div>
-                  <button id="shop-back-btn" class="turret-btn" style="border-color: #ffaa00; color: #ffaa00; padding: 10px 30px;">BACK</button>
+                  <div style="font-size: 10px; color: #ffaa00; opacity: 0.6;" data-i18n="cb_sales_final">*ALL SALES ARE FINAL. REFUNDS NOT AVAILABLE IN SECURITY ZONES.</div>
+                  <button id="shop-back-btn" class="turret-btn" style="border-color: #ffaa00; color: #ffaa00; padding: 10px 30px;" data-i18n="cb_back">BACK</button>
               </div>
           </div>
       </div>
@@ -1325,7 +1325,7 @@
       <div id="turret-menu-ui" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 400; background: rgba(0, 0, 0, 0.6); pointer-events: auto;">
           <div class="turret-menu-content" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 500px; background: rgba(5, 15, 10, 0.95); border: 2px solid #00ffaa; padding: 25px; box-shadow: 0 0 30px rgba(0, 255, 170, 0.4);">
               <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #00ffaa; padding-bottom: 10px; margin-bottom: 20px;">
-                  <div style="font-size: 24px; color: #00ffaa;">TURRET MAINTENANCE</div>
+                  <div style="font-size: 24px; color: #00ffaa;" data-i18n="cb_turret_maint">TURRET MAINTENANCE</div>
                   <div id="turret-scrap-val" style="font-size: 18px; color: #00ffaa;">SCRAP: 0</div>
               </div>
               
@@ -1336,12 +1336,12 @@
               </div>
 
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-                  <button id="turret-repair-btn" class="turret-btn">REPAIR (10 Scrap)</button>
-                  <button id="turret-dmg-btn" class="turret-btn">UPGRADE DMG (25 Scrap)</button>
-                  <button id="turret-fire-btn" class="turret-btn">UPGRADE RATE (30 Scrap)</button>
-                  <button id="turret-hp-btn" class="turret-btn">UPGRADE ARMOR (40 Scrap)</button>
+                  <button id="turret-repair-btn" class="turret-btn" data-i18n="cb_t_repair">REPAIR (10 Scrap)</button>
+                  <button id="turret-dmg-btn" class="turret-btn" data-i18n="cb_t_dmg">UPGRADE DMG (25 Scrap)</button>
+                  <button id="turret-fire-btn" class="turret-btn" data-i18n="cb_t_rate">UPGRADE RATE (30 Scrap)</button>
+                  <button id="turret-hp-btn" class="turret-btn" data-i18n="cb_t_armor">UPGRADE ARMOR (40 Scrap)</button>
               </div>
-              <div style="margin-top: 20px; font-size: 10px; text-align: center; color: #00ffaa; opacity: 0.5;">[ESC] OR CLICK OUTSIDE TO CLOSE</div>
+              <div style="margin-top: 20px; font-size: 10px; text-align: center; color: #00ffaa; opacity: 0.5;" data-i18n="cb_esc_outside">[ESC] OR CLICK OUTSIDE TO CLOSE</div>
           </div>
       </div>
 
@@ -1355,163 +1355,163 @@
 
       <!-- Terminal Hacking UI -->
       <div id="terminal-hack-ui" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 400px; padding: 20px; background: rgba(0, 10, 0, 0.9); border: 2px solid #00ffaa; border-radius: 5px; z-index: 100; text-align: center; box-shadow: 0 0 20px #00ffaa;">
-          <div style="color: #00ffaa; font-size: 14px; margin-bottom: 15px; letter-spacing: 2px;">BYPASSING CHAMBER FIREWALL...</div>
+          <div style="color: #00ffaa; font-size: 14px; margin-bottom: 15px; letter-spacing: 2px;" data-i18n="cb_bypassing">BYPASSING CHAMBER FIREWALL...</div>
           <div style="width: 100%; height: 20px; background: rgba(0, 50, 0, 0.5); border: 1px solid #00ffaa; overflow: hidden; position: relative;">
               <div id="terminal-hack-bar" style="width: 0%; height: 100%; background: #00ffaa; box-shadow: 0 0 15px #00ffaa;"></div>
           </div>
           <div id="terminal-hack-percent" style="color: #00ffaa; font-size: 12px; margin-top: 10px;">0%</div>
-          <div id="terminal-hack-blocked-alert" style="display: none; color: #ff0000; font-size: 14px; font-weight: bold; margin-top: 10px; animation: pulse 0.5s infinite;">SECURITY INTERFERENCE DETECTED: CLEAR SECTOR</div>
+          <div id="terminal-hack-blocked-alert" style="display: none; color: #ff0000; font-size: 14px; font-weight: bold; margin-top: 10px; animation: pulse 0.5s infinite;" data-i18n="cb_interference">SECURITY INTERFERENCE DETECTED: CLEAR SECTOR</div>
       </div>
 
       <!-- Command Radial Menu -->
       <div id="radial-menu" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 450px; height: 450px; z-index: 200;">
-          <div id="radial-menu-center" style="position: absolute; top: 50%; left: 50%; width: 100px; height: 100px; background: rgba(0, 50, 0, 0.8); border: 2px solid #00ff00; border-radius: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; font-size: 12px; text-align: center; cursor: pointer; pointer-events: auto;">COMMANDS<br>[CLOSE]</div>
+          <div id="radial-menu-center" style="position: absolute; top: 50%; left: 50%; width: 100px; height: 100px; background: rgba(0, 50, 0, 0.8); border: 2px solid #00ff00; border-radius: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; font-size: 12px; text-align: center; cursor: pointer; pointer-events: auto;"><span data-i18n="cb_commands">COMMANDS</span><br><span data-i18n="cb_close_br">[CLOSE]</span></div>
           
-          <div id="radial-opt-follow" class="radial-opt" style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 100px; border: 2px solid #00ff00; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(0, 20, 0, 0.6); transition: all 0.2s;">FOLLOW</div>
-          <div id="radial-opt-strike" class="radial-opt" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 100px; height: 100px; border: 2px solid #ff0000; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(40, 0, 0, 0.6); transition: all 0.2s; color: #ff4444;">STRIKE</div>
-          <div id="radial-opt-defend" class="radial-opt" style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 100px; border: 2px solid #00aaff; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(0, 20, 40, 0.6); transition: all 0.2s; color: #00aaff;">DEFEND</div>
-          <div id="radial-opt-inventory" class="radial-opt" style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 100px; height: 100px; border: 2px solid #00ffaa; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(0, 20, 30, 0.8); transition: all 0.2s; color: #00ffff;">UPGRADES</div>
-          <div id="radial-opt-aggressive" class="radial-opt" style="position: absolute; top: 15%; right: 15%; width: 100px; height: 100px; border: 2px solid #ffaa00; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(40, 20, 0, 0.6); transition: all 0.2s; color: #ffaa00;">ATTACK</div>
-          <div id="radial-opt-defensive" class="radial-opt" style="position: absolute; bottom: 15%; left: 15%; width: 100px; height: 100px; border: 2px solid #00ffaa; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(0, 40, 20, 0.6); transition: all 0.2s; color: #00ffaa;">GUARD</div>
+          <div id="radial-opt-follow" class="radial-opt" style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 100px; border: 2px solid #00ff00; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(0, 20, 0, 0.6); transition: all 0.2s;" data-i18n="cb_c_follow">FOLLOW</div>
+          <div id="radial-opt-strike" class="radial-opt" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 100px; height: 100px; border: 2px solid #ff0000; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(40, 0, 0, 0.6); transition: all 0.2s; color: #ff4444;" data-i18n="cb_c_strike">STRIKE</div>
+          <div id="radial-opt-defend" class="radial-opt" style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 100px; border: 2px solid #00aaff; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(0, 20, 40, 0.6); transition: all 0.2s; color: #00aaff;" data-i18n="cb_c_defend">DEFEND</div>
+          <div id="radial-opt-inventory" class="radial-opt" style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 100px; height: 100px; border: 2px solid #00ffaa; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(0, 20, 30, 0.8); transition: all 0.2s; color: #00ffff;" data-i18n="cb_c_upgrades">UPGRADES</div>
+          <div id="radial-opt-aggressive" class="radial-opt" style="position: absolute; top: 15%; right: 15%; width: 100px; height: 100px; border: 2px solid #ffaa00; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(40, 20, 0, 0.6); transition: all 0.2s; color: #ffaa00;" data-i18n="cb_c_attack">ATTACK</div>
+          <div id="radial-opt-defensive" class="radial-opt" style="position: absolute; bottom: 15%; left: 15%; width: 100px; height: 100px; border: 2px solid #00ffaa; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(0, 40, 20, 0.6); transition: all 0.2s; color: #00ffaa;" data-i18n="cb_c_guard">GUARD</div>
       </div>
 
       <!-- Drone Inventory UI -->
       <div id="inventory-ui" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 300; background: rgba(0, 0, 0, 0.5); pointer-events: auto;">
           <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 600px; height: 400px; background: rgba(0, 10, 20, 0.95); border: 2px solid #00ffff; padding: 20px; box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);">
               <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #00ffff; padding-bottom: 10px; margin-bottom: 20px;">
-                  <div style="font-size: 24px; color: #00ffff;">DRONE UPGRADE SYSTEM</div>
+                  <div style="font-size: 24px; color: #00ffff;" data-i18n="cb_drone_upg">DRONE UPGRADE SYSTEM</div>
                   <div id="tech-cores-val" style="font-size: 18px; color: #ffff00;">CORES: 0</div>
               </div>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; height: 300px;">
                   <div id="module-list" style="overflow-y: auto; padding-right: 10px;">
                       <div class="module-item" data-type="SHIELD">
-                          <div style="font-weight: bold;">SHIELD GENERATOR</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Adds an energy shield to the active drone.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_shield_n">SHIELD GENERATOR</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_shield_d">Adds an energy shield to the active drone.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 1 CORE</div>
                       </div>
                       <div class="module-item" data-type="RAPID_FIRE">
-                          <div style="font-weight: bold;">RAPID-FIRE CHIP</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Reduces attack cooldown by 50%.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_rapid_fire_n">RAPID-FIRE CHIP</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_rapid_fire_d">Reduces attack cooldown by 50%.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 2 CORES</div>
                       </div>
                       <div class="module-item" data-type="HEAVY_LASER">
-                          <div style="font-weight: bold;">HEAVY LASER ARRAY</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Increases damage by 50%.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_heavy_laser_n">HEAVY LASER ARRAY</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_heavy_laser_d">Increases damage by 50%.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 2 CORES</div>
                       </div>
                       <div class="module-item" data-type="REPAIR">
-                          <div style="font-weight: bold;">NANO-REPAIR SWARM</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Slowly repairs drone armor over time.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_repair_n">NANO-REPAIR SWARM</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_repair_d">Slowly repairs drone armor over time.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 3 CORES</div>
                       </div>
                       <div class="module-item" data-type="CLOAK">
-                          <div style="font-weight: bold;">CLOAKING FIELD</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Renders drone invisible to sensors until it attacks.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_cloak_n">CLOAKING FIELD</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_cloak_d">Renders drone invisible to sensors until it attacks.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 4 CORES</div>
                       </div>
                       <div class="module-item" data-type="EMP_BURST">
-                          <div style="font-weight: bold;">EMP BURST CAPACITOR</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Releases an electrical pulse that disables nearby hostiles.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_emp_burst_n">EMP BURST CAPACITOR</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_emp_burst_d">Releases an electrical pulse that disables nearby hostiles.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 3 CORES</div>
                       </div>
                       <div class="module-item" data-type="SELF_DESTRUCT">
-                          <div style="font-weight: bold;">FINAL PROTOCOL</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Unit detonates on death, dealing massive AOE damage.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_self_destruct_n">FINAL PROTOCOL</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_self_destruct_d">Unit detonates on death, dealing massive AOE damage.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 2 CORES</div>
                       </div>
                       <div class="module-item" data-type="CHAIN_LIGHTNING">
-                          <div style="font-weight: bold;">CHAIN LIGHTNING</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Attacks arc to up to 3 nearby enemies.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_chain_lightning_n">CHAIN LIGHTNING</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_chain_lightning_d">Attacks arc to up to 3 nearby enemies.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 3 CORES</div>
                       </div>
                       <div class="module-item" data-type="SWARM">
-                          <div style="font-weight: bold;">SWARM CONTROLLER</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Summons 4 micro-drones that orbit and protect the player.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_swarm_n">SWARM CONTROLLER</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_swarm_d">Summons 4 micro-drones that orbit and protect the player.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 5 CORES</div>
                       </div>
                       <div class="module-item" data-type="REPAIR_FIELD">
-                          <div style="font-weight: bold;">REPAIR NANITE FIELD</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Emits a field that heals the player and nearby allies.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_repair_field_n">REPAIR NANITE FIELD</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_repair_field_d">Emits a field that heals the player and nearby allies.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 4 CORES</div>
                       </div>
                       <div class="module-item" data-type="OVERCLOCK">
-                          <div style="font-weight: bold;">OVERCLOCK EMITTER</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Increases move speed and fire rate of nearby allied drones.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_overclock_n">OVERCLOCK EMITTER</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_overclock_d">Increases move speed and fire rate of nearby allied drones.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 4 CORES</div>
                       </div>
                       <div class="module-item" data-type="GRAVITY_SINGULARITY">
-                          <div style="font-weight: bold;">GRAVITY SINGULARITY</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Periodically pulls nearby enemies into a dense cluster for AOE attacks.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_gravity_singularity_n">GRAVITY SINGULARITY</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_gravity_singularity_d">Periodically pulls nearby enemies into a dense cluster for AOE attacks.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 5 CORES</div>
                       </div>
                       <div class="module-item" data-type="VOLATILE_DETONATION">
-                          <div style="font-weight: bold;">VOLATILE DETONATION</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Causes the Gravity Singularity to detonate for massive damage when its pull ends.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_volatile_detonation_n">VOLATILE DETONATION</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_volatile_detonation_d">Causes the Gravity Singularity to detonate for massive damage when its pull ends.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 3 CORES</div>
                       </div>
                       <div class="module-item" data-type="KINETIC_CHAIN">
-                          <div style="font-weight: bold;">KINETIC CHAIN</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Creates arcing electrical damage between enemies caught within the Singularity.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_kinetic_chain_n">KINETIC CHAIN</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_kinetic_chain_d">Creates arcing electrical damage between enemies caught within the Singularity.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 4 CORES</div>
                       </div>
                       <div class="module-item" data-type="MAGNETIC_SIPHON">
-                          <div style="font-weight: bold;">MAGNETIC SIPHON</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Restores drone armor based on damage dealt by Kinetic Chain arcs (25% lifesteal).</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_magnetic_siphon_n">MAGNETIC SIPHON</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_magnetic_siphon_d">Restores drone armor based on damage dealt by Kinetic Chain arcs (25% lifesteal).</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 3 CORES</div>
                       </div>
                       <div class="module-item" data-type="SINGULARITY_ECHO">
-                          <div style="font-weight: bold;">SINGULARITY ECHO</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Spawns a secondary, smaller singularity immediately after the first one expires.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_singularity_echo_n">SINGULARITY ECHO</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_singularity_echo_d">Spawns a secondary, smaller singularity immediately after the first one expires.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 4 CORES</div>
                       </div>
                       <div class="module-item" data-type="GRAVITY_WELL">
-                          <div style="font-weight: bold;">GRAVITY WELL</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Increases projectile damage against enemies trapped in a singularity by 50%.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_gravity_well_n">GRAVITY WELL</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_gravity_well_d">Increases projectile damage against enemies trapped in a singularity by 50%.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 3 CORES</div>
                       </div>
                       <div class="module-item" data-type="CRUSHING_PRESSURE">
-                          <div style="font-weight: bold;">CRUSHING PRESSURE</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Deals scaling damage over time to enemies within the singularity, increasing as they get closer to the center.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_crushing_pressure_n">CRUSHING PRESSURE</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_crushing_pressure_d">Deals scaling damage over time to enemies within the singularity, increasing as they get closer to the center.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 4 CORES</div>
                       </div>
                       <div class="module-item" data-type="SINGULARITY_COLLAPSE">
-                          <div style="font-weight: bold;">SINGULARITY COLLAPSE</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Significantly increases gravitational pull speed, drawing enemies into the epicenter at double velocity.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_singularity_collapse_n">SINGULARITY COLLAPSE</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_singularity_collapse_d">Significantly increases gravitational pull speed, drawing enemies into the epicenter at double velocity.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 3 CORES</div>
                       </div>
                       <div class="module-item" data-type="NEUTRON_FLUX">
-                          <div style="font-weight: bold;">NEUTRON FLUX</div>
-                          <div style="font-size: 12px; opacity: 0.8;">The ultimate singularity upgrade. Triggers a massive, high-damage explosion that also EMP-disables any survivors.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_neutron_flux_n">NEUTRON FLUX</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_neutron_flux_d">The ultimate singularity upgrade. Triggers a massive, high-damage explosion that also EMP-disables any survivors.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 5 CORES</div>
                       </div>
                       <div class="module-item" data-type="CHRONO_DILATION">
-                          <div style="font-weight: bold;">CHRONO-DILATION</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Distorts time within the singularity, slowing enemy movement and attack speed by 70%.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_chrono_dilation_n">CHRONO-DILATION</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_chrono_dilation_d">Distorts time within the singularity, slowing enemy movement and attack speed by 70%.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 4 CORES</div>
                       </div>
                       <div class="module-item" data-type="PHASE_SHIFT_CLOAK">
-                          <div style="font-weight: bold;">PHASE-SHIFT CLOAK</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Grants the drone and player total stealth and invulnerability while within the singularity's influence.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_phase_shift_cloak_n">PHASE-SHIFT CLOAK</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_phase_shift_cloak_d">Grants the drone and player total stealth and invulnerability while within the singularity's influence.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 5 CORES</div>
                       </div>
                       <div class="module-item" data-type="RESONANCE_OVERLOAD">
-                          <div style="font-weight: bold;">RESONANCE OVERLOAD</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Enemies in the singularity share 30% of all incoming damage with each other via acoustic resonance.</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_resonance_overload_n">RESONANCE OVERLOAD</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_resonance_overload_d">Enemies in the singularity share 30% of all incoming damage with each other via acoustic resonance.</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 4 CORES</div>
                       </div>
                       <div class="module-item" data-type="GAMMA_BURST">
-                          <div style="font-weight: bold;">GAMMA BURST</div>
-                          <div style="font-size: 12px; opacity: 0.8;">Harnesses the energy of a Neutron Flux explosion to buff the player's damage by 10% for each enemy killed (Lasts 12s).</div>
+                          <div style="font-weight: bold;" data-i18n="cbx_mod_gamma_burst_n">GAMMA BURST</div>
+                          <div style="font-size: 12px; opacity: 0.8;" data-i18n="cbx_mod_gamma_burst_d">Harnesses the energy of a Neutron Flux explosion to buff the player's damage by 10% for each enemy killed (Lasts 12s).</div>
                           <div class="cost" style="color: #ffff00; margin-top: 5px;">COST: 4 CORES</div>
                       </div>
                   </div>
                   <div id="drone-preview" style="background: rgba(0, 255, 255, 0.05); border: 1px dashed #00ffff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center;">
-                      <div id="drone-status-name" style="font-size: 18px; color: #00ffaa;">NO ACTIVE DRONE</div>
-                      <div id="drone-status-mods" style="font-size: 12px; margin-top: 10px; color: #aaa;">HACK A DRONE TO BEGIN UPGRADES</div>
-                      <button id="apply-upgrade-btn" style="margin-top: 20px; padding: 10px 20px; background: #00ffff; border: none; color: black; font-family: 'Orbitron', sans-serif; cursor: pointer; display: none;">APPLY MODULE</button>
+                      <div id="drone-status-name" style="font-size: 18px; color: #00ffaa;" data-i18n="cb_no_drone">NO ACTIVE DRONE</div>
+                      <div id="drone-status-mods" style="font-size: 12px; margin-top: 10px; color: #aaa;" data-i18n="cb_hack_drone">HACK A DRONE TO BEGIN UPGRADES</div>
+                      <button id="apply-upgrade-btn" style="margin-top: 20px; padding: 10px 20px; background: #00ffff; border: none; color: black; font-family: 'Orbitron', sans-serif; cursor: pointer; display: none;" data-i18n="cb_apply">APPLY MODULE</button>
                   </div>
               </div>
-              <div style="position: absolute; bottom: 10px; right: 20px; color: #00ffff; font-size: 12px;">[ESC] OR CLICK BACKGROUND TO CLOSE</div>
+              <div style="position: absolute; bottom: 10px; right: 20px; color: #00ffff; font-size: 12px;" data-i18n="cb_esc_bg">[ESC] OR CLICK BACKGROUND TO CLOSE</div>
           </div>
       </div>
 
@@ -1525,34 +1525,34 @@
           .module-item.owned { opacity: 0.5; cursor: default; }
       </style>
 
-      <div id="health" class="stats">HEALTH: <span id="health-val">100</span></div>
-      <div id="grenades" class="stats" style="bottom: 100px; left: 0;">UTILITY: <span id="grenade-count">F:3 E:2</span></div>
+      <div id="health" class="stats"><span data-i18n="cb_h_health">HEALTH:</span> <span id="health-val">100</span></div>
+      <div id="grenades" class="stats" style="bottom: 100px; left: 0;"><span data-i18n="cb_h_utility">UTILITY:</span> <span id="grenade-count">F:3 E:2</span></div>
       <div id="ammo" class="stats">
         <div id="slot-rifle" class="weapon-slot">
           <div class="ammo-variant-container">
             <img id="rifle-ammo-icon" class="ammo-icon" style="display: none;">
-            <div>RIFLE: <span id="rifle-ammo">30 / 60</span></div>
+            <div><span data-i18n="cb_h_rifle">RIFLE:</span> <span id="rifle-ammo">30 / 60</span></div>
           </div>
           <div id="rifle-mods" class="mod-indicator-container"></div>
         </div>
         <div id="slot-sniper" class="weapon-slot">
           <div class="ammo-variant-container">
             <img id="sniper-ammo-icon" class="ammo-icon" style="display: none;">
-            <div>SNIPER: <span id="sniper-ammo">5 / 10</span></div>
+            <div><span data-i18n="cb_h_sniper">SNIPER:</span> <span id="sniper-ammo">5 / 10</span></div>
           </div>
           <div id="sniper-mods" class="mod-indicator-container"></div>
         </div>
-        <div id="slot-ext" class="weapon-slot" style="color: #00aaff;">EXTINGUISHER: <span id="ext-ammo">100%</span></div>
-        <div id="slot-turret" class="weapon-slot" style="color: #00ffaa;">SENTRY TURRET: <span id="turret-ammo">2</span></div>
+        <div id="slot-ext" class="weapon-slot" style="color: #00aaff;"><span data-i18n="cb_h_ext">EXTINGUISHER:</span> <span id="ext-ammo">100%</span></div>
+        <div id="slot-turret" class="weapon-slot" style="color: #00ffaa;"><span data-i18n="cb_h_turret">SENTRY TURRET:</span> <span id="turret-ammo">2</span></div>
         <div id="thermal-slot" class="weapon-slot" style="color: #00ffaa; margin-top: 10px;">
-            THERMAL [T]: <span id="thermal-val">100%</span>
+            <span data-i18n="cb_h_thermal">THERMAL [T]:</span> <span id="thermal-val">100%</span>
             <div id="thermal-bar-container" style="width: 100%; height: 6px; background: #003300; margin-top: 4px; border: 1px solid #00ffaa;">
                 <div id="thermal-bar" style="width: 100%; height: 100%; background: #00ffaa; transition: width 0.1s;"></div>
             </div>
         </div>
       </div>
-      <div id="score" class="stats">SCORE: <span id="score-val">0</span></div>
-      <div id="heat-hud" class="stats" style="top: 100px; right: 0; color: #ff3300; font-size: 18px; display: none;">HEAT LEVEL: <span id="heat-val">1</span></div>
+      <div id="score" class="stats"><span data-i18n="cb_h_score">SCORE:</span> <span id="score-val">0</span></div>
+      <div id="heat-hud" class="stats" style="top: 100px; right: 0; color: #ff3300; font-size: 18px; display: none;"><span data-i18n="cb_h_heat">HEAT LEVEL:</span> <span id="heat-val">1</span></div>
       
       <!-- Chamber Progress HUD -->
       <div id="chamber-progress">
@@ -1566,25 +1566,25 @@
 
       <!-- Drone Status HUD -->
       <div id="drone-status-hud" class="stats" style="top: 130px; right: 0; color: #00ffff; font-size: 14px; text-align: right; display: none;">
-          <div style="font-size: 10px; opacity: 0.7; letter-spacing: 2px;">ALLIED DRONE NETWORK</div>
+          <div style="font-size: 10px; opacity: 0.7; letter-spacing: 2px;" data-i18n="cb_ally_net">ALLIED DRONE NETWORK</div>
           <div id="drone-count-val">ACTIVE UNITS: 0</div>
           <div id="drone-mission-val" style="font-size: 11px; color: #00ffaa; margin-top: 5px;">STATUS: STANDBY</div>
       </div>
 
       <!-- Ability HUD -->
       <div id="ability-hud" class="stats" style="top: 160px; right: 0; color: #ff00ff; font-size: 14px; text-align: right; display: none;">
-          <div style="font-size: 10px; opacity: 0.7; letter-spacing: 2px;">NEURAL ABILITY</div>
+          <div style="font-size: 10px; opacity: 0.7; letter-spacing: 2px;" data-i18n="cb_neural_ability">NEURAL ABILITY</div>
           <div id="ability-name-val">ACQUIRED: NONE</div>
           <div id="ability-cooldown-bar-container" style="width: 100%; height: 6px; background: #330033; margin-top: 4px; border: 1px solid #ff00ff;">
               <div id="ability-cooldown-bar" style="width: 0%; height: 100%; background: #ff00ff; transition: width 0.1s;"></div>
           </div>
-          <div style="font-size: 10px; opacity: 0.5; margin-top: 4px;">[C] ACTIVATE | [CAPSLOCK] CYCLE</div>
+          <div style="font-size: 10px; opacity: 0.5; margin-top: 4px;" data-i18n="cb_c_activate">[C] ACTIVATE | [CAPSLOCK] CYCLE</div>
       </div>
 
       <!-- Kill Streak HUD -->
       <div id="kill-streak-hud" style="position: absolute; top: 20px; left: 20px; color: #ff4400; font-size: 24px; font-weight: bold; text-shadow: 0 0 10px #ff4400; display: none; pointer-events: none; z-index: 105;">
-          <div style="font-size: 10px; color: #fff; opacity: 0.6; letter-spacing: 3px; margin-bottom: 2px;">NEURAL CHAIN</div>
-          <span id="kill-streak-val">0</span>x MULTIPLIER
+          <div style="font-size: 10px; color: #fff; opacity: 0.6; letter-spacing: 3px; margin-bottom: 2px;" data-i18n="cb_neural_chain">NEURAL CHAIN</div>
+          <span id="kill-streak-val">0</span><span data-i18n="cb_x_mult">x MULTIPLIER</span>
           <div id="kill-streak-bar-container" style="width: 100%; height: 4px; background: rgba(255, 68, 0, 0.2); margin-top: 4px; border: 1px solid rgba(255, 68, 0, 0.4);">
               <div id="kill-streak-bar" style="width: 100%; height: 100%; background: #ff4400; box-shadow: 0 0 10px #ff4400; transition: width 0.1s linear;"></div>
           </div>
@@ -1592,30 +1592,30 @@
 
       <!-- Daily Challenge HUD -->
       <div id="daily-challenge-hud" style="position: absolute; bottom: 170px; left: 20px; width: 220px; background: rgba(0, 208, 255, 0.05); border: 1px solid rgba(0, 208, 255, 0.2); padding: 10px; pointer-events: none; z-index: 105; display: none;">
-          <div style="font-size: 9px; color: #00d0ff; opacity: 0.7; letter-spacing: 2px; margin-bottom: 5px; border-bottom: 1px solid rgba(0, 208, 255, 0.2); padding-bottom: 3px;">DAILY OBJECTIVE</div>
+          <div style="font-size: 9px; color: #00d0ff; opacity: 0.7; letter-spacing: 2px; margin-bottom: 5px; border-bottom: 1px solid rgba(0, 208, 255, 0.2); padding-bottom: 3px;" data-i18n="cb_daily_obj">DAILY OBJECTIVE</div>
           <div id="daily-challenge-text" style="font-size: 11px; color: #fff; line-height: 1.3;">RECOVER 5 DATA CORES FROM HOSTILE UNITS.</div>
           <div id="daily-challenge-progress" style="font-size: 10px; color: #00ffaa; margin-top: 5px;">PROGRESS: 0 / 5</div>
       </div>
 
-      <div id="tech-cores-hud" class="stats" style="top: 40px; right: 0; color: #ffff00; font-size: 18px;">CORES: <span id="cores-val">0</span></div>
-      <div id="scrap-hud" class="stats" style="top: 70px; right: 0; color: #ffaa00; font-size: 18px;">CREDITS: <span id="scrap-val">0</span></div>
-      <div id="instructions" style="opacity: 0.8;">[WASD] MOVE | [SPACE] JUMP | [CLICK] SHOOT | [1-4] WEAPONS | [Q] SWAP | [R] RELOAD | [V] MELEE | [C] ABILITY | [G/F] UTILITY | [T] THERMAL | [X] COMMANDS</div>
+      <div id="tech-cores-hud" class="stats" style="top: 40px; right: 0; color: #ffff00; font-size: 18px;"><span data-i18n="cb_h_cores">CORES:</span> <span id="cores-val">0</span></div>
+      <div id="scrap-hud" class="stats" style="top: 70px; right: 0; color: #ffaa00; font-size: 18px;"><span data-i18n="cb_h_credits">CREDITS:</span> <span id="scrap-val">0</span></div>
+      <div id="instructions" style="opacity: 0.8;" data-i18n="cb_controls">[WASD] MOVE | [SPACE] JUMP | [CLICK] SHOOT | [1-4] WEAPONS | [Q] SWAP | [R] RELOAD | [V] MELEE | [C] ABILITY | [G/F] UTILITY | [T] THERMAL | [X] COMMANDS</div>
     </div>
     <!-- Leaderboard Modal -->
     <div id="leaderboard-modal" class="screen" style="display: none; background: rgba(0, 0, 0, 0.95); z-index: 3000;">
         <div style="width: 80%; max-width: 600px; border: 2px solid #00d0ff; background: #0a0a0c; padding: 40px; box-shadow: 0 0 50px rgba(0, 208, 255, 0.2);">
-            <div class="title" style="font-size: 32px; margin-bottom: 20px; color: #00d0ff;">MERIDIAN LEADERBOARD</div>
+            <div class="title" style="font-size: 32px; margin-bottom: 20px; color: #00d0ff;" data-i18n="cb_meridian_lb">MERIDIAN LEADERBOARD</div>
             <div id="leaderboard-list" style="margin-bottom: 30px; font-family: monospace; font-size: 16px; color: #fff;">
                 <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 1px solid #00d0ff; padding-bottom: 10px; margin-bottom: 10px; color: #00d0ff;">
-                    <span>OPERATOR</span>
-                    <span>ROOM</span>
-                    <span>SCORE</span>
+                    <span data-i18n="cb_lb_operator">OPERATOR</span>
+                    <span data-i18n="cb_lb_room">ROOM</span>
+                    <span data-i18n="cb_lb_score">SCORE</span>
                 </div>
                 <div id="leaderboard-entries">
                     <!-- Entries injected via JS -->
                 </div>
             </div>
-            <button id="close-leaderboard-btn" class="deploy-btn" style="width: 100%;">RETURN</button>
+            <button id="close-leaderboard-btn" class="deploy-btn" style="width: 100%;" data-i18n="cb_lb_return">RETURN</button>
         </div>
     </div>
 
@@ -1661,6 +1661,7 @@
         __cbOriginalConsoleError('Unhandled promise rejection:', event.reason);
       });
     </script>
+    <script src="/js/game-i18n.js"></script>
     <script type="module" src="main.js"></script>
     <script src="https://storage.googleapis.com/rosebud_staticfiles/ChatManager.js"></script>
     <script src="https://storage.googleapis.com/rosebud_staticfiles/ImageGenerator.js"></script>

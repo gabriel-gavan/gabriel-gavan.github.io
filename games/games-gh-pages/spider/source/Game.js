@@ -279,6 +279,7 @@ export default class Game {
      * @returns {Promise}
      */
     async win() {
+    try { if (window.NeonProgress) NeonProgress.report({ score: this.score.score, win: true, stars: 3 }); } catch (e) { /* progress optional */ }
         this.score.stopTimer();
         this.score.addBonus();
         this.sounds.play("win");

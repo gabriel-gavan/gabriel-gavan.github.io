@@ -222,6 +222,7 @@
       .pill { width: 100%; justify-content: space-between; }
     }
   </style>
+<script src="/js/game-i18n.js"></script>
 </head>
 <body>
 
@@ -232,8 +233,8 @@
     <div class="top-banner"><div class="top-banner-inner"></div></div>
 
     <div class="game-header">
-      <div class="title">🏃 Neon Runner Rush <span style="opacity:.65;font-weight:700;">(Endless)</span></div>
-      <div><a href="index.html">⬅ Back to Hub</a></div>
+      <div class="title">🏃 Neon Runner Rush <span style="opacity:.65;font-weight:700;">(<span data-i18n="nrr_endless">Endless</span>)</span></div>
+      <div><a href="index.html" data-i18n="g_back">⬅ Back to Hub</a></div>
     </div>
 
     <div class="game-body">
@@ -248,18 +249,17 @@
           </div>
           <div class="right-controls">
             <div class="pill" id="hudPill">
-              <span>Score: <b id="hudScore">0</b></span>
-              <span>Best: <b id="hudBest">0</b></span>
-              <span>Coins: <b id="hudCoins">0</b></span>
-              <span>Boost: <b id="hudBoost">Ready</b></span>
+              <span><span data-i18n="g_score">Score</span>: <b id="hudScore">0</b></span>
+              <span><span data-i18n="g_best">Best</span>: <b id="hudBest">0</b></span>
+              <span><span data-i18n="sr_coins">Coins</span>: <b id="hudCoins">0</b></span>
+              <span><span data-i18n="no_boost">Boost</span>: <b id="hudBoost">Ready</b></span>
             </div>
           </div>
         </div>
       </div>
 
       <div class="hint">
-        <b>Controls:</b> <b>Space / Tap</b> to jump. <b>Hold</b> to boost (short sprint). Collect coins, avoid obstacles.
-        Unlock characters in <b>Skins</b>. <span style="opacity:.9;">Mobile: tap/hold anywhere on canvas.</span>
+        <span data-i18n="nrr_hint">Controls: Space / Tap to jump. Hold to boost (short sprint). Collect coins, avoid obstacles. Unlock characters in Skins. Mobile: tap/hold anywhere on the game.</span>
       </div>
 	  	 <!-- ===========================
      PC-ONLY LONG SEO TEXT
@@ -583,12 +583,28 @@ responsive feel across all devices, ensuring fast gameplay without latency issue
   // Powerups state
   const effects = { shield: 0, magnet: 0 };
 
+  // translated text (shared game helper); English fallback when a key is missing
+  function L(k, fb, vars){
+    let v = window.GI18N ? GI18N.t(k, vars) : "";
+    if (!v || v === k) { v = fb; Object.keys(vars || {}).forEach(n => { v = v.split("{" + n + "}").join(vars[n]); }); }
+    return v;
+  }
+  // button labels follow state; "resume" is a flag, not a label check (labels are translated)
+  let canResume = false;
+  function labelButtons(){
+    btnStart.textContent = state.mode === "play" ? "⏸ " + L("nrr_pause", "Pause")
+      : canResume && state.mode === "menu" ? "▶ " + L("nrr_resume", "Resume")
+      : "▶ " + L("g_start", "Start");
+    btnRetry.textContent = "♻ " + L("nrr_retry", "Retry");
+    btnShop.textContent = state.mode === "skins" ? "⬅ " + L("nrr_back", "Back") : "🧬 " + L("nrr_skins", "Skins");
+  }
+  if (window.GI18N) GI18N.ready.then(() => { labelButtons(); setHUD(); });
   function setHUD(){
     hudScore.textContent = String(Math.floor(state.score));
     hudBest.textContent  = String(Math.floor(state.best));
     hudCoins.textContent = String(Math.floor(state.coins));
-    hudBoost.textContent = state.boost.active ? "BOOST!" :
-      state.boost.energy >= 1 ? "Ready" :
+    hudBoost.textContent = state.boost.active ? L("nrr_boost_on", "BOOST!") :
+      state.boost.energy >= 1 ? L("no_ready", "Ready") :
       `${Math.floor(state.boost.energy*100)}%`;
   }
 
@@ -636,26 +652,31 @@ responsive feel across all devices, ensuring fast gameplay without latency issue
   function startGame(){
     resetRun();
     state.mode = "play";
-    btnStart.textContent = "⏸ Pause";
+    canResume = false;
+    labelButtons();
   }
 
   function killGame(){
     state.mode = "dead";
-    btnStart.textContent = "▶ Start";
+    state.deadAt = performance.now();
+    canResume = false;
+    labelButtons();
     state.coins += state.sessionCoins;
     if (state.score > state.best) state.best = Math.floor(state.score);
     savePersist();
     setHUD();
+    try { if (window.NeonProgress) NeonProgress.report({ score: Math.floor(state.score), stars: state.score >= 2500 ? 3 : state.score >= 1000 ? 2 : state.score >= 300 ? 1 : 0 }); } catch (e) { /* progress optional */ }
   }
 
   function togglePause(){
     if (state.mode === "play"){
       state.mode = "menu";
-      btnStart.textContent = "▶ Resume";
-    } else if (state.mode === "menu" && btnStart.textContent.includes("Resume")){
+      canResume = true;
+    } else if (state.mode === "menu" && canResume){
       state.mode = "play";
-      btnStart.textContent = "⏸ Pause";
+      canResume = false;
     }
+    labelButtons();
   }
 
   // Input helpers
@@ -676,7 +697,15 @@ responsive feel across all devices, ensuring fast gameplay without latency issue
     if (e.code === "KeyP"){
       togglePause();
     }
+    // Enter (or Space) starts a run from the menu or after a crash, and resumes a paused one
+    if ((e.code === "Enter" || e.code === "NumpadEnter" || e.code === "Space") && state.mode !== "play" && !e.repeat){
+      e.preventDefault();
+      if (state.mode === "menu" && canResume) togglePause();
+      else if (state.mode !== "dead" || performance.now() - (state.deadAt || 0) > 600) startGame();
+    }
   }, {passive:false});
+  window.addEventListener("blur", () => { state.jumpHeld = false; state.boostHeld = false; });
+  document.addEventListener("visibilitychange", () => { if (document.hidden && state.mode === "play") togglePause(); });
 
   window.addEventListener("keyup", (e) => {
     if (e.code === "Space" || e.code === "ArrowUp"){
@@ -708,7 +737,7 @@ responsive feel across all devices, ensuring fast gameplay without latency issue
     }
 
     if (state.mode === "menu"){
-      if (btnStart.textContent.includes("Resume")) togglePause();
+      if (canResume) togglePause();
       else startGame();
       return;
     }
@@ -747,15 +776,15 @@ responsive feel across all devices, ensuring fast gameplay without latency issue
   btnStart.addEventListener("click", () => {
     if (state.mode === "play"){ togglePause(); return; }
     if (state.mode === "menu"){
-      if (btnStart.textContent.includes("Resume")) togglePause();
+      if (canResume) togglePause();
       else startGame();
       return;
     }
     if (state.mode === "dead"){ startGame(); return; }
     if (state.mode === "skins"){
       state.mode = "menu";
-      btnStart.textContent = "▶ Start";
-      btnShop.textContent = "🧬 Skins";
+      canResume = false;
+      labelButtons();
       return;
     }
   });
@@ -766,13 +795,11 @@ responsive feel across all devices, ensuring fast gameplay without latency issue
     if (state.mode === "play") return;
     if (state.mode !== "skins"){
       state.mode = "skins";
-      btnShop.textContent = "⬅ Back";
-      btnStart.textContent = "▶ Start";
     } else {
       state.mode = "menu";
-      btnShop.textContent = "🧬 Skins";
-      btnStart.textContent = "▶ Start";
     }
+    canResume = false;
+    labelButtons();
   });
 
   function rectHit(ax,ay,aw,ah,bx,by,bw,bh){
@@ -989,8 +1016,8 @@ responsive feel across all devices, ensuring fast gameplay without latency issue
     hudScore.textContent = String(Math.floor(state.score));
     hudBest.textContent  = String(Math.floor(state.best));
     hudCoins.textContent = String(Math.floor(state.coins + state.sessionCoins));
-    hudBoost.textContent = state.boost.active ? "BOOST!" :
-      state.boost.energy >= 1 ? "Ready" :
+    hudBoost.textContent = state.boost.active ? L("nrr_boost_on", "BOOST!") :
+      state.boost.energy >= 1 ? L("no_ready", "Ready") :
       `${Math.floor(state.boost.energy*100)}%`;
   }
 
@@ -1508,8 +1535,8 @@ responsive feel across all devices, ensuring fast gameplay without latency issue
     ctx.textBaseline = "middle";
 
     const chips = [];
-    if (effects.shield > 0) chips.push({ label:`🛡 Shield ${effects.shield.toFixed(1)}s`, col: theme.good });
-    if (effects.magnet > 0) chips.push({ label:`🧲 Magnet ${effects.magnet.toFixed(1)}s`, col: theme.neonB });
+    if (effects.shield > 0) chips.push({ label:`🛡 ${L("no_shield", "Shield")} ${effects.shield.toFixed(1)}s`, col: theme.good });
+    if (effects.magnet > 0) chips.push({ label:`🧲 ${L("no_magnet", "Magnet")} ${effects.magnet.toFixed(1)}s`, col: theme.neonB });
 
     let x = 16;
     let y = 86;
@@ -1537,12 +1564,13 @@ responsive feel across all devices, ensuring fast gameplay without latency issue
     if (state.mode === "menu"){
       drawCenterPanel(
         "NEON RUNNER RUSH",
-        "Tap / Space to jump • Hold to boost • Collect coins • Avoid obstacles\nPress Start to run"
+        canResume ? L("nrr_paused_body", "Paused\nPress Resume to continue")
+                  : L("nrr_menu_body", "Tap / Space to jump • Hold to boost • Collect coins • Avoid obstacles\nPress Start to run")
       );
     } else if (state.mode === "dead"){
       drawCenterPanel(
-        "RUN OVER",
-        `Score: ${Math.floor(state.score)}   •   Coins: +${state.sessionCoins}\nTap / Start to play again`
+        L("nrr_run_over", "RUN OVER"),
+        L("nrr_over_body", "Score: {s}   •   Coins: +{c}\nTap / Start to play again", { s: Math.floor(state.score), c: state.sessionCoins })
       );
     } else if (state.mode === "skins"){
       drawSkinsUI();
@@ -1573,7 +1601,7 @@ responsive feel across all devices, ensuring fast gameplay without latency issue
 
     ctx.fillStyle = "rgba(156,163,175,0.95)";
     ctx.font = "12px system-ui";
-    ctx.fillText("Tip: Boost helps you clear tight sequences, but drains energy.", W/2, H*0.52);
+    ctx.fillText(L("nrr_tip_boost", "Tip: Boost helps you clear tight sequences, but drains energy."), W/2, H*0.52);
     ctx.restore();
   }
 
@@ -1603,11 +1631,11 @@ responsive feel across all devices, ensuring fast gameplay without latency issue
     ctx.textBaseline = "middle";
     ctx.fillStyle = theme.text;
     ctx.font = "20px system-ui";
-    ctx.fillText("Skins / Characters", px+20, py+26);
+    ctx.fillText(L("nrr_skins_title", "Skins / Characters"), px+20, py+26);
 
     ctx.fillStyle = "rgba(203,213,245,0.9)";
     ctx.font = "12px system-ui";
-    ctx.fillText(`Wallet: ${state.coins} coins`, px+20, py+52);
+    ctx.fillText(L("nrr_wallet", "Wallet: {n} coins", { n: state.coins }), px+20, py+52);
 
     const cols = 4;
     const gap = 12;
@@ -1673,7 +1701,7 @@ responsive feel across all devices, ensuring fast gameplay without latency issue
 
       ctx.fillStyle = unlocked ? "rgba(34,197,94,0.95)" : "rgba(250,204,21,0.95)";
       ctx.font = "12px system-ui";
-      ctx.fillText(unlocked ? "Unlocked" : `${s.price} coins`, ax, cy + 138);
+      ctx.fillText(unlocked ? L("nrr_unlocked", "Unlocked") : L("nrr_n_coins", "{n} coins", { n: s.price }), ax, cy + 138);
 
       skinsUI.cards.push({ id:s.id, x:cx, y:cy, w:cardW, h:cardH });
     }
@@ -1684,7 +1712,7 @@ responsive feel across all devices, ensuring fast gameplay without latency issue
     const btnY = py + panelH - 58;
     const btnH = 34;
 
-    const equipLabel = activeUnlocked ? (state.selectedSkin === active.id ? "Equipped" : "Equip") : "Equip (locked)";
+    const equipLabel = activeUnlocked ? (state.selectedSkin === active.id ? L("nrr_equipped", "Equipped") : L("nrr_equip", "Equip")) : L("nrr_equip_locked", "Equip (locked)");
     const equipW = 200;
     const equipX = px + panelW - equipW - 20;
 
@@ -1692,7 +1720,7 @@ responsive feel across all devices, ensuring fast gameplay without latency issue
     skinsUI.btnEquip = { x:equipX, y:btnY, w:equipW, h:btnH, enabled: activeUnlocked && state.selectedSkin !== active.id };
 
     const canBuy = !activeUnlocked && state.coins >= active.price;
-    const buyLabel = activeUnlocked ? "Owned" : (canBuy ? "Unlock" : `Need ${active.price - state.coins} coins`);
+    const buyLabel = activeUnlocked ? L("nrr_owned", "Owned") : (canBuy ? L("nrr_unlock", "Unlock") : L("nrr_need", "Need {n} coins", { n: active.price - state.coins }));
     const buyW = 200;
     const buyX = equipX - buyW - 12;
 
@@ -1703,7 +1731,7 @@ responsive feel across all devices, ensuring fast gameplay without latency issue
     ctx.textBaseline = "middle";
     ctx.fillStyle = "rgba(203,213,245,0.9)";
     ctx.font = "12px system-ui";
-    ctx.fillText("Tip: Coins are saved. Unlocks persist across games.", px+20, btnY + btnH/2);
+    ctx.fillText(L("nrr_tip_coins", "Tip: Coins are saved. Unlocks persist across games."), px+20, btnY + btnH/2);
 
     ctx.restore();
   }

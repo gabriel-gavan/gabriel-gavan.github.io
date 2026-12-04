@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Neon Deckrunner – Card Roguelike</title>
-<meta name="description" content="Build a deck of neon hacks, pick your path through the grid and defeat the Core Overlord. A short turn-based card roguelike.">
+<meta name="description" content="Build a deck of neon hacks, collect relics, pick your path through the grid and defeat the Core Overlord. A short turn-based card roguelike with 5 Heat levels.">
 <style>
   :root { color-scheme: dark; --cy: #22d3ee; --pk: #f472b6; --yl: #facc15; --gr: #4ade80; }
   * { box-sizing: border-box; }
@@ -73,6 +73,18 @@
   .panel p { color: #cbd5e1; }
   .choices { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 12px 0; }
   .grid { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .card.relic { border-color: rgba(167,139,250,.8); box-shadow: 0 0 12px rgba(167,139,250,.3); width: 140px; align-items: center; text-align: center; }
+  .card.relic .ri { font-size: 30px; }
+  .relics { display: flex; gap: 2px; font-size: 16px; flex-wrap: wrap; }
+  .relics span { cursor: help; }
+  .relics .heat { font-size: 12px; font-weight: 800; color: #fb923c; padding: 2px 6px; border: 1px solid rgba(251,146,60,.6); border-radius: 999px; }
+  .score { background: rgba(15,23,42,.8); border: 1px solid rgba(139,92,246,.35); border-radius: 12px; padding: 10px 12px; margin: 10px auto; max-width: 340px; }
+  .score .rows { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; font-size: 13px; color: #cbd5e1; text-align: left; }
+  .score .rows b { color: #fde68a; text-align: right; }
+  .score .total { margin-top: 8px; font-size: 15px; } .score .total b { font-size: 20px; color: #fde68a; }
+  .heatpick .hb { margin: 0 3px; width: 36px; height: 32px; border-radius: 10px; border: 1px solid rgba(251,146,60,.6); background: #0b1224; color: #e5e7eb; font-weight: 800; cursor: pointer; }
+  .heatpick .hb.on { background: linear-gradient(135deg, #f97316, #ef4444); }
+  .heatinfo { font-size: 12px; color: #94a3b8; }
   @media (max-width: 560px) {
     .arena { grid-template-columns: 1fr; }
     .unit { min-height: 0; }
@@ -92,6 +104,7 @@
       <span class="pill"><span data-i18n="dr_floor">Floor</span> <b id="sFloor">0</b>/8</span>
       <span class="pill btnp" id="deckBtn" role="button" tabindex="0">🂠 <span data-i18n="dr_deck">Deck</span> <b id="sDeck">10</b></span>
     </div>
+    <div class="relics" id="relicBar"></div>
   </div>
 
   <section class="view" id="mapView">
@@ -131,6 +144,9 @@
 (() => {
   "use strict";
   const T = (k, v) => (window.GI18N ? GI18N.t(k, v) : k);
+  const TT = (k, fb, v) => { const s = T(k, v); return !s || s === k ? fb : s; }; // translated text or the English fallback
+  const cardName = k => TT("dr_c_" + k, CARDS[k].n);
+  const enemyName = k => TT("dr_e_" + k, ENEMIES[k].n);
   const adBreak = () => { try { if (window.NeonAds && NeonAds.breakPoint) NeonAds.breakPoint(); } catch (e) { /* ads optional */ } };
   const progress = r => { try { if (window.NeonProgress) NeonProgress.report(r); } catch (e) { /* progress optional */ } };
   // ---------- data ----------
@@ -179,7 +195,24 @@
     boss:   { n: "Core Overlord", a: "👁️", hp: [118, 118], boss: true, moves: [{ atk: 10 }, { atk: 4, h: 3, shock: 1 }, { def: 12, str: 2 }, { atk: 18 }] },
   };
   const NORMAL = ["glitch", "drones", "golem", "virus", "sniper"], ELITE = ["sentinel", "hydra"];
-  const ICON = { fight: "⚔️", elite: "💀", rest: "🔥", cache: "💎", boss: "👑" };
+  const ICON = { fight: "⚔️", elite: "💀", rest: "🔥", cache: "💎", event: "❓", boss: "👑" };
+  // relics: passive bonuses for the rest of the run
+  const RELICS = {
+    core:    { i: "🔋", n: "Overclocked Core", d: "+1 energy on your first turn of each fight." },
+    armor:   { i: "🛡️", n: "Nano Armor", d: "Start each fight with 6 block." },
+    spikes:  { i: "🌵", n: "Spiked Shell", d: "When an attack hits your block, deal 3 damage back." },
+    drone:   { i: "🚑", n: "Med Drone", d: "Heal 4 HP after each fight." },
+    chip:    { i: "🍀", n: "Lucky Chip", d: "Card rewards offer 4 cards instead of 3." },
+    cell:    { i: "💪", n: "Power Cell", d: "Start each fight with 1 Power." },
+    static:  { i: "⚡", n: "Static Field", d: "Enemies start each fight with 1 Shock." },
+    bag:     { i: "🎒", n: "Deep Pockets", d: "Draw 6 cards each turn instead of 5." },
+    vamp:    { i: "🧛", n: "Vampiric Code", d: "Heal 1 HP whenever you play an Attack." },
+    plating: { i: "❤️", n: "Firewall Plating", d: "+12 max HP (and heal 12)." },
+  };
+  const relicName = k => TT("dr_r_" + k, RELICS[k].n);
+  const relicDesc = k => TT("dr_rd_" + k, RELICS[k].d);
+  const has = k => run && run.relics.includes(k);
+  const MAX_HEAT = 5;
   const FLOORS = 7; // + boss = 8
 
   // ---------- helpers ----------
@@ -201,14 +234,37 @@
 
   // ---------- run state ----------
   let run, combat = null;
-  function newRun() {
+  function newRun(heat) {
     run = {
-      hp: 70, maxHp: 70, floor: 0, pos: null,
+      hp: 70, maxHp: 70, floor: 0, pos: null, heat: heat || 0, relics: [], turns: 0, elites: 0,
       deck: ["strike", "strike", "strike", "strike", "strike", "defend", "defend", "defend", "defend", "zap"],
       map: genMap(),
     };
     combat = null;
-    updateTop(); showMap();
+    updateTop();
+    // every run starts with a choice of relic, so no two runs play the same
+    showRelicChoice(T("dr_start_relic"), () => showMap());
+  }
+  function addRelic(k) {
+    run.relics.push(k);
+    if (k === "plating") { run.maxHp += 12; run.hp += 12; }
+    updateTop();
+  }
+  function relicChoices(n) {
+    return shuffle(Object.keys(RELICS).filter(k => !run.relics.includes(k))).slice(0, n);
+  }
+  function relicEl(k, onClick) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "card relic";
+    b.innerHTML = `<span class="ri">${RELICS[k].i}</span><span class="nm">${relicName(k)}</span><span class="ds">${relicDesc(k)}</span>`;
+    if (onClick) b.onclick = onClick;
+    return b;
+  }
+  function showRelicChoice(title, then) {
+    const pool = relicChoices(3);
+    if (!pool.length) return then();
+    panel(`<h2>${title}</h2><p>${T("dr_relic_text")}</p><div class="choices" id="relicChoices"></div>`);
+    pool.forEach(k => $("relicChoices").appendChild(relicEl(k, () => { addRelic(k); closePanel(); then(); })));
   }
   function genMap() {
     const floors = [];
@@ -221,6 +277,7 @@
         else {
           const r = Math.random();
           type = r < 0.55 ? "fight" : r < 0.72 && f >= 2 ? "elite" : r < 0.86 && f >= 2 ? "rest" : r < 0.86 ? "fight" : "cache";
+          if (type === "fight" && Math.random() < 0.3) type = "event";
         }
         row.push({ f, l, type, next: [] });
       }
@@ -247,6 +304,8 @@
     $("sHp").textContent = `${run.hp}/${run.maxHp}`;
     $("sFloor").textContent = run.floor;
     $("sDeck").textContent = run.deck.length;
+    $("relicBar").innerHTML = run.relics.map(k => `<span title="${relicName(k)}: ${relicDesc(k)}">${RELICS[k].i}</span>`).join("")
+      + (run.heat ? `<span class="heat" title="${T("dr_heat")} ${run.heat}">🌡${run.heat}</span>` : "");
   }
 
   // ---------- map view ----------
@@ -299,24 +358,30 @@
     else if (n.type === "elite") startCombat(pick(ELITE), n.f);
     else if (n.type === "boss") startCombat("boss", n.f);
     else if (n.type === "rest") showRest();
-    else if (n.type === "cache") { run.hp = Math.min(run.maxHp, run.hp + 8); updateTop(); showReward(T("dr_cache"), T("dr_cache_text"), false); }
+    else if (n.type === "event") showEvent();
+    else if (n.type === "cache") {
+      run.hp = Math.min(run.maxHp, run.hp + 8); updateTop();
+      const k = relicChoices(1)[0];
+      if (k) addRelic(k);
+      showReward(T("dr_cache"), k ? T("dr_cache_relic", { relic: RELICS[k].i + " " + relicName(k) }) : T("dr_cache_text"), false);
+    }
   }
 
   // ---------- combat ----------
   function startCombat(key, floor) {
     const d = ENEMIES[key];
-    const scaleHp = d.boss ? 1 : 1 + floor * 0.1;
+    const scaleHp = (d.boss ? 1 : 1 + floor * 0.1) * (1 + run.heat * 0.12);
     const hp = Math.round((d.hp[0] + rnd(d.hp[1] - d.hp[0] + 1)) * scaleHp);
     combat = {
-      key, def: d, atkBonus: d.boss ? 0 : Math.floor(floor / 2),
-      e: { hp, maxHp: hp, block: 0, str: 0, weak: 0, shock: 0, move: 0 },
-      p: { block: 0, str: 0, weak: 0, shock: 0, energy: 3 },
-      draw: shuffle([...run.deck]), discard: [], burnt: [], hand: [], busy: false,
+      key, def: d, atkBonus: (d.boss ? 0 : Math.floor(floor / 2)) + Math.floor((run.heat + 1) / 2),
+      e: { hp, maxHp: hp, block: 0, str: 0, weak: 0, shock: has("static") ? 1 : 0, move: 0 },
+      p: { block: 0, str: has("cell") ? 1 : 0, weak: 0, shock: 0, energy: 3 },
+      draw: shuffle([...run.deck]), discard: [], burnt: [], hand: [], busy: false, turn: 0,
     };
     $("mapView").classList.remove("show"); $("combatView").classList.add("show");
-    $("eName").textContent = d.n + (d.elite ? " · " + T("dr_elite") : d.boss ? " · " + T("dr_boss") : "");
+    $("eName").textContent = enemyName(key) + (d.elite ? " · " + T("dr_elite") : d.boss ? " · " + T("dr_boss") : "");
     $("eAvatar").textContent = d.a;
-    log(T("dr_log_block_path", { name: d.n }));
+    log(T("dr_log_block_path", { name: enemyName(key) }));
     startPlayerTurn();
   }
   function drawCards(n) {
@@ -327,8 +392,11 @@
     }
   }
   function startPlayerTurn() {
-    combat.p.block = 0; combat.p.energy = 3;
-    drawCards(5);
+    combat.turn++; run.turns++;
+    const first = combat.turn === 1;
+    combat.p.block = first && has("armor") ? 6 : 0;
+    combat.p.energy = 3 + (first && has("core") ? 1 : 0);
+    drawCards(has("bag") ? 6 : 5);
     combat.busy = false;
     render();
   }
@@ -342,6 +410,10 @@
     const absorbed = Math.min(target.block, dmg);
     target.block -= absorbed;
     const real = dmg - absorbed;
+    if (isPlayer && absorbed > 0 && has("spikes") && combat.e.hp > 0) {
+      combat.e.hp = Math.max(0, combat.e.hp - 3);
+      floatText($("eBox"), "-3 🌵", "#fb7185");
+    }
     if (isPlayer) run.hp = Math.max(0, run.hp - real); else target.hp = Math.max(0, target.hp - real);
     floatText(box, real > 0 ? `-${real}` : T("dr_blocked"), real > 0 ? "#fb7185" : "#93c5fd");
     box.classList.remove("hit"); void box.offsetWidth; box.classList.add("hit");
@@ -359,6 +431,7 @@
     combat.hand.splice(idx, 1);
     const p = combat.p, e = combat.e;
     if (c.dmg) for (let h = 0; h < (c.hits || 1); h++) { if (e.hp > 0) applyDamage(e, calcDamage(p, e, c.dmg), $("eBox"), false); }
+    if (c.t === "atk" && has("vamp") && run.hp < run.maxHp) { run.hp = Math.min(run.maxHp, run.hp + 1); }
     if (c.block) { p.block += c.block; floatText($("pBox"), `+${c.block} 🛡`, "#93c5fd"); }
     if (c.shock) e.shock += c.shock;
     if (c.weak) e.weak += c.weak;
@@ -367,7 +440,7 @@
     if (c.str) p.str += c.str;
     if (c.draw) drawCards(c.draw);
     (c.exhaust ? combat.burnt : combat.discard).push(key);
-    log(T("dr_log_play", { card: c.n }));
+    log(T("dr_log_play", { card: cardName(key) }));
     updateTop();
     if (e.hp <= 0) return winCombat();
     render();
@@ -389,12 +462,13 @@
     if (mv.weak) p.weak += mv.weak;
     if (mv.shock) p.shock += mv.shock;
     if (mv.atk) for (let h = 0; h < (mv.h || 1); h++) applyDamage(p, calcDamage(e, p, mv.atk + combat.atkBonus), $("pBox"), true);
-    log(T(mv.atk ? "dr_log_attacks" : mv.def ? "dr_log_shields" : "dr_log_powers", { name: combat.def.n }));
+    log(T(mv.atk ? "dr_log_attacks" : mv.def ? "dr_log_shields" : "dr_log_powers", { name: enemyName(combat.key) }));
     if (e.weak > 0) e.weak--;
     if (e.shock > 0) e.shock--;
     e.move++;
     updateTop();
     if (run.hp <= 0) { render(); return setTimeout(loseRun, 600); }
+    if (e.hp <= 0) return winCombat(); // the Spiked Shell finished it
     setTimeout(startPlayerTurn, 450);
   }
   function intentText() {
@@ -417,7 +491,7 @@
   function cardEl(key, onClick, disabled) {
     const c = CARDS[key], b = document.createElement("button");
     b.type = "button"; b.className = "card " + c.t; b.disabled = !!disabled;
-    b.innerHTML = `<span class="cost">${c.c}</span><span class="nm">${c.n}</span><span class="ty">${T(c.t === "atk" ? "dr_type_atk" : c.t === "skl" ? "dr_type_skl" : "dr_type_pow")}</span><span class="ds">${describe(c)}</span>`;
+    b.innerHTML = `<span class="cost">${c.c}</span><span class="nm">${cardName(key)}</span><span class="ty">${T(c.t === "atk" ? "dr_type_atk" : c.t === "skl" ? "dr_type_skl" : "dr_type_pow")}</span><span class="ds">${describe(c)}</span>`;
     if (onClick) b.onclick = onClick;
     return b;
   }
@@ -441,9 +515,11 @@
     tone(660, 0.15, "triangle", 0.1); tone(880, 0.25, "triangle", 0.1);
     const d = combat.def;
     if (d.boss) return setTimeout(winRun, 600);
-    if (d.elite) { run.maxHp += 6; run.hp += 6; }
+    if (has("drone")) run.hp = Math.min(run.maxHp, run.hp + 4);
+    if (d.elite) { run.maxHp += 6; run.hp += 6; run.elites++; }
     updateTop();
-    setTimeout(() => showReward(T("dr_victory"), d.elite ? T("dr_elite_reward") : T("dr_choose_card"), d.elite), 500);
+    if (d.elite) return setTimeout(() => showRelicChoice(T("dr_elite_relic"), () => showReward(T("dr_victory"), T("dr_elite_reward"), true)), 500);
+    setTimeout(() => showReward(T("dr_victory"), T("dr_choose_card"), false), 500);
   }
 
   // ---------- overlays ----------
@@ -451,14 +527,14 @@
   function closePanel() { $("ov").classList.remove("show"); }
   function showReward(title, text, rare) {
     adBreak();
-    const pool = shuffle([...REWARD_POOL]).slice(0, 3);
+    const pool = shuffle([...REWARD_POOL]).slice(0, has("chip") ? 4 : 3);
     if (rare && !pool.some(k => CARDS[k].c >= 2)) pool[0] = pick(["overload", "barrage", "amp", "firewall"]);
     panel(`<h2>${title}</h2><p>${text}</p><div class="choices" id="choices"></div><button class="btn ghost" id="skipBtn" type="button">${T("dr_skip")}</button>`);
     pool.forEach(k => $("choices").appendChild(cardEl(k, () => { run.deck.push(k); updateTop(); closePanel(); showMap(); })));
     $("skipBtn").onclick = () => { closePanel(); showMap(); };
   }
   function showRest() {
-    const heal = Math.round(run.maxHp * 0.3);
+    const heal = Math.round(run.maxHp * (run.heat >= 3 ? 0.22 : 0.3));
     panel(`<h2>🔥 ${T("dr_rest_title")}</h2><p>${T("dr_rest_text")}</p>
       <div class="choices"><button class="btn" id="restHeal" type="button">${T("dr_recharge", { n: heal })}</button>
       <button class="btn ghost" id="restPurge" type="button">${T("dr_delete_card")}</button></div>`);
@@ -469,6 +545,43 @@
       run.deck.forEach((k, i) => $("purgeGrid").appendChild(cardEl(k, () => { run.deck.splice(i, 1); updateTop(); closePanel(); showMap(); })));
     };
   }
+  // ❓ events: a choice with a price
+  const EVENTS = [
+    { id: "market", opts: [
+      { k: "dr_ev_market_a", ok: () => run.hp > 10 && relicChoices(1).length, go: () => { run.hp -= 10; addRelic(relicChoices(1)[0]); } },
+      { k: "dr_ev_leave", go: () => {} }] },
+    { id: "terminal", opts: [
+      { k: "dr_ev_terminal_a", ok: () => run.deck.length > 5, go: () => pickCard(T("dr_delete_card"), i => run.deck.splice(i, 1)) },
+      { k: "dr_ev_terminal_b", go: () => pickCard(T("dr_ev_copy"), i => run.deck.push(run.deck[i])) }] },
+    { id: "coder", opts: [
+      { k: "dr_ev_coder_a", ok: () => run.deck.some(c => c === "strike" || c === "defend"), go: () => {
+        const basics = run.deck.map((c, i) => (c === "strike" || c === "defend" ? i : -1)).filter(i => i >= 0);
+        for (const i of shuffle(basics).slice(0, 2)) run.deck[i] = pick(REWARD_POOL);
+      } },
+      { k: "dr_ev_leave", go: () => {} }] },
+    { id: "surge", opts: [
+      { k: "dr_ev_surge_a", go: () => { run.maxHp += 6; run.hp += 6; } },
+      { k: "dr_ev_surge_b", go: () => { run.hp = Math.min(run.maxHp, run.hp + 20); } }] },
+  ];
+  function pickCard(title, fn) {
+    panel(`<h2>${title}</h2><div class="grid" id="pickGrid"></div>`);
+    run.deck.forEach((k, i) => $("pickGrid").appendChild(cardEl(k, () => { fn(i); updateTop(); closePanel(); showMap(); })));
+  }
+  function showEvent() {
+    const ev = pick(EVENTS);
+    panel(`<h2>❓ ${T("dr_ev_" + ev.id)}</h2><p>${T("dr_ev_" + ev.id + "_text")}</p><div class="choices" id="evChoices"></div>`);
+    ev.opts.forEach(o => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn" + (o.k === "dr_ev_leave" ? " ghost" : "");
+      b.textContent = T(o.k);
+      if (o.ok && !o.ok()) b.disabled = true;
+      b.onclick = () => {
+        o.go(); updateTop();
+        if (!$("pickGrid")) { closePanel(); showMap(); }
+      };
+      $("evChoices").appendChild(b);
+    });
+  }
   function showDeck() {
     const counts = {};
     run.deck.forEach(k => counts[k] = (counts[k] || 0) + 1);
@@ -478,25 +591,54 @@
   }
   $("deckBtn").onclick = () => { if (run) showDeck(); };
   $("deckBtn").onkeydown = e => { if (e.key === "Enter" && run) showDeck(); };
+  const num = k => parseInt(localStorage.getItem(k) || "0", 10) || 0;
   function saveBest(floor, won) {
-    const best = parseInt(localStorage.getItem("deckrunner_best") || "0", 10);
+    const best = num("deckrunner_best");
     if (floor > best) localStorage.setItem("deckrunner_best", String(floor));
-    if (won) localStorage.setItem("deckrunner_wins", String(parseInt(localStorage.getItem("deckrunner_wins") || "0", 10) + 1));
+    if (won) {
+      localStorage.setItem("deckrunner_wins", String(num("deckrunner_wins") + 1));
+      // winning on the highest Heat unlocks the next one
+      if (run.heat >= num("deckrunner_heat") && run.heat < MAX_HEAT) localStorage.setItem("deckrunner_heat", String(run.heat + 1));
+    }
+  }
+  // run score: floors and elites, the boss, HP left and speed, times the Heat bonus
+  function runScore(won) {
+    const parts = [[T("dr_sc_floors", { n: run.floor }), run.floor * 100], [T("dr_sc_elites", { n: run.elites }), run.elites * 150]];
+    if (won) {
+      parts.push([T("dr_sc_boss"), 1000], [T("dr_sc_hp", { n: run.hp }), run.hp * 10], [T("dr_sc_speed", { n: run.turns }), Math.max(0, 400 - run.turns * 5)]);
+    }
+    const base = parts.reduce((a, p) => a + p[1], 0);
+    const mult = 1 + run.heat * 0.25;
+    return { parts, base, mult, total: Math.round(base * mult) };
+  }
+  function scoreHtml(sc) {
+    const best = num("deckrunner_best_score"), isBest = sc.total > best;
+    if (isBest) localStorage.setItem("deckrunner_best_score", String(sc.total));
+    return `<div class="score"><div class="rows">${sc.parts.map(p => `<span>${p[0]}</span><b>+${p[1]}</b>`).join("")}
+      ${sc.mult > 1 ? `<span>${T("dr_heat")} ${run.heat}</span><b>×${sc.mult}</b>` : ""}</div>
+      <div class="total">${T("dr_score")}: <b>${sc.total}</b>${isBest ? " 🏆 " + T("dr_new_best") : " · " + T("dr_best_score", { n: Math.max(best, sc.total) })}</div></div>`;
   }
   function loseRun() {
     adBreak();
     saveBest(run.floor, false);
-    progress({ score: run.floor, max: 8, stars: run.floor >= 6 ? 2 : run.floor >= 3 ? 1 : 0 });
-    panel(`<h2>${T("dr_lose_title")}</h2><p>${T("dr_lose_text", { f: run.floor })}</p><p>${T("dr_best_floor", { n: localStorage.getItem("deckrunner_best") })}</p><button class="btn" id="again" type="button">${T("dr_new_run")}</button>`);
-    $("again").onclick = () => { closePanel(); newRun(); };
+    const sc = runScore(false);
+    progress({ score: sc.total, floor: run.floor, stars: run.floor >= 6 ? 2 : run.floor >= 3 ? 1 : 0 });
+    panel(`<h2>${T("dr_lose_title")}</h2><p>${T("dr_lose_text", { f: run.floor })}</p>${scoreHtml(sc)}
+      <button class="btn" id="again" type="button">${T("dr_new_run")}</button>`);
+    $("again").onclick = () => { closePanel(); intro(); };
   }
   function winRun() {
     adBreak();
     saveBest(8, true);
-    progress({ score: 8, max: 8, win: true, stars: 3 });
-    panel(`<h2>👑 ${T("dr_win_title")}</h2><p>${T("dr_win_text", { hp: run.hp, n: run.deck.length })}</p><p>${T("dr_runs_won", { n: localStorage.getItem("deckrunner_wins") })}</p><button class="btn" id="again" type="button">${T("dr_new_run")}</button>`);
-    $("again").onclick = () => { closePanel(); newRun(); };
+    const sc = runScore(true);
+    progress({ score: sc.total, floor: 8, win: true, stars: 3 });
+    const unlocked = num("deckrunner_heat");
+    panel(`<h2>👑 ${T("dr_win_title")}</h2><p>${T("dr_win_text", { hp: run.hp, n: run.deck.length })}</p>${scoreHtml(sc)}
+      <p>${T("dr_runs_won", { n: localStorage.getItem("deckrunner_wins") })}${unlocked > run.heat ? " · 🌡 " + T("dr_heat_unlocked", { n: unlocked }) : ""}</p>
+      <button class="btn" id="again" type="button">${T("dr_new_run")}</button>`);
+    $("again").onclick = () => { closePanel(); intro(); };
   }
+  let heatPick = Math.min(MAX_HEAT, num("deckrunner_heat"));
   function intro() {
     const best = localStorage.getItem("deckrunner_best");
     panel(`<h2>NEON DECKRUNNER</h2>
@@ -505,9 +647,12 @@
       • ${T("dr_rule2")}<br>
       • ${T("dr_rule3")}<br>
       • ${T("dr_rule4")}</p>
-      ${best ? `<p>${T("dr_best_floor", { n: best + "/8" })}</p>` : ""}
+      ${best ? `<p>${T("dr_best_floor", { n: best + "/8" })}${num("deckrunner_best_score") ? " · " + T("dr_best_score", { n: num("deckrunner_best_score") }) : ""}</p>` : ""}
+      ${num("deckrunner_heat") ? `<p class="heatpick">${T("dr_heat")}: ${Array.from({ length: num("deckrunner_heat") + 1 }, (_, h) => `<button type="button" class="hb${h === heatPick ? " on" : ""}" data-h="${h}">${h || "—"}</button>`).join("")}</p>
+      <p class="heatinfo">${T("dr_heat_info")}</p>` : ""}
       <button class="btn" id="go" type="button">${T("dr_start_run")}</button>`);
-    $("go").onclick = () => { closePanel(); newRun(); };
+    document.querySelectorAll(".hb").forEach(b => (b.onclick = () => { heatPick = +b.dataset.h; intro(); }));
+    $("go").onclick = () => { closePanel(); newRun(heatPick); };
   }
   $("endTurn").onclick = endTurn;
   document.addEventListener("keydown", e => {

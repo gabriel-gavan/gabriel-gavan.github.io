@@ -1,6 +1,14 @@
 import * as THREE from 'three';
 import * as TONE from 'tone';
 import { CONFIG } from './config.js';
+
+// translated text (shared game helper loaded by index.html); English fallback when a key is missing.
+// Upgrade, perk and weapon names/descriptions from config.js stay in English for now.
+const L = (k, fb, vars) => {
+    let v = window.GI18N ? window.GI18N.t(k, vars) : '';
+    if (!v || v === k) { v = fb; Object.keys(vars || {}).forEach(n => { v = v.split('{' + n + '}').join(vars[n]); }); }
+    return v;
+};
 import { PlayerController, FirstPersonCameraController } from './rosie/controls/rosieControls.js';
 import { World } from './systems/World.js';
 import { Enemy } from './entities/Enemy.js';
@@ -615,17 +623,17 @@ class Game {
         const validPattern = /^[a-zA-Z0-9 _]+$/;
 
         if (name.length < 3) {
-            this.showNicknameError("MINIMUM 3 CHARACTERS REQUIRED");
+            this.showNicknameError(L('nn_err_min', 'MINIMUM 3 CHARACTERS REQUIRED'));
             return;
         }
 
         if (name.length > 16) {
-            this.showNicknameError("MAXIMUM 16 CHARACTERS ALLOWED");
+            this.showNicknameError(L('nn_err_max', 'MAXIMUM 16 CHARACTERS ALLOWED'));
             return;
         }
 
         if (!validPattern.test(name)) {
-            this.showNicknameError("USE LETTERS, NUMBERS, SPACES, OR _");
+            this.showNicknameError(L('nn_err_chars', 'USE LETTERS, NUMBERS, SPACES, OR _'));
             return;
         }
 
@@ -633,7 +641,7 @@ class Game {
         const isTaken = await this.leaderboard.isNameTaken(name);
 
 		if (isTaken) {
-			this.showNicknameError("NAME ALREADY TAKEN");
+			this.showNicknameError(L('nn_err_taken', 'NAME ALREADY TAKEN'));
 			return;
 		}
 
@@ -747,7 +755,7 @@ class Game {
                 slot.classList.remove('locked');
                 
                 // Notification
-                this.levelUpNotification.innerText = `UNLOCKED: ${weapon.name.toUpperCase()}`;
+                this.levelUpNotification.innerText = L('nn_unlocked', 'UNLOCKED: {n}', { n: weapon.name.toUpperCase() });
                 this.levelUpNotification.style.color = "#00ffff";
                 this.levelUpNotification.classList.add('visible');
                 setTimeout(() => this.levelUpNotification.classList.remove('visible'), 2000);
@@ -770,10 +778,10 @@ class Game {
                 
             const progress = ((this.weaponXP - prevXP) / (nextWeapon.unlockXP - prevXP)) * 100;
             this.xpBarFill.style.width = `${Math.min(100, progress)}%`;
-            this.xpText.innerText = `NEXT UNLOCK: ${nextWeapon.name.toUpperCase()} (${this.weaponXP} / ${nextWeapon.unlockXP})`;
+            this.xpText.innerText = L('nn_next_unlock', 'NEXT UNLOCK: {n} ({a} / {b})', { n: nextWeapon.name.toUpperCase(), a: this.weaponXP, b: nextWeapon.unlockXP });
         } else {
             this.xpBarFill.style.width = '100%';
-            this.xpText.innerText = "MAX WEAPON LEVEL REACHED";
+            this.xpText.innerText = L('nn_max_weapon', 'MAX WEAPON LEVEL REACHED');
         }
     }
 
@@ -973,7 +981,7 @@ class Game {
                 text-transform: uppercase;
                 letter-spacing: 2px;
             `;
-            tierTitle.innerText = `TIER ${tier}`;
+            tierTitle.innerText = L('nn_tier', 'TIER {n}', { n: tier });
             this.metaUpgradesList.appendChild(tierTitle);
 
             const tierGrid = document.createElement('div');
@@ -1103,7 +1111,7 @@ class Game {
         localStorage.setItem('alien_exploration_meta_upgrades', JSON.stringify(this.metaUpgrades));
         
         this.synth.triggerAttackRelease(['C4', 'E4', 'G4', 'C5'], '2n');
-        this.levelUpNotification.innerText = `ASCENDED: ${classId.toUpperCase()}`;
+        this.levelUpNotification.innerText = L('nn_ascended', 'ASCENDED: {n}', { n: classId.toUpperCase() });
         this.levelUpNotification.style.color = CONFIG.PRESTIGE.CLASSES[classId.toUpperCase()].color;
         this.levelUpNotification.classList.add('visible');
         setTimeout(() => this.levelUpNotification.classList.remove('visible'), 3000);
@@ -1140,7 +1148,7 @@ class Game {
 
     evolveWeapon(evo) {
         this.evolvedWeapons.add(evo.id);
-        this.levelUpNotification.innerText = `WEAPON EVOLVED: ${evo.name}`;
+        this.levelUpNotification.innerText = L('nn_evolved', 'WEAPON EVOLVED: {n}', { n: evo.name });
         this.levelUpNotification.style.color = "#ffcc00";
         this.levelUpNotification.classList.add('visible');
         setTimeout(() => this.levelUpNotification.classList.remove('visible'), 3000);
@@ -1158,7 +1166,7 @@ class Game {
         this.currentEvent = event;
         this.eventDurationTimer = event.duration;
         
-        this.eventMsgEl.innerText = event.msg;
+        this.eventMsgEl.innerText = L('nn_ev_' + event.id, event.msg);
         this.eventNotifEl.style.display = 'block';
         this.playEventSound(event.id);
         
@@ -1314,8 +1322,8 @@ class Game {
 		if (scores.length === 0) {
 			listEl.innerHTML = `
 				<div style="text-align:center; padding:40px; color:#00ff7f;">
-					NO PILOTS YET 🚀<br>
-					BE THE FIRST
+					${L('nn_no_pilots', 'NO PILOTS YET')} 🚀<br>
+					${L('nn_be_first', 'BE THE FIRST')}
 				</div>
 			`;
 			return;
@@ -1352,7 +1360,7 @@ class Game {
 			const diff = lastRank - newRank;
 
 			const notif = document.createElement("div");
-			notif.innerText = `+${diff} RANKS ↑`;
+			notif.innerText = L('nn_ranks_up', '+{n} RANKS ↑', { n: diff });
 
 			notif.style.cssText = `
 				position: fixed;
@@ -1416,14 +1424,14 @@ class Game {
         const container = this.gameOverEl.style.display === 'flex' ? document.getElementById('game-over-name-input') : document.getElementById('name-input-container');
 
         const name = nameInput.value.trim() || 'Anonymous Pilot';
-        const currentCampaign = CONFIG.CAMPAIGNS[this.campaignIndex]?.name || 'Unknown';
+        const currentCampaign = CONFIG.CAMPAIGNS[this.campaignIndex]?.nameEn || CONFIG.CAMPAIGNS[this.campaignIndex]?.name || 'Unknown';
         
         this.leaderboard.registerPlayer(name);
         this.leaderboard.submitScore(name, this.score, currentCampaign);
         
         // Visual feedback instead of opening whole leaderboard
         if (container) {
-            container.innerHTML = `<div style="color: #00ff7f; font-size: 20px; font-weight: bold; margin: 10px 0;">SCORE SUBMITTED TO GLOBAL RANKINGS</div>`;
+            container.innerHTML = `<div style="color: #00ff7f; font-size: 20px; font-weight: bold; margin: 10px 0;">${L('nn_submitted', 'SCORE SUBMITTED TO GLOBAL RANKINGS')}</div>`;
         }
     }
 
@@ -1473,26 +1481,26 @@ class Game {
         }
 
         infoDiv.innerHTML = `
-            <div style="font-size: 14px; color: #fff; font-weight: bold; letter-spacing: 1px;">PILOT: <span style="color: #00ff7f;">${pilotName.toUpperCase()}</span></div>
+            <div style="font-size: 14px; color: #fff; font-weight: bold; letter-spacing: 1px;">${L('nn_pilot', 'PILOT')}: <span style="color: #00ff7f;">${pilotName.toUpperCase()}</span></div>
             <div style="display: flex; gap: 20px; font-size: 11px; opacity: 0.8;">
-                <span>GLOBAL RANK: <span style="color: #ffcc00;">#${rank}</span></span>
-                <span>PERSONAL BEST: <span style="color: #00ffff;">${best.toLocaleString()}</span></span>
+                <span>${L('nn_global_rank', 'GLOBAL RANK')}: <span style="color: #ffcc00;">#${rank}</span></span>
+                <span>${L('nn_personal_best', 'PERSONAL BEST')}: <span style="color: #00ffff;">${best.toLocaleString()}</span></span>
             </div>
         `;
 
-        descEl.innerText = state.description;
+        descEl.innerText = L('nn_dm_' + state.missionId, state.description);
         
         let progressPercent = 0;
         if (state.completed) {
             progressPercent = 100;
-            statusEl.innerText = "COMPLETED!";
+            statusEl.innerText = L('nn_completed', 'COMPLETED!');
             statusEl.style.color = "#00ff7f";
         } else {
             if (state.type === 'cumulative') {
                 progressPercent = (state.progress / state.target) * 100;
-                statusEl.innerText = `PROGRESS: ${state.progress} / ${state.target}`;
+                statusEl.innerText = L('nn_progress', 'PROGRESS: {a} / {b}', { a: state.progress, b: state.target });
             } else {
-                statusEl.innerText = "PENDING...";
+                statusEl.innerText = L('nn_pending', 'PENDING...');
             }
             statusEl.style.color = "#aaa";
         }
@@ -1505,7 +1513,7 @@ class Game {
             if (reward) {
                 this.score += reward.score;
                 this.addWeaponXP(reward.xp);
-                this.levelUpNotification.innerText = "DAILY CHALLENGE COMPLETED: +5,000 XP / +10,000 SCORE";
+                this.levelUpNotification.innerText = L('nn_daily_done', 'DAILY CHALLENGE COMPLETED: +5,000 XP / +10,000 SCORE');
                 this.levelUpNotification.style.color = "#ffff00";
                 this.levelUpNotification.classList.add('visible');
                 setTimeout(() => this.levelUpNotification.classList.remove('visible'), 3000);
@@ -1535,13 +1543,13 @@ class Game {
             const isLocked = firstLevelOfCampaign > this.maxUnlockedLevel;
             const card = document.createElement('div');
             card.className = `campaign-card ${isLocked ? 'locked' : ''}`;
-            const difficulty = index === 0 ? 'Normal' : index < 3 ? 'Hard' : 'Expert';
+            const difficulty = index === 0 ? L('nn_d_normal', 'Normal') : index < 3 ? L('nn_d_hard', 'Hard') : L('nn_d_expert', 'Expert');
             card.innerHTML = `
                 <div class="campaign-preview" style="background-image: url('${campaign.preview}')"></div>
                 <div class="campaign-overlay">
                     <h3>${campaign.name}</h3>
-                    <p>Mission ${index + 1}</p>
-                    <div class="difficulty">Difficulty: ${difficulty}</div>
+                    <p>${L('nn_mission_n', 'Mission {n}', { n: index + 1 })}</p>
+                    <div class="difficulty">${L('nn_difficulty', 'Difficulty')}: ${difficulty}</div>
                 </div>
             `;
 			if (!isLocked) {
@@ -1563,7 +1571,7 @@ class Game {
         this.levelSelectionEl.style.display = 'flex';
         
         const campaign = CONFIG.CAMPAIGNS[campaignIndex];
-        this.levelSelectionTitleEl.innerText = `${campaign.name.toUpperCase()}: MISSIONS`;
+        this.levelSelectionTitleEl.innerText = L('nn_missions_of', '{n}: MISSIONS', { n: campaign.name.toUpperCase() });
         
         // Clear and populate level grid
         this.levelGridEl.innerHTML = '';
@@ -1710,7 +1718,7 @@ class Game {
         this.isBossWave = this.wave % 5 === 0;
         this.isMajorBossWave = this.wave % 10 === 0;
         
-        this.levelUpNotification.innerText = `WAVE ${this.wave}`;
+        this.levelUpNotification.innerText = L('nn_wave_n', 'WAVE {n}', { n: this.wave });
         this.levelUpNotification.style.color = "#ffcc00";
         this.levelUpNotification.classList.add('visible');
         setTimeout(() => this.levelUpNotification.classList.remove('visible'), 2000);
@@ -1751,7 +1759,7 @@ class Game {
         // Dodge Chance Upgrade
         const dodgeChance = (this.upgrades.dodge_chance || 0) * 0.05;
         if (Math.random() < dodgeChance) {
-            this.levelUpNotification.innerText = "DODGED!";
+            this.levelUpNotification.innerText = L('nn_dodged', 'DODGED!');
             this.levelUpNotification.style.color = "#ffffff";
             this.levelUpNotification.classList.add('visible');
             setTimeout(() => this.levelUpNotification.classList.remove('visible'), 500);
@@ -1804,7 +1812,7 @@ class Game {
             if (this.gameMode === 'endless') {
                 this.objectiveProgressEl.innerText = `${Math.floor(this.score)} / ${this.scoreForNextLevel}`;
                 const label = this.objectiveContainerEl.firstChild;
-                if (label && label.nodeType === 3) label.textContent = 'SCORE TARGET: ';
+                if (label && label.nodeType === 3) label.textContent = L('nn_score_target', 'SCORE TARGET') + ': ';
             } else if (currentCampaign.objective === "Extermination") {
                 this.objectiveContainerEl.style.display = 'none';
             } else {
@@ -1813,7 +1821,7 @@ class Game {
                 const completed = this.world.objectives.filter(o => !o.alive).length;
                 this.objectiveProgressEl.innerText = `${completed}/${total}`;
 				const label = this.objectiveContainerEl.firstChild;
-                if (label && label.nodeType === 3) label.textContent = 'OBJECTIVE: ';
+                if (label && label.nodeType === 3) label.textContent = L('nn_objective', 'OBJECTIVE') + ': ';
             }
             
         }
@@ -1834,6 +1842,7 @@ class Game {
         this.cameraController.disable();
         this.gameOverEl.style.display = 'flex';
         this.finalScoreEl.innerText = this.score;
+        try { if (window.NeonProgress) NeonProgress.report({ score: this.score, stars: this.score >= 5000 ? 3 : this.score >= 2000 ? 2 : this.score >= 500 ? 1 : 0 }); } catch (e) { /* progress optional */ }
         document.exitPointerLock();
 
         // --- Save Tech Points ---
@@ -1845,11 +1854,11 @@ class Game {
         const container = document.getElementById('game-over-name-input');
         const savedName = this.leaderboard.getPlayerName();
         container.innerHTML = `
-            <div style="color: #ffcc00; margin-bottom: 10px; font-size: 14px;">MISSION ENDED. EARNED ${earnedTP} TECH POINTS.</div>
-            <label style="color: #ff4d4d; margin-bottom: 10px;">SUBMIT SCORE TO GLOBAL RANKINGS</label>
+            <div style="color: #ffcc00; margin-bottom: 10px; font-size: 14px;">${L('nn_mission_ended', 'MISSION ENDED. EARNED {n} TECH POINTS.', { n: earnedTP })}</div>
+            <label style="color: #ff4d4d; margin-bottom: 10px;">${L('nn_submit_to', 'SUBMIT SCORE TO GLOBAL RANKINGS')}</label>
             <div style="display: flex; gap: 10px;">
-                <input type="text" id="player-name-input-fail" value="${savedName}" placeholder="ENTER CALLSIGN" style="background: rgba(0,0,0,0.5); border: 2px solid #ff4d4d; color: #fff; padding: 10px; font-family: inherit; font-size: 18px; text-align: center; outline: none; width: 250px;">
-                <button id="submit-score-btn-fail" class="btn" style="background: #ff4d4d; padding: 10px 20px; font-size: 16px;">SUBMIT</button>
+                <input type="text" id="player-name-input-fail" value="${savedName}" placeholder="${L('nn_enter_callsign', 'ENTER CALLSIGN')}" style="background: rgba(0,0,0,0.5); border: 2px solid #ff4d4d; color: #fff; padding: 10px; font-family: inherit; font-size: 18px; text-align: center; outline: none; width: 250px;">
+                <button id="submit-score-btn-fail" class="btn" style="background: #ff4d4d; padding: 10px 20px; font-size: 16px;">${L('nn_submit', 'SUBMIT')}</button>
             </div>
         `;
 		if (savedName) {
@@ -1874,8 +1883,8 @@ class Game {
         if (!this.comboMeterEl) return;
         
         this.comboMeterEl.style.display = 'flex';
-        this.comboTextEl.innerText = `COMBO x${multiplier}`;
-        this.comboMultiplierEl.innerText = `${this.comboCount} KILL STREAK`;
+        this.comboTextEl.innerText = L('nn_combo', 'COMBO x{n}', { n: multiplier });
+        this.comboMultiplierEl.innerText = L('nn_streak', '{n} KILL STREAK', { n: this.comboCount });
         
         // Add a small pop animation
         this.comboMeterEl.classList.remove('combo-pop');
@@ -1946,7 +1955,7 @@ class Game {
         
         // 2. Small Popup Text near the bar
         const popup = document.createElement('div');
-        popup.innerText = 'READY';
+        popup.innerText = L('nn_ready', 'READY');
         popup.style.cssText = `
             position: absolute;
             bottom: 30px;
@@ -2090,7 +2099,7 @@ class Game {
                 // Every 3 waves in endless, re-generate the arena for variety
                 if (this.wave % 3 === 0) {
                     this.world.generateProceduralArena('random', this.campaignIndex);
-                    this.levelUpNotification.innerText = "ARENA SHIFTING...";
+                    this.levelUpNotification.innerText = L('nn_arena', 'ARENA SHIFTING...');
                     this.levelUpNotification.style.color = "#00ffff";
                     this.levelUpNotification.classList.add('visible');
                     setTimeout(() => this.levelUpNotification.classList.remove('visible'), 2000);
@@ -2203,7 +2212,7 @@ class Game {
     }
 
     triggerOrbitalStrike(position) {
-        this.levelUpNotification.innerText = "ORBITAL STRIKE INBOUND";
+        this.levelUpNotification.innerText = L('nn_orbital', 'ORBITAL STRIKE INBOUND');
         this.levelUpNotification.style.color = "#00ffff";
         this.levelUpNotification.classList.add('visible');
         setTimeout(() => this.levelUpNotification.classList.remove('visible'), 1000);
@@ -2355,7 +2364,7 @@ class Game {
         // --- Rare Loot System ---
         if (pickup.type === 'legendary') {
             const weapon = pickup.legendData;
-            this.levelUpNotification.innerText = `LEGENDARY ACQUIRED: ${weapon.name}`;
+            this.levelUpNotification.innerText = L('nn_legendary', 'LEGENDARY ACQUIRED: {n}', { n: weapon.name });
             this.levelUpNotification.style.color = "#ffcc00";
             this.levelUpNotification.classList.add('visible');
             setTimeout(() => this.levelUpNotification.classList.remove('visible'), 3000);
@@ -2389,7 +2398,7 @@ class Game {
         } else if (pickup.type === 'nuclear') {
             this.buffs.nuclear = true;
             this.synth.triggerAttackRelease(['C2', 'G2', 'C3'], '4n');
-            this.levelUpNotification.innerText = "NUCLEAR BATTERY ACQUIRED: OVERCHARGING NEXT SHOT";
+            this.levelUpNotification.innerText = L('nn_nuclear', 'NUCLEAR BATTERY ACQUIRED: OVERCHARGING NEXT SHOT');
             this.levelUpNotification.style.color = "#ccff00";
             this.levelUpNotification.classList.add('visible');
             setTimeout(() => this.levelUpNotification.classList.remove('visible'), 2000);
@@ -2440,10 +2449,10 @@ class Game {
             this.bossPhaseMarkers.appendChild(marker);
         }
 
-        this.bossNameEl.innerText = isFinalLevel ? "THE OVERMIND" : "ANCIENT OVERLORD";
+        this.bossNameEl.innerText = isFinalLevel ? L('nn_overmind', 'THE OVERMIND') : L('nn_overlord', 'ANCIENT OVERLORD');
         
         // Notify player
-        this.levelUpNotification.innerText = isFinalLevel ? "FINAL OBJECTIVE: DESTROY THE OVERMIND" : "WARNING: BOSS INBOUND";
+        this.levelUpNotification.innerText = isFinalLevel ? L('nn_final_obj', 'FINAL OBJECTIVE: DESTROY THE OVERMIND') : L('nn_boss_inbound', 'WARNING: BOSS INBOUND');
         this.levelUpNotification.style.color = "#ff4d4d";
         this.levelUpNotification.classList.add('visible');
         
@@ -2482,7 +2491,7 @@ class Game {
         const completedObj = this.world.objectives.filter(o => !o.alive).length;
         
         if (currentCampaign.objective === "Extermination") {
-            document.getElementById('stat-objectives').innerText = "N/A (Extermination)";
+            document.getElementById('stat-objectives').innerText = L('nn_na_ext', 'N/A (Extermination)');
         } else {
             document.getElementById('stat-objectives').innerText = `${completedObj}/${totalObj}`;
         }
@@ -2518,10 +2527,10 @@ class Game {
         const container = document.getElementById('name-input-container');
         const savedName = this.leaderboard.getPlayerName();
         container.innerHTML = `
-            <label style="color: #00ff7f; margin-bottom: 10px;">SUBMIT SCORE TO GLOBAL RANKINGS</label>
+            <label style="color: #00ff7f; margin-bottom: 10px;">${L('nn_submit_to', 'SUBMIT SCORE TO GLOBAL RANKINGS')}</label>
             <div style="display: flex; gap: 10px;">
-                <input type="text" id="player-name-input" value="${savedName}" placeholder="ENTER CALLSIGN" style="background: rgba(0,0,0,0.5); border: 2px solid #00ff7f; color: #fff; padding: 10px; font-family: inherit; font-size: 18px; text-align: center; outline: none; width: 250px;">
-                <button id="submit-score-btn" class="btn" style="padding: 10px 20px; font-size: 16px;">SUBMIT</button>
+                <input type="text" id="player-name-input" value="${savedName}" placeholder="${L('nn_enter_callsign', 'ENTER CALLSIGN')}" style="background: rgba(0,0,0,0.5); border: 2px solid #00ff7f; color: #fff; padding: 10px; font-family: inherit; font-size: 18px; text-align: center; outline: none; width: 250px;">
+                <button id="submit-score-btn" class="btn" style="padding: 10px 20px; font-size: 16px;">${L('nn_submit', 'SUBMIT')}</button>
             </div>
         `;
         if (savedName) {
@@ -2563,7 +2572,7 @@ class Game {
             this.startGame(newCampaignIndex, levelInCampaign);
         } else {
             this.gameActive = false;
-            this.levelUpNotification.innerText = "MISSION ACCOMPLISHED: UNIVERSE SAVED";
+            this.levelUpNotification.innerText = L('nn_universe', 'MISSION ACCOMPLISHED: UNIVERSE SAVED');
             this.levelUpNotification.style.color = "#00ff7f";
             this.levelUpNotification.classList.add('visible');
             setTimeout(() => {
@@ -2760,14 +2769,14 @@ class Game {
                     if (statusType === 'acid' && Math.random() < 0.1) {
                         enemy.acidTimer = 2.0; // Handled in Enemy.js
                         this.createImpactEffect(hit.point, 0x00ff00, 15);
-                        this.levelUpNotification.innerText = "ARMOR MELTED";
+                        this.levelUpNotification.innerText = L('nn_armor_melted', 'ARMOR MELTED');
                         this.levelUpNotification.style.color = "#00ff00";
                         this.levelUpNotification.classList.add('visible');
                         setTimeout(() => this.levelUpNotification.classList.remove('visible'), 800);
                     } else if (statusType === 'shock' && Math.random() < 0.1) {
                         enemy.stun(1.0);
                         this.createImpactEffect(hit.point, 0x00ffff, 15);
-                        this.levelUpNotification.innerText = "SYSTEM DISRUPTED";
+                        this.levelUpNotification.innerText = L('nn_disrupted', 'SYSTEM DISRUPTED');
                         this.levelUpNotification.style.color = "#00ffff";
                         this.levelUpNotification.classList.add('visible');
                         setTimeout(() => this.levelUpNotification.classList.remove('visible'), 800);
@@ -2982,7 +2991,7 @@ class Game {
         let explosionScale = 10;
         if (isSynergy) {
             explosionScale = 20;
-            this.levelUpNotification.innerText = "CLASS SYNERGY: VOLATILE DASH";
+            this.levelUpNotification.innerText = L('nn_syn_dash', 'CLASS SYNERGY: VOLATILE DASH');
             this.levelUpNotification.style.color = "#ff4d4d";
             this.levelUpNotification.classList.add('visible');
             setTimeout(() => this.levelUpNotification.classList.remove('visible'), 1000);
@@ -2997,7 +3006,7 @@ class Game {
         const synergyBonus = (this.upgrades.toxic_cloud ? 2.0 : 1.0) * (isSynergy ? 2.0 : 1.0);
         if (this.upgrades.toxic_cloud) {
             sprite.material.color.set(0x00ff00); // Green fire!
-            this.levelUpNotification.innerText = "HAZARD SYNERGY: TOXIC IGNITION";
+            this.levelUpNotification.innerText = L('nn_syn_toxic', 'HAZARD SYNERGY: TOXIC IGNITION');
             this.levelUpNotification.style.color = "#00ff00";
             this.levelUpNotification.classList.add('visible');
             setTimeout(() => this.levelUpNotification.classList.remove('visible'), 1000);
@@ -3019,7 +3028,7 @@ class Game {
                 // --- Synergy Check: Frozen Shatter ---
                 if (enemy.frozenTimer > 0) {
                     damage *= 3.0;
-                    this.levelUpNotification.innerText = "HAZARD SYNERGY: FROZEN SHATTER";
+                    this.levelUpNotification.innerText = L('nn_syn_frozen', 'HAZARD SYNERGY: FROZEN SHATTER');
                     this.levelUpNotification.style.color = "#00ffff";
                     this.levelUpNotification.classList.add('visible');
                     setTimeout(() => this.levelUpNotification.classList.remove('visible'), 1000);
@@ -3291,7 +3300,7 @@ class Game {
 
     animate() {
         requestAnimationFrame(() => this.animate());
-        const deltaTime = this.clock.getDelta();
+        const deltaTime = Math.min(this.clock.getDelta(), 0.1); // no catch-up jump after a hidden tab
 
         if (this.gameActive) {
 			// Update mobile controls (especially for continuous joystick aiming)
@@ -3407,7 +3416,7 @@ class Game {
                             const distToLaser = this.player.position.distanceTo(h.group.position);
                             if (distToLaser < 20) {
                                 h.disabledTimer = 3.0; // Disable for 3 seconds
-                                this.levelUpNotification.innerText = "HAZARD DISRUPTED";
+                                this.levelUpNotification.innerText = L('nn_hazard_disrupted', 'HAZARD DISRUPTED');
                                 this.levelUpNotification.style.color = "#ff4d4d";
                                 this.levelUpNotification.classList.add('visible');
                                 setTimeout(() => this.levelUpNotification.classList.remove('visible'), 1000);
@@ -3660,4 +3669,27 @@ class Game {
     }
 }
 
-new Game();
+// several screens are filled in when the game is built: wait (briefly) for the translations first
+// translate the names and descriptions in CONFIG (upgrades, classes, weapons, campaigns, workbench).
+// Keys follow the path in config.js, e.g. UPGRADES.DAMAGE_BOOST.description -> nnc_upgrades_damage_boost_desc.
+// The English campaign name is kept in nameEn, because the leaderboard stores it.
+function localizeConfig() {
+    const SKIP = ['ASSETS', 'EVENTS', 'WORLD_EVENTS', 'BOSS', 'FINAL_BOSS'];
+    const walk = (o, path) => {
+        if (Array.isArray(o)) { o.forEach((v, i) => walk(v, path.concat(String(i)))); return; }
+        if (!o || typeof o !== 'object') return;
+        ['name', 'description', 'desc'].forEach(f => {
+            if (typeof o[f] !== 'string') return;
+            if (f === 'name' && o.nameEn === undefined) o.nameEn = o.name;
+            o[f] = L('nnc_' + path.join('_').toLowerCase() + '_' + (f === 'description' ? 'desc' : f), o[f]);
+        });
+        Object.keys(o).forEach(k => { if (o[k] && typeof o[k] === 'object') walk(o[k], path.concat(k)); });
+    };
+    Object.keys(CONFIG).forEach(k => { if (!SKIP.includes(k)) walk(CONFIG[k], [k]); });
+}
+
+Promise.race([window.GI18N ? window.GI18N.ready : Promise.resolve(), new Promise(r => setTimeout(r, 2500))]).then(() => {
+    try { localizeConfig(); } catch (e) { console.warn('config translation skipped', e); }
+    document.querySelectorAll('input[placeholder="ENTER CALLSIGN"]').forEach(el => { el.placeholder = L('nn_enter_callsign', 'ENTER CALLSIGN'); });
+    new Game();
+});

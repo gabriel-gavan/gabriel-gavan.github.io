@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { T } from './i18n.js';
 import html from './html.js';
 import { Trophy, Clock, User, X } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -58,15 +59,15 @@ const Leaderboard = ({ puzzle, userBestTime, onClose }) => {
 
         <div style=${{ textAlign: 'center', marginBottom: '30px' }}>
           <${Trophy} color="#fefe33" size=${48} style=${{ marginBottom: '10px' }} />
-          <h2 style=${{ color: '#00ffff', margin: 0, fontFamily: "'Orbitron', sans-serif" }}>GLOBAL LEADERBOARD</h2>
+          <h2 style=${{ color: '#00ffff', margin: 0, fontFamily: "'Orbitron', sans-serif" }}>${T('pdz_global_lb', 'GLOBAL LEADERBOARD')}</h2>
           <p style=${{ opacity: 0.6, fontSize: '0.9rem' }}>TOP TIMES FOR: ${puzzle.title}</p>
         </div>
 
         <div style=${{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <div style=${{ display: 'flex', padding: '10px', borderBottom: '1px solid #333', opacity: 0.6, fontSize: '0.8rem' }}>
-            <span style=${{ width: '40px' }}>RANK</span>
-            <span style=${{ flex: 1 }}>AGENT ID</span>
-            <span style=${{ width: '80px', textAlign: 'right' }}>SOLVE TIME</span>
+            <span style=${{ width: '40px' }}>${T('pdz_rank', 'RANK')}</span>
+            <span style=${{ flex: 1 }}>${T('pdz_agent_id', 'AGENT ID')}</span>
+            <span style=${{ width: '80px', textAlign: 'right' }}>${T('pdz_solve_time', 'SOLVE TIME')}</span>
           </div>
 
           ${allPlayers.slice(0, 8).map(player => html`
@@ -93,7 +94,7 @@ const Leaderboard = ({ puzzle, userBestTime, onClose }) => {
         </div>
 
         <div style=${{ marginTop: '30px', textAlign: 'center', fontSize: '0.8rem', opacity: 0.5 }}>
-          * TIMES ARE UPDATED IN REAL-TIME FROM THE NEON GRID.
+          ${T('pdz_times_note', '* TIMES ARE UPDATED IN REAL-TIME FROM THE NEON GRID.')}
         </div>
       </${motion.div}>
     </div>

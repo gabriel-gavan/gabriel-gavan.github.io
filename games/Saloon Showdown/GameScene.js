@@ -127,7 +127,7 @@ export class GameScene {
     }
 
     onPointerDown(event) {
-        if (!this.isGameStarted || this.isGameOver) return;
+        if (!this.isGameStarted || this.isGameOver || this.isPaused) return;
 
         if (this.ammo <= 0) {
             if (this.onDryFire) this.onDryFire();
@@ -339,6 +339,7 @@ export class GameScene {
         this.level = 1;
         this.banditsKilledInLevel = 0;
         this.innocentsShot = 0;
+        this.isBossActive = false;
         this.isGameOver = false;
         if (this.onScoreUpdate) this.onScoreUpdate(this.score);
         if (this.onAmmoUpdate) this.onAmmoUpdate(this.ammo);
@@ -369,6 +370,7 @@ export class GameScene {
         this.activeBanditTimeouts.forEach(timeout => clearTimeout(timeout));
         this.activeBanditTimeouts.clear();
         
+        try { if (window.NeonProgress) NeonProgress.report({ score: this.score, win: reason === 'victory', stars: reason === 'victory' ? 3 : this.score >= 2000 ? 2 : this.score >= 500 ? 1 : 0 }); } catch (e) { /* progress optional */ }
         if (this.onGameOver) this.onGameOver(reason, this.score);
     }
 
@@ -428,11 +430,15 @@ export class GameScene {
                 
                 // If a bandit or boss is spawned, set a timer for them to "shoot" the player
                 if (chosenType === 'bandit' || chosenType === 'boss') {
-                    // Base shot time reduced by level reduction
+                    // Time before the bandit fires: shorter each level (2.5 s at level 1, 0.7 s at level 10).
+                    // It used to shrink by 10 ms per point as well, and combo scoring made every bandit fire
+                    // at the 0.5 s floor after a few dozen points. The boss needs time for its 5 hits.
                     const baseLevelDuration = CONFIG.GAME.BASE_SHOT_TIME - (this.level - 1) * CONFIG.GAME.LEVEL_SHOT_REDUCTION;
-                    const duration = baseLevelDuration - (this.score * 10);
+                    const duration = chosenType === 'boss' ? Math.max(2600, baseLevelDuration * 3) : baseLevelDuration;
                     const timeout = setTimeout(() => {
-                        if (this.isPaused || this.isGameOver) return;
+                        if (this.isGameOver) return;
+                        if (chosenType === 'boss' && !(door.currentTarget && door.currentTarget.isShot)) this.isBossActive = false; // a boss that leaves can come back
+                        if (this.isPaused) { if (door.isOpen) door.close(); return; } // no free kills after an ad break
                         if (door.isOpen && door.currentTarget && !door.currentTarget.isShot) {
                             this.lives--;
                             if (this.onLivesUpdate) this.onLivesUpdate(this.lives);
@@ -442,7 +448,7 @@ export class GameScene {
                                 this.gameOver('bandit_shot_you');
                             }
                         }
-                    }, Math.max(500, duration));
+                    }, Math.max(650, duration));
                     this.activeBanditTimeouts.set(door.id, timeout);
                 } else {
                     // Innocents close automatically after a while

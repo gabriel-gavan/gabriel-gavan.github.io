@@ -1353,25 +1353,25 @@
   <body>
     <div id="nickname-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('https://rosebud.ai/assets/game_thumbnail_alien_exploration.webp.webp?ZvpI') no-repeat center center; background-size: cover; display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 300; pointer-events: all; text-align: center; touch-action: auto;">
         <div style="background: rgba(0, 255, 127, 0.05); border: 1px solid rgba(0, 255, 127, 0.3); padding: 50px; border-radius: 20px; box-shadow: 0 0 50px rgba(0, 255, 127, 0.1); width: 80%; max-width: 500px; backdrop-filter: blur(10px);">
-            <div style="font-size: 14px; color: #00ff7f; letter-spacing: 4px; margin-bottom: 10px; opacity: 0.8;">PILOT IDENTIFICATION REQUIRED</div>
-            <h1 style="font-size: 32px; color: #fff; text-shadow: 0 0 20px rgba(0, 255, 127, 0.5); margin-bottom: 30px; letter-spacing: 2px;">ENTER YOUR PILOT NAME</h1>
+            <div style="font-size: 14px; color: #00ff7f; letter-spacing: 4px; margin-bottom: 10px; opacity: 0.8;" data-i18n="nn_pilot_req">PILOT IDENTIFICATION REQUIRED</div>
+            <h1 style="font-size: 32px; color: #fff; text-shadow: 0 0 20px rgba(0, 255, 127, 0.5); margin-bottom: 30px; letter-spacing: 2px;" data-i18n="nn_enter_name">ENTER YOUR PILOT NAME</h1>
             
             <input type="text" id="nickname-input" placeholder="PILOT NAME" maxlength="16">
             <div id="nickname-error" style="color: #ff4d4d; font-size: 12px; height: 16px; margin-bottom: 20px; opacity: 0; transition: opacity 0.3s;">MINIMUM 3 CHARACTERS REQUIRED</div>
             
-            <button id="nickname-submit-btn" class="btn" style="width: 100%; letter-spacing: 2px;">START MISSION</button>
+            <button id="nickname-submit-btn" class="btn" style="width: 100%; letter-spacing: 2px;" data-i18n="nn_start_mission">START MISSION</button>
             
-            <div style="margin-top: 30px; font-size: 10px; color: #555; letter-spacing: 1px;">ALPHANUMERIC CHARACTERS ONLY</div>
+            <div style="margin-top: 30px; font-size: 10px; color: #555; letter-spacing: 1px;" data-i18n="nn_alnum">ALPHANUMERIC CHARACTERS ONLY</div>
         </div>
     </div>
 
     <div id="main-menu">
-      <h1>ALIEN EXPLORATION</h1>
-      <div class="menu-subtitle">Interstellar Tactical Response Unit</div>
+      <h1 data-i18n="nn_title">ALIEN EXPLORATION</h1>
+      <div class="menu-subtitle" data-i18n="nn_subtitle">Interstellar Tactical Response Unit</div>
 
       <div id="daily-mission-menu" style="background: rgba(0, 255, 127, 0.05); border: 1px solid rgba(0, 255, 127, 0.3); padding: 15px; margin-bottom: 30px; border-radius: 8px; width: 90%; max-width: 400px; text-align: center; position: relative; z-index: 2;">
-        <div style="color: #00ff7f; font-size: 12px; margin-bottom: 5px; font-weight: bold; letter-spacing: 3px;">DAILY CHALLENGE</div>
-        <div id="daily-mission-desc" style="font-size: 16px; margin-bottom: 10px; color: #fff;">LOADING CHALLENGE...</div>
+        <div style="color: #00ff7f; font-size: 12px; margin-bottom: 5px; font-weight: bold; letter-spacing: 3px;" data-i18n="nn_daily">DAILY CHALLENGE</div>
+        <div id="daily-mission-desc" style="font-size: 16px; margin-bottom: 10px; color: #fff;" data-i18n="nn_loading_ch">LOADING CHALLENGE...</div>
         <div id="daily-mission-progress-container" style="width: 100%; height: 4px; background: rgba(0,0,0,0.5); border-radius: 2px; overflow: hidden; margin-top: 10px;">
           <div id="daily-mission-bar" style="width: 0%; height: 100%; background: #00ff7f; box-shadow: 0 0 10px #00ff7f; transition: width 0.3s ease;"></div>
         </div>
@@ -1381,38 +1381,38 @@
       <div class="menu-button-container">
         <div style="display: flex; gap: 15px; width: 100%;">
           <button id="main-start-btn" class="btn" style="flex: 1;">
-            CAMPAIGN
-            <span class="sub">TACTICAL OPS</span>
+            <span data-i18n="nn_campaign">CAMPAIGN</span>
+            <span class="sub" data-i18n="nn_tactical">TACTICAL OPS</span>
           </button>
           <button id="endless-start-btn" class="btn" style="flex: 1; border-color: rgba(255, 204, 0, 0.5); color: #ffcc00; background: rgba(255, 204, 0, 0.05);">
-            SURVIVAL
-            <span class="sub" style="color: #ffcc00; opacity: 0.6;">ENDLESS WAVE</span>
+            <span data-i18n="nn_survival">SURVIVAL</span>
+            <span class="sub" style="color: #ffcc00; opacity: 0.6;" data-i18n="nn_endless">ENDLESS WAVE</span>
           </button>
         </div>
         <button id="armory-btn" class="btn secondary">
-          THE ARMORY
-          <span class="sub">META-PROGRESSION</span>
+          <span data-i18n="nn_armory">THE ARMORY</span>
+          <span class="sub" data-i18n="nn_meta">META-PROGRESSION</span>
         </button>
         <div style="display: flex; gap: 15px; width: 100%;">
           <button id="leaderboard-btn" class="btn secondary" style="flex: 1;">
-            RANKINGS
-            <span class="sub">GLOBAL STATS</span>
+            <span data-i18n="nn_rankings_btn">RANKINGS</span>
+            <span class="sub" data-i18n="nn_global_stats">GLOBAL STATS</span>
           </button>
           <button id="hub-btn" class="btn secondary" style="flex: 1;">
-            EXIT TO HUB
-            <span class="sub">SYSTEM DISCONNECT</span>
+            <span data-i18n="nn_exit_hub">EXIT TO HUB</span>
+            <span class="sub" data-i18n="nn_disconnect">SYSTEM DISCONNECT</span>
           </button>
         </div>
       </div>
     </div>
 
       <div id="armory-screen" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 250; pointer-events: all;">
-        <h1 style="font-size: 54px; color: #00ff7f; text-shadow: 0 0 20px rgba(0, 255, 127, 0.5); margin-bottom: 10px;">THE ARMORY</h1>
-        <div style="font-size: 18px; color: #ffcc00; margin-bottom: 20px;">TECH POINTS: <span id="tech-points-val">0</span></div>
+        <h1 style="font-size: 54px; color: #00ff7f; text-shadow: 0 0 20px rgba(0, 255, 127, 0.5); margin-bottom: 10px;" data-i18n="nn_armory">THE ARMORY</h1>
+        <div style="font-size: 18px; color: #ffcc00; margin-bottom: 20px;"><span data-i18n="nn_tech_points">TECH POINTS:</span> <span id="tech-points-val">0</span></div>
         
         <div id="armory-tabs" style="display: flex; gap: 10px; margin-bottom: 20px; width: 95%; max-width: 900px;">
-          <button id="tab-meta" class="btn active" style="flex: 1; padding: 10px; font-size: 14px; background: rgba(0, 255, 127, 0.2);">META UPGRADES</button>
-          <button id="tab-workbench" class="btn" style="flex: 1; padding: 10px; font-size: 14px; background: rgba(0, 255, 127, 0.05);">PROJECTILE WORKBENCH</button>
+          <button id="tab-meta" class="btn active" style="flex: 1; padding: 10px; font-size: 14px; background: rgba(0, 255, 127, 0.2);" data-i18n="nn_meta_up">META UPGRADES</button>
+          <button id="tab-workbench" class="btn" style="flex: 1; padding: 10px; font-size: 14px; background: rgba(0, 255, 127, 0.05);" data-i18n="nn_workbench">PROJECTILE WORKBENCH</button>
         </div>
 
         <div id="meta-upgrades-container" style="width: 95%; max-width: 900px; display: block;">
@@ -1423,14 +1423,14 @@
 
         <div id="workbench-container" style="width: 95%; max-width: 900px; display: none;">
           <div style="text-align: center; margin-bottom: 15px;">
-            <p style="font-size: 11px; color: #888; letter-spacing: 2px;">CUSTOMIZE YOUR BALLISTICS FEEDBACK AND STATUS EFFECTS</p>
+            <p style="font-size: 11px; color: #888; letter-spacing: 2px;" data-i18n="nn_customize">CUSTOMIZE YOUR BALLISTICS FEEDBACK AND STATUS EFFECTS</p>
           </div>
           <div id="workbench-list" style="display: grid; grid-template-columns: 1fr; gap: 15px; max-height: 50vh; overflow-y: auto; padding-right: 10px;">
             <!-- Projectile Mods go here -->
           </div>
         </div>
 
-        <button id="armory-back-btn" class="btn secondary" style="margin-top: 30px;">BACK TO MISSION</button>
+        <button id="armory-back-btn" class="btn secondary" style="margin-top: 30px;" data-i18n="nn_back_mission">BACK TO MISSION</button>
       </div>
 
       <div id="world-event-notif" style="position: absolute; top: 30%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 200; text-align: center; display: none;">
@@ -1444,31 +1444,31 @@
             <canvas id="minimap" width="150" height="150"></canvas>
           </div>
           <div id="endless-hud" style="display: none; align-items: center; justify-content: center; position: absolute; left: 50%; transform: translateX(-50%); top: 40px; text-align: center;">
-            <div style="font-size: 32px; color: #ffcc00; font-weight: bold; letter-spacing: 2px;">WAVE <span id="wave-num">1</span></div>
-            <div style="font-size: 14px; color: #fff; opacity: 0.8;">ENEMIES REMAINING: <span id="wave-enemies">0</span></div>
+            <div style="font-size: 32px; color: #ffcc00; font-weight: bold; letter-spacing: 2px;"><span data-i18n="nn_wave">WAVE</span> <span id="wave-num">1</span></div>
+            <div style="font-size: 14px; color: #fff; opacity: 0.8;"><span data-i18n="nn_enemies_left">ENEMIES REMAINING:</span> <span id="wave-enemies">0</span></div>
           </div>
           
           <!-- Ability HUD -->
           <div id="ability-hud" style="position: absolute; bottom: 120px; right: 20px; display: none; flex-direction: column; align-items: flex-end; gap: 5px;">
-              <div id="ability-name" style="color: #fff; font-size: 10px; letter-spacing: 2px; text-transform: uppercase;">ABILITY</div>
+              <div id="ability-name" style="color: #fff; font-size: 10px; letter-spacing: 2px; text-transform: uppercase;" data-i18n="nn_ability">ABILITY</div>
               <div style="width: 150px; height: 10px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2); border-radius: 5px; overflow: hidden; position: relative;">
                   <div id="ability-cooldown-fill" style="width: 100%; height: 100%; background: #00ff7f; transition: width 0.1s linear;"></div>
-                  <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; font-size: 8px; font-weight: bold; pointer-events: none;">PRESS [F]</div>
+                  <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; font-size: 8px; font-weight: bold; pointer-events: none;" data-i18n="nn_press_f">PRESS [F]</div>
               </div>
           </div>
           <div class="stat-group">
-          <div class="stat" id="campaign-display">CAMPAIGN: <span id="campaign-name">NEBULA OUTPOST</span></div>
-          <div class="stat">LEVEL: <span id="level">1</span>/25</div>
-          <div class="stat">SCORE: <span id="score">0</span></div>
+          <div class="stat" id="campaign-display"><span data-i18n="nn_campaign_l">CAMPAIGN:</span> <span id="campaign-name">NEBULA OUTPOST</span></div>
+          <div class="stat"><span data-i18n="nn_level_l">LEVEL:</span> <span id="level">1</span>/25</div>
+          <div class="stat"><span data-i18n="nn_score_l">SCORE:</span> <span id="score">0</span></div>
           <div class="stat" id="objective-container" style="color: #ffcc00; font-weight: bold;">
             OBJECTIVE: <span id="objective-progress">0/3</span>
           </div>
-          <div class="stat">TOTAL KILLS: <span id="enemies-count">0</span></div>
+          <div class="stat"><span data-i18n="nn_total_kills">TOTAL KILLS:</span> <span id="enemies-count">0</span></div>
         </div>
       </div>
       <div id="crosshair"></div>
       
-      <div id="hazard-warning">HAZARD DETECTED</div>
+      <div id="hazard-warning" data-i18n="nn_hazard">HAZARD DETECTED</div>
 
       <div id="combo-meter">
           <div id="combo-text">COMBO x2</div>
@@ -1516,85 +1516,85 @@
         <img id="weapon-sprite" src="assets/realistic_tactical_rifle_v3.webp" alt="Weapon">
       </div>
       <div id="hud-bottom">
-        <div class="stat">GRENADES: <span id="grenade-count">3</span></div>
-        <div class="stat">HEALTH: <span id="health">100</span>%</div>
+        <div class="stat"><span data-i18n="nn_grenades_l">GRENADES:</span> <span id="grenade-count">3</span></div>
+        <div class="stat"><span data-i18n="nn_health_l">HEALTH:</span> <span id="health">100</span>%</div>
       </div>
     </div>
 
     <div id="start-screen">
-      <h1>ALIEN EXPLORATION</h1>
-      <p>WASD to Move | Mouse to Look | Click to Shoot</p>
-      <button id="start-btn" class="btn">START EXPLORATION</button>
+      <h1 data-i18n="nn_title">ALIEN EXPLORATION</h1>
+      <p data-i18n="nn_controls">WASD to Move | Mouse to Look | Click to Shoot</p>
+      <button id="start-btn" class="btn" data-i18n="nn_start_expl">START EXPLORATION</button>
     </div>
 
     <div id="campaign-selection">
-      <h1>SELECT CAMPAIGN</h1>
+      <h1 data-i18n="nn_select_campaign">SELECT CAMPAIGN</h1>
       <div id="campaign-list">
         <!-- Dynamically populated from main.js -->
       </div>
-      <button id="back-to-start" class="btn secondary">BACK TO MENU</button>
+      <button id="back-to-start" class="btn secondary" data-i18n="nn_back_menu">BACK TO MENU</button>
     </div>
 
     <div id="level-selection">
-      <h1 id="level-selection-title">SELECT MISSION</h1>
+      <h1 id="level-selection-title" data-i18n="nn_select_mission">SELECT MISSION</h1>
       <div id="level-grid">
         <!-- Dynamically populated from main.js -->
       </div>
-      <button id="back-to-campaigns" class="btn secondary">BACK TO CAMPAIGNS</button>
+      <button id="back-to-campaigns" class="btn secondary" data-i18n="nn_back_campaigns">BACK TO CAMPAIGNS</button>
     </div>
 
     <div id="game-over">
-      <h1>MISSION FAILED</h1>
-      <p>Score: <span id="final-score">0</span></p>
+      <h1 data-i18n="nn_failed">MISSION FAILED</h1>
+      <p><span data-i18n="nn_score_m">Score:</span> <span id="final-score">0</span></p>
       <div id="game-over-name-input" style="display: flex; flex-direction: column; align-items: center; margin-bottom: 20px;">
-        <label style="color: #ff4d4d; margin-bottom: 10px;">SUBMIT SCORE TO GLOBAL RANKINGS</label>
+        <label style="color: #ff4d4d; margin-bottom: 10px;" data-i18n="nn_submit_to">SUBMIT SCORE TO GLOBAL RANKINGS</label>
         <div style="display: flex; gap: 10px;">
           <input type="text" id="player-name-input-fail" placeholder="ENTER CALLSIGN" style="background: rgba(0,0,0,0.5); border: 2px solid #ff4d4d; color: #fff; padding: 10px; font-family: inherit; font-size: 18px; text-align: center; outline: none; width: 250px;">
-          <button id="submit-score-btn-fail" class="btn" style="background: #ff4d4d; padding: 10px 20px; font-size: 16px;">SUBMIT</button>
+          <button id="submit-score-btn-fail" class="btn" style="background: #ff4d4d; padding: 10px 20px; font-size: 16px;" data-i18n="nn_submit">SUBMIT</button>
         </div>
       </div>
       <div class="menu-button-container">
-        <button id="restart-btn" class="btn">RETRY MISSION</button>
-        <button id="leaderboard-btn-fail" class="btn secondary">GLOBAL RANKINGS</button>
-        <button id="back-to-campaigns-fail" class="btn secondary">CHANGE MISSION</button>
+        <button id="restart-btn" class="btn" data-i18n="nn_retry">RETRY MISSION</button>
+        <button id="leaderboard-btn-fail" class="btn secondary" data-i18n="nn_rankings">GLOBAL RANKINGS</button>
+        <button id="back-to-campaigns-fail" class="btn secondary" data-i18n="nn_change">CHANGE MISSION</button>
       </div>
     </div>
 
     <div id="mission-summary">
-      <h1>MISSION ACCOMPLISHED</h1>
+      <h1 data-i18n="nn_accomplished">MISSION ACCOMPLISHED</h1>
       <div id="summary-content">
-        <div class="summary-stat">Enemies Neutralized: <span id="stat-enemies">0</span></div>
-        <div class="summary-stat">Objectives Completed: <span id="stat-objectives">0/0</span></div>
-        <div class="summary-stat">Grenades Deployed: <span id="stat-grenades">0</span></div>
-        <div class="summary-stat">Accuracy: <span id="stat-accuracy">0%</span></div>
-        <div class="summary-stat">Damage Sustained: <span id="stat-damage">0</span></div>
+        <div class="summary-stat"><span data-i18n="nn_s_enemies">Enemies Neutralized:</span> <span id="stat-enemies">0</span></div>
+        <div class="summary-stat"><span data-i18n="nn_s_obj">Objectives Completed:</span> <span id="stat-objectives">0/0</span></div>
+        <div class="summary-stat"><span data-i18n="nn_s_gren">Grenades Deployed:</span> <span id="stat-grenades">0</span></div>
+        <div class="summary-stat"><span data-i18n="nn_s_acc">Accuracy:</span> <span id="stat-accuracy">0%</span></div>
+        <div class="summary-stat"><span data-i18n="nn_s_dmg">Damage Sustained:</span> <span id="stat-damage">0</span></div>
         <hr style="border: 0; border-top: 1px solid rgba(0, 255, 127, 0.3); width: 100%; margin: 20px 0;">
-        <div class="summary-stat" style="color: #ffcc00; font-size: 24px;">REWARD: <span id="stat-reward">+20% HP & AMMO REFILL</span></div>
+        <div class="summary-stat" style="color: #ffcc00; font-size: 24px;"><span data-i18n="nn_reward">REWARD:</span> <span id="stat-reward" data-i18n="nn_reward_val">+20% HP & AMMO REFILL</span></div>
       </div>
       <div id="name-input-container" style="display: flex; flex-direction: column; align-items: center; margin-bottom: 20px;">
-        <label style="color: #00ff7f; margin-bottom: 10px;">SUBMIT SCORE TO GLOBAL RANKINGS</label>
+        <label style="color: #00ff7f; margin-bottom: 10px;" data-i18n="nn_submit_to">SUBMIT SCORE TO GLOBAL RANKINGS</label>
         <div style="display: flex; gap: 10px;">
           <input type="text" id="player-name-input" placeholder="ENTER CALLSIGN" style="background: rgba(0,0,0,0.5); border: 2px solid #00ff7f; color: #fff; padding: 10px; font-family: inherit; font-size: 18px; text-align: center; outline: none; width: 250px;">
-          <button id="submit-score-btn" class="btn" style="padding: 10px 20px; font-size: 16px;">SUBMIT</button>
+          <button id="submit-score-btn" class="btn" style="padding: 10px 20px; font-size: 16px;" data-i18n="nn_submit">SUBMIT</button>
         </div>
       </div>
-      <button id="summary-continue-btn" class="btn">CHOOSE UPGRADE</button>
+      <button id="summary-continue-btn" class="btn" data-i18n="nn_choose_up">CHOOSE UPGRADE</button>
     </div>
 
     <div id="leaderboard-screen" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 200; pointer-events: all;">
-        <h1 style="font-size: 54px; color: #00ff7f; text-shadow: 0 0 20px rgba(0, 255, 127, 0.5); margin-bottom: 30px; letter-spacing: 5px;">GLOBAL RANKINGS</h1>
+        <h1 style="font-size: 54px; color: #00ff7f; text-shadow: 0 0 20px rgba(0, 255, 127, 0.5); margin-bottom: 30px; letter-spacing: 5px;" data-i18n="nn_rankings">GLOBAL RANKINGS</h1>
         
 		<div id="leaderboard-tabs" style="display:flex; gap:10px; margin-bottom:15px;">
-			<button class="tab active" data-type="all">ALL</button>
-			<button class="tab" data-type="weekly">WEEK</button>
-			<button class="tab" data-type="today">TODAY</button>
+			<button class="tab active" data-type="all" data-i18n="nn_all">ALL</button>
+			<button class="tab" data-type="weekly" data-i18n="nn_week">WEEK</button>
+			<button class="tab" data-type="today" data-i18n="nn_today">TODAY</button>
 		</div>
         <div id="leaderboard-content" style="background: rgba(0, 255, 127, 0.05); border: 1px solid rgba(0, 255, 127, 0.3); padding: 30px; border-radius: 10px; width: 80%; max-width: 800px; display: flex; flex-direction: column; align-items: center; margin-bottom: 30px;">
             <div style="width: 100%; display: flex; justify-content: space-between; border-bottom: 1px solid rgba(0, 255, 127, 0.5); padding-bottom: 10px; margin-bottom: 15px; font-weight: bold; color: #00ff7f;">
-                <span style="width: 10%;">RANK</span>
-                <span style="width: 40%;">CALLSIGN</span>
-                <span style="width: 30%;">MISSION</span>
-                <span style="width: 20%; text-align: right;">SCORE</span>
+                <span style="width: 10%;" data-i18n="nn_rank">RANK</span>
+                <span style="width: 40%;" data-i18n="nn_callsign">CALLSIGN</span>
+                <span style="width: 30%;" data-i18n="nn_mission">MISSION</span>
+                <span style="width: 20%; text-align: right;" data-i18n="nn_score_caps">SCORE</span>
             </div>
 			
             <div id="leaderboard-list" style="width: 100%; max-height: 400px; overflow-y: auto;">
@@ -1602,44 +1602,44 @@
             </div>
         </div>
 
-        <button id="leaderboard-back-btn" class="btn">BACK</button>
+        <button id="leaderboard-back-btn" class="btn" data-i18n="nn_back">BACK</button>
     </div>
 
     <div id="upgrade-screen" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 108; pointer-events: all;">
-        <h1 style="font-size: 48px; color: #00ff7f; margin-bottom: 40px; letter-spacing: 5px;">LEVEL UP: CHOOSE PERK</h1>
+        <h1 style="font-size: 48px; color: #00ff7f; margin-bottom: 40px; letter-spacing: 5px;" data-i18n="nn_choose_perk">LEVEL UP: CHOOSE PERK</h1>
         <div id="upgrade-options" style="display: flex; gap: 30px;">
             <!-- Options dynamically added here -->
         </div>
     </div>
 
     <div id="damage-flash" class="damage-flash"></div>
-    <div id="level-up-notification">LEVEL COMPLETE</div>
+    <div id="level-up-notification" data-i18n="nn_level_complete">LEVEL COMPLETE</div>
 	
 	 <!-- Mobile Settings Modal -->
     <div id="mobile-settings-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 2000; pointer-events: all; backdrop-filter: blur(10px);">
         <div style="background: rgba(0, 255, 127, 0.05); border: 2px solid rgba(0, 255, 127, 0.3); padding: 30px; border-radius: 15px; width: 85%; max-width: 400px; text-align: center;">
-            <h2 style="color: #00ff7f; margin-top: 0; letter-spacing: 3px;">CONTROL SETTINGS</h2>
+            <h2 style="color: #00ff7f; margin-top: 0; letter-spacing: 3px;" data-i18n="nn_ctrl_settings">CONTROL SETTINGS</h2>
             
             <div style="margin: 25px 0; text-align: left;">
-                <label style="display: block; color: #fff; font-size: 12px; margin-bottom: 10px; opacity: 0.8; letter-spacing: 1px;">LOOK SENSITIVITY: <span id="val-look-sens">1.0</span></label>
+                <label style="display: block; color: #fff; font-size: 12px; margin-bottom: 10px; opacity: 0.8; letter-spacing: 1px;"><span data-i18n="nn_look_sens">LOOK SENSITIVITY:</span> <span id="val-look-sens">1.0</span></label>
                 <input type="range" id="input-look-sens" min="0.1" max="5.0" step="0.1" value="1.0" style="width: 100%; accent-color: #00ff7f; cursor: pointer;">
 				 
             </div>
 
             <div style="margin: 25px 0; text-align: left;">
-                <label style="display: block; color: #fff; font-size: 12px; margin-bottom: 10px; opacity: 0.8; letter-spacing: 1px;">JOYSTICK SENSITIVITY: <span id="val-joy-sens">1.0</span></label>
+                <label style="display: block; color: #fff; font-size: 12px; margin-bottom: 10px; opacity: 0.8; letter-spacing: 1px;"><span data-i18n="nn_joy_sens">JOYSTICK SENSITIVITY:</span> <span id="val-joy-sens">1.0</span></label>
                 <input type="range" id="input-joy-sens" min="0.5" max="2.0" step="0.1" value="1.0" style="width: 100%; accent-color: #00ff7f; cursor: pointer;">
             </div>
 
             <div style="margin: 25px 0; text-align: left; display: flex; flex-direction: column; gap: 5px;">
                 <div style="display: flex; align-items: center; justify-content: space-between;">
-                    <label style="color: #fff; font-size: 12px; opacity: 0.8; letter-spacing: 1px;">JOYSTICK STEERING</label>
+                    <label style="color: #fff; font-size: 12px; opacity: 0.8; letter-spacing: 1px;" data-i18n="nn_joy_steer">JOYSTICK STEERING</label>
                     <input type="checkbox" id="input-joy-steer" style="width: 25px; height: 25px; accent-color: #00ff7f;">
                 </div>
-                <p style="font-size: 9px; color: #00ff7f; opacity: 0.6; margin: 0; letter-spacing: 1px;">ON: STICK TURNS CAMERA | OFF: STICK STRAFES</p>
+                <p style="font-size: 9px; color: #00ff7f; opacity: 0.6; margin: 0; letter-spacing: 1px;" data-i18n="nn_joy_help">ON: STICK TURNS CAMERA | OFF: STICK STRAFES</p>
             </div>
             
-            <button id="close-mobile-settings" class="btn" style="width: 100%; margin-top: 10px;">SAVE & CLOSE</button>
+            <button id="close-mobile-settings" class="btn" style="width: 100%; margin-top: 10px;" data-i18n="nn_save_close">SAVE & CLOSE</button>
         </div>
     </div>
 	
@@ -1662,6 +1662,7 @@
 
 	<script src="/js/neon-progress.js"></script>
 <script src="/js/ads.js"></script>
+    <script src="/js/game-i18n.js"></script>
     <script type="module" src="main.js"></script>
     <script src="https://storage.googleapis.com/rosebud_staticfiles/ChatManager.js"></script>
     <script src="https://storage.googleapis.com/rosebud_staticfiles/ImageGenerator.js"></script>

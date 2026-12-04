@@ -135,15 +135,18 @@ export class DailyChallengeManager {
         
         this.hud.style.display = this.game.gameState === 'PLAYING' ? 'block' : 'none';
 
-        const goalText = this._challengeTextTemplate.replace('{goal}', this.currentChallenge.goal);
+        // translated challenge text (shared game helper loaded by index.html); English fallback
+        let tpl = window.GI18N && this.currentChallenge.id ? window.GI18N.t('cb_dc_' + this.currentChallenge.id) : '';
+        if (!tpl || tpl === 'cb_dc_' + this.currentChallenge.id) tpl = this._challengeTextTemplate;
+        const goalText = tpl.replace('{goal}', this.currentChallenge.goal);
         this.textEl.innerText = goalText;
         
         if (this.isCompleted) {
-            this.progressEl.innerText = 'STATUS: COMPLETED [LINK SECURED]';
+            this.progressEl.innerText = (window.GI18N && window.GI18N.t('cb_dc_done') !== 'cb_dc_done' && window.GI18N.t('cb_dc_done')) || 'STATUS: COMPLETED [LINK SECURED]';
             this.progressEl.style.color = '#ffff00';
             this.hud.style.borderColor = '#ffff00';
         } else {
-            this.progressEl.innerText = `PROGRESS: ${this.progress} / ${this.currentChallenge.goal}`;
+            this.progressEl.innerText = `${(window.GI18N && window.GI18N.t('cb_progress') !== 'cb_progress' && window.GI18N.t('cb_progress')) || 'PROGRESS'}: ${this.progress} / ${this.currentChallenge.goal}`;
             this.progressEl.style.color = '#00ffaa';
             this.hud.style.borderColor = 'rgba(0, 208, 255, 0.2)';
         }

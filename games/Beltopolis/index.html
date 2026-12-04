@@ -32,7 +32,7 @@
 </div>
 <div id="top">
   <div id="hubRow">
-  <a href="/index.html" id="backToHub">← Back to Hub</a>
+  <a href="/index.html" id="backToHub" data-i18n="g_back">← Back to Hub</a>
   <button type="button" id="xpBar" aria-label="Player level and XP">
     <span class="xp-badge" id="xpBadge">Lv 1</span><span class="xp-medal" id="xpMedal" hidden role="button" aria-label="Medals"><img alt=""></span>
     <span class="xp-track" aria-hidden="true"><i id="xpFill"></i></span>
@@ -44,16 +44,16 @@
 </div>
 <div id="hint"></div>
 <div id="bottom">
-  <button id="rbTile" class="nav rbt" aria-label="Rebirth number"><span class="rbl">Rebirth</span><span class="rbn">#<b id="rbNum">0</b><i id="ascNum" class="ascb"></i></span></button>
-  <button id="bPerk" class="nav main"><span class="ic">✦</span><span>Rebirth</span><span id="ppBadge" class="ppb"></span></button>
-  <button id="bHub" class="nav" type="button" aria-label="Jump to your Hub"><span class="ic">🏠</span><span>Hub</span></button>
-  <button id="bMap" class="nav" aria-label="View whole map"><span class="ic">🗺</span><span>Map</span></button>
-  <button id="bMenu" class="nav"><span class="ic">☰</span><span>Menu</span></button>
+  <button id="rbTile" class="nav rbt" aria-label="Rebirth number"><span class="rbl" data-i18n="bt_rebirth">Rebirth</span><span class="rbn">#<b id="rbNum">0</b><i id="ascNum" class="ascb"></i></span></button>
+  <button id="bPerk" class="nav main"><span class="ic">✦</span><span data-i18n="bt_rebirth">Rebirth</span><span id="ppBadge" class="ppb"></span></button>
+  <button id="bHub" class="nav" type="button" aria-label="Jump to your Hub"><span class="ic">🏠</span><span data-i18n="bt_hub">Hub</span></button>
+  <button id="bMap" class="nav" aria-label="View whole map"><span class="ic">🗺</span><span data-i18n="bt_map">Map</span></button>
+  <button id="bMenu" class="nav"><span class="ic">☰</span><span data-i18n="bt_menu">Menu</span></button>
 </div>
 <div id="photoBar">
-  <button type="button" class="btn" data-a="x">Cancel</button>
-  <span>Photo mode — frame your factory</span>
-  <button type="button" class="btn green" data-a="shot">Take Photo</button>
+  <button type="button" class="btn" data-a="x" data-i18n="bt_cancel">Cancel</button>
+  <span data-i18n="bt_photo_frame">Photo mode — frame your factory</span>
+  <button type="button" class="btn green" data-a="shot" data-i18n="bt_take_photo">Take Photo</button>
 </div>
 <div id="photoPrev" role="dialog" aria-label="Factory photo"></div>
 <div id="hutLoc">
@@ -64,18 +64,19 @@
   <div class="dk-brand"><img id="dkLogo" alt=""><b>Beltopolis</b><span id="dkWorld" class="dk-world"></span></div>
   <div id="dkStatus"></div>
   <nav class="dk-tabs" aria-label="Panels">
-    <button type="button" class="dk-tab" data-t="build"><span class="ic">🔨</span><span>Build</span></button>
-    <button type="button" class="dk-tab main" data-t="perk"><span class="ic">✦</span><span>Rebirth</span><i id="dkPP" class="ppb"></i></button>
-    <button type="button" class="dk-tab" data-t="style"><span class="ic">🎨</span><span>Style</span></button>
-    <button type="button" class="dk-tab" data-t="book"><span class="ic">📖</span><span>Recipes</span></button>
-    <button type="button" class="dk-tab" data-t="menu"><span class="ic">☰</span><span>Menu</span></button>
+    <button type="button" class="dk-tab" data-t="build"><span class="ic">🔨</span><span data-i18n="bt_build">Build</span></button>
+    <button type="button" class="dk-tab main" data-t="perk"><span class="ic">✦</span><span data-i18n="bt_rebirth">Rebirth</span><i id="dkPP" class="ppb"></i></button>
+    <button type="button" class="dk-tab" data-t="style"><span class="ic">🎨</span><span data-i18n="bt_style">Style</span></button>
+    <button type="button" class="dk-tab" data-t="book"><span class="ic">📖</span><span data-i18n="bt_recipes">Recipes</span></button>
+    <button type="button" class="dk-tab" data-t="menu"><span class="ic">☰</span><span data-i18n="bt_menu">Menu</span></button>
   </nav>
   <div id="dkBody"><div id="dkIdle"></div></div>
 </aside>
 <div id="sheetWrap"><div id="sheet"></div></div>
 <div id="toast"></div>
 <div id="banner"></div>
-<script src="game.js?v=72e"></script>
+<script src="/js/game-i18n.js"></script>
+<script src="game.js?v=72f"></script>
 <script src="/js/neon-progress.js"></script>
 <script src="/js/ads.js"></script>
 </body>

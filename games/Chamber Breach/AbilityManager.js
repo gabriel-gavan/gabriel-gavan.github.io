@@ -1,5 +1,8 @@
 import * as THREE from 'three';
 
+// translated ability name (shared game helper /js/game-i18n.js); English when a key is missing
+const abilityName = (k, fb) => { const v = window.GI18N ? window.GI18N.t(k) : ''; return v && v !== k ? v : fb; };
+
 export class AbilityManager {
     constructor(game) {
         this.game = game;
@@ -11,14 +14,14 @@ export class AbilityManager {
         this.duration = 0;
 
         this.abilityData = {
-            STALKER: { name: 'PHASE DASH', duration: 0.5, cooldown: 5000, color: 0xff00ff, icon: '⚡' },
-            TITAN: { name: 'SHOCKWAVE', duration: 0.1, cooldown: 15000, color: 0xff3300, icon: '💥' },
-            SHIELD_PROJECTOR: { name: 'FORCE SHIELD', duration: 5.0, cooldown: 20000, color: 0x00ffff, icon: '🛡️' },
-            TANK: { name: 'IRON FORTRESS', duration: 4.0, cooldown: 12000, color: 0xffaa00, icon: '🏰' },
-            SENTRY: { name: 'OVERCLOCK', duration: 3.0, cooldown: 8000, color: 0x00ffaa, icon: '🔥' },
-            TELEPORTER: { name: 'BLINK', duration: 0.1, cooldown: 4000, color: 0x00ffff, icon: '✨' },
-            EXPLODER: { name: 'VOLATILE STRIKE', duration: 0.1, cooldown: 10000, color: 0xffaa00, icon: '💣' },
-            SUPPRESSOR: { name: 'SYSTEM JAM', duration: 5.0, cooldown: 15000, color: 0xff0000, icon: '🔇' }
+            STALKER: { name: abilityName('cbx_ab_stalker', 'PHASE DASH'), duration: 0.5, cooldown: 5000, color: 0xff00ff, icon: '⚡' },
+            TITAN: { name: abilityName('cbx_ab_titan', 'SHOCKWAVE'), duration: 0.1, cooldown: 15000, color: 0xff3300, icon: '💥' },
+            SHIELD_PROJECTOR: { name: abilityName('cbx_ab_shield_projector', 'FORCE SHIELD'), duration: 5.0, cooldown: 20000, color: 0x00ffff, icon: '🛡️' },
+            TANK: { name: abilityName('cbx_ab_tank', 'IRON FORTRESS'), duration: 4.0, cooldown: 12000, color: 0xffaa00, icon: '🏰' },
+            SENTRY: { name: abilityName('cbx_ab_sentry', 'OVERCLOCK'), duration: 3.0, cooldown: 8000, color: 0x00ffaa, icon: '🔥' },
+            TELEPORTER: { name: abilityName('cbx_ab_teleporter', 'BLINK'), duration: 0.1, cooldown: 4000, color: 0x00ffff, icon: '✨' },
+            EXPLODER: { name: abilityName('cbx_ab_exploder', 'VOLATILE STRIKE'), duration: 0.1, cooldown: 10000, color: 0xffaa00, icon: '💣' },
+            SUPPRESSOR: { name: abilityName('cbx_ab_suppressor', 'SYSTEM JAM'), duration: 5.0, cooldown: 15000, color: 0xff0000, icon: '🔇' }
         };
 
         this.hud = document.getElementById('ability-hud');

@@ -10,18 +10,20 @@
   gtag('config', 'AW-18053605335');
 </script>
 <meta charset="UTF-8">
-<title>Neon Soldier Runner (r160 + importmap)</title>
+<title>Neon Dash – 3D Lane Runner</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="style.css">
+<script src="/js/game-i18n.js"></script>
 </head>
 <body>
 
-<a id="backToHub" href="/index.html">⬅ Back to Hub</a>
+<a id="backToHub" href="/index.html" data-i18n="g_back">⬅ Back to Hub</a>
 <div id="mainMenu">
     <h1>NEON DASH</h1>
-    <button id="playBtn">PLAY</button>
+    <button id="playBtn" data-i18n="g_play">PLAY</button>
 </div>
 <div id="gameContainer"></div>
+<script>document.addEventListener("DOMContentLoaded",function(){var b=parseInt(localStorage.getItem("neondash_best")||"0",10)||0;var e=document.getElementById("hudBest");if(!e)return;var put=function(){var l=window.GI18N&&GI18N.t("g_best");e.textContent=(l&&l!=="g_best"?l:"Best")+": "+b;};put();if(window.GI18N)GI18N.ready.then(put);});</script>
 
 
 <div id="hud">
@@ -29,6 +31,7 @@
     <div id="distance">Distance: 0m</div>
     <div id="multiplier">x1</div>
 	 <div id="coins">Coins: 0</div>
+    <div id="hudBest">Best: 0</div>
 </div>
 <!-- Import Map -->
 <script type="importmap">
@@ -59,13 +62,13 @@
 </script>
 <div id="gameOverScreen" class="hidden">
     <div class="game-over-box">
-        <h1>GAME OVER</h1>
+        <h1 data-i18n="g_game_over">GAME OVER</h1>
         <p id="finalScore">Score: 0</p>
         <p id="finalDistance">Distance: 0m</p>
 
-        <button id="restartBtn">Restart</button>
-        <button id="menuBtn">Main Menu</button>
-        <button id="playAnotherBtn">Play another Game</button>
+        <button id="restartBtn" data-i18n="g_again">Restart</button>
+        <button id="menuBtn" data-i18n="sr_menu">Main Menu</button>
+        <button id="playAnotherBtn" data-i18n="sr_another">Play another Game</button>
     </div>
 </div>
 <script src="/js/neon-progress.js"></script>

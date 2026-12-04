@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { T } from './i18n.js';
 import html from './html.js';
 import { Trophy, Clock, User, X, Zap, Target, Star, BarChart3, Signal } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -106,9 +107,9 @@ const GlobalLeaderboard = ({ userSolveTimes, completedPuzzles = [], puzzles, onC
         <div style=${{ textAlign: 'center', marginBottom: '30px' }}>
           <div style=${{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '15px', marginBottom: '10px' }}>
             <${Trophy} color="#fefe33" size=${40} />
-            <h2 style=${{ color: 'var(--neon-cyan)', margin: 0, fontFamily: "'Orbitron', sans-serif", fontSize: '1.8rem' }}>HALL OF AGENTS</h2>
+            <h2 style=${{ color: 'var(--neon-cyan)', margin: 0, fontFamily: "'Orbitron', sans-serif", fontSize: '1.8rem' }}>${T('pdz_hall', 'HALL OF AGENTS')}</h2>
           </div>
-          <p style=${{ opacity: 0.6 }}>GLOBAL RECOGNITION FOR ELITE GRID OPERATORS</p>
+          <p style=${{ opacity: 0.6 }}>${T('pdz_hall_sub', 'GLOBAL RECOGNITION FOR ELITE GRID OPERATORS')}</p>
         </div>
 
         <!-- Tab Navigation -->
@@ -120,9 +121,9 @@ const GlobalLeaderboard = ({ userSolveTimes, completedPuzzles = [], puzzles, onC
           paddingBottom: '10px'
         }}>
           ${[
-            { id: 'FASTEST', label: 'SPEED', icon: Zap },
-            { id: 'POPULAR', label: 'NODE USAGE', icon: BarChart3 },
-            { id: 'MAX_WEEK', label: 'MAX WEEK', icon: Signal }
+            { id: 'FASTEST', label: T('pdz_tab_speed', 'SPEED'), icon: Zap },
+            { id: 'POPULAR', label: T('pdz_tab_usage', 'NODE USAGE'), icon: BarChart3 },
+            { id: 'MAX_WEEK', label: T('pdz_tab_maxweek', 'MAX WEEK'), icon: Signal }
           ].map(tab => html`
             <button 
               key=${tab.id}
@@ -158,14 +159,14 @@ const GlobalLeaderboard = ({ userSolveTimes, completedPuzzles = [], puzzles, onC
                 exit=${{ opacity: 0, y: -10 }}
               >
                 <h3 style=${{ color: '#fefe33', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <${Zap} size=${18} /> TOP DECRYPTIONS SPEED
+                  <${Zap} size=${18} /> ${T('pdz_top_speed', 'TOP DECRYPTIONS SPEED')}
                 </h3>
                 <div style=${{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '15px' }}>
                   <div style=${{ display: 'flex', fontSize: '0.7rem', opacity: 0.5, padding: '0 10px' }}>
-                    <span style=${{ width: '40px' }}>RANK</span>
-                    <span style=${{ flex: 1 }}>AGENT</span>
-                    <span style=${{ flex: 1 }}>PUZZLE</span>
-                    <span style=${{ width: '60px', textAlign: 'right' }}>TIME</span>
+                    <span style=${{ width: '40px' }}>${T('pdz_rank', 'RANK')}</span>
+                    <span style=${{ flex: 1 }}>${T('pdz_agent', 'AGENT')}</span>
+                    <span style=${{ flex: 1 }}>${T('pdz_puzzle', 'PUZZLE')}</span>
+                    <span style=${{ width: '60px', textAlign: 'right' }}>${T('pdz_time', 'TIME')}</span>
                   </div>
                   ${fastestSolves.map((entry, i) => html`
                     <div 
@@ -202,14 +203,14 @@ const GlobalLeaderboard = ({ userSolveTimes, completedPuzzles = [], puzzles, onC
                 exit=${{ opacity: 0, y: -10 }}
               >
                 <h3 style=${{ color: '#fefe33', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <${BarChart3} size=${18} /> MOST HANDLED WEEK PUZZLES
+                  <${BarChart3} size=${18} /> ${T('pdz_most_handled', 'MOST HANDLED WEEK PUZZLES')}
                 </h3>
                 <div style=${{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '15px' }}>
                   <div style=${{ display: 'flex', fontSize: '0.7rem', opacity: 0.5, padding: '0 10px' }}>
-                    <span style=${{ width: '40px' }}>RANK</span>
-                    <span style=${{ flex: 1 }}>TERMINAL WEEK</span>
-                    <span style=${{ flex: 1 }}>NODE NAME</span>
-                    <span style=${{ width: '80px', textAlign: 'right' }}>CLEARS</span>
+                    <span style=${{ width: '40px' }}>${T('pdz_rank', 'RANK')}</span>
+                    <span style=${{ flex: 1 }}>${T('pdz_term_week', 'TERMINAL WEEK')}</span>
+                    <span style=${{ flex: 1 }}>${T('pdz_node_name', 'NODE NAME')}</span>
+                    <span style=${{ width: '80px', textAlign: 'right' }}>${T('pdz_clears', 'CLEARS')}</span>
                   </div>
                   ${popularityData.map((entry, i) => html`
                     <div 
@@ -244,13 +245,13 @@ const GlobalLeaderboard = ({ userSolveTimes, completedPuzzles = [], puzzles, onC
                 exit=${{ opacity: 0, y: -10 }}
               >
                 <h3 style=${{ color: '#fefe33', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <${Signal} size=${18} /> TOP AGENT CLEARANCE (MAX WEEK)
+                  <${Signal} size=${18} /> ${T('pdz_top_clearance', 'TOP AGENT CLEARANCE (MAX WEEK)')}
                 </h3>
                 <div style=${{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '15px' }}>
                   <div style=${{ display: 'flex', fontSize: '0.7rem', opacity: 0.5, padding: '0 10px' }}>
-                    <span style=${{ width: '40px' }}>RANK</span>
-                    <span style=${{ flex: 1 }}>AGENT</span>
-                    <span style=${{ width: '100px', textAlign: 'right' }}>MAX WEEK REACHED</span>
+                    <span style=${{ width: '40px' }}>${T('pdz_rank', 'RANK')}</span>
+                    <span style=${{ flex: 1 }}>${T('pdz_agent', 'AGENT')}</span>
+                    <span style=${{ width: '100px', textAlign: 'right' }}>${T('pdz_max_week_reached', 'MAX WEEK REACHED')}</span>
                   </div>
                   ${maxWeekLeaderboard.map((entry, i) => html`
                     <div 
@@ -281,7 +282,7 @@ const GlobalLeaderboard = ({ userSolveTimes, completedPuzzles = [], puzzles, onC
         </div>
 
         <div style=${{ textAlign: 'center', opacity: 0.4, fontSize: '0.7rem', marginTop: '20px' }}>
-          * LEADERBOARD SYNCHRONIZED ACROSS THE NEON GRID EVERY 60s
+          ${T('pdz_lb_sync', '* LEADERBOARD SYNCHRONIZED ACROSS THE NEON GRID EVERY 60s')}
         </div>
       </${motion.div}>
     </div>

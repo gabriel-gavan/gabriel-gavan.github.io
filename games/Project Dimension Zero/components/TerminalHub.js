@@ -1,4 +1,5 @@
 import React from 'react';
+import { T } from './i18n.js';
 import { Lock, Unlock, CheckCircle2, Zap } from 'lucide-react';
 import { motion } from 'framer-motion';
 import html from './html.js';
@@ -36,10 +37,10 @@ const TerminalHub = ({ puzzles, completedPuzzles, onSelect, onHack, onOpenContra
           </div>
           <div>
             <h3 style=${{ margin: 0, fontFamily: "'Orbitron', sans-serif", fontSize: '1.2rem', color: '#fff' }}>
-              DAILY CONTRACTS BOARD
+              ${T('pdz_contracts_board', 'DAILY CONTRACTS BOARD')}
             </h3>
             <p style=${{ margin: '5px 0 0', fontSize: '0.85rem', opacity: 0.8, color: '#00ffff' }}>
-              ${completedDailyCount > 0 ? `YOU HAVE ${completedDailyCount} REWARDS WAITING!` : 'COMPLETE DAILY OBJECTIVES FOR BONUS SHARDS.'}
+              ${completedDailyCount > 0 ? T('pdz_rewards_waiting', 'YOU HAVE {n} REWARDS WAITING!', { n: completedDailyCount }) : T('pdz_complete_daily', 'COMPLETE DAILY OBJECTIVES FOR BONUS SHARDS.')}
             </p>
           </div>
         </div>
@@ -54,7 +55,7 @@ const TerminalHub = ({ puzzles, completedPuzzles, onSelect, onHack, onOpenContra
           fontWeight: 'bold',
           letterSpacing: '1px'
         }}>
-          ${completedDailyCount > 0 ? 'CLAIM NOW' : 'VIEW BOARD'}
+          ${completedDailyCount > 0 ? T('pdz_claim_now', 'CLAIM NOW') : T('pdz_view_board', 'VIEW BOARD')}
         </div>
 
         <!-- Decorative elements -->
@@ -77,9 +78,9 @@ const TerminalHub = ({ puzzles, completedPuzzles, onSelect, onHack, onOpenContra
             fontSize: '2rem', 
             fontFamily: "'Orbitron', sans-serif" 
           }}>
-            ACTIVE TERMINALS
+            ${T('pdz_active_terms', 'ACTIVE TERMINALS')}
           </h2>
-          <p style=${{ color: '#00ffff', opacity: 0.7, margin: '5px 0 0' }}>SELECT A TERMINAL TO BEGIN INVESTIGATION.</p>
+          <p style=${{ color: '#00ffff', opacity: 0.7, margin: '5px 0 0' }}>${T('pdz_select_term', 'SELECT A TERMINAL TO BEGIN INVESTIGATION.')}</p>
         </div>
         <a 
           href="/index.html"
@@ -98,7 +99,7 @@ const TerminalHub = ({ puzzles, completedPuzzles, onSelect, onHack, onOpenContra
           onMouseOver=${(e) => { e.target.style.background = 'rgba(0, 255, 255, 0.2)'; e.target.style.boxShadow = '0 0 10px rgba(0, 255, 255, 0.3)'; }}
           onMouseOut=${(e) => { e.target.style.background = 'rgba(0, 255, 255, 0.1)'; e.target.style.boxShadow = 'none'; }}
         >
-          BACK TO HUB
+          ${T('pdz_back_hub2', 'BACK TO HUB')}
         </a>
       </div>
 
@@ -141,7 +142,7 @@ const TerminalHub = ({ puzzles, completedPuzzles, onSelect, onHack, onOpenContra
 
               <div>
                 <span style=${{ fontSize: '0.8rem', color: isLocked ? '#ff00ff' : '#ff00ff', letterSpacing: '2px' }}>
-                  WEEK ${puzzle.unlockWeek} ${isLocked ? html`<span style=${{ fontSize: '0.6rem', color: '#ff00ff', marginLeft: '10px' }}>[ENCRYPTED]</span>` : ''}
+                  ${T('pdz_week', 'WEEK')} ${puzzle.unlockWeek} ${isLocked ? html`<span style=${{ fontSize: '0.6rem', color: '#ff00ff', marginLeft: '10px' }}>${T('pdz_encrypted', '[ENCRYPTED]')}</span>` : ''}
                 </span>
                 <h3 style=${{ 
                   margin: '10px 0', 
@@ -149,16 +150,16 @@ const TerminalHub = ({ puzzles, completedPuzzles, onSelect, onHack, onOpenContra
                   color: isLocked ? '#fff' : '#fff',
                   fontFamily: "'Orbitron', sans-serif"
                 }}>
-                  ${isLocked ? 'NODE: ENCRYPTED' : puzzle.title}
+                  ${isLocked ? T('pdz_node_encrypted', 'NODE: ENCRYPTED') : puzzle.title}
                 </h3>
                 <p style=${{ fontSize: '0.9rem', opacity: 0.6, margin: 0 }}>
-                  ${isLocked ? "ACCESS DENIED. HIGH-LEVEL ENCRYPTION DETECTED." : puzzle.description}
+                  ${isLocked ? T('pdz_access_denied', 'ACCESS DENIED. HIGH-LEVEL ENCRYPTION DETECTED.') : puzzle.description}
                 </p>
               </div>
 
               <div style=${{ marginTop: '20px', borderTop: '1px solid rgba(0, 255, 255, 0.2)', paddingTop: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style=${{ fontSize: '0.7rem', color: isLocked ? '#ff00ff' : '#00ffff' }}>
-                  ${isCompleted ? 'INVESTIGATION COMPLETE' : isLocked ? 'SECURE NODE' : 'CLICK TO CONNECT'}
+                  ${isCompleted ? T('pdz_inv_complete', 'INVESTIGATION COMPLETE') : isLocked ? T('pdz_secure_node', 'SECURE NODE') : T('pdz_click_connect', 'CLICK TO CONNECT')}
                 </span>
                 ${isLocked && html`
                   <button 
@@ -178,7 +179,7 @@ const TerminalHub = ({ puzzles, completedPuzzles, onSelect, onHack, onOpenContra
                       boxShadow: '0 0 5px #ff00ff'
                     }}
                   >
-                    <${Zap} size=${12} /> HACK NODE
+                    <${Zap} size=${12} /> ${T('pdz_hack_node', 'HACK NODE')}
                   </button>
                 `}
               </div>

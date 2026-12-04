@@ -25,30 +25,42 @@ text-align:center;
 
 a{color:#a5b4fc;}
 
-#grid{
-display:inline-grid;
-grid-template-columns:repeat(3,60px);
-gap:10px;
-margin-top:10px;
+#board{
+position:relative;
+width:min(86vw,320px);
+height:min(86vw,320px);
+margin:12px auto 6px;
+border-radius:24px;
+background:radial-gradient(circle at 50% 30%,rgba(99,102,241,.18),rgba(2,6,23,.85));
+border:1px solid rgba(165,180,252,.35);
+box-shadow:0 0 30px rgba(99,102,241,.25);
+touch-action:none;
+user-select:none;-webkit-user-select:none;
 }
-
-.cell{
-width:60px;
-height:60px;
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.dot{
+position:absolute;
+width:22%;height:22%;
+transform:translate(-50%,-50%);
 border-radius:999px;
-border:2px solid #4b5563;
-display:flex;
-align-items:center;
-justify-content:center;
+display:flex;align-items:center;justify-content:center;
 cursor:pointer;
-font-size:18px;
 }
-
-.cell.active{
-background:#6366f1;
-border-color:#a5b4fc;
+.dot::after{
+content:"";width:34%;height:34%;border-radius:999px;background:#475569;
+box-shadow:0 0 0 2px rgba(148,163,184,.35);
+transition:transform .1s, background .1s, box-shadow .1s;
 }
-
+.dot.show::after{background:#22d3ee;box-shadow:0 0 18px #22d3ee;transform:scale(1.35);}
+.dot.active::after{background:#a78bfa;box-shadow:0 0 18px #a78bfa;transform:scale(1.35);}
+.dot.bad::after{background:#ef4444;box-shadow:0 0 18px #ef4444;}
+.dot.good::after{background:#4ade80;box-shadow:0 0 18px #4ade80;}
+.plhud{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0;}
+.plhud span{padding:4px 12px;border-radius:999px;background:rgba(15,23,42,.85);border:1px solid rgba(148,163,184,.3);font-size:14px;}
+#plBest{color:#facc15;}
+.plbtn{margin-top:8px;padding:10px 24px;border-radius:999px;border:0;cursor:pointer;font-weight:800;font-size:15px;color:#fff;
+background:linear-gradient(135deg,#06b6d4,#6366f1);box-shadow:0 8px 20px rgba(99,102,241,.4);}
+#msg{min-height:1.4em;}
 .pc-only{display:block;}
 
 @media (max-width:900px){
@@ -66,19 +78,15 @@ border-color:#a5b4fc;
 <span data-i18n="patternlock_back">⬅ Back</span>
 </a>
 
-<p data-i18n="patternlock_instruction">
-Click the dots in order to match the pattern shown.
-</p>
+<p data-i18n="patternlock_instruction2">Memorise the glowing pattern, then draw it from memory. Patterns grow every level.</p>
 
-<p id="patternText"></p>
+<div class="plhud"><span id="plLevel"></span><span id="plLives"></span><span id="plBest"></span></div>
 
-<div id="grid"></div>
+<div id="board"><svg id="lines"></svg></div>
 
 <p id="msg"></p>
 
-<button onclick="resetPattern()" data-i18n="patternlock_reset">
-Reset input
-</button>
+<button class="plbtn" id="plStart" type="button" data-i18n="patternlock_start">Start</button>
 
 
 <div class="pc-only" style="max-width:1200px;margin:40px auto;padding:20px;color:#e5e7eb;font-size:12px;line-height:1.65;">
@@ -132,80 +140,129 @@ and a mobile lock-screen style experience.
 
 
 <script>
+(function(){
+// Neon Pattern Lock: watch a lock pattern being drawn, then redraw it from memory.
+// Each level adds a dot; from level 7 the grid grows to 4x4. Three lives.
+const tr=(k,fb,vars)=>{ let v=(typeof t==="function")?t(k):k; if(!v||v===k) v=fb; Object.keys(vars||{}).forEach(n=>{ v=v.split("{"+n+"}").join(vars[n]); }); return v; };
+const board=document.getElementById("board"), svg=document.getElementById("lines"), msg=document.getElementById("msg"), startBtn=document.getElementById("plStart");
+let N=3, dots=[], pattern=[], input=[], level=1, lives=3, state="idle", timers=[], drawing=false;
+const best=()=>parseInt(localStorage.getItem("patternlock_best")||"0",10);
+function hud(){
+  document.getElementById("plLevel").textContent=tr("patternlock_level","Level {n}",{n:level});
+  document.getElementById("plLives").textContent="❤".repeat(Math.max(0,lives))+"♡".repeat(Math.max(0,3-lives));
+  const b=best(); const be=document.getElementById("plBest"); be.textContent=tr("patternlock_best","Best: level {n}",{n:b}); be.hidden=!b;
+}
+function pos(i){ const gap=100/(N+1); return { x:gap*(1+i%N), y:gap*(1+Math.floor(i/N)) }; }
+function buildGrid(n){
+  N=n; dots.forEach(d=>d.remove()); dots=[];
+  for(let i=0;i<N*N;i++){
+    const d=document.createElement("div"); d.className="dot"; d.dataset.i=i;
+    const p=pos(i); d.style.left=p.x+"%"; d.style.top=p.y+"%";
+    board.appendChild(d); dots.push(d);
+  }
+}
+function lines(seq,color){
+  svg.innerHTML=seq.slice(1).map((v,k)=>{ const a=pos(seq[k]),b=pos(v); return `<line x1="${a.x}%" y1="${a.y}%" x2="${b.x}%" y2="${b.y}%" stroke="${color}" stroke-width="6" stroke-linecap="round" opacity=".8"/>`; }).join("");
+}
+function clearDots(){ dots.forEach(d=>d.classList.remove("show","active","bad","good")); svg.innerHTML=""; }
+// random walk through neighbouring dots (8 directions) so a finger never passes over a dot it should skip
+function makePattern(len){
+  for(let tries=0;tries<200;tries++){
+    const seq=[(Math.random()*N*N)|0];
+    while(seq.length<len){
+      const c=seq[seq.length-1], cx=c%N, cy=Math.floor(c/N), opts=[];
+      for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){
+        const x=cx+dx,y=cy+dy; if((dx||dy)&&x>=0&&y>=0&&x<N&&y<N&&!seq.includes(y*N+x)) opts.push(y*N+x);
+      }
+      if(!opts.length) break;
+      seq.push(opts[(Math.random()*opts.length)|0]);
+    }
+    if(seq.length===len) return seq;
+  }
+  return [0,1,2];
+}
+function lenFor(l){ return l<7 ? Math.min(9,l+2) : Math.min(14,l-2); } // 3..8 dots on 3x3, then 5.. on 4x4
+function later(fn,ms){ timers.push(setTimeout(fn,ms)); }
+function showPattern(){
+  state="show"; input=[]; clearDots(); hud();
+  msg.textContent=tr("patternlock_watch","Watch the pattern...");
+  const step=Math.max(260,520-level*18);
+  pattern.forEach((v,k)=>later(()=>{ dots[v].classList.add("show"); lines(pattern.slice(0,k+1),"#22d3ee"); }, 400+k*step));
+  later(()=>{ clearDots(); state="input"; msg.textContent=tr("patternlock_draw","Now draw it!"); }, 400+pattern.length*step+700);
+}
+function newLevel(){
+  const n=level>=7?4:3;
+  if(n!==N) buildGrid(n);
+  pattern=makePattern(lenFor(level));
+  showPattern();
+}
+function start(){
+  timers.forEach(clearTimeout); timers=[];
+  level=1; lives=3; buildGrid(3);
+  startBtn.textContent=tr("patternlock_restart","Restart");
+  newLevel();
+}
+startBtn.onclick=start;
 
-const correctPattern=[1,2,5,8,9];
-let inputPattern=[];
-
-const grid=document.getElementById("grid");
-
-for(let i=1;i<=9;i++){
-
-const d=document.createElement("div");
-d.className="cell";
-d.innerText=i;
-
-d.onclick=()=>tap(i,d);
-
-grid.appendChild(d);
-
+function add(i){
+  if(state!=="input"||input.includes(i)) return;
+  // the dot must be the next one in the pattern
+  input.push(i); dots[i].classList.add("active"); lines(input,"#a78bfa");
+  if(pattern[input.length-1]!==i){ fail(i); return; }
+  if(input.length===pattern.length) pass();
+}
+function pass(){
+  state="wait"; drawing=false;
+  input.forEach(v=>dots[v].classList.add("good"));
+  msg.textContent=tr("patternlock_unlocked2","✅ Unlocked!");
+  if(level>best()) localStorage.setItem("patternlock_best",String(level));
+  level++; hud();
+  later(newLevel,800);
+}
+function fail(i){
+  state="wait"; drawing=false;
+  dots[i].classList.add("bad"); lives--; hud();
+  if(lives<=0){
+    const reached=level-1;
+    msg.textContent=tr("patternlock_over","🔒 Locked out! You cleared {n} levels.",{n:reached});
+    // show the right pattern
+    later(()=>{ clearDots(); pattern.forEach(v=>dots[v].classList.add("show")); lines(pattern,"#22d3ee"); },500);
+    startBtn.textContent=tr("patternlock_again","Play again");
+    state="over";
+    try { if (window.NeonProgress) NeonProgress.report({ score: reached, win: reached>=5, stars: reached>=12?3:reached>=8?2:reached>=4?1:0 }); } catch (e) { /* progress optional */ }
+    setTimeout(() => window.NeonGameBreak && window.NeonGameBreak(), 900);
+    return;
+  }
+  msg.textContent=tr("patternlock_wrong2","❌ Wrong dot! Watch again.");
+  later(showPattern,900);
 }
 
-document.getElementById("patternText").innerText =
-t("patternlock_pattern")+": "+correctPattern.join(" → ");
-
-
-
-function tap(i,el){
-
-if(inputPattern.indexOf(i)!==-1)return;
-
-inputPattern.push(i);
-
-el.classList.add("active");
-
-check();
-
+function dotAt(x,y){
+  const el=document.elementFromPoint(x,y);
+  const d=el&&el.closest?el.closest(".dot"):null;
+  if(!d) return -1;
+  // only count it when the pointer is near the dot's centre (easier diagonals)
+  const r=d.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+  return Math.hypot(x-cx,y-cy)<=r.width*0.42 ? +d.dataset.i : -1;
 }
+board.addEventListener("pointerdown",e=>{
+  if(state!=="input") return;
+  e.preventDefault(); drawing=true;
+  try{ board.setPointerCapture(e.pointerId); }catch(err){}
+  const d=e.target.closest?e.target.closest(".dot"):null;
+  if(d) add(+d.dataset.i);
+});
+board.addEventListener("pointermove",e=>{
+  if(!drawing||state!=="input") return;
+  const i=dotAt(e.clientX,e.clientY); if(i>=0) add(i);
+});
+const stop=()=>{ drawing=false; };
+board.addEventListener("pointerup",stop); board.addEventListener("pointercancel",stop);
 
-
-
-function check(){
-
-const msg=document.getElementById("msg");
-
-if(inputPattern.length===correctPattern.length){
-
-const ok=correctPattern.every((v,idx)=>v===inputPattern[idx]);
-
-msg.innerText= ok
-? "✅ "+t("patternlock_unlocked")
-: "❌ "+t("patternlock_wrong");
-setTimeout(() => window.NeonGameBreak && window.NeonGameBreak(), 350);
-
-}
-
-else{
-
-msg.innerText=
-t("patternlock_input")+": "+inputPattern.join(" → ");
-
-}
-
-}
-
-
-
-function resetPattern(){
-
-inputPattern=[];
-
-document.getElementById("msg").innerText="";
-
-[...document.querySelectorAll(".cell")]
-.forEach(c=>c.classList.remove("active"));
-
-}
-
+buildGrid(3); hud();
+msg.textContent="";
+setTimeout(()=>{ hud(); if(state==="idle") msg.textContent=tr("patternlock_ready","Press Start to begin."); },700);
+})();
 </script>
 
 

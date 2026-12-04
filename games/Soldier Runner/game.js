@@ -1,3 +1,9 @@
+// Translated UI text via the shared game helper; English fallback when a key is missing
+const L = (key, fallback) => {
+	const v = window.GI18N ? GI18N.t(key) : "";
+	return v && v !== key ? v : fallback;
+};
+
 export default function initGame(
     THREE,
     GLTFLoader,
@@ -36,6 +42,9 @@ export default function initGame(
 	let ROAD_WIDTH =20
     let sJump, sHit, sPower;
 	let coins = 0;
+	const COIN_POINTS = 10; // each coin adds to the score
+	const TICK = 1 / 60; // the game logic was tuned for 60 steps a second
+	let tickAcc = 0;
     let coinRotationSpeed = 0.08;
     const clock = new THREE.Clock();
     // === NEON ADS INTERSTITIAL STATE ===
@@ -406,22 +415,23 @@ export default function initGame(
     function setupControls() {
 
         document.addEventListener("keydown", e => {
-            if (!player) return;
+            if (!player || !gameRunning) return; // no lane hopping behind the game-over screen
 
-            if (e.key === "ArrowLeft" && lane > -1) {
+            const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+            if ((k === "ArrowLeft" || k === "a") && lane > -1) {
 				lane--;
 				laneSwitching = true;
 				laneSwitchStart = performance.now();
 				playAnimation("Run Left");
 			}
 
-			if (e.key === "ArrowRight" && lane < 1) {
+			if ((k === "ArrowRight" || k === "d") && lane < 1) {
 				lane++;
 				laneSwitching = true;
 				laneSwitchStart = performance.now();
 				playAnimation("Run Right");
 			}
-            if (e.key === "ArrowUp" && !isJumping) jump();
+            if ((k === "ArrowUp" || k === "w" || k === " ") && !isJumping && gameRunning) { e.preventDefault(); jump(); }
         });
 
         // Swipe (mobile)
@@ -432,7 +442,8 @@ export default function initGame(
         });
 
         document.addEventListener("touchend", e => {
-            if (!player) return;
+            if (!player || !gameRunning) return;
+            if (e.target && e.target.closest && e.target.closest("button, a")) return; // taps on UI aren't moves
 
             let dx = e.changedTouches[0].clientX - startX;
 
@@ -837,7 +848,7 @@ export default function initGame(
 		if (laneHasObstacleNear(x, -40, 14)) return;
 		// 🔥 Random type of obstacle
 		const types = ["block", "crate", "blade", "laser", "slide", "hole"];
-		const type = types[Math.floor(Math.random() * types.length)];
+		let type = types[Math.floor(Math.random() * types.length)];
 		// Prevent impossible 3-lane blockers
 		if (["block", "crate", "wideBlock", "tiltedCrate", "carWreck"]
 			.includes(type)) {
@@ -932,7 +943,7 @@ export default function initGame(
 			distance = 0;
 			difficulty = 1;
 			coins = 0;
-			document.getElementById("coins").textContent = "Coins: 0";
+			document.getElementById("coins").textContent = L("sr_coins", "Coins") + ": 0";
 
 			lane = 0;
 			targetX = 0;
@@ -974,6 +985,8 @@ export default function initGame(
 			gameRunning = true;
 
 			// === START BRAND NEW LOOP ===
+			tickAcc = 0;
+			clock.getDelta();
 			animID = requestAnimationFrame(animate);
 		}
     // ============================================================
@@ -986,9 +999,16 @@ export default function initGame(
         maybeShowInterstitialAd();
 
 		const screen = document.getElementById("gameOverScreen");
-		document.getElementById("finalScore").textContent = "Score: " + score;
+		const best = Math.max(score, parseInt(localStorage.getItem("neondash_best") || "0", 10) || 0);
+		const isBest = score > 0 && score >= best;
+		try { localStorage.setItem("neondash_best", String(best)); } catch (e) { /* storage unavailable */ }
+		document.getElementById("finalScore").textContent = L("g_score", "Score") + ": " + score + (isBest ? "  " + L("g_new_best", "New best! 🏆") : "  (" + L("g_best", "Best") + ": " + best + ")");
+		document.getElementById("hudBest").textContent = L("g_best", "Best") + ": " + best;
+		try {
+			if (window.NeonProgress) NeonProgress.report({ score, stars: score >= 5000 ? 3 : score >= 2000 ? 2 : score >= 600 ? 1 : 0 });
+		} catch (e) { /* progress optional */ }
 		document.getElementById("finalDistance").textContent =
-			"Distance: " + Math.floor(distance) + "m";
+			L("sr_distance", "Distance") + ": " + Math.floor(distance) + "m";
 
 		// make sure it is VISIBLE again
 		screen.style.display = "flex";   // or "block" depending on your CSS
@@ -1156,7 +1176,7 @@ export default function initGame(
 			if (obs.userData?.type === "coin") {
 				if (dx < 1 && dz < 1.2) {
 					coins++;
-					document.getElementById("coins").textContent = "Coins: " + coins;
+					document.getElementById("coins").textContent = L("sr_coins", "Coins") + ": " + coins + " (+" + coins * COIN_POINTS + ")";
 					scene.remove(obs);
 					obstacles.splice(i, 1);
 					continue;
@@ -1260,21 +1280,11 @@ export default function initGame(
     // ============================================================
     let animID;
 	function animate() {
-
-		// --- COIN ROTATION ---
-		for (let o of obstacles) {
-			if (o.userData?.type === "coin") {
-				o.rotation.z += coinRotationSpeed;
-			}
-		}
-
-		if (Math.random() < 0.02) spawnCoin();
-
 		if (gameRunning) {
 			animID = requestAnimationFrame(animate);
 		}
 
-		const dt = clock.getDelta();
+		const dt = Math.min(clock.getDelta(), 0.1);
 		if (playerMixer) playerMixer.update(dt);
 
 		if (useProceduralRun) updateProceduralRun(dt);
@@ -1284,13 +1294,39 @@ export default function initGame(
 			return;
 		}
 
-		// --- PROGRESSION ---
-		distance += dt * 10 * difficulty;
-		score = Math.floor(distance * 2);
-		difficulty = 1 + distance / 500;
+		// Run the game logic in fixed 1/60 s steps, so the speed is the same on 60, 120 and 144 Hz screens.
+		tickAcc += dt;
+		let steps = 0;
+		while (tickAcc >= TICK && steps < 6 && gameRunning) {
+			tick();
+			tickAcc -= TICK;
+			steps++;
+		}
+		if (steps === 6) tickAcc = 0; // a very slow frame: drop the backlog instead of jumping ahead
 
-		document.getElementById("score").textContent = "Score: " + score;
-		document.getElementById("distance").textContent = "Distance: " + Math.floor(distance) + "m";
+		document.getElementById("score").textContent = L("g_score", "Score") + ": " + score;
+		document.getElementById("distance").textContent = L("sr_distance", "Distance") + ": " + Math.floor(distance) + "m";
+
+		// --- CAMERA FOLLOWS PLAYER ---
+		updateCamera();
+
+		composer.render();
+	}
+
+	function tick() {
+		// --- COIN ROTATION ---
+		for (let o of obstacles) {
+			if (o.userData?.type === "coin") {
+				o.rotation.z += coinRotationSpeed;
+			}
+		}
+
+		if (Math.random() < 0.02) spawnCoin();
+
+		// --- PROGRESSION ---
+		distance += TICK * 10 * difficulty;
+		score = Math.floor(distance * 2) + coins * COIN_POINTS;
+		difficulty = 1 + distance / 500;
 
 		// --- PLAYER FORWARD MOVEMENT (safe) ---
 		const speed = 0.25 * difficulty;
@@ -1302,6 +1338,7 @@ export default function initGame(
 			if (player.position.y < -5) {
 				gameRunning = false;
 				showGameOver();
+				return;
 			}
 		}
 
@@ -1312,15 +1349,10 @@ export default function initGame(
 			spawnObstacle();
 		}
 		if (Math.random() < 0.005) spawnPowerup();
-		
+
 		// --- UPDATE MOVEMENT / COLLISIONS ---
 		updatePlayerMovement();
 		updateObstacles(speed);
-
-		// --- CAMERA FOLLOWS PLAYER ---
-		updateCamera();
-
-		composer.render();
 	}
 
     // ============================================================

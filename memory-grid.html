@@ -236,6 +236,19 @@
       font-size: 12px;
       margin-top: 8px;
     }
+    .modes { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:0 0 12px; }
+    .mode { appearance:none; border:1px solid rgba(148,163,184,0.3); background:rgba(2,6,23,0.5); color:#cbd5e1;
+      font-weight:800; font-size:12px; border-radius:999px; padding:7px 13px; cursor:pointer; }
+    .mode.on { border-color:#38bdf8; color:#e0f2fe; box-shadow:0 0 12px rgba(56,189,248,0.45); }
+    .grid .card { width:var(--cs,70px); height:var(--cs,70px); font-size:calc(var(--cs,70px) * 0.5); padding:0; perspective:400px; }
+    .card.back { background:linear-gradient(135deg,rgba(76,29,149,0.55),rgba(2,6,23,0.85)); color:rgba(167,139,250,0.55); font-size:calc(var(--cs,70px) * 0.32); }
+    .card.revealed, .card.matched { animation: mgflip .22s ease; }
+    .card.matched { opacity:.55; }
+    .card.matched.pop { animation: mgpop .35s ease; opacity:1; }
+    .card.miss { animation: mgshake .3s ease; border-color:rgba(248,113,113,0.8); }
+    @keyframes mgflip { from { transform: rotateY(90deg); } to { transform: rotateY(0); } }
+    @keyframes mgpop { 50% { transform: scale(1.15); box-shadow:0 0 22px rgba(34,197,94,0.8); } }
+    @keyframes mgshake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 	/* PC-only SEO text container */
 	.pc-only {
 	  display: block;
@@ -257,8 +270,8 @@
     }
 
     @media (max-width: 420px) {
-      .grid { gap: 8px; }
-      .card { width: 64px; height: 64px; font-size: 20px; border-radius: 12px; }
+      .grid { gap: 6px; }
+      .card { border-radius: 10px; }
     }
   </style>
   <script src="js/translation.js?v=5"></script>
@@ -284,32 +297,25 @@
 	  <!-- GAME FRAME -->
 	  <div class="frame" role="application" aria-label="Memory grid game" data-i18n-aria="memory_aria_game">
 		
-		<div class="subtext" data-i18n="memory_subtext">
-		  Find all matching pairs. Tap/click two cards to flip them.
-		</div>
-
+		<div class="subtext" id="mgIntro">Find all matching pairs. Tap/click two cards to flip them.</div>
 		<div class="stage">
-
+		  <div class="modes" id="modes">
+			<button class="mode" type="button" data-size="4x4">4×4</button>
+			<button class="mode" type="button" data-size="5x4">5×4</button>
+			<button class="mode" type="button" data-size="6x6">6×6</button>
+		  </div>
 		  <div class="hud">
-			<div class="pill" id="movesPill" data-i18n="memory_moves">Moves: 0</div>
-			<div class="pill" id="pairsPill" data-i18n="memory_pairs">Pairs: 0/8</div>
-			<div class="pill" id="bestPill" data-i18n="memory_best">Best: —</div>
+			<div class="pill" id="movesPill">Moves: 0</div>
+			<div class="pill" id="pairsPill">Pairs: 0/8</div>
+			<div class="pill" id="timePill">⏱ 0:00</div>
+			<div class="pill" id="bestPill">Best: —</div>
 		  </div>
-
-		  <div id="grid" class="grid" aria-label="Memory grid" data-i18n-aria="memory_aria_grid"></div>
-
-		  <div id="msg" class="msg" data-i18n="memory_msg"></div>
-
-		  <div class="hint" data-i18n="memory_hint">
-			Mobile: tap cards · Desktop: click cards · Restart anytime.
-		  </div>
-
+		  <div id="grid" class="grid" aria-label="Memory grid"></div>
+		  <div id="msg" class="msg"></div>
+		  <div class="hint" id="mgHint">Mobile: tap cards · Desktop: click cards · Restart anytime.</div>
 		  <div class="row">
-			<button class="btn primary" id="btnRestart" type="button" data-i18n="memory_restart">
-			  Restart
-			</button>
+			<button class="btn primary" id="btnRestart" type="button">Restart</button>
 		  </div>
-
 		</div>
 	  </div>
 
@@ -328,170 +334,104 @@
 	</div>
 
 <script>
+// Memory Grid: three board sizes, neon symbols, a timer and a match streak.
+// Stars compare moves with the number of pairs: perfect recall clears a board in about 1.6 moves per pair.
 (() => {
-  const gridEl = document.getElementById("grid");
-  const msgEl = document.getElementById("msg");
-  const movesPill = document.getElementById("movesPill");
-  const pairsPill = document.getElementById("pairsPill");
-  const bestPill = document.getElementById("bestPill");
-  const btnRestart = document.getElementById("btnRestart");
+  const tr = (k, fb, vars) => { let v = (typeof t === "function") ? t(k) : k; if (!v || v === k) v = fb; Object.keys(vars || {}).forEach(n => { v = v.split("{" + n + "}").join(vars[n]); }); return v; };
+  const $ = id => document.getElementById(id);
+  const gridEl = $("grid"), msgEl = $("msg");
+  const SYMBOLS = ["🚀","👾","💎","⚡","🌙","🔥","🎧","🍀","🎲","🛸","🧩","🌈","🍒","🦄","🎯","🪐","🐙","🔮"];
+  const SIZES = { "4x4": [4, 4], "5x4": [5, 4], "6x6": [6, 6] };
+  let size = localStorage.getItem("memory_size"); if (!SIZES[size]) size = "4x4";
+  let cols, rows, pairs, values = [], els = [], revealed = [], matched = 0, lock = false, moves = 0, streak = 0, bestStreak = 0;
+  let t0 = 0, timer = null, done = false;
+  const bestKey = () => size === "4x4" ? "memory_best_moves" : "memory_best_" + size;
+  const best = () => { const v = parseInt(localStorage.getItem(bestKey()) || "", 10); return Number.isFinite(v) ? v : null; };
+  const fmtTime = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 
-  const SIZE = 4; // 4x4
-  const TOTAL = SIZE * SIZE;
-  const PAIRS = TOTAL / 2;
-
-  let values = [];
-  let revealed = []; // [{idx, el}]
-  let matched = new Set();
-  let lock = false;
-
-  let moves = 0;
-
-  let best = Number.isFinite(parseInt(localStorage.getItem("memory_best_moves") || "", 10))
-    ? parseInt(localStorage.getItem("memory_best_moves"), 10)
-    : null;
-
-  function shuffle(a) {
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function setMessage(text, kind) { msgEl.textContent = text || ""; msgEl.style.color = kind === "win" ? "#22c55e" : kind === "bad" ? "#f97373" : "#e5e7eb"; }
+  function labels() {
+    $("mgIntro").textContent = tr("memory_subtext", "Find all matching pairs. Tap/click two cards to flip them.");
+    $("mgHint").textContent = tr("memory_hint2", "Keys: R restarts · Match pairs back to back to build a streak.");
+    $("btnRestart").textContent = tr("memory_restart", "Restart");
+    document.querySelectorAll(".mode").forEach(b => b.classList.toggle("on", b.dataset.size === size));
   }
-
-  function setMessage(text, kind) {
-    msgEl.textContent = text || "";
-    if (kind === "win") msgEl.style.color = "#22c55e";
-    else if (kind === "bad") msgEl.style.color = "#f97373";
-    else msgEl.style.color = "#e5e7eb";
+  function updateHUD() {
+    $("movesPill").textContent = tr("memory_moves_label", "Moves") + ": " + moves;
+    $("pairsPill").textContent = tr("memory_pairs_label", "Pairs") + ": " + matched + "/" + pairs + (streak > 1 ? "  🔥×" + streak : "");
+    $("timePill").textContent = "⏱ " + fmtTime(t0 ? (done ? done : Date.now()) - t0 : 0);
+    const b = best();
+    $("bestPill").textContent = tr("memory_best_label", "Best") + ": " + (b == null ? "—" : b + " " + tr("memory_moves_suffix", "moves"));
   }
-
-	function updateHUD() {
-	  movesPill.textContent = `${t("memory_moves_label")}: ${moves}`;
-	  pairsPill.textContent = `${t("memory_pairs_label")}: ${matched.size / 2}/${PAIRS}`;
-
-	  bestPill.textContent = best == null
-		? `${t("memory_best_label")}: —`
-		: `${t("memory_best_label")}: ${best} ${t("memory_moves_suffix")}`;
-	}
-
-
-  function buildGrid() {
-    gridEl.style.gridTemplateColumns = `repeat(${SIZE}, 70px)`;
-    gridEl.innerHTML = "";
-
-    for (let i = 0; i < TOTAL; i++) {
-      const d = document.createElement("button");
-      d.type = "button";
-      d.className = "card";
-      d.textContent = "?";
-      d.setAttribute("aria-label", "Memory card");
-      d.addEventListener("click", () => flip(i, d));
-      gridEl.appendChild(d);
-    }
-
-    // smaller cards on small screens: columns adapt automatically but keep nice alignment
-    const mq = window.matchMedia("(max-width: 420px)");
-    function adjust() {
-      const cardSize = mq.matches ? 64 : 70;
-      gridEl.style.gridTemplateColumns = `repeat(${SIZE}, ${cardSize}px)`;
-    }
-    adjust();
-    mq.addEventListener?.("change", adjust);
+  function fit() {
+    const w = Math.min(document.documentElement.clientWidth || 600, 720) - 60;
+    const cs = Math.max(40, Math.min(76, Math.floor((w - (cols - 1) * 8) / cols)));
+    gridEl.style.setProperty("--cs", cs + "px");
+    gridEl.style.gridTemplateColumns = "repeat(" + cols + ", " + cs + "px)";
   }
-
   function init() {
-    values = shuffle([...Array(PAIRS).keys(), ...Array(PAIRS).keys()]);
-    revealed = [];
-    matched = new Set();
-    lock = false;
-    moves = 0;
-
-    buildGrid();
-    updateHUD();
-    setMessage(t("memory_msg_start"), "");
-}
-
-  function showCard(idx, el) {
-    el.textContent = String(values[idx]);
-    el.classList.add("revealed");
-  }
-
-  function hideCard(el) {
-    el.textContent = "?";
-    el.classList.remove("revealed");
-  }
-
-  function markMatched(el) {
-    el.classList.remove("revealed");
-    el.classList.add("matched");
-    el.disabled = true;
-  }
-
-  function flip(idx, el) {
-    if (lock) return;
-    if (matched.has(idx)) return;
-    if (revealed.some(x => x.idx === idx)) return;
-
-    showCard(idx, el);
-    revealed.push({ idx, el });
-
-    if (revealed.length < 2) return;
-
-    moves++;
-    updateHUD();
-
-    const [a, b] = revealed;
-
-    if (values[a.idx] === values[b.idx]) {
-        matched.add(a.idx);
-        matched.add(b.idx);
-        markMatched(a.el);
-        markMatched(b.el);
-        revealed = [];
-
-        updateHUD();
-
-        if (matched.size === TOTAL) {
-            if (best == null || moves < best) {
-                best = moves;
-                localStorage.setItem("memory_best_moves", String(best));
-            }
-            updateHUD();
-            setMessage(`${t("memory_msg_win")} ${moves} ${t("memory_moves_suffix")}!`, "win");
-        } else {
-            setMessage(t("memory_msg_good"), "");
-        }
-
-    } else {
-        lock = true;
-        setMessage(t("memory_msg_bad"), "bad");
-        
-        setTimeout(() => {
-            hideCard(a.el);
-            hideCard(b.el);
-            revealed = [];
-            lock = false;
-            setMessage("", "");
-        }, 650);
-    }
-}
-
-  btnRestart.addEventListener("click", (e) => {
-    e.preventDefault();
-    document.addEventListener("i18n-ready", () => {
-        init();
+    [cols, rows] = SIZES[size]; pairs = cols * rows / 2;
+    const pick = shuffle(SYMBOLS.slice()).slice(0, pairs);
+    values = shuffle(pick.concat(pick));
+    revealed = []; matched = 0; lock = false; moves = 0; streak = 0; bestStreak = 0; t0 = 0; done = false;
+    clearInterval(timer); timer = null;
+    gridEl.innerHTML = ""; els = [];
+    values.forEach((v, i) => {
+      const d = document.createElement("button");
+      d.type = "button"; d.className = "card back"; d.textContent = "✦";
+      d.setAttribute("aria-label", tr("memory_aria_card", "Memory card"));
+      d.addEventListener("click", () => flip(i));
+      gridEl.appendChild(d); els.push(d);
     });
-});
-
-  // optional keyboard: R to restart
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "r" || e.key === "R") init();
+    fit(); labels(); updateHUD();
+    setMessage(tr("memory_msg_start", "Find all pairs!"), "");
+  }
+  function show(i) { const el = els[i]; el.textContent = values[i]; el.className = "card revealed"; }
+  function hide(i) { const el = els[i]; el.textContent = "✦"; el.className = "card back"; }
+  function flip(i) {
+    if (lock || done) return;
+    const el = els[i];
+    if (el.classList.contains("matched") || revealed.includes(i)) return;
+    if (!t0) { t0 = Date.now(); timer = setInterval(updateHUD, 500); }
+    show(i); revealed.push(i);
+    if (revealed.length < 2) return;
+    moves++;
+    const [a, b] = revealed;
+    if (values[a] === values[b]) {
+      matched++; streak++; bestStreak = Math.max(bestStreak, streak);
+      [a, b].forEach(k => { els[k].className = "card matched pop"; els[k].disabled = true; });
+      revealed = [];
+      if (matched === pairs) return win();
+      setMessage(streak > 1 ? tr("memory_msg_streak", "🔥 {n} in a row!", { n: streak }) : tr("memory_msg_good", "Nice match!"), "");
+    } else {
+      streak = 0; lock = true;
+      [a, b].forEach(k => els[k].classList.add("miss"));
+      setMessage(tr("memory_msg_bad", "Nope — try again."), "bad");
+      setTimeout(() => { hide(a); hide(b); revealed = []; lock = false; }, 700);
+    }
+    updateHUD();
+  }
+  function win() {
+    done = Date.now(); clearInterval(timer);
+    const b = best(), isBest = b == null || moves < b;
+    if (isBest) localStorage.setItem(bestKey(), String(moves));
+    const stars = moves <= Math.ceil(pairs * 1.6) ? 3 : moves <= Math.ceil(pairs * 2.2) ? 2 : 1;
+    updateHUD();
+    setMessage(tr("memory_msg_win", "Cleared in") + " " + moves + " " + tr("memory_moves_suffix", "moves") + " · " + fmtTime(done - t0) + "  " + "★".repeat(stars) + "☆".repeat(3 - stars) + (isBest && b != null ? " 🏆" : ""), "win");
+    // Only 4×4 feeds the hub best score so the sizes never mix.
+    try { if (window.NeonProgress) NeonProgress.report(size === "4x4" ? { score: moves, lower: true, win: true, stars } : { win: true, stars }); } catch (e) { /* progress optional */ }
+    $("btnRestart").textContent = tr("memory_play_again", "Play again");
+  }
+  $("btnRestart").addEventListener("click", e => { e.preventDefault(); init(); });
+  $("modes").addEventListener("click", e => {
+    const b = e.target.closest(".mode"); if (!b) return;
+    size = b.dataset.size; localStorage.setItem("memory_size", size); init();
   });
-
-  document.addEventListener("i18n-ready", () => {
-    init();
-});
+  window.addEventListener("keydown", e => { if ((e.key === "r" || e.key === "R") && !e.ctrlKey && !e.metaKey) init(); });
+  window.addEventListener("resize", () => { if (cols) fit(); });
+  init();
+  document.addEventListener("i18n-ready", () => { labels(); updateHUD(); if (!moves) setMessage(tr("memory_msg_start", "Find all pairs!"), ""); });
 })();
 </script>
 

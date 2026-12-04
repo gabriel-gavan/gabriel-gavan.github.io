@@ -1,6 +1,15 @@
 import { CAMPAIGNS } from './GameData.js';
 import { CONFIG } from './config.js';
 
+// translated text (shared game helper loaded by index.html); English fallback when a key is missing
+const L = (k, fb, vars) => {
+    let v = window.GI18N ? window.GI18N.t(k, vars) : '';
+    if (!v || v === k) { v = fb; Object.keys(vars || {}).forEach(n => { v = v.split('{' + n + '}').join(vars[n]); }); }
+    return v;
+};
+// campaign names are looked up by their English name, which the game keeps using internally
+const campaignName = (name) => { const i = CAMPAIGNS.findIndex(c => c.name === name); return i < 0 ? name : L('cf_c' + i, name); };
+
 export class UIManager {
     constructor(onRestart, onStartLevel) {
         this.onRestart = onRestart;
@@ -40,7 +49,7 @@ export class UIManager {
         this.landingPage.appendChild(landingTitle);
 
         const startButton = document.createElement('button');
-        startButton.innerHTML = 'START ADVENTURE';
+        startButton.innerHTML = L('cf_start', 'START ADVENTURE');
         startButton.style.padding = isSmallScreen ? '15px 40px' : '20px 60px';
         startButton.style.fontSize = isSmallScreen ? '24px' : '32px';
         startButton.style.cursor = 'pointer';
@@ -59,7 +68,7 @@ export class UIManager {
         this.landingPage.appendChild(startButton);
 
         const hubButton = document.createElement('button');
-        hubButton.innerHTML = 'BACK TO HUB';
+        hubButton.innerHTML = L('g_back', 'BACK TO HUB');
         hubButton.style.padding = '12px 30px';
         hubButton.style.fontSize = '20px';
         hubButton.style.cursor = 'pointer';
@@ -94,7 +103,7 @@ export class UIManager {
         this.completeTitle = document.createElement('h1');
         this.completeTitle.style.color = '#ffcc00';
         this.completeTitle.style.fontSize = isSmallScreen ? '42px' : '64px';
-        this.completeTitle.innerHTML = 'LEVEL COMPLETE!';
+        this.completeTitle.innerHTML = L('cf_level_complete', 'LEVEL COMPLETE!');
         this.levelCompleteScreen.appendChild(this.completeTitle);
 
         this.completeStats = document.createElement('div');
@@ -105,7 +114,7 @@ export class UIManager {
         this.levelCompleteScreen.appendChild(this.completeStats);
 
         this.nextLevelBtn = document.createElement('button');
-        this.nextLevelBtn.innerHTML = 'NEXT LEVEL';
+        this.nextLevelBtn.innerHTML = L('cf_next', 'NEXT LEVEL');
         this.nextLevelBtn.style.padding = '15px 40px';
         this.nextLevelBtn.style.fontSize = '24px';
         this.nextLevelBtn.style.cursor = 'pointer';
@@ -129,7 +138,7 @@ export class UIManager {
         this.levelCompleteScreen.appendChild(this.nextLevelBtn);
 
         const completeMenuBtn = document.createElement('button');
-        completeMenuBtn.innerHTML = 'MAIN MENU';
+        completeMenuBtn.innerHTML = L('sr_menu', 'MAIN MENU');
         completeMenuBtn.style.padding = '10px 20px';
         completeMenuBtn.style.fontSize = '18px';
         completeMenuBtn.style.cursor = 'pointer';
@@ -166,7 +175,7 @@ export class UIManager {
         document.body.appendChild(this.mainMenu);
 
         this.menuTitle = document.createElement('h1');
-        this.menuTitle.innerHTML = 'CASTLE CAMPAIGNS';
+        this.menuTitle.innerHTML = L('cf_campaigns', 'CASTLE CAMPAIGNS');
         this.menuTitle.style.color = '#ffcc00';
         this.menuTitle.style.fontSize = isSmallScreen ? '32px' : '48px';
         this.menuTitle.style.marginBottom = '20px';
@@ -185,7 +194,7 @@ export class UIManager {
 
         // Add "Back to Title" button at the bottom of Campaign Selection
         const backToTitleBtn = document.createElement('button');
-        backToTitleBtn.innerHTML = 'BACK TO TITLE';
+        backToTitleBtn.innerHTML = L('cf_back_title', 'BACK TO TITLE');
         backToTitleBtn.style.padding = '10px 30px';
         backToTitleBtn.style.marginTop = '20px';
         backToTitleBtn.style.cursor = 'pointer';
@@ -210,7 +219,7 @@ export class UIManager {
         this.mainMenu.appendChild(this.levelBoard);
 
         const levelSelectTitle = document.createElement('h2');
-        levelSelectTitle.innerHTML = 'SELECT LEVEL';
+        levelSelectTitle.innerHTML = L('cf_select_level', 'SELECT LEVEL');
         levelSelectTitle.style.color = 'white';
         levelSelectTitle.style.fontSize = '24px';
         levelSelectTitle.style.marginBottom = '20px';
@@ -225,7 +234,7 @@ export class UIManager {
         this.levelBoard.appendChild(this.levelGrid);
 
         this.backButton = document.createElement('button');
-        this.backButton.innerHTML = 'BACK TO CAMPAIGNS';
+        this.backButton.innerHTML = L('cf_back_campaigns', 'BACK TO CAMPAIGNS');
         this.backButton.style.padding = '10px 20px';
         this.backButton.style.cursor = 'pointer';
         this.backButton.style.backgroundColor = '#444';
@@ -254,7 +263,7 @@ export class UIManager {
         // Distance counter
         this.distanceElement = document.createElement('div');
         this.distanceElement.style.fontSize = '24px';
-        this.distanceElement.innerHTML = 'Distance: 0m';
+        this.distanceElement.innerHTML = L('cf_distance', 'Distance: {n}m', { n: 0 });
         this.statsContainer.appendChild(this.distanceElement);
 
         // Difficulty counter
@@ -262,7 +271,7 @@ export class UIManager {
         this.difficultyElement.style.fontSize = '18px';
         this.difficultyElement.style.color = '#ffcc00';
         this.difficultyElement.style.marginTop = '5px';
-        this.difficultyElement.innerHTML = 'Castle Fury: x1.0';
+        this.difficultyElement.innerHTML = L('cf_fury', 'Castle Fury: x{n}', { n: '1.0' });
         this.statsContainer.appendChild(this.difficultyElement);
 
         // Player Health Bar (Top Left)
@@ -306,7 +315,7 @@ export class UIManager {
         this.levelIndicator.style.color = '#ffcc00';
         this.levelIndicator.style.fontSize = '32px';
         this.levelIndicator.style.textShadow = '2px 2px 4px rgba(0,0,0,0.8)';
-        this.levelIndicator.innerHTML = 'LEVEL 1';
+        this.levelIndicator.innerHTML = L('cf_level', 'LEVEL {n}', { n: 1 });
         this.levelContainer.appendChild(this.levelIndicator);
 
         this.levelName = document.createElement('div');
@@ -335,7 +344,7 @@ export class UIManager {
         
         // HUD Exit Button (Top Right)
         this.hudExitBtn = document.createElement('button');
-        this.hudExitBtn.innerHTML = 'EXIT';
+        this.hudExitBtn.innerHTML = L('cf_exit', 'EXIT');
         this.hudExitBtn.style.position = 'fixed';
         this.hudExitBtn.style.top = '20px';
         this.hudExitBtn.style.right = '20px';
@@ -370,7 +379,7 @@ export class UIManager {
         document.body.appendChild(this.bossHealthContainer);
 
         this.bossName = document.createElement('div');
-        this.bossName.innerHTML = 'THE ANCIENT DRAGON';
+        this.bossName.innerHTML = L('cf_boss', 'THE ANCIENT DRAGON');
         this.bossName.style.color = '#ff4444';
         this.bossName.style.fontFamily = "'MedievalSharp', cursive";
         this.bossName.style.fontSize = '24px';
@@ -407,7 +416,7 @@ export class UIManager {
         this.splash.style.opacity = '0';
         this.splash.style.transition = 'opacity 0.5s, transform 0.5s';
         this.splash.style.pointerEvents = 'none';
-        this.splash.innerHTML = 'LEVEL COMPLETE';
+        this.splash.innerHTML = L('cf_level_complete2', 'LEVEL COMPLETE');
         document.body.appendChild(this.splash);
 
         // Life Lost Splash
@@ -424,7 +433,7 @@ export class UIManager {
         this.lifeLostSplash.style.transition = 'opacity 0.3s, transform 0.3s';
         this.lifeLostSplash.style.pointerEvents = 'none';
         this.lifeLostSplash.style.zIndex = '120';
-        this.lifeLostSplash.innerHTML = 'LIFE LOST';
+        this.lifeLostSplash.innerHTML = L('cf_life_lost', 'LIFE LOST');
         document.body.appendChild(this.lifeLostSplash);
 
         // Status Message (Lower Center)
@@ -475,7 +484,7 @@ export class UIManager {
         this.magicUnlockedSplash.style.transition = 'opacity 0.5s, transform 0.5s';
         this.magicUnlockedSplash.style.pointerEvents = 'none';
         this.magicUnlockedSplash.style.zIndex = '120';
-        this.magicUnlockedSplash.innerHTML = 'MAGIC UNLOCKED!<br><span style="font-size: 24px;">CLICK TO CAST</span>';
+        this.magicUnlockedSplash.innerHTML = L('cf_magic', 'MAGIC UNLOCKED!') + '<br><span style="font-size: 24px;">' + L('cf_click_cast', 'CLICK TO CAST') + '</span>';
         this.magicUnlockedSplash.style.textAlign = 'center';
         document.body.appendChild(this.magicUnlockedSplash);
 
@@ -506,7 +515,7 @@ export class UIManager {
         titleDeath.style.fontSize = '84px';
         titleDeath.style.margin = '0';
         titleDeath.style.textShadow = '0 0 20px rgba(255,0,0,0.5)';
-        titleDeath.innerHTML = 'GAME OVER';
+        titleDeath.innerHTML = L('cf_game_over', 'GAME OVER');
         this.gameOverScreen.appendChild(titleDeath);
 
         this.finalScore = document.createElement('div');
@@ -527,7 +536,7 @@ export class UIManager {
         this.gameOverScreen.appendChild(this.leaderboardContainer);
 
         const restartButton = document.createElement('button');
-        restartButton.innerHTML = 'TRY AGAIN';
+        restartButton.innerHTML = L('cf_try_again', 'TRY AGAIN');
         restartButton.style.padding = '15px 50px';
         restartButton.style.fontSize = '28px';
         restartButton.style.cursor = 'pointer';
@@ -548,7 +557,7 @@ export class UIManager {
         this.gameOverScreen.appendChild(restartButton);
 
         const menuButton = document.createElement('button');
-        menuButton.innerHTML = 'QUIT TO MENU';
+        menuButton.innerHTML = L('cf_quit_menu', 'QUIT TO MENU');
         menuButton.style.padding = '10px 20px';
         menuButton.style.fontSize = '18px';
         menuButton.style.cursor = 'pointer';
@@ -626,14 +635,14 @@ export class UIManager {
             header.appendChild(icon);
 
             const name = document.createElement('h3');
-            name.innerHTML = campaign.name;
+            name.innerHTML = L('cf_c' + index, campaign.name);
             name.style.color = isUnlocked ? '#ffcc00' : '#666';
             name.style.margin = '0';
             name.style.fontSize = '20px';
             header.appendChild(name);
 
             const levelInfo = document.createElement('div');
-            levelInfo.innerHTML = `${campaign.levels.length} LEVELS`;
+            levelInfo.innerHTML = L('cf_n_levels', '{n} LEVELS', { n: campaign.levels.length });
             levelInfo.style.fontSize = '14px';
             levelInfo.style.fontWeight = 'bold';
             levelInfo.style.color = isUnlocked ? '#fff' : '#444';
@@ -642,13 +651,13 @@ export class UIManager {
 
             if (!isUnlocked) {
                 const locked = document.createElement('div');
-                locked.innerHTML = '🔒 LOCKED';
+                locked.innerHTML = L('cf_locked', '🔒 LOCKED');
                 locked.style.color = '#ff4444';
                 locked.style.fontWeight = 'bold';
                 card.appendChild(locked);
             } else {
                 const prompt = document.createElement('div');
-                prompt.innerHTML = 'SELECT LEVEL';
+                prompt.innerHTML = L('cf_select_level', 'SELECT LEVEL');
                 prompt.style.color = '#00ff00';
                 prompt.style.fontSize = '14px';
                 prompt.style.fontWeight = 'bold';
@@ -660,7 +669,7 @@ export class UIManager {
     }
 
     showLevelBoard(campaign, gameState) {
-        this.menuTitle.innerHTML = `<span style="font-size: 0.6em; color: #aaa;">${campaign.icon}</span> ${campaign.name.toUpperCase()}`;
+        this.menuTitle.innerHTML = `<span style="font-size: 0.6em; color: #aaa;">${campaign.icon}</span> ${campaignName(campaign.name).toUpperCase()}`;
         this.campaignGrid.style.display = 'none';
         this.levelBoard.style.display = 'flex';
         this.levelGrid.innerHTML = '';
@@ -734,7 +743,7 @@ export class UIManager {
     }
 
     showCampaigns() {
-        this.menuTitle.innerHTML = 'CASTLE CAMPAIGNS';
+        this.menuTitle.innerHTML = L('cf_campaigns', 'CASTLE CAMPAIGNS');
         this.campaignGrid.style.display = 'grid';
         this.levelBoard.style.display = 'none';
     }
@@ -774,12 +783,12 @@ export class UIManager {
             this.fireButton.style.display = 'none';
         }
 
-        this.distanceElement.innerHTML = `Distance: ${Math.floor(dist)}m`;
-        this.levelIndicator.innerHTML = `LEVEL ${level}`;
+        this.distanceElement.innerHTML = L('cf_distance', 'Distance: {n}m', { n: Math.floor(dist) });
+        this.levelIndicator.innerHTML = L('cf_level', 'LEVEL {n}', { n: level });
         this.progressBar.style.width = `${Math.min(progress * 100, 100)}%`;
         
         const fury = diffFactor.toFixed(1);
-        this.difficultyElement.innerHTML = `Castle Fury: x${fury}`;
+        this.difficultyElement.innerHTML = L('cf_fury', 'Castle Fury: x{n}', { n: fury });
         
         // Color shifts as difficulty increases
         if (diffFactor >= 2.0) this.difficultyElement.style.color = '#ff0000';
@@ -831,7 +840,7 @@ export class UIManager {
     }
 
     showBossHealth(name) {
-        if (name) this.bossName.innerHTML = name.toUpperCase();
+        if (name) this.bossName.innerHTML = (name === 'The Ancient Dragon' ? L('cf_boss', 'THE ANCIENT DRAGON') : name).toUpperCase();
         this.bossHealthContainer.style.display = 'flex';
         this.bossHealthFill.style.width = '100%';
     }
@@ -846,13 +855,13 @@ export class UIManager {
     }
 
     setLevelName(name) {
-        this.levelName.innerHTML = name.toUpperCase();
+        this.levelName.innerHTML = campaignName(name).toUpperCase();
         this.currentCampaignName = name; // Store for next level transitions
     }
 
     showLevelComplete(level, dist, nextLevelNum) {
-        this.completeTitle.innerHTML = `LEVEL ${level} CLEARED!`;
-        this.completeStats.innerHTML = `Distance Covered: ${Math.floor(dist)}m<br>Progress: 100%`;
+        this.completeTitle.innerHTML = L('cf_cleared', 'LEVEL {n} CLEARED!', { n: level });
+        this.completeStats.innerHTML = `${L('cf_covered', 'Distance Covered: {n}m', { n: Math.floor(dist) })}<br>${L('cf_progress100', 'Progress: 100%')}`;
         
         if (nextLevelNum && nextLevelNum <= 200) {
             this.nextLevelBtn.style.display = 'block';
@@ -870,12 +879,12 @@ export class UIManager {
     }
 
     showGameOver(dist, level, leaderboard = []) {
-        this.finalScore.innerHTML = `LEVEL ${level}<br>Distance: ${Math.floor(dist)}m`;
+        this.finalScore.innerHTML = `${L('cf_level', 'LEVEL {n}', { n: level })}<br>${L('cf_distance', 'Distance: {n}m', { n: Math.floor(dist) })}`;
         
         // Render Leaderboard
-        this.leaderboardContainer.innerHTML = '<h3 style="color: #ffcc00; margin: 0 0 10px 0; text-align: center; font-size: 18px;">LOCAL TOP 5</h3>';
+        this.leaderboardContainer.innerHTML = '<h3 style="color: #ffcc00; margin: 0 0 10px 0; text-align: center; font-size: 18px;">' + L('cf_top5', 'LOCAL TOP 5') + '</h3>';
         if (leaderboard.length === 0) {
-            this.leaderboardContainer.innerHTML += '<div style="color: #888; text-align: center; font-size: 14px;">No scores yet!</div>';
+            this.leaderboardContainer.innerHTML += '<div style="color: #888; text-align: center; font-size: 14px;">' + L('cf_no_scores', 'No scores yet!') + '</div>';
         } else {
             leaderboard.forEach((score, i) => {
                 const entry = document.createElement('div');
@@ -885,7 +894,7 @@ export class UIManager {
                 entry.style.color = i === 0 ? '#00ff00' : 'white';
                 entry.style.marginBottom = '5px';
                 entry.innerHTML = `
-                    <span>#${i+1} LVL ${score.level}</span>
+                    <span>#${i+1} ${L('cf_lvl', 'LVL')} ${score.level}</span>
                     <span>${score.distance}m</span>
                     <span style="color: #666; font-size: 10px;">${score.date}</span>
                 `;
@@ -919,6 +928,9 @@ export class UIManager {
             this.magicUnlockedSplash.style.transform = 'translate(-50%, -50%) scale(1)';
         }, 3000);
     }
+
+    // translated text for callers outside this module
+    t(k, fb, vars) { return L(k, fb, vars); }
 
     showStatus(msg) {
         this.statusMessage.innerHTML = msg;
