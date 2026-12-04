@@ -63,25 +63,6 @@ if (!window.adsbygoogleLoaded && !document.querySelector('script[src*="pagead2.g
 	  return ins;
 	}
 
-  function createAsideAd(slot) {
-	  const aside = document.createElement("aside");
-	  aside.style.width = "160px";
-	  aside.style.minHeight = "600px";
-
-	  const ins = document.createElement("ins");
-	  ins.className = "adsbygoogle";
-	  ins.style.display = "inline-block";
-	  ins.style.width = "160px";
-	  ins.style.height = "600px";
-
-	  ins.setAttribute("data-ad-client", "ca-pub-5482914432517813");
-	  ins.setAttribute("data-ad-slot", slot);
-
-	  aside.appendChild(ins);
-	  return aside;
-	}
-
-
  function pushAd(el) {
   if (!el || !el.classList.contains("adsbygoogle")) return;
   if (!document.contains(el)) return;
@@ -103,24 +84,6 @@ if (!window.adsbygoogleLoaded && !document.querySelector('script[src*="pagead2.g
     style.id = "ads-global-styles";
 
     style.innerHTML = `
-      .fixed-side-ad {
-	  position: fixed;
-	  top: 140px;
-	  width: 160px;
-	  min-height: 600px;
-	  z-index: 999999;
-	  display: block;
-	  
-	}
-
-	.fixed-side-ad.left {
-	  left: 10px;
-	}
-
-	.fixed-side-ad.right {
-	  right: calc((100vw - 1300px) / 2 - 180px);
-	}
-
 	#extra-bottom-ad {
 	  width: 100%;
 	  max-width: 970px;
@@ -139,37 +102,6 @@ if (!window.adsbygoogleLoaded && !document.querySelector('script[src*="pagead2.g
 	  text-align: center;
 	}
 
-	.sticky-mobile-ad {
-	  position: fixed;
-	  left: 0;
-	  right: 0;
-	  bottom: 0;
-	  z-index: 999998;
-	  background: rgba(0,0,0,0.65);
-	  padding: 8px 10px;
-	  display: none;
-	  align-items: center;
-	  justify-content: center;
-	  border-top: 1px solid rgba(255,255,255,0.12);
-	  backdrop-filter: blur(6px);
-	}
-
-	.sticky-mobile-ad .adsbygoogle {
-	  width: 320px;
-	  height: 100px;
-	  display: block;
-	}
-
-	@media (max-width: 900px) {
-	  .sticky-mobile-ad { display: flex; }
-	  body { padding-bottom: 120px; }
-	}
-
-	@media (max-width: 1400px) {
-	  .fixed-side-ad {
-		display: none !important;
-	  }
-	}	
     `;
 
     document.head.appendChild(style);
@@ -192,38 +124,6 @@ if (!window.adsbygoogleLoaded && !document.querySelector('script[src*="pagead2.g
   setInterval(hideBlankAds, 1000);
 
   // =============================
-  function isGamePage() {
-  // NOT the main hub → game page
-	  return !document.body.classList.contains("hub-page");
-	}
-	
-  function addCloseButton(wrapper) {
-	if (!isGamePage()) return;
-
-	  const btn = document.createElement("button");
-	  btn.innerText = "×";
-	  btn.type = "button";
-
-	  btn.style.position = "absolute";
-	  btn.style.top = "5px";
-	  btn.style.right = "5px";
-	  btn.style.background = "rgba(0,0,0,0.75)";
-	  btn.style.color = "#fff";
-	  btn.style.border = "1px solid rgba(255,255,255,0.3)";
-	  btn.style.borderRadius = "4px";
-	  btn.style.cursor = "pointer";
-	  btn.style.fontSize = "16px";
-	  btn.style.padding = "2px 7px";
-	  btn.style.zIndex = "1000000";
-
-	  btn.onclick = (e) => {
-		e.preventDefault();
-		e.stopPropagation();
-		wrapper.style.display = "none";
-	  };
-
-	  wrapper.appendChild(btn);
-	}			
   // 5️⃣ TOP AD
   // =============================
   function addTopAd() {
@@ -234,7 +134,7 @@ if (!window.adsbygoogleLoaded && !document.querySelector('script[src*="pagead2.g
     if (!top.querySelector(".adsbygoogle")) {
       const ins = createHorizontalAd();
       top.appendChild(ins);
-      setTimeout(() => pushAd(ins), 1200);
+      pushAd(ins);   // above the fold: request at once, many visitors click into a game within seconds
     }
 
     top.dataset.extraAd = "1";
@@ -257,47 +157,12 @@ if (!window.adsbygoogleLoaded && !document.querySelector('script[src*="pagead2.g
 	  bottom.style.display = "block";
 	  bottom.style.clear = "both";
 
-	  const ad = createHorizontalAd();
+	  const ad = createHorizontalAd("8527470351");   // AdSense unit "Display" → hub bottom
 	  bottom.appendChild(ad);
 
 	  document.body.appendChild(bottom);
 
 	  setTimeout(() => pushAd(ad), 2000);
-	}
-
-  // =============================
-  // 7️⃣ SIDE ADS
-  // =============================
-  function addSideAds() {
-	  if (window.innerWidth < 1400) return;
-
-	  setTimeout(() => {
-		if (!document.getElementById("extra-left-ad")) {
-		  const left = document.createElement("aside");
-		  left.id = "extra-left-ad";
-		  left.className = "fixed-side-ad left";
-		  left.style.display = "block";
-
-		  const ad = createAsideAd("3686182226");
-		  left.appendChild(ad);
-		  addCloseButton(left); 
-		  document.body.appendChild(left);
-		  setTimeout(() => pushAd(ad.querySelector("ins")), 2000);
-		}
-
-		if (!document.getElementById("extra-right-ad")) {
-		  const right = document.createElement("aside");
-		  right.id = "extra-right-ad";
-		  right.className = "fixed-side-ad right";
-		  right.style.display = "block";
-
-		  const ad = createAsideAd("7624620010");
-		  right.appendChild(ad);
-		  addCloseButton(right);
-		  document.body.appendChild(right);
-		  setTimeout(() => pushAd(ad.querySelector("ins")), 2500);
-		}
-	  }, 2000);
 	}
 
   // =============================
@@ -315,14 +180,14 @@ if (!window.adsbygoogleLoaded && !document.querySelector('script[src*="pagead2.g
       if (i % 2 !== 1) return;
 
       // Avoid duplicates
+      // Skip grids that already have an ad right after them (no two ads stacked)
       const next = anchor.nextElementSibling;
-      if (next && next.classList && next.classList.contains("inline-ad-slot")) return;
+      if (next && (next.classList.contains("inline-ad-slot") || next.querySelector(".adsbygoogle"))) return;
 
       const wrap = document.createElement("div");
       wrap.className = "inline-ad-slot";
 
-      // Reuse a slot already on-page to reduce ad unit configuration risk
-      const ad = createHorizontalAd("7917827151", "90px");
+      const ad = createHorizontalAd("3686182226", "90px");   // AdSense unit "Left Banner" → after Most addictive
       wrap.appendChild(ad);
 
       anchor.after(wrap);
@@ -361,7 +226,7 @@ if (!window.adsbygoogleLoaded && !document.querySelector('script[src*="pagead2.g
 	  btn.style.cursor = "pointer";
 
 	  const adBox = document.createElement("div");
-	  const ad = createHorizontalAd("8834567127", "90px");
+	  const ad = createHorizontalAd("7624620010", "90px");   // AdSense unit "Right Banner" → game page banner
 	  adBox.appendChild(ad);
 
 	  btn.onclick = () => {
@@ -379,31 +244,6 @@ if (!window.adsbygoogleLoaded && !document.querySelector('script[src*="pagead2.g
 	}
 
   // =============================
-  // 10️⃣ STICKY BOTTOM MOBILE AD
-  // =============================
-  function addStickyMobileAd() {
-    if (!isHubPage) return;
-    if (window.innerWidth > 768) return;
-
-    if (document.getElementById("sticky-mobile-ad")) return;
-
-    const wrap = document.createElement("div");
-    wrap.id = "sticky-mobile-ad";
-    wrap.className = "sticky-mobile-ad";
-
-    const ad = createHorizontalAd("7917827151", "100px");
-    // Make it square-ish-ish for mobile; Adsense will adapt via responsive flags
-    // but we keep hard sizes for Active View stability.
-    ad.style.width = "320px";
-    ad.style.minHeight = "100px";
-
-    wrap.appendChild(ad);
-    document.body.appendChild(wrap);
-
-    setTimeout(() => pushAd(ad), 1200);
-  }
-
-  // =============================
   // 🔟 INIT
   // =============================
   function initExtraAds() {
@@ -411,12 +251,11 @@ if (!window.adsbygoogleLoaded && !document.querySelector('script[src*="pagead2.g
 		addTopAd();
 		addBottomAd();
 		addInContentAds();
-		addStickyMobileAd();
 	  } else {
 		addGamePageAds();
 	  }
-
-	  addSideAds();
+	  // Side rails and the mobile anchor bar now come from AdSense Auto ads
+	  // (Overlay formats), so they are no longer built here.
 	}
 
   if (document.readyState === "loading") {
