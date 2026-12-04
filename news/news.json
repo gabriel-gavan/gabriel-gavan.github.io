@@ -1,13 +1,165 @@
 {
-  "updated": "2026-12-04T07:55:00.731Z",
+  "updated": "2026-12-04T20:49:21.982Z",
   "items": [
     {
-      "title": "Hackers exploit new Acronis Backup vulnerability in the wild",
-      "summary": "Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/",
+      "title": "Robo-soldier startup imploding after co-founder firing, missed payrolls",
+      "summary": "Co-founder’s lawsuit accuses Foundation’s CEO of being a “serial fraudster.”",
+      "url": "https://arstechnica.com/ai/2026/12/robo-soldier-startup-imploding-after-co-founder-firing-missed-payrolls/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-04T20:37:49.000Z"
+    },
+    {
+      "title": "Chrome will stop trusting popular HTTPS certificates in March",
+      "summary": "Google is suddenly hitting the gas on post-quantum HTTPS.",
+      "url": "https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-04T20:09:20.000Z"
+    },
+    {
+      "title": "Crusader Kings 3 game director admits he used AI to help write new scenes that \"did not meet our quality standards\"",
+      "summary": "Crusader Kings 3 's Silk and Silver update recently went live with some events that were written using AI, which sparked backlash from the acclaimed strategy game's playerbase…",
+      "url": "https://www.eurogamer.net/crusader-kings-3-director-ai-new-scenes",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-04T20:08:50.000Z"
+    },
+    {
+      "title": "Measuring model capabilities for pacing the frontier",
+      "summary": "",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-04T19:32:35.000Z"
+    },
+    {
+      "title": "The Verge’s 2026 holiday gift guide",
+      "summary": "Gift-giving isn't just about grabbing something solid under a determined spending limit. It's an expression of love, a way to show someone how well you really know them. That…",
+      "url": "https://www.theverge.com/gadgets/1026041/holiday-gift-guide-2026",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-04T19:27:07.000Z"
+    },
+    {
+      "title": "Hafenbaron – an economic simulation in the style of 'Ports of Call'",
+      "summary": "",
+      "url": "https://amiga-news.de/en/news/AN-2026-12-00023-EN.html",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-04T19:23:31.000Z"
+    },
+    {
+      "title": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
+      "summary": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
       "source": "BleepingComputer",
       "topic": "security",
-      "date": "2026-12-04T07:37:14.000Z"
+      "date": "2026-12-04T19:18:19.000Z"
+    },
+    {
+      "title": "GTA 6 players manage to boundary break into the zombie minigame, and some fans reckon it looks a lot like Liberty City",
+      "summary": "GTA 6 players have managed to break into a map housing the crime fest's playable zombie minigame, and what they've found is an area that seems almost too detailed and too similar…",
+      "url": "https://www.eurogamer.net/gta-6-liberty-city-zombie-minigame",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-04T19:12:30.000Z"
+    },
+    {
+      "title": "Darktide's design director was 'really scared' about adding a Meltagun, but it's now his 'favorite weapon we've ever made'",
+      "summary": "\"There's a lot of responsibility to making a really good Meltagun.\"",
+      "url": "https://www.pcgamer.com/games/fps/darktides-design-director-was-really-scared-about-adding-a-meltagun-but-its-now-his-favorite-weapon-weve-ever-made/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-04T19:00:00.000Z"
+    },
+    {
+      "title": "Darktide's new Sisters of Battle class can whip teammates to make them fight harder: 'This is lifted straight from the tabletop game'",
+      "summary": "\"Allies hit by your Neural Whip are gently encouraged.\"",
+      "url": "https://www.pcgamer.com/games/fps/darktides-new-sisters-of-battle-class-can-whip-teammates-to-make-them-fight-harder-this-is-lifted-straight-from-the-tabletop-game/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-04T19:00:00.000Z"
+    },
+    {
+      "title": "Jensen Huang’s testimony has made Nvidia’s mess a lot bigger",
+      "summary": "Jensen Huang went to Capitol Hill to shut down a chip-smuggling story and it had the opposite effect.",
+      "url": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-04T18:52:15.000Z"
+    },
+    {
+      "title": "Trump is flip-flopping on Jensen Huang — or is he?",
+      "summary": "President Donald Trump is sticking by embattled Nvidia CEO Jensen Huang - for now. Friday morning, after Huang's two-day grilling before the Senate Banking Committee, Trump told…",
+      "url": "https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-04T18:45:03.000Z"
+    },
+    {
+      "title": "Commodore (yes that one) just launched an old-school flip phone and a cellular service plan",
+      "summary": "This is the same company behind some of the most iconic, though ancient, PCs of all time.",
+      "url": "https://www.engadget.com/2336387/commodore-yes-that-one-just-launched-an-old-school-flip-phone-and-a-cellular-service-plan/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-04T18:31:49.000Z"
+    },
+    {
+      "title": "Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings",
+      "summary": "Google has announced that Chrome will stop trusting digital certificates issued by certificate authorities using ECDSA P-256 keys in March 2027, as the company accelerates its…",
+      "url": "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-04T18:09:49.000Z"
+    },
+    {
+      "title": "Dawn of War 4 has me hankering for a Warhammer 40K game as lop-sided as terrific boardgame Root",
+      "summary": "I find Warhammer 40,000: Dawn of War 4 most entertaining when its four major factions make least sense to one another - when each side's atrocious technologies and malignant…",
+      "url": "https://www.rockpapershotgun.com/dawn-of-war-4-has-me-hankering-for-a-warhammer-40k-game-as-lop-sided-as-terrific-boardgame-root",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-04T18:00:00.000Z"
+    },
+    {
+      "title": "US teens, and only teens, can now opt out of the Instagram algorithm",
+      "summary": "Meta made the change as part of its multibillion-dollar settlement with state attorneys general.",
+      "url": "https://www.engadget.com/2336210/us-teens-and-only-teens-can-now-opt-out-of-the-instagram-algorithm/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-04T17:04:48.000Z"
+    },
+    {
+      "title": "Alien Trilogy, the 90s shooter which handed you a gun, pointed at the Xenomorph and said good luck, is getting the Nightdive remaster…",
+      "summary": "Alien Trilogy, the 90s horror shooter adaptation of everyone's favourite tales about endoparasitoids from outer space who've got fairly phallic heads and just want their crawly…",
+      "url": "https://www.rockpapershotgun.com/alien-trilogy-the-90s-shooter-which-handed-you-a-gun-pointed-at-the-xenomorph-and-said-good-luck-is-getting-the-nightdive-remaster-treatment",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-04T16:53:10.000Z"
+    },
+    {
+      "title": "Uncrustables Is the Nvidia of Snacks",
+      "summary": "The popular Smucker’s pocket sandwich got a surprise shoutout during Jensen Huang’s congressional testimony. It makes more sense than you might think.",
+      "url": "https://www.wired.com/story/uncrustables-is-the-nvidia-of-snacks/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-04T15:39:27.000Z"
+    },
+    {
+      "title": "No, Amazon didn’t lay off Goodreads’ entire engineering team (just some of them)",
+      "summary": "The layoffs at the popular book-tracking app have reignited longtime fears that Amazon will eventually abandon Goodreads.",
+      "url": "https://techcrunch.com/2026/12/04/no-amazon-didnt-lay-off-goodreads-entire-engineering-team-just-some-of-them/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-04T14:29:53.000Z"
+    },
+    {
+      "title": "Researchers Posed as Insecure Teen Boys on TikTok. They Were Flooded With Looksmaxxing Content",
+      "summary": "Thirteen-year-old boys with body anxiety are funneled into “rabbit holes of suicide and self-harm content,” according to a report from the Center for Countering Digital Harm.",
+      "url": "https://www.wired.com/story/researchers-posed-as-insecure-teen-boys-on-tiktok-they-were-flooded-with-looksmaxxing-content/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-04T12:00:00.000Z"
     },
     {
       "title": "Scientists discover a hidden bone-building switch that could fight osteoporosis",
@@ -18,164 +170,12 @@
       "date": "2026-12-04T07:36:17.000Z"
     },
     {
-      "title": "Future of Software Is Open Source",
-      "summary": "",
-      "url": "https://bexx.io/post/future-of-software-is-open-source/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-04T06:34:56.000Z"
-    },
-    {
-      "title": "Keeping HTTPS Connections Safe in Chrome",
-      "summary": "",
-      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-04T05:16:56.000Z"
-    },
-    {
       "title": "Two gorillas form an ingenious “living ladder” to outsmart an electric fence",
       "summary": "Two female gorillas have surprised researchers by repeatedly forming a “living ladder” to reach food that neither could access alone. One willingly positions herself as a platform…",
       "url": "https://www.sciencedaily.com/releases/2026/11/261130075010.htm",
       "source": "ScienceDaily",
       "topic": "science",
       "date": "2026-12-04T04:21:49.000Z"
-    },
-    {
-      "title": "Sen. Kennedy slams Jensen Huang over affair: 'Do you think Elvis is still alive?'",
-      "summary": "The Republican lawmaker isn't convinced Huang didn't know he was in dangerous waters.",
-      "url": "https://www.pcgamer.com/software/ai/sen-kennedy-slams-jensen-huang-over-affair-do-you-think-elvis-is-still-alive/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-04T01:50:30.000Z"
-    },
-    {
-      "title": "DoorDash discloses data breach caused by AI-powered cyberattack",
-      "summary": "DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company's systems and steal customer information. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-04T01:08:48.000Z"
-    },
-    {
-      "title": "T. Rowe Price raises $880M for late-stage startups",
-      "summary": "T. Rowe Price, the 89-year-old firm best known for mutual funds, just raised about $880 million to buy into big startups like Anthropic and Databricks before they go public.",
-      "url": "https://techcrunch.com/2026/12/03/t-rowe-price-raises-880m-for-late-stage-startups/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-04T00:38:56.000Z"
-    },
-    {
-      "title": "Nvidia CEO Jensen Huang’s credibility takes a beating in the Senate",
-      "summary": "Senators from both parties challenged Nvidia CEO Jensen Huang’s credibility, pressing him on chip smuggling to China, his relationship with Trump, and his affair with a former…",
-      "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-04T00:35:52.000Z"
-    },
-    {
-      "title": "Tesla shareholders lavish praise on Elon Musk and his robots — and avoid SpaceX merger talks",
-      "summary": "At Tesla's annual meeting in Austin on Thursday, shareholders spent 90 minutes fawning over Elon Musk's sci-fi roadmap - robotaxis, humanoid armies, and an \"abundant\" future…",
-      "url": "https://www.theverge.com/transportation/1049833/tesla-shareholder-meeting-spacex-merger-silence",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-04T00:06:25.000Z"
-    },
-    {
-      "title": "Sony will now let you pre-order a refurbished PlayStation 5",
-      "summary": "Any version of the six-year-old console is all but impossible to find in stores right now.",
-      "url": "https://www.engadget.com/2335689/sony-will-now-let-you-pre-order-a-refurbished-playstation-5/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-03T23:54:54.000Z"
-    },
-    {
-      "title": "While issuing takedowns against thousands of unofficial GTA 6 port projects online, Take-Two casually confirmed its own 'commercial…",
-      "summary": "Well, there it is.",
-      "url": "https://www.pcgamer.com/games/grand-theft-auto/while-issuing-takedowns-against-thousands-of-unofficial-gta-6-port-projects-online-take-two-casually-confirmed-its-own-commercial-release-of-gta-6-on-pc/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-03T23:18:34.000Z"
-    },
-    {
-      "title": "Silicon Valley, is this your king?",
-      "summary": "You know, I was told by a lot of AI-boosters that Jensen Huang was an indispensable genius, that Nvidia - no, the entire AI industry - couldn't possibly do without him, that he…",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1050049/jensen-huang-disastrous-performance-congress",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-03T23:15:00.000Z"
-    },
-    {
-      "title": "Honking geese aren’t the only danger in North Shore, an \"atmospheric coming-of-age adventure\" about ice skating through rural Canada",
-      "summary": "My pick of this evening’s Devolver Direct showcase was North Shore, a chillily atmospheric, \"momentum-based\" ice skating game set amid the frozen rivers of a mystical Canadian…",
-      "url": "https://www.rockpapershotgun.com/honking-geese-arent-the-only-danger-in-north-shore-an-atmospheric-coming-of-age-adventure-about-ice-skating-through-rural-canada",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-03T23:00:00.000Z"
-    },
-    {
-      "title": "\"That's going to hit you any minute now\": Larian tease the big multiplayer Divinity world changes you can make that muck up whatever your…",
-      "summary": "Last year at The Geoffies , Larian announced that their followup to their widely beloved Baldur's Gate 3 would be a new entry in the Divinity series called… uh, Divinity . They…",
-      "url": "https://www.rockpapershotgun.com/thats-going-to-hit-you-any-minute-now-larian-tease-the-big-multiplayer-divinity-world-changes-you-can-make-that-muck-up-whatever-your-friends-are-doing",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-03T22:53:30.000Z"
-    },
-    {
-      "title": "The NSA's six steps to prepare for post-quantum cryptography",
-      "summary": "Preparing for quantum-safe encryption means securing today's systems.",
-      "url": "https://arstechnica.com/gadgets/2026/12/the-nsas-six-steps-to-prepare-for-post-quantum-cryptography/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-03T22:46:16.000Z"
-    },
-    {
-      "title": "Man dies after eating cheesesteak, deepening mystery of tick-linked allergy",
-      "summary": "Researcher still don't know why tick bites sometimes spark deadly allergic reactions.",
-      "url": "https://arstechnica.com/health/2026/12/killed-by-a-cheesesteak-man-dies-from-mysterious-tick-linked-allergy/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-03T22:27:30.000Z"
-    },
-    {
-      "title": "Jensen Huang’s Story Keeps Changing",
-      "summary": "The Nvidia CEO spent three hours on Thursday trying to convince US senators that he is neither dishonest nor dangerously naive.",
-      "url": "https://www.wired.com/story/jensen-huangs-story-keeps-changing/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-03T22:13:08.000Z"
-    },
-    {
-      "title": "One of the prettiest and deepest retro RPGs in recent years, Roadwarden, is getting a spiritual sequel",
-      "summary": "Roadwarden, one of the best role-playing games we've played in recent years, is getting a spiritual sequel. It's called Roadless and it was announced by developer Moral Anxiety…",
-      "url": "https://www.eurogamer.net/roadwarden-spiritual-sequel-roadless-fantasy-rpg",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-03T22:00:00.000Z"
-    },
-    {
-      "title": "Dune 3 is getting an IMAX projector-shaped popcorn bucket",
-      "summary": "If only the real ones were this easy to make.",
-      "url": "https://www.engadget.com/2335582/dune-3-is-getting-an-imax-projector-shaped-popcorn-bucket/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-03T21:58:26.000Z"
-    },
-    {
-      "title": "Jensen Huang’s ‘I Don’t Recall’ Testimony",
-      "summary": "This week on “Uncanny Valley,” we tackle the Nvidia CEO’s congressional hearings, the false rumors that Anthropic broke encryption, and the earthquakes and storms that hit LA.",
-      "url": "https://www.wired.com/story/uncanny-valley-podcast-jensen-huangs-i-dont-recall-testimony/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-03T21:35:43.000Z"
-    },
-    {
-      "title": "After handing Halo over to Activision as part of devastating \"reset\", Microsoft acquires team of \"industry veterans\" to develop next Halo…",
-      "summary": "Following Microsoft's decision to hand the Halo series to Activision after it seemingly all but closed previous developer Halo Studios as part of Xbox CEO Asha Sharma's…",
-      "url": "https://www.eurogamer.net/halo-new-developer-announced-activision-methodical-games",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-03T18:18:10.000Z"
     },
     {
       "title": "Rethinking governance for AI at scale",
