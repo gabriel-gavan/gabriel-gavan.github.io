@@ -1,6 +1,13 @@
 import * as THREE from 'three';
 import * as Tone from 'tone';
 import { CONFIG } from './config.js';
+
+// translated text (shared game helper loaded by index.html); English fallback when a key is missing
+const L = (k, fb, vars) => {
+    let v = window.GI18N ? window.GI18N.t(k, vars) : '';
+    if (!v || v === k) { v = fb; Object.keys(vars || {}).forEach(n => { v = v.split('{' + n + '}').join(vars[n]); }); }
+    return v;
+};
 import { Player } from './Player.js';
 import { TrackManager } from './TrackManager.js';
 import { InputHandler } from './InputHandler.js';
@@ -71,7 +78,11 @@ export class GameScene {
         this._initMissions();
 
         window.addEventListener('resize', () => this.onResize());
-        
+        // Switching tabs mid-run pauses instead of letting the runner crash unseen
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && this.isPlaying && !this.isGameOver && !this.isPaused) this.togglePause();
+        });
+
         this.lastTime = 0;
         requestAnimationFrame((t) => this.loop(t));
     }
@@ -112,7 +123,7 @@ export class GameScene {
             
             // For the end-of-run summary, keep the simple list
             if (containerId === 'end-missions') {
-                container.innerHTML = '<h3 style="margin-top:0">MISSION PROGRESS</h3>';
+                container.innerHTML = '<h3 style="margin-top:0">' + L('nrv_mission_progress', 'MISSION PROGRESS') + '</h3>';
                 CONFIG.MISSIONS.forEach(m => {
                     const prog = this.missionData.progress[m.id];
                     const item = document.createElement('div');
@@ -120,8 +131,8 @@ export class GameScene {
                     const percent = Math.min(100, (prog.current / m.target) * 100);
                     item.innerHTML = `
                         <div style="display:flex; justify-content:space-between">
-                            <span>${m.text}</span>
-                            <span style="color:${prog.completed ? '#00ff00' : '#fff'}">${prog.completed ? 'DONE' : `${Math.floor(prog.current)}/${m.target}`}</span>
+                            <span>${L('nrv_m_' + m.id, m.text)}</span>
+                            <span style="color:${prog.completed ? '#00ff00' : '#fff'}">${prog.completed ? L('nrv_done', 'DONE') : `${Math.floor(prog.current)}/${m.target}`}</span>
                         </div>
                         <div class="mission-progress">
                             <div class="mission-fill" style="width: ${percent}%"></div>
@@ -149,12 +160,12 @@ export class GameScene {
                 
                 card.innerHTML = `
                     <div class="mission-icon-box"><img src="${missionIcons[m.type] || ''}" style="width:100%; height:100%; object-fit:contain;"></div>
-                    <div class="mission-desc">${m.text}</div>
-                    <div class="mission-reward-tag">REWARD: <img src="${CONFIG.ASSETS.ICONS.COIN}" style="width:14px; vertical-align:middle;"> ${m.reward}</div>
+                    <div class="mission-desc">${L('nrv_m_' + m.id, m.text)}</div>
+                    <div class="mission-reward-tag">${L('nrv_reward', 'REWARD')}: <img src="${CONFIG.ASSETS.ICONS.COIN}" style="width:14px; vertical-align:middle;"> ${m.reward}</div>
                     <div class="mission-card-progress">
                         <div class="mission-card-fill" style="width: ${percent}%"></div>
                     </div>
-                    <div class="mission-status-text">${prog.completed ? 'COMPLETED' : `${Math.floor(prog.current)} / ${m.target}`}</div>
+                    <div class="mission-status-text">${prog.completed ? L('nrv_completed', 'COMPLETED') : `${Math.floor(prog.current)} / ${m.target}`}</div>
                     <div class="mission-check">✔</div>
                 `;
                 container.appendChild(card);
@@ -178,7 +189,7 @@ export class GameScene {
                         this.totalCoins += m.reward;
                         localStorage.setItem('totalCoins', this.totalCoins.toString());
                         this.missionSfx.triggerAttackRelease(['C5', 'E5', 'G5'], '4n');
-                        this._showNotification(`MISSION COMPLETE: +${m.reward} COINS!`);
+                        this._showNotification(L('nrv_mission_done', 'MISSION COMPLETE: +{n} COINS!', { n: m.reward }));
                     }
                     changed = true;
                 }
@@ -522,13 +533,13 @@ export class GameScene {
         
         this.ui.shopActionBtn.className = 'shop-action-btn';
         if (!isUnlocked) {
-            this.ui.shopActionBtn.innerText = 'Unlock';
+            this.ui.shopActionBtn.innerText = L('nrv_unlock', 'Unlock');
             this.ui.shopActionBtn.classList.add('unlock');
         } else if (isEquipped) {
-            this.ui.shopActionBtn.innerText = 'Equipped';
+            this.ui.shopActionBtn.innerText = L('nrv_equipped', 'Equipped');
             this.ui.shopActionBtn.classList.add('equipped');
         } else {
-            this.ui.shopActionBtn.innerText = 'Equip';
+            this.ui.shopActionBtn.innerText = L('nrv_equip', 'Equip');
             this.ui.shopActionBtn.classList.add('equip');
         }
 
@@ -543,9 +554,9 @@ export class GameScene {
                     
                     this.purchaseSfx.triggerAttackRelease('G4', '8n');
                     this._renderShopItems();
-                    this._showNotification(`UNLOCKED: ${item.name}!`);
+                    this._showNotification(L('nrv_unlocked', 'UNLOCKED: {n}!', { n: item.name }));
                 } else {
-                    this._showNotification('NOT ENOUGH COINS!');
+                    this._showNotification(L('nrv_no_coins', 'NOT ENOUGH COINS!'));
                 }
             } else if (!isEquipped) {
                 const key = this.currentShopTab === 'characters' ? 'selectedSkin' : 'selectedBoard';
@@ -567,8 +578,8 @@ export class GameScene {
             div.className = 'upgrade-row';
             div.innerHTML = `
                 <div class="upgrade-info">
-                    <div style="font-weight: bold; color: #ff00ff;">${upgrade.name}</div>
-                    <div class="upgrade-lvl">Level ${level}/${upgrade.maxLevel}</div>
+                    <div style="font-weight: bold; color: #ff00ff;">${L('nrv_up_' + upgrade.id, upgrade.name)}</div>
+                    <div class="upgrade-lvl">${L('nrv_level', 'Level')} ${level}/${upgrade.maxLevel}</div>
                 </div>
                 <button class="upgrade-buy-btn ${isMax ? 'maxed' : ''}">
                     ${isMax ? 'MAX' : `🪙 ${cost}`}
@@ -585,9 +596,9 @@ export class GameScene {
                     localStorage.setItem('upgrades', JSON.stringify(this.upgrades));
                     this.purchaseSfx.triggerAttackRelease('G4', '8n');
                     this._renderShopItems();
-                    this._showNotification(`${upgrade.name} UPGRADED!`);
+                    this._showNotification(L('nrv_upgraded', '{n} UPGRADED!', { n: L('nrv_up_' + upgrade.id, upgrade.name) }));
                 } else {
-                    this._showNotification('NOT ENOUGH COINS!');
+                    this._showNotification(L('nrv_no_coins', 'NOT ENOUGH COINS!'));
                 }
             };
             this.ui.upgradesGrid.appendChild(div);
@@ -637,6 +648,7 @@ export class GameScene {
         this.comboTimer = 0;
         
         const finalScoreVal = Math.floor(this.score + (this.coins * 10));
+        try { if (window.NeonProgress) NeonProgress.report({ score: finalScoreVal, stars: finalScoreVal >= 5000 ? 3 : finalScoreVal >= 2000 ? 2 : finalScoreVal >= 500 ? 1 : 0 }); } catch (e) { /* progress optional */ }
         this.totalCoins += this.coins;
         localStorage.setItem('totalCoins', this.totalCoins.toString());
 
@@ -726,12 +738,12 @@ export class GameScene {
         const nextMission = CONFIG.MISSIONS.find(m => !this.missionData.progress[m.id].completed);
         if (nextMission) {
             const prog = this.missionData.progress[nextMission.id];
-            this.ui.hudMissionDesc.innerText = nextMission.text;
+            this.ui.hudMissionDesc.innerText = L('nrv_m_' + nextMission.id, nextMission.text);
             this.ui.hudMissionReward.innerText = `🎁 ${nextMission.reward}`;
             const percent = Math.min(100, (prog.current / nextMission.target) * 100);
             this.ui.hudMissionFill.style.width = `${percent}%`;
         } else {
-            this.ui.hudMissionDesc.innerText = 'ALL MISSIONS DONE!';
+            this.ui.hudMissionDesc.innerText = L('nrv_all_done', 'ALL MISSIONS DONE!');
             this.ui.hudMissionReward.innerText = '🎉';
             this.ui.hudMissionFill.style.width = '100%';
         }
@@ -886,7 +898,7 @@ export class GameScene {
             this.keys++;
             this.coinSfx.triggerAttackRelease('E5', '16n');
             this._spawnCollectionParticles(item.mesh.position, CONFIG.COLORS.KEY);
-            this._showFloatingText(item.mesh.position, 'KEY!', '#ff00ff');
+            this._showFloatingText(item.mesh.position, L('nrv_key', 'KEY!'), '#ff00ff');
         } else {
             const upgradeLevel = this.upgrades[item.type] || 0;
             const bonusMult = 1 + (upgradeLevel * 0.2); 
@@ -895,7 +907,7 @@ export class GameScene {
             
             this.powerUpSfx.triggerAttackRelease('G4', '8n');
             this._spawnCollectionParticles(item.mesh.position, CONFIG.COLORS[item.type.toUpperCase()]);
-            this._showFloatingText(item.mesh.position, item.type.toUpperCase(), '#00ffff');
+            this._showFloatingText(item.mesh.position, L('nrv_pu_' + item.type, item.type.toUpperCase()), '#00ffff');
         }
         this.scene.remove(item.mesh);
         this.trackManager.items.splice(index, 1);
@@ -979,7 +991,7 @@ export class GameScene {
                 this.ui.zoneName.innerText = worldData.name;
                 this.ui.zoneName.style.color = `#${worldData.pillarColor.toString(16).padStart(6, '0')}`;
                 this.ui.zoneFill.style.background = `#${worldData.pillarColor.toString(16).padStart(6, '0')}`;
-                this._showNotification(`ENTERING ${worldData.name}`);
+                this._showNotification(L('nrv_entering', 'ENTERING {n}', { n: worldData.name }));
             }
 
             const zoneProgress = (this.score % zoneDistance) / zoneDistance;
@@ -1153,7 +1165,7 @@ export class GameScene {
             this.totalCoins += bonus;
             localStorage.setItem('totalCoins', this.totalCoins.toString());
             localStorage.setItem('lastLogin', now);
-            this._showNotification(`DAILY BONUS: +${bonus} COINS!`);
+            this._showNotification(L('nrv_daily_bonus', 'DAILY BONUS: +{n} COINS!', { n: bonus }));
         }
     }
 

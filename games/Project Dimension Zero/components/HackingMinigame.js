@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { T } from './i18n.js';
 import html from './html.js';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Terminal, ShieldAlert, Zap, X } from 'lucide-react';
@@ -106,13 +107,13 @@ const HackingMinigame = ({ difficulty = 1, onComplete, onFail, onClose, userSkil
         <div style=${{ textAlign: 'center', marginBottom: '20px' }}>
           <div style=${{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', color: '#00ffff' }}>
             <${Terminal} size=${24} />
-            <h3 style=${{ margin: 0, letterSpacing: '2px' }}>DECRYPTING NODE...</h3>
+            <h3 style=${{ margin: 0, letterSpacing: '2px' }}>${T('pdz_decrypting', 'DECRYPTING NODE...')}</h3>
           </div>
           <div style=${{ fontSize: '0.8rem', opacity: 0.6, marginTop: '5px' }}>SECURITY LEVEL: ${difficulty}</div>
         </div>
 
         <div style=${{ background: 'rgba(255, 255, 255, 0.05)', padding: '15px', borderRadius: '3px', marginBottom: '20px', textAlign: 'center' }}>
-          <div style=${{ fontSize: '0.7rem', opacity: 0.5, marginBottom: '10px' }}>TARGET SEQUENCE:</div>
+          <div style=${{ fontSize: '0.7rem', opacity: 0.5, marginBottom: '10px' }}>${T('pdz_target_seq', 'TARGET SEQUENCE:')}</div>
           <div style=${{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
             ${targetSequence.map((char, i) => html`
               <span key=${i} style=${{
@@ -151,7 +152,7 @@ const HackingMinigame = ({ difficulty = 1, onComplete, onFail, onClose, userSkil
             <span style=${{ fontSize: '0.9rem' }}>LINK STABILITY: ${timeLeft.toFixed(1)}s</span>
           </div>
           <div style=${{ color: status === 'fail' ? '#ff0000' : status === 'success' ? '#39ff14' : '#00ffff', fontSize: '0.8rem' }}>
-            ${status === 'fail' ? 'LINK SEVERED' : status === 'success' ? 'ACCESS GRANTED' : 'BYPASSING...'}
+            ${status === 'fail' ? T('pdz_link_severed', 'LINK SEVERED') : status === 'success' ? T('pdz_access_granted', 'ACCESS GRANTED') : T('pdz_bypassing', 'BYPASSING...')}
           </div>
         </div>
       </${motion.div}>

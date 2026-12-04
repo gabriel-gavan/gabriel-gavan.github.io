@@ -1,5 +1,12 @@
 import { CONFIG } from './config.js';
 
+// translated text (shared game helper loaded by index.html); English fallback when a key is missing
+const L = (k, fb, vars) => {
+    let v = window.GI18N ? window.GI18N.t(k, vars) : '';
+    if (!v || v === k) { v = fb; Object.keys(vars || {}).forEach(n => { v = v.split('{' + n + '}').join(vars[n]); }); }
+    return v;
+};
+
 export class UI {
     constructor(onRestart, onSelectCampaign, onGoHome, onPlayAnotherGame) {
         this.container = document.createElement('div');
@@ -49,7 +56,7 @@ export class UI {
         this.titleScreen.appendChild(btnContainer);
 
         const startBtn = document.createElement('button');
-        startBtn.innerText = 'START ADVENTURE';
+        startBtn.innerText = L('ob_start', 'START ADVENTURE');
         this.setupMenuButton(startBtn, '#00ff00');
         startBtn.style.width = '300px';
         startBtn.onclick = () => {
@@ -59,7 +66,7 @@ export class UI {
         btnContainer.appendChild(startBtn);
 
         const hubBtn = document.createElement('button');
-        hubBtn.innerText = 'BACK TO HUB';
+        hubBtn.innerText = L('g_back', 'BACK TO HUB');
         this.setupMenuButton(hubBtn, '#ff00ff');
         hubBtn.style.width = '300px';
         hubBtn.onclick = () => {
@@ -92,7 +99,7 @@ export class UI {
         this.title.style.textShadow = '0 0 20px #00ffff';
         this.title.style.textAlign = 'center';
         this.title.style.marginBottom = '20px';
-        this.title.innerText = 'SELECT CAMPAIGN';
+        this.title.innerText = L('ob_select_campaign', 'SELECT CAMPAIGN');
         this.campaignMenu.appendChild(this.title);
 
         this.campaignGrid = document.createElement('div');
@@ -108,7 +115,7 @@ export class UI {
         this.campaignMenu.appendChild(this.campaignGrid);
 
         const campaignBackBtn = document.createElement('button');
-        campaignBackBtn.innerText = 'BACK';
+        campaignBackBtn.innerText = L('ob_back', 'BACK');
         this.setupMenuButton(campaignBackBtn, '#888');
         campaignBackBtn.style.marginTop = '40px';
         campaignBackBtn.onclick = () => {
@@ -153,7 +160,7 @@ export class UI {
         this.levelMenu.appendChild(this.levelGrid);
 
         this.backBtn = document.createElement('button');
-        this.backBtn.innerText = 'BACK TO CAMPAIGNS';
+        this.backBtn.innerText = L('ob_back_campaigns', 'BACK TO CAMPAIGNS');
         this.backBtn.style.padding = '10px 20px';
         this.backBtn.style.backgroundColor = '#444';
         this.backBtn.style.color = 'white';
@@ -173,7 +180,7 @@ export class UI {
 
         // Home Button in HUD
         this.homeBtn = document.createElement('button');
-        this.homeBtn.innerText = '🏠 HOME';
+        this.homeBtn.innerText = '🏠 ' + L('ob_home', 'HOME');
         this.homeBtn.style.position = 'absolute';
         this.homeBtn.style.top = '20px';
         this.homeBtn.style.right = '240px'; // To avoid overlap with campaign panel
@@ -246,7 +253,7 @@ export class UI {
         this.controlsInfo.style.fontSize = '14px';
         this.controlsInfo.style.textAlign = 'center';
         this.controlsInfo.style.opacity = '0.7';
-        this.controlsInfo.innerHTML = 'WASD/Joystick: Move • SPACE/Button: Jump • Drag: Rotate Camera';
+        this.controlsInfo.textContent = L('ob_controls', 'WASD/Joystick: Move • SPACE/Button: Jump • Drag: Rotate Camera');
         this.container.appendChild(this.controlsInfo);
 
         this.msg = document.createElement('div');
@@ -279,7 +286,7 @@ export class UI {
         this.deathPopup.style.pointerEvents = 'auto';
         this.deathPopup.style.opacity = '0';
 
-        this.deathPopup.innerHTML = 'YOU DIED';
+        this.deathPopup.textContent = L('ob_died', 'YOU DIED');
 
         const deathActions = document.createElement('div');
         deathActions.style.marginTop = '30px';
@@ -290,7 +297,7 @@ export class UI {
 
         const deathPlayAnotherBtn = document.createElement('button');
         deathPlayAnotherBtn.id = 'play-another-game-death-btn';
-        deathPlayAnotherBtn.innerText = 'PLAY ANOTHER GAME';
+        deathPlayAnotherBtn.innerText = L('ob_another', 'PLAY ANOTHER GAME');
         deathPlayAnotherBtn.style.width = '320px';
         deathPlayAnotherBtn.style.padding = '14px 18px';
         deathPlayAnotherBtn.style.fontSize = '18px';
@@ -410,9 +417,9 @@ export class UI {
 
             card.innerHTML = `
                 <div style="font-size: 18px; font-weight: bold; margin-bottom: 8px; color: ${isUnlocked ? '#' + c.color.toString(16).padStart(6, '0') : '#666'}">${c.name}</div>
-                <div style="font-size: 10px; color: #aaa; line-height: 1.3; height: 3.5em; overflow: hidden;">${c.description}</div>
+                <div style="font-size: 10px; color: #aaa; line-height: 1.3; height: 3.5em; overflow: hidden;">${L('ob_c' + c.id + '_d', c.description)}</div>
                 <div style="margin-top: 15px; font-size: 12px; font-weight: bold; letter-spacing: 1.5px; color: ${isUnlocked ? '#0f0' : '#f44'}">
-                    ${isUnlocked ? 'SELECT' : 'LOCKED'}
+                    ${isUnlocked ? L('ob_select', 'SELECT') : L('ob_locked', 'LOCKED')}
                 </div>
             `;
 
@@ -453,8 +460,8 @@ export class UI {
         progressHeader.style.marginBottom = '30px';
         progressHeader.style.textAlign = 'center';
         progressHeader.innerHTML = `
-            <div style="font-size: 14px; color: #aaa; margin-bottom: 8px;">CAMPAIGN PROGRESS: ${progressPct.toFixed(0)}%</div>
-            <div style="font-size: 24px; color: #ffd700;">${totalStars} / 150 TOTAL STARS</div>
+            <div style="font-size: 14px; color: #aaa; margin-bottom: 8px;">${L('ob_camp_progress', 'CAMPAIGN PROGRESS: {n}%', { n: progressPct.toFixed(0) })}</div>
+            <div style="font-size: 24px; color: #ffd700;">${L('ob_total_stars', '{n} / 150 TOTAL STARS', { n: totalStars })}</div>
         `;
         this.levelGrid.parentNode.insertBefore(progressHeader, this.levelGrid);
 
@@ -522,7 +529,7 @@ export class UI {
     }
 
     updateCampaign(unlockedPrizes) {
-        let html = '<div style="color: #00ffff; font-weight: bold; margin-bottom: 8px; text-align: center;">CAMPAIGN PRIZES</div>';
+        let html = '<div style="color: #00ffff; font-weight: bold; margin-bottom: 8px; text-align: center;">' + L('ob_prizes', 'CAMPAIGN PRIZES') + '</div>';
         const milestones = [
             { level: 5, name: 'Neon Glow', id: 'neon_glow' },
             { level: 15, name: 'Speed Trail', id: 'trail' },
@@ -535,8 +542,8 @@ export class UI {
             const color = isUnlocked ? '#00ff00' : '#888';
             const icon = isUnlocked ? '✓' : '○';
             html += `<div style="display: flex; justify-content: space-between; color: ${color}; margin-bottom: 4px;">
-                <span>${icon} LVL ${m.level}</span>
-                <span>${m.name}</span>
+                <span>${icon} ${L('ob_lvl', 'LVL')} ${m.level}</span>
+                <span>${L('ob_p_' + m.id, m.name)}</span>
             </div>`;
         });
         this.campaignPanel.innerHTML = html;
@@ -570,7 +577,7 @@ export class UI {
         unlockMsg.style.fontWeight = 'bold';
         unlockMsg.style.boxShadow = '0 0 20px #ffd700';
         unlockMsg.style.transition = 'transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
-        unlockMsg.innerHTML = `🏆 UNLOCKED: ${prize.name}! <div style="font-size: 14px; margin-top: 5px;">${prize.reward}</div>`;
+        unlockMsg.innerHTML = `🏆 ${L('ob_unlocked', 'UNLOCKED: {n}!', { n: L('ob_p_' + prize.id, prize.name) })} <div style="font-size: 14px; margin-top: 5px;">${L('ob_p_' + prize.id + '_r', prize.reward)}</div>`;
         this.container.appendChild(unlockMsg);
 
         requestAnimationFrame(() => {
@@ -611,7 +618,7 @@ export class UI {
         cpMsg.style.boxShadow = '0 0 15px #00ff00';
         cpMsg.style.transition = 'all 0.4s ease';
         cpMsg.style.opacity = '0';
-        cpMsg.innerText = 'CHECKPOINT REACHED';
+        cpMsg.innerText = L('ob_checkpoint', 'CHECKPOINT REACHED');
         this.container.appendChild(cpMsg);
 
         requestAnimationFrame(() => {
@@ -628,7 +635,7 @@ export class UI {
 
     showWin(level, time, totalCoins, stars, deaths, onLevelSelect) {
         this.msg.innerHTML = `
-            <div style="font-size: 32px; color: #ffd700; margin-bottom: 20px; text-shadow: 0 0 10px #ffd700;">LEVEL ${level} COMPLETE</div>
+            <div style="font-size: 32px; color: #ffd700; margin-bottom: 20px; text-shadow: 0 0 10px #ffd700;">${L('ob_level_done', 'LEVEL {n} COMPLETE', { n: level })}</div>
             
             <div id="stars-container" style="font-size: 64px; height: 80px; display: flex; justify-content: center; gap: 15px; margin-bottom: 25px;">
                 <span class="win-star" style="opacity: 0; transform: scale(3); display: inline-block; transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); color: #444;">★</span>
@@ -638,15 +645,15 @@ export class UI {
 
             <div id="win-stats" style="opacity: 0; transform: translateY(20px); transition: all 0.5s ease; display: flex; flex-direction: column; gap: 15px; margin-bottom: 40px; width: 100%; max-width: 300px; margin-left: auto; margin-right: auto; text-align: left;">
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;">
-                    <span style="color: #aaa;">TIME</span>
+                    <span style="color: #aaa;">${L('ob_time', 'TIME')}</span>
                     <span style="color: #00ffff; font-weight: bold;">${time.toFixed(2)}s</span>
                 </div>
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;">
-                    <span style="color: #aaa;">COINS</span>
+                    <span style="color: #aaa;">${L('ob_coins', 'COINS')}</span>
                     <span style="color: #ffd700; font-weight: bold;">${totalCoins}</span>
                 </div>
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;">
-                    <span style="color: #aaa;">DEATHS</span>
+                    <span style="color: #aaa;">${L('ob_deaths', 'DEATHS')}</span>
                     <span style="color: #ff0000; font-weight: bold;">${deaths}</span>
                 </div>
             </div>
@@ -665,7 +672,7 @@ export class UI {
                     font-weight: bold;
                     transition: all 0.2s;
                     box-shadow: 0 0 15px rgba(0,255,0,0.4);
-                ">NEXT LEVEL</button>
+                ">${L('ob_next', 'NEXT LEVEL')}</button>
 
                 <div style="display: flex; gap: 15px; width: 280px;">
                     <button id="restart-btn" style="
@@ -679,7 +686,7 @@ export class UI {
                         border-radius: 8px;
                         font-family: inherit;
                         transition: all 0.2s;
-                    ">RETRY</button>
+                    ">${L('ob_retry', 'RETRY')}</button>
 
                     <button id="select-btn" style="
                         flex: 1;
@@ -692,7 +699,7 @@ export class UI {
                         border-radius: 8px;
                         font-family: inherit;
                         transition: all 0.2s;
-                    ">MENU</button>
+                    ">${L('ob_menu', 'MENU')}</button>
                 </div>
 
                 <button id="play-another-game-win-btn" style="
@@ -708,7 +715,7 @@ export class UI {
                     font-weight: bold;
                     transition: all 0.2s;
                     box-shadow: 0 0 15px rgba(0,255,255,0.45);
-                ">PLAY ANOTHER GAME</button>
+                ">${L('ob_another', 'PLAY ANOTHER GAME')}</button>
             </div>
         `;
         
@@ -770,10 +777,10 @@ export class UI {
     }
 
     update(level, time, coins, speedTimer, health, invincibilityTimer, currentSegment, totalSegments, progressPct) {
-        const speedText = speedTimer > 0 ? ` <span style="color: #ff4dff;">[SPEED BOOST ${speedTimer.toFixed(1)}s]</span>` : '';
-        const invincibilityText = invincibilityTimer > 0 ? ` <span style="color: #00ffff;">[INVINCIBLE ${invincibilityTimer.toFixed(1)}s]</span>` : '';
-        this.hud.innerHTML = `LEVEL ${level + 1} / 50 ${speedText}${invincibilityText}`;
-        this.stats.innerHTML = `PROGRESS: ${progressPct.toFixed(0)}% (${currentSegment} / ${totalSegments}) • TIME: ${time.toFixed(2)}s • COINS: ${coins}`;
+        const speedText = speedTimer > 0 ? ` <span style="color: #ff4dff;">[${L('ob_speed', 'SPEED BOOST')} ${speedTimer.toFixed(1)}s]</span>` : '';
+        const invincibilityText = invincibilityTimer > 0 ? ` <span style="color: #00ffff;">[${L('ob_invincible', 'INVINCIBLE')} ${invincibilityTimer.toFixed(1)}s]</span>` : '';
+        this.hud.innerHTML = `${L('ob_level', 'LEVEL')} ${level + 1} / 50 ${speedText}${invincibilityText}`;
+        this.stats.innerHTML = `${L('ob_progress', 'PROGRESS')}: ${progressPct.toFixed(0)}% (${currentSegment} / ${totalSegments}) • ${L('ob_time', 'TIME')}: ${time.toFixed(2)}s • ${L('ob_coins', 'COINS')}: ${coins}`;
         this.healthBar.style.width = `${health}%`;
         this.healthBar.style.backgroundColor = invincibilityTimer > 0 ? '#00ffff' : '#ff0000';
         this.levelProgressBar.style.width = `${progressPct}%`;

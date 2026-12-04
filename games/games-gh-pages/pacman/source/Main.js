@@ -38,6 +38,7 @@ let shortcuts  = null;;
  * @returns {Void}
  */
 function gameOver() {
+    try { if (window.NeonProgress) NeonProgress.report({ score: score.score, stars: score.score >= 25000 ? 3 : score.score >= 10000 ? 2 : score.score >= 3000 ? 1 : 0 }); } catch (e) { /* progress optional */ }
     display.set("ready");
     animations.gameOver(() => {
         food   = null;

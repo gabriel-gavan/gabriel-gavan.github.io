@@ -76,6 +76,7 @@ function destroyGame() {
  * @returns {Void}
  */
 function showGameOver() {
+    try { if (window.NeonProgress) NeonProgress.report({ score: score.total, stars: score.lives > 0 ? (score.lives >= 15 ? 3 : 2) : 1, win: score.lives > 0 }); } catch (e) { /* progress optional */ }
     display.set("gameOver");
     destroyGame();
     maps.saveScore(score.lives, score.total);

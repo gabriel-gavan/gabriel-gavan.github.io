@@ -392,7 +392,7 @@
       <div class="game-inner">
         <div class="hud">
           <div class="hud-left">
-            <<select class="select" id="difficultySelect" aria-label="Difficulty">
+            <select class="select" id="difficultySelect" aria-label="Difficulty">
 			  <option value="beginner" data-i18n="mines_diff_beginner">
 				Beginner (8×8, 10 mines)
 			  </option>
@@ -431,6 +431,10 @@
 
 			  <div class="stat" data-i18n-title="mines_time">
 				⏱ <b id="time">0</b><span data-i18n="mines_seconds">s</span>
+			  </div>
+
+			  <div class="stat" id="bestStat" title="Best time">
+				🏆 <b id="bestTime">—</b>
 			  </div>
 
 </div>
@@ -687,7 +691,7 @@
     while(placed < minesCount){
       const r = Math.floor(Math.random()*rows);
       const c = Math.floor(Math.random()*cols);
-      if ((r===safeR && c===safeC)) continue;
+      if (Math.abs(r - safeR) <= 1 && Math.abs(c - safeC) <= 1 && rows * cols - minesCount >= 9) continue; // first click always opens an area
       const cell = board[r][c];
       if(!cell.mine){
         cell.mine = true;
@@ -731,6 +735,8 @@
         // Left click / tap
         d.addEventListener("click", (e) => {
           e.preventDefault();
+          if (d._lp) { d._lp = false; return; } // the long-press already flagged this cell
+          if (board[r][c].open) { chord(r, c); return; }
           if (IS_MOBILE) {
             // mobile uses flagMode or long-press
             if (flagMode) toggleFlag(r,c);
@@ -741,10 +747,11 @@
           }
         });
 
-        // Right click flag (desktop)
+        // Right click flag (desktop); right click on an open number chords as well
         d.addEventListener("contextmenu", (e) => {
           e.preventDefault();
-          toggleFlag(r,c);
+          if (IS_MOBILE) return; // long-press handles flags on touch
+          if (board[r][c].open) chord(r, c); else toggleFlag(r,c);
         });
 
         // Long-press flag (mobile)
@@ -752,7 +759,9 @@
         d.addEventListener("pointerdown", (e) => {
           if (!IS_MOBILE) return;
           if (gameOver) return;
+          d._lp = false;
           lpTimer = setTimeout(() => {
+            d._lp = true;
             toggleFlag(r,c);
             showToast("🚩 Flag toggled");
           }, 420);
@@ -783,10 +792,19 @@
   try{ window.NeonGameAds && window.NeonGameAds.trigger('end_game_function'); }catch(e){}
 		gameOver = true;
 		stopTimer();
-
+		let isBest = false;
 		if (win){
-
-		  statusEl.innerHTML = `🎉 <b>${t("mines_win_title")}</b> ${t("mines_win_desc")}`;
+		  const b = parseInt(localStorage.getItem(bestKey()) || "", 10);
+		  isBest = !Number.isFinite(b) || sec < b;
+		  if (isBest) localStorage.setItem(bestKey(), String(sec));
+		  showBest();
+		}
+		// Stars by level: Beginner 1, Intermediate 2, Expert 3. Only Beginner times feed the hub best, so levels never mix.
+		const stars = win ? ({ beginner: 1, intermediate: 2, expert: 3 }[levelKey] || 1) : 0;
+		try { if (window.NeonProgress) NeonProgress.report(win && levelKey === "beginner" ? { score: Math.max(1, sec), lower: true, win: true, stars } : { win: !!win, stars }); } catch (e) { /* progress optional */ }
+		if (win){
+		  const msT = (typeof t === "function" && t("mines_win_time") !== "mines_win_time") ? t("mines_win_time") : "Time: {s}s";
+		  statusEl.innerHTML = `🎉 <b>${t("mines_win_title")}</b> ${t("mines_win_desc")} ${msT.replace("{s}", sec)}${isBest ? " 🏆" : ""}`;
 
 		  showToast(`✅ ${t("mines_toast_victory")}`);
 
@@ -852,6 +870,21 @@
     }
   }
 
+  // Chording: on an open number whose flags are all placed, open every other neighbour at once.
+  function chord(r, c){
+    if (gameOver) return;
+    const cell = board[r][c];
+    if (!cell.open || cell.count === 0) return;
+    const ns = neighbors(r, c).map(([nr, nc]) => board[nr][nc]);
+    if (ns.filter(n => n.flagged).length !== cell.count) return;
+    for (const n of ns) if (!n.open && !n.flagged && !gameOver) openCell(n.r, n.c);
+  }
+  function bestKey(){ return "mines_best_" + levelKey; }
+  function showBest(){
+    const b = parseInt(localStorage.getItem(bestKey()) || "", 10);
+    const el = document.getElementById("bestTime");
+    if (el) el.textContent = Number.isFinite(b) ? b + "s" : "—";
+  }
   function toggleFlag(r,c){
     if(gameOver) return;
     const cell = board[r][c];
@@ -878,8 +911,12 @@
     updateStats();
   }
 
+  let levelKey = "beginner";
   function setDifficulty(key){
     const cfg = LEVELS[key] || LEVELS.beginner;
+    levelKey = LEVELS[key] ? key : "beginner";
+    try { localStorage.setItem("mines_level", levelKey); } catch (e) { }
+    if (difficultySelect && difficultySelect.value !== levelKey) difficultySelect.value = levelKey;
     rows = cfg.rows; cols = cfg.cols; minesCount = cfg.mines;
     setLevelUI(key);
     restart();
@@ -898,6 +935,7 @@
     makeBoard();
     buildDOM();
     updateStats();
+    showBest();
   }
 
   // ---------- Buttons / keys ----------
@@ -949,7 +987,7 @@
 
   // ---------- Init ----------
   setModeUI();
-  setDifficulty("beginner"); // default
+  setDifficulty(localStorage.getItem("mines_level") || "beginner");
 })();
 </script>
 

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fusion Drop – Neon Merge Puzzle</title>
-<meta name="description" content="Drop neon orbs into the tank. Two identical orbs fuse into a bigger one. Reach the Nova before the tank overflows.">
+<meta name="description" content="Drop neon orbs into the tank. Two identical orbs fuse into a bigger one. Chain fusions for bonus points, reach the Nova, and play the Daily Drop with its own leaderboard.">
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -28,6 +28,11 @@
   .chain { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin: 10px 0; }
   .chain span { width: 22px; height: 22px; border-radius: 50%; display: inline-block; }
   .btn { margin-top: 12px; padding: 10px 22px; border-radius: 999px; border: 0; cursor: pointer; font-weight: 800; font-size: 15px; background: linear-gradient(135deg, #10b981, #06b6d4); color: #04131a; }
+  .btn.ghost { background: transparent; color: #e5e7eb; border: 1px solid rgba(148,163,184,.45); }
+  .daily { display: block; width: 100%; margin: 12px 0 0; padding: 10px; border-radius: 14px; cursor: pointer; border: 1px solid rgba(250,204,21,.6);
+    background: linear-gradient(135deg, rgba(250,204,21,.16), rgba(16,185,129,.16)); color: #e5e7eb; }
+  .daily b { display: block; font-size: 16px; color: #fde68a; } .daily span { font-size: 12px; color: #cbd5e1; }
+  .btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 </style>
 <script src="/js/game-i18n.js"></script>
 </head>
@@ -50,6 +55,7 @@
       <div class="chain" id="chain"></div>
       <p data-i18n="fd_intro2">Keep the tank below the red line. Keyboard: ← → to aim, Space to drop.</p>
       <button class="btn" id="startBtn" type="button" data-i18n="g_start">Start</button>
+      <button class="daily" id="dailyBtn" type="button"><b></b><span></span></button>
     </div>
   </div>
   <div class="overlay" id="endOv">
@@ -57,7 +63,12 @@
       <h2 data-i18n="fd_over">Tank overflow!</h2>
       <div class="big" id="endScore">0</div>
       <p id="endInfo"></p>
-      <button class="btn" id="againBtn" type="button" data-i18n="g_again">Play again</button>
+      <div class="btns">
+        <button class="btn" id="againBtn" type="button" data-i18n="g_again">Play again</button>
+        <button class="btn ghost" id="boardBtn" type="button" hidden></button>
+        <button class="btn ghost" id="shareBtn" type="button" hidden></button>
+        <button class="btn ghost" id="modeBtn" type="button"></button>
+      </div>
     </div>
   </div>
 
@@ -108,9 +119,22 @@
   let aimX = W / 2, curTier = 0, nextTier = 0, cooldown = 0, running = false, dangerT = 0, rings = [], idSeq = 1;
   const hScore = document.getElementById("hScore"), hBest = document.getElementById("hBest");
   hBest.textContent = best;
-  const randTier = () => { const r = Math.random(); return r < 0.32 ? 0 : r < 0.6 ? 1 : r < 0.82 ? 2 : r < 0.95 ? 3 : 4; };
+  // ---------- endless or Daily Drop (the same drops for everyone today) ----------
+  const utcDay = () => { const x = new Date(); return Math.floor(Date.UTC(x.getUTCFullYear(), x.getUTCMonth(), x.getUTCDate()) / 864e5); };
+  const dailyNo = () => utcDay() - 20789; // #1 = 2026-12-03
+  const mulberry = s => () => { s = (s + 0x6D2B79F5) >>> 0; let q = Math.imul(s ^ (s >>> 15), s | 1); q ^= q + Math.imul(q ^ (q >>> 7), q | 61); return ((q ^ (q >>> 14)) >>> 0) / 4294967296; };
+  let daily = false, R = Math.random;
+  const DAILY_KEY = "fusiondrop_daily";
+  const dailyState = () => { let s = null; try { s = JSON.parse(localStorage.getItem(DAILY_KEY)); } catch (e) { /* ignore */ } return s && s.day === utcDay() ? s : { day: utcDay(), best: 0 }; };
+  const randTier = () => { const r = R(); return r < 0.32 ? 0 : r < 0.6 ? 1 : r < 0.82 ? 2 : r < 0.95 ? 3 : 4; };
+  // chains: merges less than a second apart multiply their points
+  let chain = 0, lastMerge = -9, floats = [], shake = 0;
 
-  function reset() {
+  function reset(isDaily) {
+    daily = !!isDaily;
+    R = daily ? mulberry((utcDay() * 2654435761) >>> 0) : Math.random;
+    chain = 0; lastMerge = -9; floats = []; shake = 0;
+    document.querySelector(".title").textContent = daily ? "🗓 DAILY DROP #" + dailyNo() : "FUSION DROP";
     orbs = []; score = 0; dangerT = 0; rings = []; cooldown = 0;
     curTier = randTier(); nextTier = randTier();
     hScore.textContent = 0; running = true;
@@ -168,7 +192,11 @@
         if (Math.hypot(a.x - b.x, a.y - b.y) > r * 2 + 1.5) continue;
         gone.add(a.id); gone.add(b.id);
         const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-        score += POINTS[a.t];
+        chain = time - lastMerge < 1 ? chain + 1 : 1; lastMerge = time;
+        const mult = 1 + (chain - 1) * 0.5, pts = Math.round(POINTS[a.t] * mult);
+        score += pts;
+        floats.push({ x: mx, y: my, text: chain > 1 ? "+" + pts + "  ×" + mult : "+" + pts, c: chain > 1 ? "#fde68a" : "#e2e8f0", life: 0.9, big: chain > 2 });
+        if (a.t >= 4) shake = Math.min(1, shake + 0.15 * (a.t - 3));
         if (a.t + 1 < TIERS.length) {
           born.push({ id: idSeq++, x: mx, y: my, vx: (a.vx + b.vx) / 2, vy: Math.min(0, (a.vy + b.vy) / 2) - 60, t: a.t + 1, born: 1 });
           tone(260 * Math.pow(1.12, a.t + 1), 0.18, "sine", 0.13);
@@ -189,12 +217,28 @@
   }
   function gameOver() {
     running = false;
-    const isBest = score > best;
+    const isBest = !daily && score > best;
     if (isBest) { best = score; localStorage.setItem("fusiondrop_best", String(best)); hBest.textContent = best; }
-    progress({ score, stars: score >= 3000 ? 3 : score >= 1500 ? 2 : score >= 500 ? 1 : 0 });
+    const stars = score >= 6000 ? 3 : score >= 3000 ? 2 : score >= 1000 ? 1 : 0;
+    let dailyBest = 0;
+    if (daily) {
+      const d = dailyState(); if (score > d.best) d.best = score; dailyBest = d.best;
+      try { localStorage.setItem(DAILY_KEY, JSON.stringify(d)); } catch (e) { /* ignore */ }
+      progress({ score, stars, board: "fusion-drop-daily", boardName: T("fd_daily") });
+    } else progress({ score, stars });
     const top = orbs.reduce((m, o) => Math.max(m, o.t), 0);
     document.getElementById("endScore").textContent = score;
-    document.getElementById("endInfo").textContent = (isBest ? T("g_new_best") : T("fd_best", { n: best })) + " " + T("fd_biggest", { orb: TIERS[top].n });
+    document.getElementById("endInfo").textContent = (daily ? T("fd_daily_best", { n: dailyBest }) : (isBest ? T("g_new_best") : T("fd_best", { n: best }))) + " " + T("fd_biggest", { orb: TIERS[top].n });
+    const bb = document.getElementById("boardBtn"), sb = document.getElementById("shareBtn"), mb = document.getElementById("modeBtn");
+    bb.hidden = sb.hidden = !daily;
+    bb.textContent = "🏆 " + T("nh_board"); sb.textContent = "📤 " + T("nh_share");
+    mb.textContent = daily ? T("fd_endless") : "🗓 " + T("fd_daily");
+    sb.onclick = () => {
+      const text = T("fd_daily_share", { n: dailyNo(), s: score }), url = location.origin + location.pathname + "?daily=1";
+      if (navigator.share) { navigator.share({ text, url }).catch(() => {}); return; }
+      const all = text + "\n" + url;
+      (navigator.clipboard ? navigator.clipboard.writeText(all) : Promise.reject()).then(() => { sb.textContent = "✓ " + T("nh_copied"); }).catch(() => window.prompt("", all));
+    };
     document.getElementById("endOv").classList.add("show");
     adBreak();
     tone(150, 0.5, "sawtooth", 0.08);
@@ -228,7 +272,8 @@
   }
   let time = 0;
   function draw() {
-    ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+    const sx = shake > 0 ? (Math.random() - 0.5) * 10 * shake : 0, sy = shake > 0 ? (Math.random() - 0.5) * 10 * shake : 0;
+    ctx.setTransform(scale * dpr, 0, 0, scale * dpr, sx * scale * dpr, sy * scale * dpr);
     ctx.fillStyle = "#050816"; ctx.fillRect(0, 0, W, H);
     // tank
     ctx.fillStyle = "rgba(16,185,129,.05)"; ctx.fillRect(LEFT, TOPLINE - 40, RIGHT - LEFT, FLOOR - TOPLINE + 40);
@@ -252,6 +297,17 @@
     for (const o of orbs) orb(o.x, o.y, o.t);
     for (const g of rings) { ctx.globalAlpha = g.life / 0.45; ctx.strokeStyle = g.c; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2); ctx.stroke(); }
     ctx.globalAlpha = 1;
+    for (const f of floats) {
+      ctx.globalAlpha = Math.min(1, f.life / 0.4);
+      ctx.fillStyle = f.c; ctx.font = `900 ${f.big ? 20 : 15}px system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.shadowColor = f.c; ctx.shadowBlur = f.big ? 12 : 0;
+      ctx.fillText(f.text, f.x, f.y - (0.9 - f.life) * 50); ctx.shadowBlur = 0;
+    }
+    ctx.globalAlpha = 1;
+    if (chain > 1 && time - lastMerge < 1 && running) {
+      ctx.fillStyle = "#fde68a"; ctx.font = "900 16px system-ui, sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText(T("fd_chain", { n: chain }), LEFT + 6, 24);
+    }
     if (dangerT > 0.3 && running) { ctx.fillStyle = `rgba(244,63,94,${Math.min(1, dangerT)})`; ctx.font = "900 18px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillText(T("fd_overflow"), W / 2, TOPLINE - 14, W - 40); }
   }
 
@@ -269,12 +325,25 @@
       checkDanger(dt);
     }
     rings.forEach(g => { g.r += (g.max - g.r) * 0.2; g.life -= dt; }); rings = rings.filter(g => g.life > 0);
+    floats.forEach(f => (f.life -= dt)); floats = floats.filter(f => f.life > 0);
+    shake = Math.max(0, shake - dt * 3);
     draw();
     requestAnimationFrame(frame);
   }
   document.getElementById("chain").innerHTML = TIERS.map(t => `<span title="${t.n}" style="background:${t.c};box-shadow:0 0 8px ${t.c}"></span>`).join("");
-  document.getElementById("startBtn").onclick = () => { document.getElementById("startOv").classList.remove("show"); reset(); };
-  document.getElementById("againBtn").onclick = () => { document.getElementById("endOv").classList.remove("show"); reset(); };
+  const go = d => { document.getElementById("startOv").classList.remove("show"); document.getElementById("endOv").classList.remove("show"); reset(d); };
+  document.getElementById("startBtn").onclick = () => go(false);
+  document.getElementById("dailyBtn").onclick = () => go(true);
+  document.getElementById("againBtn").onclick = () => go(daily);
+  document.getElementById("modeBtn").onclick = () => go(!daily);
+  document.getElementById("boardBtn").onclick = () => { if (window.NeonProgress && NeonProgress.openBoard) NeonProgress.openBoard({ id: "fusion-drop-daily", name: T("fd_daily") }, "day"); };
+  const fillDaily = () => {
+    const b = document.getElementById("dailyBtn"), d = dailyState();
+    b.querySelector("b").textContent = "🗓 " + T("fd_daily") + " #" + dailyNo();
+    b.querySelector("span").textContent = d.best ? T("fd_daily_best", { n: d.best }) : T("fd_daily_desc");
+  };
+  fillDaily();
+  if (window.GI18N) GI18N.ready.then(() => { fillDaily(); if (/[?&]daily=1/.test(location.search)) go(true); });
   resize();
   requestAnimationFrame(frame);
 })();

@@ -276,119 +276,6 @@
     </div>
 
 <script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
-
-
-
-// =======================
-// PROFESSIONAL TPS SYSTEM
-// =======================
-
-// Pointer Lock
-document.addEventListener('pointerlockchange', () => {
-    isPointerLocked = document.pointerLockElement === renderer.domElement;
-});
-
-renderer.domElement.addEventListener('click', () => {
-    renderer.domElement.requestPointerLock();
-});
-
-// Raw mouse delta camera
-document.addEventListener('mousemove', (event) => {
-    if (!isPointerLocked) return;
-
-    const sensitivity = 0.002;
-
-    cameraTheta -= event.movementX * sensitivity;
-    cameraPhi   -= event.movementY * sensitivity;
-
-    cameraPhi = Math.max(0.15, Math.min(Math.PI/2 - 0.15, cameraPhi));
-});
-
-// Professional orbit camera update
-function updateTPSCamera() {
-    if (!player) return;
-
-    const radius = 6;
-    const shoulderOffset = 1.2;
-
-    const offsetX = radius * Math.sin(cameraPhi) * Math.sin(cameraTheta);
-    const offsetY = radius * Math.cos(cameraPhi);
-    const offsetZ = radius * Math.sin(cameraPhi) * Math.cos(cameraTheta);
-
-    camera.position.set(
-        player.position.x + offsetX + shoulderOffset * Math.cos(cameraTheta),
-        player.position.y + 2 + offsetY,
-        player.position.z + offsetZ - shoulderOffset * Math.sin(cameraTheta)
-    );
-
-    camera.lookAt(
-        player.position.x,
-        player.position.y + 1.5,
-        player.position.z
-    );
-
-    // Rotate player toward aim direction
-    const forward = new THREE.Vector3();
-    camera.getWorldDirection(forward);
-    forward.y = 0;
-    forward.normalize();
-    player.rotation.y = Math.atan2(forward.x, forward.z);
-}
-
-// Replace shooting logic with center crosshair raycast
-function professionalShoot() {
-    if (!canShoot || reloading) return;
-
-    const raycaster = new THREE.Raycaster();
-    const center = new THREE.Vector2(0, 0); // center screen
-
-    raycaster.setFromCamera(center, camera);
-
-    const intersects = raycaster.intersectObjects(enemies, true);
-
-    if (intersects.length > 0) {
-        let enemy = intersects[0].object;
-
-        while (enemy && !enemy.userData.isEnemy) {
-            enemy = enemy.parent;
-        }
-
-        if (enemy && enemy.userData.isEnemy) {
-            enemy.userData.hp -= WEAPONS[weapon].dmg;
-
-            if (enemy.userData.hp <= 0) {
-                scene.remove(enemy);
-                enemies = enemies.filter(e => e !== enemy);
-                kills++;
-                score += 100;
-            }
-        }
-    }
-
-    canShoot = false;
-    setTimeout(() => canShoot = true, WEAPONS[weapon].rate);
-}
-
-// Hook into existing shoot trigger
-document.addEventListener('mousedown', (e) => {
-    if (e.button === 0 && state === GameState.PLAYING) {
-        professionalShoot();
-    }
-});
-
-// Inject camera update into animation loop
-const originalRender = renderer.render;
-renderer.render = function(sceneArg, cameraArg){
-    updateTPSCamera();
-    originalRender.call(renderer, sceneArg, cameraArg);
-};
-
-// =======================
-// END PROFESSIONAL TPS
-// =======================
-
-
-</script>
 <script src="https://unpkg.com/three@0.152.2/examples/js/loaders/GLTFLoader.js"></script>
 
 
@@ -2128,6 +2015,7 @@ function animateSoldier(soldier, delta, moving, speed = 1) {
             document.getElementById('game-over-subtitle').textContent = win ? 'All hostiles eliminated!' : 'You were eliminated.';
             document.getElementById('final-score').textContent = score;
             document.getElementById('final-kills').textContent = kills + ' / ' + MAPS[map].enemies;
+            try { if (window.NeonProgress) NeonProgress.report({ score: score, win: !!win, stars: win ? (kills >= MAPS[map].enemies ? 3 : 2) : (kills > 0 ? 1 : 0) }); } catch (e) { /* progress optional */ }
             setTimeout(() => window.NeonGameBreak && window.NeonGameBreak(true), 500);
         }
         
@@ -2352,35 +2240,7 @@ animate = function() {
 
 
 
-<script id="pointer-lock-control">
 
-let isPointerLocked = false;
-let gameActive = false;
-
-// Enable pointer lock only on click
-renderer.domElement.addEventListener('click', () => {
-    renderer.domElement.requestPointerLock();
-});
-
-document.addEventListener('pointerlockchange', () => {
-    isPointerLocked = document.pointerLockElement === renderer.domElement;
-
-    if (isPointerLocked) {
-        gameActive = true;
-        document.body.style.cursor = "none";
-    } else {
-        gameActive = false;
-        document.body.style.cursor = "default";
-    }
-});
-
-// Replace mousemove logic to respect gameActive
-document.addEventListener('mousemove', (e) => {
-    if (!gameActive) return;
-    targetYaw += e.movementX * TPS_SENS;
-});
-
-</script>
 
 
 <script id="neon-game-break-helper">

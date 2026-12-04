@@ -23,6 +23,82 @@ import { SpatialGrid } from './SpatialGrid.js';
 import { adService } from './AdService.js';
 
 import { NeuralDisruptor } from './NeuralDisruptor.js';
+
+// translated text (shared game helper loaded by index.html); English fallback when a key is missing.
+// Lore entries, facility data, drone modules and perks stay in English for now.
+const L = (k, fb, vars) => {
+    let v = window.GI18N ? window.GI18N.t(k, vars) : '';
+    if (!v || v === k) { v = fb; Object.keys(vars || {}).forEach(n => { v = v.split('{' + n + '}').join(vars[n]); }); }
+    return v;
+};
+// in-game messages are written in English all over the code; they are translated here, where they are shown
+const CB_MSG = {
+    "DAILY CHALLENGE COMPLETED: +500 META-CREDITS": 'cb_daily_done',
+    "OVERSEER: GRAVITY WELL ACTIVATED": 'cb_m_overseer',
+    "JUGGERNAUT: MAGMA BURST": 'cb_m_juggernaut',
+    "COMMANDER: FLASH FREEZE PROTOCOL": 'cb_m_commander',
+    "CLOAK MASTER: MIRROR IMAGES DEPLOYED": 'cb_m_cloak',
+    "CRITICAL OVERLOAD: BULLET STORM ACTIVATED!": 'cb_m_bullet_storm',
+    "NEURAL SYNC: TIME FRACTURE!": 'cb_m_time_fracture',
+    "ARCHETYPE PEAK: SHOCKWAVE CHAIN!": 'cb_m_shockwave',
+    "COMBAT EFFICIENCY DETECTED: SYSTEM SURGE!": 'cb_m_surge',
+    "LEGENDARY SYNC DETECTED: UNLEASHING POTENTIAL!": 'cb_m_legendary_sync',
+    "ELITE NEUTRALIZED: SYSTEM BURST!": 'cb_m_elite_burst',
+    "MUTATOR ACTIVE: LOW GRAVITY ENVIRONMENT": 'cb_m_mut_gravity',
+    "MUTATOR ACTIVE: DATA STORM INTERFERENCE": 'cb_m_mut_storm',
+    "MUTATOR ACTIVE: ATMOSPHERIC INSTABILITY DETECTED": 'cb_m_mut_atmo',
+    "MODULE AT MAXIMUM CAPACITY": 'cb_w_module_max',
+    "INSUFFICIENT MISSION CREDITS": 'cb_w_no_credits',
+    "INSUFFICIENT FUNDS": 'cb_w_no_funds',
+    "HEALTH ALREADY AT MAXIMUM": 'cb_w_health_max',
+    "MOD AT MAXIMUM LEVEL": 'cb_w_mod_max',
+    "TURRET AT FULL HEALTH": 'cb_w_turret_full',
+    "NOT ENOUGH SCRAP": 'cb_w_no_scrap',
+    "NOT ENOUGH TECH CORES": 'cb_w_no_cores',
+    "LOCAL HAZARD SYSTEMS OFFLINE": 'cb_m_hazards_off',
+    "CRITICAL ERROR: NEUTRALIZE TERMINAL GUARD FIRST": 'cb_m_guard_first',
+    "SECURITY BYPASS INITIATED - DEFEND THE TERMINAL!": 'cb_m_defend_terminal',
+    "BOSS DETECTED: HEAVY SECURITY UNIT ENGAGED": 'cb_m_boss',
+    "WARNING: ELITE UNIT-X DETECTED": 'cb_m_elite_x',
+    "TERMINAL CONNECTION LOST": 'cb_m_terminal_lost',
+    "VAULT SECURITY LAYER 1 BYPASSED - LOCATE SECONDARY TERMINAL": 'cb_m_vault1',
+    "VAULT BREACH SUCCESSFUL - HIGH-VALUE ASSETS EXPOSED": 'cb_m_vault_ok',
+    "CRITICAL ASSETS SECURED - EXTRACTION PORTAL ONLINE": 'cb_m_portal_online',
+    "SECURITY OVERRIDE SUCCESSFUL - PROCEED TO NEXT CHAMBER": 'cb_m_override_ok',
+    "CRITICAL: NEURAL LINK MALFUNCTION DETECTED": 'cb_m_malfunction',
+    "ELITE UNIT BREACH DETECTED": 'cb_m_elite_breach',
+    "HUNTER NEUTRALIZED - SECURITY THREAT REDUCED": 'cb_m_hunter_down',
+    "WARNING: EXTREME THREAT DETECTED - HUNTER INBOUND": 'cb_m_hunter_in',
+    "COMMAND FAILED: NO TARGET ACQUIRED": 'cb_m_no_target',
+    "COMMAND: DEFEND POSITION": 'cb_m_cmd_defend',
+    "COMMAND: FOLLOWING OPERATOR": 'cb_m_cmd_follow',
+    "CRITICAL ERROR: SECURITY TRAP TRIGGERED!": 'cb_m_trap',
+    "NEURAL OVERLOAD: DATA SYNC STABILIZED - ALL HOSTILES TAGGED": 'cb_m_overload',
+    "CHAMBER SECURED - LOCATE TERMINAL TO OVERRIDE LOCKS": 'cb_m_chamber_secured',
+    "WARNING: BREACHING HIGH-SECURITY VAULT": 'cb_m_vault_warn'
+};
+const CB_MSG_PATTERNS = [
+    [/^EMERGENCY SHIELD ACTIVATED - (\d+)s INVINCIBILITY$/, 'cb_p_shield'],
+    [/^SECURITY LEVEL INCREASED: HEAT LEVEL (\d+)$/, 'cb_p_heat'],
+    [/^ENTERING CHAMBER (\d+)$/, 'cb_p_entering'],
+    [/^LEGENDARY DATA CORE RECOVERED: \+(\d+) CORES$/, 'cb_p_core'],
+    [/^COMMAND: FOCUS FIRE ON (.+)$/, 'cb_p_focus'],
+    [/^DRONE SQUAD: (.+) MODE ACTIVE$/, 'cb_p_squad'],
+    [/^MISSION START: (.+)$/, 'cb_p_start'],
+    [/^NEURAL LINK UPLOADED: (.+)$/, 'cb_p_uploaded'],
+    [/^CRITICAL SYSTEM EVENT: (.+)$/, 'cb_p_event'],
+    [/^SYSTEM STABILIZED: (.+) RESOLVED$/, 'cb_p_stabilized'],
+    [/^(.+) DESTROYED - SERVER SPINE BREACHED - EXTRACTION PORTAL INITIALIZING$/, 'cb_p_boss_down'],
+    [/^CRITICAL THREAT DETECTED: (.+)-CLASS OVERSEER ENGAGED$/, 'cb_p_boss_up']
+];
+const trMsg = (msg) => {
+    if (CB_MSG[msg]) return L(CB_MSG[msg], msg);
+    for (const [re, k] of CB_MSG_PATTERNS) {
+        const m = re.exec(msg);
+        if (m) return L(k, msg, { n: m[1] });
+    }
+    return msg;
+};
 import { Bullet } from './Bullet.js';
 import { PerkManager } from './PerkManager.js';
 import { RoguelikeManager } from './RoguelikeManager.js';
@@ -113,21 +189,21 @@ export class GameScene {
             flash_freeze_mastery: 0
         };
         this.META_UPGRADES = [
-            { id: 'health', name: 'Starting HP', desc: 'Persistent integrity reinforcement (+20 HP).', baseCost: 1000, max: 10 },
-            { id: 'ammo', name: 'Reserve Ammo', desc: 'Expanded magazine storage for all systems (+1 mag).', baseCost: 1500, max: 5 },
-            { id: 'cores', name: 'Initial Cores', desc: 'Pre-load tactical hacking cores (+1 Core).', baseCost: 3000, max: 3 },
-            { id: 'scrap', name: 'Starting Credits', desc: 'Secure initial black market funds (+100 Scrap).', baseCost: 1200, max: 5 },
-            { id: 'scrap_scavenger', name: 'Credit Siphon', desc: 'Harvest 25% more scrap from neutralized units.', baseCost: 2500, max: 4 },
-            { id: 'drone_efficiency', name: 'Neural Link++', desc: 'Hacked drones gain +25% combat efficiency (HP/DMG).', baseCost: 4000, max: 2 },
-            { id: 'tactical_scanner', name: 'Pulse Scanner', desc: 'Increase tactical radar range and detection sensitivity.', baseCost: 3500, max: 3 },
-            { id: 'rifle_ricochet', name: 'Vector Bounce', desc: 'Permanent Rifle modification: Rounds ricochet off hard surfaces once.', baseCost: 5000, max: 1 },
-            { id: 'rifle_pierce', name: 'Armor Piercing', desc: 'Permanent Rifle modification: Deals 3x damage to armored units.', baseCost: 7000, max: 1 },
-            { id: 'sniper_pierce', name: 'Linear Accelerator', desc: 'Permanent Sniper modification: Rounds penetrate +1 target per level.', baseCost: 6000, max: 3 },
-            { id: 'sniper_recall', name: 'Data Salvage', desc: 'Permanent Sniper modification: 50% chance to return ammo on hit.', baseCost: 8000, max: 1 },
-            { id: 'synergy_duration', name: 'Core Stability', desc: 'Increase Emergency Shield duration by 2s per level.', baseCost: 4500, max: 5 },
-            { id: 'synergy_potency', name: 'Synergy Amplify', desc: 'Increase potency of Vampiric and Static synergies by 20%.', baseCost: 5500, max: 5 },
-            { id: 'omega_turret_mastery', name: 'Omega Protocol', desc: 'Unlocks Omega Sentry deployment via Thermal Overdrive.', baseCost: 12000, max: 1 },
-            { id: 'flash_freeze_mastery', name: 'Cryo Mastery', desc: 'Unlocks Flash Freeze protocol for the Cryo-Extinguisher.', baseCost: 10000, max: 1 }
+            { id: 'health', name: L('cbx_meta_health_n', 'Starting HP'), desc: L('cbx_meta_health_d', 'Persistent integrity reinforcement (+20 HP).'), baseCost: 1000, max: 10 },
+            { id: 'ammo', name: L('cbx_meta_ammo_n', 'Reserve Ammo'), desc: L('cbx_meta_ammo_d', 'Expanded magazine storage for all systems (+1 mag).'), baseCost: 1500, max: 5 },
+            { id: 'cores', name: L('cbx_meta_cores_n', 'Initial Cores'), desc: L('cbx_meta_cores_d', 'Pre-load tactical hacking cores (+1 Core).'), baseCost: 3000, max: 3 },
+            { id: 'scrap', name: L('cbx_meta_scrap_n', 'Starting Credits'), desc: L('cbx_meta_scrap_d', 'Secure initial black market funds (+100 Scrap).'), baseCost: 1200, max: 5 },
+            { id: 'scrap_scavenger', name: L('cbx_meta_scrap_scavenger_n', 'Credit Siphon'), desc: L('cbx_meta_scrap_scavenger_d', 'Harvest 25% more scrap from neutralized units.'), baseCost: 2500, max: 4 },
+            { id: 'drone_efficiency', name: L('cbx_meta_drone_efficiency_n', 'Neural Link++'), desc: L('cbx_meta_drone_efficiency_d', 'Hacked drones gain +25% combat efficiency (HP/DMG).'), baseCost: 4000, max: 2 },
+            { id: 'tactical_scanner', name: L('cbx_meta_tactical_scanner_n', 'Pulse Scanner'), desc: L('cbx_meta_tactical_scanner_d', 'Increase tactical radar range and detection sensitivity.'), baseCost: 3500, max: 3 },
+            { id: 'rifle_ricochet', name: L('cbx_meta_rifle_ricochet_n', 'Vector Bounce'), desc: L('cbx_meta_rifle_ricochet_d', 'Permanent Rifle modification: Rounds ricochet off hard surfaces once.'), baseCost: 5000, max: 1 },
+            { id: 'rifle_pierce', name: L('cbx_meta_rifle_pierce_n', 'Armor Piercing'), desc: L('cbx_meta_rifle_pierce_d', 'Permanent Rifle modification: Deals 3x damage to armored units.'), baseCost: 7000, max: 1 },
+            { id: 'sniper_pierce', name: L('cbx_meta_sniper_pierce_n', 'Linear Accelerator'), desc: L('cbx_meta_sniper_pierce_d', 'Permanent Sniper modification: Rounds penetrate +1 target per level.'), baseCost: 6000, max: 3 },
+            { id: 'sniper_recall', name: L('cbx_meta_sniper_recall_n', 'Data Salvage'), desc: L('cbx_meta_sniper_recall_d', 'Permanent Sniper modification: 50% chance to return ammo on hit.'), baseCost: 8000, max: 1 },
+            { id: 'synergy_duration', name: L('cbx_meta_synergy_duration_n', 'Core Stability'), desc: L('cbx_meta_synergy_duration_d', 'Increase Emergency Shield duration by 2s per level.'), baseCost: 4500, max: 5 },
+            { id: 'synergy_potency', name: L('cbx_meta_synergy_potency_n', 'Synergy Amplify'), desc: L('cbx_meta_synergy_potency_d', 'Increase potency of Vampiric and Static synergies by 20%.'), baseCost: 5500, max: 5 },
+            { id: 'omega_turret_mastery', name: L('cbx_meta_omega_turret_mastery_n', 'Omega Protocol'), desc: L('cbx_meta_omega_turret_mastery_d', 'Unlocks Omega Sentry deployment via Thermal Overdrive.'), baseCost: 12000, max: 1 },
+            { id: 'flash_freeze_mastery', name: L('cbx_meta_flash_freeze_mastery_n', 'Cryo Mastery'), desc: L('cbx_meta_flash_freeze_mastery_d', 'Unlocks Flash Freeze protocol for the Cryo-Extinguisher.'), baseCost: 10000, max: 1 }
         ];
         this.loadMetaState();
 
@@ -331,21 +407,21 @@ export class GameScene {
         };
         
         this.shopItems = [
-            { id: 'medkit', name: 'MEDICAL NANITES', desc: 'Instantly restores 50% health.', price: 30, currency: 'scrap' },
-            { id: 'ammo_rifle', name: 'RIFLE CALIBER CASE', desc: 'Full reserve refill for Rifle.', price: 20, currency: 'scrap' },
-            { id: 'ammo_sniper', name: 'PRECISION CORES', desc: 'Full reserve refill for Sniper.', price: 30, currency: 'scrap' },
-            { id: 'grenade', name: 'FRAG GRENADE', desc: 'Standard high-explosive ordnance.', price: 15, currency: 'scrap' },
-            { id: 'emp', name: 'EMP CAPACITOR', desc: 'Disrupts electronic systems.', price: 20, currency: 'scrap' },
-            { id: 'tech_core', name: 'BLACK MARKET TECH CORE', desc: 'Illegal drone hardware upgrade component.', price: 150, currency: 'scrap' },
-            { id: 'armor', name: 'REINFORCED PLATING', desc: 'Increases max health by 25.', price: 2, currency: 'cores' },
-            { id: 'mod_rifle_rof', name: 'RIFLE: RAPID-FIRE', desc: 'Increases fire rate by 10%. (Max Lvl 5)', price: 1, currency: 'cores' },
-            { id: 'mod_rifle_dmg', name: 'RIFLE: KINETIC AMPS', desc: 'Increases damage by 15%. (Max Lvl 5)', price: 2, currency: 'cores' },
-            { id: 'mod_rifle_reload', name: 'RIFLE: FAST-MAG', desc: 'Increases reload speed by 10%. (Max Lvl 5)', price: 1, currency: 'cores' },
-            { id: 'mod_sniper_rof', name: 'SNIPER: HAIR-TRIGGER', desc: 'Increases fire rate by 10%. (Max Lvl 5)', price: 2, currency: 'cores' },
-            { id: 'mod_sniper_dmg', name: 'SNIPER: RAIL ACCELERATOR', desc: 'Increases damage by 15%. (Max Lvl 5)', price: 3, currency: 'cores' },
-            { id: 'mod_sniper_reload', name: 'SNIPER: SPEED-LOADER', desc: 'Increases reload speed by 10%. (Max Lvl 5)', price: 2, currency: 'cores' },
-            { id: 'ammo_incendiary', name: 'INCENDIARY ROUNDS', desc: '30 rounds that burn enemies over time.', price: 40, currency: 'scrap' },
-            { id: 'ammo_shock', name: 'SHOCK ROUNDS', desc: '20 rounds that stun and arc to nearby hostiles.', price: 50, currency: 'scrap' },
+            { id: 'medkit', name: L('cbx_shop_medkit_n', 'MEDICAL NANITES'), desc: L('cbx_shop_medkit_d', 'Instantly restores 50% health.'), price: 30, currency: 'scrap' },
+            { id: 'ammo_rifle', name: L('cbx_shop_ammo_rifle_n', 'RIFLE CALIBER CASE'), desc: L('cbx_shop_ammo_rifle_d', 'Full reserve refill for Rifle.'), price: 20, currency: 'scrap' },
+            { id: 'ammo_sniper', name: L('cbx_shop_ammo_sniper_n', 'PRECISION CORES'), desc: L('cbx_shop_ammo_sniper_d', 'Full reserve refill for Sniper.'), price: 30, currency: 'scrap' },
+            { id: 'grenade', name: L('cbx_shop_grenade_n', 'FRAG GRENADE'), desc: L('cbx_shop_grenade_d', 'Standard high-explosive ordnance.'), price: 15, currency: 'scrap' },
+            { id: 'emp', name: L('cbx_shop_emp_n', 'EMP CAPACITOR'), desc: L('cbx_shop_emp_d', 'Disrupts electronic systems.'), price: 20, currency: 'scrap' },
+            { id: 'tech_core', name: L('cbx_shop_tech_core_n', 'BLACK MARKET TECH CORE'), desc: L('cbx_shop_tech_core_d', 'Illegal drone hardware upgrade component.'), price: 150, currency: 'scrap' },
+            { id: 'armor', name: L('cbx_shop_armor_n', 'REINFORCED PLATING'), desc: L('cbx_shop_armor_d', 'Increases max health by 25.'), price: 2, currency: 'cores' },
+            { id: 'mod_rifle_rof', name: L('cbx_shop_mod_rifle_rof_n', 'RIFLE: RAPID-FIRE'), desc: L('cbx_shop_mod_rifle_rof_d', 'Increases fire rate by 10%. (Max Lvl 5)'), price: 1, currency: 'cores' },
+            { id: 'mod_rifle_dmg', name: L('cbx_shop_mod_rifle_dmg_n', 'RIFLE: KINETIC AMPS'), desc: L('cbx_shop_mod_rifle_dmg_d', 'Increases damage by 15%. (Max Lvl 5)'), price: 2, currency: 'cores' },
+            { id: 'mod_rifle_reload', name: L('cbx_shop_mod_rifle_reload_n', 'RIFLE: FAST-MAG'), desc: L('cbx_shop_mod_rifle_reload_d', 'Increases reload speed by 10%. (Max Lvl 5)'), price: 1, currency: 'cores' },
+            { id: 'mod_sniper_rof', name: L('cbx_shop_mod_sniper_rof_n', 'SNIPER: HAIR-TRIGGER'), desc: L('cbx_shop_mod_sniper_rof_d', 'Increases fire rate by 10%. (Max Lvl 5)'), price: 2, currency: 'cores' },
+            { id: 'mod_sniper_dmg', name: L('cbx_shop_mod_sniper_dmg_n', 'SNIPER: RAIL ACCELERATOR'), desc: L('cbx_shop_mod_sniper_dmg_d', 'Increases damage by 15%. (Max Lvl 5)'), price: 3, currency: 'cores' },
+            { id: 'mod_sniper_reload', name: L('cbx_shop_mod_sniper_reload_n', 'SNIPER: SPEED-LOADER'), desc: L('cbx_shop_mod_sniper_reload_d', 'Increases reload speed by 10%. (Max Lvl 5)'), price: 2, currency: 'cores' },
+            { id: 'ammo_incendiary', name: L('cbx_shop_ammo_incendiary_n', 'INCENDIARY ROUNDS'), desc: L('cbx_shop_ammo_incendiary_d', '30 rounds that burn enemies over time.'), price: 40, currency: 'scrap' },
+            { id: 'ammo_shock', name: L('cbx_shop_ammo_shock_n', 'SHOCK ROUNDS'), desc: L('cbx_shop_ammo_shock_d', '20 rounds that stun and arc to nearby hostiles.'), price: 50, currency: 'scrap' },
         ];
 
         // Audio Setup
@@ -743,7 +819,7 @@ export class GameScene {
         const savedName = localStorage.getItem('meridian_operator_name');
         if (savedName) {
             this.operatorName = savedName;
-            if (operatorHud) operatorHud.innerText = `OPERATOR: ${this.operatorName}`;
+            if (operatorHud) operatorHud.innerText = L('cb_operator', 'OPERATOR: {n}', { n: this.operatorName });
             startScreen.style.display = 'flex';
         } else {
             operatorScreen.style.display = 'flex';
@@ -755,7 +831,7 @@ export class GameScene {
             if (name.length >= 3) {
                 this.operatorName = name;
                 this._scheduleMetaSave?.();
-                if (operatorHud) operatorHud.innerText = `OPERATOR: ${this.operatorName}`;
+                if (operatorHud) operatorHud.innerText = L('cb_operator', 'OPERATOR: {n}', { n: this.operatorName });
                 operatorScreen.style.display = 'none';
                 startScreen.style.display = 'flex';
                 
@@ -1159,7 +1235,7 @@ export class GameScene {
                 if (timerContainer) timerContainer.style.display = 'none';
                 if (btn) {
                     btn.style.display = 'block';
-                    btn.innerText = 'SHIELD RECHARGING...';
+                    btn.innerText = L('cb_shield_recharging', 'SHIELD RECHARGING...');
                     btn.disabled = true;
                     btn.style.opacity = '0.5';
                     
@@ -1167,7 +1243,7 @@ export class GameScene {
                     setTimeout(() => {
                         btn.disabled = false;
                         btn.style.opacity = '1';
-                        btn.innerText = 'ACTIVATE EMERGENCY SHIELD [AD]';
+                        btn.innerText = L('cb_shield_ad', 'ACTIVATE EMERGENCY SHIELD [AD]');
                     }, 60000);
                 }
             }
@@ -1288,7 +1364,7 @@ export class GameScene {
         name.innerText = facility.name;
         name.style.color = accentHex;
         name.style.borderColor = accentHex;
-        location.innerText = `COORDINATES: X-${coords.x} Y-${coords.y}`;
+        location.innerText = L('cb_coords', 'COORDINATES: X-{x} Y-{y}', { x: coords.x, y: coords.y });
         desc.innerText = facility.desc;
         
         if (image && facility.image) {
@@ -1302,10 +1378,10 @@ export class GameScene {
         const securityClass = facility.rooms >= 50 ? 'TITAN-IV' : 'GUARDIAN-II';
         
         stats.innerHTML = `
-            SECURITY CLASS: ${securityClass}<br>
-            ROOM COUNT: ${facility.rooms}<br>
-            RISK LEVEL: ${riskLevel}<br>
-            SIGNAL: ENCRYPTED-L3
+            ${L('cb_sec_class', 'SECURITY CLASS')}: ${securityClass}<br>
+            ${L('cb_room_count', 'ROOM COUNT')}: ${facility.rooms}<br>
+            ${L('cb_risk', 'RISK LEVEL')}: ${L('cb_risk_' + riskLevel.toLowerCase(), riskLevel)}<br>
+            ${L('cb_signal', 'SIGNAL')}: ENCRYPTED-L3
         `;
 
         this.bindMobileFriendlyClick(confirmBtn, () => {
@@ -1385,7 +1461,7 @@ export class GameScene {
         this.prepareMapForGeneration(facility);
         
         const logMilestones = [
-            { progress: 0.05, text: `> TARGET NODE: ${facility.name.toUpperCase()}`, type: 'info' },
+            { progress: 0.05, text: L('cbx_target', '> TARGET NODE: {n}', { n: facility.name.toUpperCase() }), type: 'info' },
             { progress: 0.18, text: "> BYPASSING ENCRYPTION LAYER 1...", type: 'info' },
             { progress: 0.32, text: "> LAYER 1 CLEAR. INJECTING PACKET SNIFFER...", type: 'success' },
             { progress: 0.48, text: "> WARNING: HEURISTIC DETECTION ACTIVE", type: 'warning' },
@@ -1547,12 +1623,12 @@ export class GameScene {
         const specialUnit = facility.id === 'neon' ? 'CLOAKED STALKER' : (facility.id === 'obsidian' ? 'HEAVY TANK' : 'SENTRY SWARM');
 
         statsEl.innerHTML = `
-            SECURITY CLASS: ${securityClass}<br>
-            ROOM COUNT: ${facility.rooms}<br>
-            RISK LEVEL: ${riskLevel}<br>
-            SIGNAL PROFILE: ENCRYPTED-L3<br>
-            SPECIALIZED UNIT: ${specialUnit}<br>
-            MUTATOR: <span style="color: #ffff00;">${facility.mutator || 'NONE'}</span>
+            ${L('cb_sec_class', 'SECURITY CLASS')}: ${securityClass}<br>
+            ${L('cb_room_count', 'ROOM COUNT')}: ${facility.rooms}<br>
+            ${L('cb_risk', 'RISK LEVEL')}: ${L('cb_risk_' + riskLevel.toLowerCase(), riskLevel)}<br>
+            ${L('cb_signal_profile', 'SIGNAL PROFILE')}: ENCRYPTED-L3<br>
+            ${L('cb_special_unit', 'SPECIALIZED UNIT')}: ${specialUnit}<br>
+            ${L('cb_mutator', 'MUTATOR')}: <span style="color: #ffff00;">${facility.mutator || 'NONE'}</span>
         `;
 
         const objectives = [
@@ -1561,7 +1637,7 @@ export class GameScene {
             "BREACH SECURITY HUB",
             "OVERRIDE MAIN FIREWALL"
         ];
-        objectiveEl.innerText = objectives[Math.floor(Math.random() * objectives.length)];
+        { const oi = Math.floor(Math.random() * objectives.length); objectiveEl.innerText = L('cb_obj' + oi, objectives[oi]); }
 
         // Setup atmospheric lighting/particles after map is definitely ready (chunked to avoid a single long frame)
         const setupChamberEffects = async () => {
@@ -1929,25 +2005,25 @@ export class GameScene {
                 this.updateArmoryUI();
                 this.successSynth?.triggerAttackRelease("E5", "16n");
             } else {
-                alert("MODULE AT MAXIMUM CAPACITY");
+                this.showWarningMessage("MODULE AT MAXIMUM CAPACITY");
             }
         } else {
-            alert("INSUFFICIENT MISSION CREDITS");
+            this.showWarningMessage("INSUFFICIENT MISSION CREDITS");
         }
     }
 
     updateArmoryUI() {
         const creditEl = document.getElementById('mission-credits');
-        if (creditEl) creditEl.innerText = `CREDITS: ${this.missionCredits}`;
+        if (creditEl) creditEl.innerText = L('cb_credits_n', 'CREDITS: {n}', { n: this.missionCredits });
 
         const rifleStats = document.getElementById('rifle-stats-armory');
         const rifle = this.player.weapons.RIFLE;
         if (rifleStats) {
             rifleStats.innerHTML = `
-                DAMAGE: ${rifle.DAMAGE}<br>
-                FIRE RATE: ${Math.round(rifle.COOLDOWN)}ms<br>
-                MAG SIZE: ${rifle.MAGAZINE_SIZE}<br>
-                MODS: ${(rifle.mods.damage || 0) + (rifle.mods.fireRate || 0) + (rifle.mods.magazine || 0) + (rifle.mods.reload || 0)} / 20
+                ${L('cb_damage', 'DAMAGE')}: ${rifle.DAMAGE}<br>
+                ${L('cb_fire_rate', 'FIRE RATE')}: ${Math.round(rifle.COOLDOWN)}ms<br>
+                ${L('cb_mag', 'MAG SIZE')}: ${rifle.MAGAZINE_SIZE}<br>
+                ${L('cb_mods', 'MODS')}: ${(rifle.mods.damage || 0) + (rifle.mods.fireRate || 0) + (rifle.mods.magazine || 0) + (rifle.mods.reload || 0)} / 20
             `;
         }
 
@@ -1955,10 +2031,10 @@ export class GameScene {
         const sniper = this.player.weapons.SNIPER;
         if (sniperStats) {
             sniperStats.innerHTML = `
-                DAMAGE: ${sniper.DAMAGE}<br>
-                FIRE RATE: ${Math.round(sniper.COOLDOWN)}ms<br>
-                MAG SIZE: ${sniper.MAGAZINE_SIZE}<br>
-                MODS: ${(sniper.mods.damage || 0) + (sniper.mods.fireRate || 0) + (sniper.mods.magazine || 0) + (sniper.mods.reload || 0)} / 20
+                ${L('cb_damage', 'DAMAGE')}: ${sniper.DAMAGE}<br>
+                ${L('cb_fire_rate', 'FIRE RATE')}: ${Math.round(sniper.COOLDOWN)}ms<br>
+                ${L('cb_mag', 'MAG SIZE')}: ${sniper.MAGAZINE_SIZE}<br>
+                ${L('cb_mods', 'MODS')}: ${(sniper.mods.damage || 0) + (sniper.mods.fireRate || 0) + (sniper.mods.magazine || 0) + (sniper.mods.reload || 0)} / 20
             `;
         }
     }
@@ -2121,8 +2197,8 @@ export class GameScene {
         const grid = document.getElementById('shop-items-grid');
         grid.innerHTML = '';
         
-        document.getElementById('shop-scrap-val').innerText = `SCRAP: ${this.scrap}`;
-        document.getElementById('shop-cores-val').innerText = `CORES: ${this.techCores}`;
+        document.getElementById('shop-scrap-val').innerText = L('cb_scrap_n', 'SCRAP: {n}', { n: this.scrap });
+        document.getElementById('shop-cores-val').innerText = L('cb_cores_n', 'CORES: {n}', { n: this.techCores });
 
         this.shopItems.forEach(item => {
             const card = document.createElement('div');
@@ -2144,7 +2220,7 @@ export class GameScene {
         const hasCurrency = item.currency === 'scrap' ? this.scrap >= item.price : this.techCores >= item.price;
         
         if (!hasCurrency) {
-            alert('INSUFFICIENT FUNDS');
+            this.showWarningMessage('INSUFFICIENT FUNDS');
             return;
         }
 
@@ -2153,7 +2229,7 @@ export class GameScene {
         switch(item.id) {
             case 'medkit':
                 if (this.player.health >= this.player.maxHealth) {
-                    alert('HEALTH ALREADY AT MAXIMUM');
+                    this.showWarningMessage('HEALTH ALREADY AT MAXIMUM');
                     success = false;
                 } else {
                     this.player.heal(50);
@@ -2181,27 +2257,27 @@ export class GameScene {
                 break;
             case 'mod_rifle_rof':
                 success = this.player.upgradeWeapon('RIFLE', 'fireRate');
-                if (!success) alert('MOD AT MAXIMUM LEVEL');
+                if (!success) this.showWarningMessage('MOD AT MAXIMUM LEVEL');
                 break;
             case 'mod_rifle_dmg':
                 success = this.player.upgradeWeapon('RIFLE', 'damage');
-                if (!success) alert('MOD AT MAXIMUM LEVEL');
+                if (!success) this.showWarningMessage('MOD AT MAXIMUM LEVEL');
                 break;
             case 'mod_rifle_reload':
                 success = this.player.upgradeWeapon('RIFLE', 'reload');
-                if (!success) alert('MOD AT MAXIMUM LEVEL');
+                if (!success) this.showWarningMessage('MOD AT MAXIMUM LEVEL');
                 break;
             case 'mod_sniper_rof':
                 success = this.player.upgradeWeapon('SNIPER', 'fireRate');
-                if (!success) alert('MOD AT MAXIMUM LEVEL');
+                if (!success) this.showWarningMessage('MOD AT MAXIMUM LEVEL');
                 break;
             case 'mod_sniper_dmg':
                 success = this.player.upgradeWeapon('SNIPER', 'damage');
-                if (!success) alert('MOD AT MAXIMUM LEVEL');
+                if (!success) this.showWarningMessage('MOD AT MAXIMUM LEVEL');
                 break;
             case 'mod_sniper_reload':
                 success = this.player.upgradeWeapon('SNIPER', 'reload');
-                if (!success) alert('MOD AT MAXIMUM LEVEL');
+                if (!success) this.showWarningMessage('MOD AT MAXIMUM LEVEL');
                 break;
             case 'ammo_incendiary':
                 this.player.currentWeapon.elementalAmmo = { type: 'INCENDIARY', count: 30 };
@@ -2245,10 +2321,10 @@ export class GameScene {
         const dmgEl = document.getElementById('turret-info-dmg');
         const fireEl = document.getElementById('turret-info-fire');
         
-        scrapEl.innerText = `SCRAP: ${this.scrap}`;
-        hpEl.innerText = `HEALTH: ${Math.floor(this.selectedTurret.health)} / ${this.selectedTurret.maxHealth} (LVL ${this.selectedTurret.levels.health})`;
-        dmgEl.innerText = `DAMAGE: ${this.selectedTurret.damage} (LVL ${this.selectedTurret.levels.damage})`;
-        fireEl.innerText = `FIRE RATE: ${this.selectedTurret.fireRate}ms (LVL ${this.selectedTurret.levels.fireRate})`;
+        scrapEl.innerText = L('cb_scrap_n', 'SCRAP: {n}', { n: this.scrap });
+        hpEl.innerText = `${L('cb_health', 'HEALTH')}: ${Math.floor(this.selectedTurret.health)} / ${this.selectedTurret.maxHealth} (${L('cb_lvl', 'LVL')} ${this.selectedTurret.levels.health})`;
+        dmgEl.innerText = `${L('cb_damage', 'DAMAGE')}: ${this.selectedTurret.damage} (${L('cb_lvl', 'LVL')} ${this.selectedTurret.levels.damage})`;
+        fireEl.innerText = `${L('cb_fire_rate', 'FIRE RATE')}: ${this.selectedTurret.fireRate}ms (${L('cb_lvl', 'LVL')} ${this.selectedTurret.levels.fireRate})`;
     }
 
     interactTurret(action) {
@@ -2265,7 +2341,7 @@ export class GameScene {
         if (this.scrap >= cost) {
             if (action === 'repair') {
                 if (this.selectedTurret.health >= this.selectedTurret.maxHealth) {
-                    alert('TURRET AT FULL HEALTH');
+                    this.showWarningMessage('TURRET AT FULL HEALTH');
                     return;
                 }
                 this.selectedTurret.repair(50);
@@ -2279,7 +2355,7 @@ export class GameScene {
             this.particleSystem.createExplosion(this.selectedTurret.mesh.position, 0x00ffaa, 10, 1);
             this.successSynth?.triggerAttackRelease("G5", "16n");
         } else {
-            alert('NOT ENOUGH SCRAP');
+            this.showWarningMessage('NOT ENOUGH SCRAP');
         }
     }
 
@@ -2311,13 +2387,13 @@ export class GameScene {
         const coreEl = document.getElementById('tech-cores-val');
         const applyBtn = document.getElementById('apply-upgrade-btn');
         
-        coreEl.innerText = `CORES: ${this.techCores}`;
+        coreEl.innerText = L('cb_cores_n', 'CORES: {n}', { n: this.techCores });
 
         if (this.activeDrone) {
-            nameEl.innerText = `DRONE STATUS: ACTIVE`;
+            nameEl.innerText = L('cb_drone_active', 'DRONE STATUS: ACTIVE');
             modsEl.innerText = this.activeDrone.modules.length > 0 
-                ? `INSTALLED: ${this.activeDrone.modules.join(', ')}` 
-                : 'NO MODULES INSTALLED';
+                ? L('cb_installed', 'INSTALLED: {n}', { n: this.activeDrone.modules.join(', ') }) 
+                : L('cb_no_modules', 'NO MODULES INSTALLED');
             
             // Highlight owned modules for this drone
             document.querySelectorAll('.module-item').forEach(item => {
@@ -2328,8 +2404,8 @@ export class GameScene {
                 }
             });
         } else {
-            nameEl.innerText = `NO ACTIVE DRONE NEARBY`;
-            modsEl.innerText = `MOVE CLOSER TO A HACKED DRONE`;
+            nameEl.innerText = L('cb_no_drone_near', 'NO ACTIVE DRONE NEARBY');
+            modsEl.innerText = L('cb_move_closer', 'MOVE CLOSER TO A HACKED DRONE');
             applyBtn.style.display = 'none';
         }
     }
@@ -2371,7 +2447,7 @@ export class GameScene {
             // Visual effect
             this.particleSystem.createExplosion(this.activeDrone.mesh.position, 0x00ffff, 15, 3);
         } else {
-            alert('NOT ENOUGH TECH CORES');
+            this.showWarningMessage('NOT ENOUGH TECH CORES');
         }
     }
 
@@ -3003,7 +3079,7 @@ export class GameScene {
 
     updateNeuralSyncUI() {
         const status = document.getElementById('sync-status');
-        if (status) status.innerText = `ALIGNMENT: STAGE ${Math.min(3, this.syncLevel)} / 3`;
+        if (status) status.innerText = L('cb_alignment', 'ALIGNMENT: STAGE {n} / 3', { n: Math.min(3, this.syncLevel) });
     }
 
     completeNeuralSync(success) {
@@ -3400,7 +3476,7 @@ export class GameScene {
         if (bar) bar.style.width = `${(boss.health / boss.maxHealth) * 100}%`;
         if (name) {
             const bossDisplayName = boss.type.replace('_', ' ');
-            name.innerText = `${bossDisplayName} - ${this.currentFacility?.name || 'SECURITY CORE'}`;
+            name.innerText = `${bossDisplayName} - ${this.currentFacility?.name || L('cbx_sec_core', 'SECURITY CORE')}`;
         }
     }
 
@@ -3434,6 +3510,23 @@ export class GameScene {
         }
     }
 
+    // In-game warning (replaces browser alert() popups, which froze the game and broke pointer lock)
+    showWarningMessage(msg) {
+        if (this._warnEl) this._warnEl.remove();
+        const el = document.createElement('div');
+        el.style.cssText = 'position:fixed;top:20%;left:50%;transform:translate(-50%,-50%);color:#ff4d6d;font-family:monospace;' +
+            'font-size:18px;font-weight:bold;text-align:center;pointer-events:none;text-shadow:0 0 10px #ff0033;z-index:100001;' +
+            'background:rgba(20,0,8,0.85);border:1px solid #ff4d6d;padding:10px 18px;border-radius:6px;';
+        el.innerText = '⚠ ' + trMsg(msg);
+        document.body.appendChild(el);
+        this._warnEl = el;
+        setTimeout(() => {
+            el.style.transition = 'opacity 0.6s';
+            el.style.opacity = '0';
+            setTimeout(() => { el.remove(); if (this._warnEl === el) this._warnEl = null; }, 600);
+        }, 1600);
+    }
+
     showProgressionMessage(msg) {
         const el = document.createElement('div');
         el.style.position = 'fixed';
@@ -3447,7 +3540,7 @@ export class GameScene {
         el.style.pointerEvents = 'none';
         el.style.textShadow = '0 0 8px #00ffaa';
         el.style.zIndex = '1000';
-        el.innerText = msg;
+        el.innerText = trMsg(msg);
         document.body.appendChild(el);
         setTimeout(() => {
             el.style.transition = 'opacity 1s';
@@ -4450,13 +4543,13 @@ export class GameScene {
         let nextText = '';
         let nextColor = '#00ffaa';
         if (this.chamberClearingStatus === 'CLEARED') {
-            nextText = `CHAMBER ${this.currentChamberIndex + 1} SECURED - ACCESS TERMINAL`;
+            nextText = L('cb_ch_secured', 'CHAMBER {n} SECURED - ACCESS TERMINAL', { n: this.currentChamberIndex + 1 });
             nextColor = '#ffff00';
         } else if (this.chamberClearingStatus === 'UNLOCKED') {
-            nextText = `CHAMBER ${this.currentChamberIndex + 1} UNLOCKED - PROCEED TO EXIT`;
+            nextText = L('cb_ch_unlocked', 'CHAMBER {n} UNLOCKED - PROCEED TO EXIT', { n: this.currentChamberIndex + 1 });
             nextColor = '#00ffff';
         } else {
-            nextText = `CHAMBER ${this.currentChamberIndex + 1} INTEGRITY: ${Math.floor(100 - progressPercent)}%`;
+            nextText = L('cb_ch_integrity', 'CHAMBER {n} INTEGRITY: {p}%', { n: this.currentChamberIndex + 1, p: Math.floor(100 - progressPercent) });
         }
 
         if (label.innerText !== nextText) label.innerText = nextText;
@@ -4493,19 +4586,19 @@ export class GameScene {
         }
 
         droneHUD.style.display = 'block';
-        if (droneCountVal) droneCountVal.innerText = `ACTIVE UNITS: ${allyCount}`;
+        if (droneCountVal) droneCountVal.innerText = L('cb_active_units', 'ACTIVE UNITS: {n}', { n: allyCount });
 
         if (droneMissionVal) {
             if (this.isHackingTerminal) {
                 if (hunting) {
-                    droneMissionVal.innerText = 'STATUS: NEURAL LINK HUNT ACTIVE';
+                    droneMissionVal.innerText = L('cb_st_hunt', 'STATUS: NEURAL LINK HUNT ACTIVE');
                     droneMissionVal.style.color = '#ff4400';
                 } else {
-                    droneMissionVal.innerText = 'STATUS: DEFENDING TERMINAL';
+                    droneMissionVal.innerText = L('cb_st_defending', 'STATUS: DEFENDING TERMINAL');
                     droneMissionVal.style.color = '#00ffff';
                 }
             } else if (firstAlly) {
-                droneMissionVal.innerText = `STATUS: ${firstAlly.command}`;
+                droneMissionVal.innerText = `${L('cb_status', 'STATUS')}: ${L('cb_cmd_' + String(firstAlly.command).toLowerCase(), firstAlly.command)}`;
                 droneMissionVal.style.color = '#00ffaa';
             }
         }
@@ -4606,11 +4699,11 @@ export class GameScene {
         
         if (ui && title && author && content) {
             const hex = `#${this.facilityAccentColor.getHexString()}`;
-            title.innerText = `DATA LOG: ${entry.title.toUpperCase()}`;
+            title.innerText = L('cbx_data_log', 'DATA LOG: {t}', { t: entry.title.toUpperCase() });
             title.style.color = hex;
             title.style.borderColor = hex;
             
-            author.innerText = `[ ARCHIVE SOURCE: ${entry.author.toUpperCase()} ]`;
+            author.innerText = L('cbx_archive', '[ ARCHIVE SOURCE: {a} ]', { a: entry.author.toUpperCase() });
             author.style.color = hex;
             author.style.opacity = 0.6;
             
@@ -5217,7 +5310,7 @@ export class GameScene {
                 const chamber = this.map.chambers[this.currentChamberIndex];
                 
                 const roomEl = document.getElementById('room-indicator');
-                if (roomEl) roomEl.innerText = `ROOM: ${this.currentChamberIndex + 1}`;
+                if (roomEl) roomEl.innerText = L('cb_room_n', 'ROOM: {n}', { n: this.currentChamberIndex + 1 });
                 
                 if (chamber && !chamber.isCleared) {
                     this.chamberClearingStatus = 'ACTIVE';
@@ -5277,7 +5370,7 @@ export class GameScene {
                 if (collapseFactor > 0.8) {
                     const warning = document.getElementById('malfunction-warning');
                     if (warning) {
-                        warning.innerText = "CRITICAL LINK COLLAPSE - EXTRACTION PORTAL REACHED";
+                        warning.innerText = L('cb_link_collapse', 'CRITICAL LINK COLLAPSE - EXTRACTION PORTAL REACHED');
                         warning.style.display = 'block';
                         warning.style.color = '#00ffff';
                     }
@@ -5613,10 +5706,10 @@ export class GameScene {
 
                 if (chambersEl) chambersEl.innerText = `${chambersBreached} / ${totalChambers}`;
                 if (scoreEl) {
-                    scoreEl.innerHTML = `${this.player.score.toLocaleString()}<br><span style="font-size: 12px; color: #00ffff;">DATA RECOVERY BONUS: x${loreBonusMultiplier.toFixed(2)}</span>`;
+                    scoreEl.innerHTML = `${this.player.score.toLocaleString()}<br><span style="font-size: 12px; color: #00ffff;">${L('cb_recovery_bonus', 'DATA RECOVERY BONUS: x{n}', { n: loreBonusMultiplier.toFixed(2) })}</span>`;
                 }
                 if (metaEl) metaEl.innerText = `+ ${metaEarned.toLocaleString()}`;
-                if (totalEl) totalEl.innerText = `TOTAL PERSISTENT CREDITS: ${this.metaCredits.toLocaleString()}`;
+                if (totalEl) totalEl.innerText = L('cb_total_credits', 'TOTAL PERSISTENT CREDITS: {n}', { n: this.metaCredits.toLocaleString() });
 
                 // Populate Meta-Upgrade Breakdown
                 const breakdownEl = document.getElementById('extract-meta-breakdown');
@@ -6150,7 +6243,7 @@ export class GameScene {
         if (this.isShuttingDown) return; 
         requestAnimationFrame(() => this.animate());
         
-        const deltaTime = this.clock.getDelta();
+        const deltaTime = Math.min(this.clock.getDelta(), 0.1); // no catch-up jump after a hidden tab
         
         // Skip all logic if an ad is in progress, but still consume clock delta
         // so we don't get a massive catch-up step when gameplay resumes.
@@ -6485,10 +6578,10 @@ export class GameScene {
         if (!list) return;
 
         const allAchievements = [
-            { id: 'FIRST_BREACH', name: 'GHOST IN THE MACHINE', desc: 'Successfully breach your first chamber.' },
-            { id: 'TITAN SLAYER', name: 'TITAN SLAYER', desc: 'Defeat the Heavy Security Titan in Room 50.' },
-            { id: 'DRONE_LORD', name: 'DRONE LORD', desc: 'Fully upgrade a drone with 5 modules.' },
-            { id: 'NETWORK_GHOST', name: 'NETWORK GHOST', desc: 'Extract with over 10,000 data packets.' }
+            { id: 'FIRST_BREACH', name: L('cbx_ach_first_breach_n', 'GHOST IN THE MACHINE'), desc: L('cbx_ach_first_breach_d', 'Successfully breach your first chamber.') },
+            { id: 'TITAN SLAYER', name: L('cbx_ach_titan_slayer_n', 'TITAN SLAYER'), desc: L('cbx_ach_titan_slayer_d', 'Defeat the Heavy Security Titan in Room 50.') },
+            { id: 'DRONE_LORD', name: L('cbx_ach_drone_lord_n', 'DRONE LORD'), desc: L('cbx_ach_drone_lord_d', 'Fully upgrade a drone with 5 modules.') },
+            { id: 'NETWORK_GHOST', name: L('cbx_ach_network_ghost_n', 'NETWORK GHOST'), desc: L('cbx_ach_network_ghost_d', 'Extract with over 10,000 data packets.') }
         ];
 
         const unlocked = JSON.parse(localStorage.getItem('chamber_breach_achievements') || '[]');
@@ -6536,6 +6629,11 @@ export class GameScene {
     }
 
     saveToLeaderboard() {
+        // Neon Minigame Hub progress: run score, with stars for chambers breached (called on death and on extraction)
+        try {
+            const room = this.currentChamberIndex + 1, won = this.gameState === 'EXTRACTION';
+            if (window.NeonProgress) window.NeonProgress.report({ score: this.player.score, win: won, stars: won ? 3 : room >= 10 ? 2 : room >= 3 ? 1 : 0 });
+        } catch (e) {}
         const leaderboard = JSON.parse(localStorage.getItem('meridian_leaderboard') || '[]');
         const newEntry = {
             operator: this.operatorName || `OP_${Math.floor(Math.random() * 9000) + 1000}`,

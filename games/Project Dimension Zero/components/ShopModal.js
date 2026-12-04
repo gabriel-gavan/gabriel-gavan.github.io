@@ -1,4 +1,5 @@
 import React from 'react';
+import { T } from './i18n.js';
 import html from './html.js';
 import { X, ShoppingBag, Palette, Layout, Check, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -43,7 +44,7 @@ const ShopModal = ({ shards, ownedItems, activeTheme, activeFrame, onPurchase, o
         <div style=${{ textAlign: 'center', marginBottom: '40px' }}>
           <div style=${{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '15px', marginBottom: '10px' }}>
             <${ShoppingBag} color="#fefe33" size=${40} />
-            <h2 style=${{ color: '#fefe33', margin: 0, fontFamily: "'Orbitron', sans-serif", fontSize: '1.8rem' }}>AGENT NEON SHOP</h2>
+            <h2 style=${{ color: '#fefe33', margin: 0, fontFamily: "'Orbitron', sans-serif", fontSize: '1.8rem' }}>${T('pdz_shop_title', 'AGENT NEON SHOP')}</h2>
           </div>
           <div style=${{ display: 'inline-flex', alignItems: 'center', gap: '10px', background: 'rgba(254, 254, 51, 0.1)', padding: '5px 15px', borderRadius: '20px', border: '1px solid #fefe33' }}>
             <span style=${{ color: '#fefe33' }}>CREDITS: ${shards} 💎</span>
@@ -96,7 +97,7 @@ const ShopModal = ({ shards, ownedItems, activeTheme, activeFrame, onPurchase, o
                       fontWeight: 'bold'
                     }}
                   >
-                    ${isActive ? 'ACTIVE' : 'EQUIP'}
+                    ${isActive ? T('pdz_active', 'ACTIVE') : T('pdz_equip', 'EQUIP')}
                   </button>
                 ` : html`
                   <button 
@@ -125,7 +126,7 @@ const ShopModal = ({ shards, ownedItems, activeTheme, activeFrame, onPurchase, o
 
         <div style=${{ marginTop: '30px', textAlign: 'center', opacity: 0.6, fontSize: '0.8rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
           <${Sparkles} size=${16} color="#fefe33" />
-          <span>RARE THEMES AND FRAMES FOR ELITE AGENTS ONLY.</span>
+          <span>${T('pdz_shop_note', 'RARE THEMES AND FRAMES FOR ELITE AGENTS ONLY.')}</span>
         </div>
       </${motion.div}>
     </div>

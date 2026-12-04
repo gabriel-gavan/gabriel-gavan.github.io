@@ -369,7 +369,7 @@
           <div class="rps-hudband">
             <div class="hud-left">
               <div class="hud-title" data-i18n="rps.hud_title">RPS – Neon Duel</div>
-              <div class="hud-sub" data-i18n="rps.hud_sub">First to 5 wins. Tap buttons or press R / P / S.</div>
+              <div class="hud-sub" data-i18n="rps.hud_sub">First to 5 wins. The CPU learns your patterns – stay unpredictable!</div>
             </div>
             <div class="hud-right">
               <div class="chip"><span data-i18n="rps.you">You</span> <b id="youScore">0</b></div>
@@ -404,6 +404,8 @@
 
             <div class="output" id="out" data-i18n="rps.start_msg">Pick Rock, Paper, or Scissors to start.</div>
             <div class="hint" id="hint" data-i18n="rps.hint">Keyboard: R = Rock, P = Paper, S = Scissors</div>
+            <div class="hint" id="aiRead"></div>
+            <div class="hint" id="record"></div>
           </div>
         </div>
       </div>
@@ -441,7 +443,36 @@ and pattern recognition.
       let streak = 0; // consecutive wins
 
       function nice(v){ return v.charAt(0).toUpperCase() + v.slice(1); }
-      function randCPU(){ return ["rock","paper","scissors"][Math.floor(Math.random()*3)]; }
+      const MOVES = ["rock","paper","scissors"];
+      const BEATS = { rock: "paper", paper: "scissors", scissors: "rock" }; // BEATS[x] wins against x
+      function randCPU(){ return MOVES[Math.floor(Math.random()*3)]; }
+      // The CPU reads your habits: it counts which move you play after your last two (or last one) moves,
+      // predicts the likeliest and plays what beats it. 30% of its picks stay random so it can be outplayed.
+      const history = [];
+      function predict(){
+        for (const n of [2, 1]) {
+          if (history.length <= n) continue;
+          const key = history.slice(-n).join(">"), counts = { rock: 0, paper: 0, scissors: 0 };
+          let total = 0;
+          for (let i = n; i < history.length; i++) {
+            if (history.slice(i - n, i).join(">") === key) { counts[history[i]]++; total++; }
+          }
+          if (total >= 2) return MOVES.reduce((a, b) => counts[b] > counts[a] ? b : a);
+        }
+        if (history.length >= 3) {
+          const c = { rock: 0, paper: 0, scissors: 0 }; history.forEach(m => c[m]++);
+          return MOVES.reduce((a, b) => c[b] > c[a] ? b : a);
+        }
+        return null;
+      }
+      function cpuMove(){
+        const guess = predict();
+        if (!guess || Math.random() < 0.3) return { move: randCPU(), guess: null };
+        return { move: BEATS[guess], guess };
+      }
+      const recordEl = document.getElementById("record"), aiReadEl = document.getElementById("aiRead");
+      function loadRecord(){ try { const r = JSON.parse(localStorage.getItem("rps_record") || "{}"); return { w: r.w | 0, l: r.l | 0 }; } catch (e) { return { w: 0, l: 0 }; } }
+      function showRecord(){ const r = loadRecord(); recordEl.textContent = (r.w || r.l) ? t("rps.record", { w: r.w, l: r.l }) : ""; }
 
       function pop(el){
         el.classList.remove("pop");
@@ -461,6 +492,7 @@ and pattern recognition.
         youPickEl.textContent = "❔";
         cpuPickEl.textContent = "❔";
         outEl.textContent = t("rps.start_msg");
+        aiReadEl.textContent = "";
         setScores();
       }
 
@@ -474,7 +506,11 @@ and pattern recognition.
       }
 
       function play(p){
-        const c = randCPU();
+        if (youScore >= 5 || cpuScore >= 5) return;
+        const ai = cpuMove(), c = ai.move;
+        history.push(p);
+        if (history.length > 60) history.shift();
+        aiReadEl.textContent = ai.guess ? t("rps.ai_read", { pick: nice(ai.guess) }) : "";
         youPickEl.textContent = icon[p] || "❔";
         cpuPickEl.textContent = icon[c] || "❔";
         pop(youPickEl); pop(cpuPickEl);
@@ -501,6 +537,11 @@ and pattern recognition.
 										  ? t("rps.match_win")
 										  : t("rps.match_lose");
           outEl.textContent = t("rps.match_end", { result: final });
+          const won = youScore > cpuScore, rec = loadRecord();
+          if (won) rec.w++; else rec.l++;
+          try { localStorage.setItem("rps_record", JSON.stringify(rec)); } catch (e) {}
+          showRecord();
+          try { if (window.NeonProgress) NeonProgress.report({ score: rec.w, win: won, stars: !won ? 0 : cpuScore <= 1 ? 3 : cpuScore <= 3 ? 2 : 1 }); } catch (e) {}
           setTimeout(() => window.NeonGameBreak && window.NeonGameBreak(), 350);
         }
       }
@@ -525,6 +566,8 @@ and pattern recognition.
       btnReset.addEventListener("click", reset);
 
       reset();
+      showRecord();
+      setTimeout(showRecord, 800); // after the language file has loaded
     })();
   </script>
 

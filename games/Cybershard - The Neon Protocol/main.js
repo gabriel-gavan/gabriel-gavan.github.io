@@ -43,6 +43,12 @@ class Game {
         this.initAudio();
         this.setupEventListeners();
         this.renderHub();
+        // the hub is built before the translations arrive: rebuild it and the HUD label once they do
+        if (window.GI18N) window.GI18N.ready.then(() => {
+            this.renderHub();
+            const pt = document.getElementById('protocol-text');
+            if (pt && this.isGameActive && PUZZLES[this.currentPuzzleIndex]) pt.textContent = this.typeLabel(PUZZLES[this.currentPuzzleIndex].type);
+        });
 
         this.animate = this.animate.bind(this);
         requestAnimationFrame(this.animate);
@@ -184,6 +190,12 @@ class Game {
         this.synth.triggerAttackRelease(note, duration, undefined, vel);
     }
 
+    // puzzle type label in the player's language (shared game helper loaded by index.html)
+    typeLabel(type) {
+        const k = 'cs_t_' + type, v = window.GI18N ? window.GI18N.t(k) : '';
+        return (v && v !== k) ? v : type.toUpperCase();
+    }
+
     renderHub() {
         const grid = document.getElementById('puzzle-grid');
         if (!grid) return;
@@ -193,7 +205,7 @@ class Game {
             item.className = `puzzle-item ${i === this.currentPuzzleIndex ? 'selected' : ''}`;
             item.innerHTML = `
                 <img src="${p.url}" alt="${p.name}">
-                <div class="puzzle-info">${p.name} - ${p.type.toUpperCase()}</div>
+                <div class="puzzle-info">${p.name} - ${this.typeLabel(p.type)}</div>
             `;
             item.onclick = () => {
                 this.currentPuzzleIndex = i;
@@ -243,7 +255,7 @@ class Game {
         if (loseMenu) loseMenu.classList.add('hidden');
         
         const protocolText = document.getElementById('protocol-text');
-        if (protocolText) protocolText.textContent = config.type.toUpperCase();
+        if (protocolText) protocolText.textContent = this.typeLabel(config.type);
         
         const previewImg = document.getElementById('preview-img');
         if (previewImg) previewImg.src = config.url;
@@ -475,6 +487,7 @@ class Game {
 
     onWin() {
         this.isGameActive = false;
+        try { if (window.NeonProgress) NeonProgress.report({ win: true, stars: 3 }); } catch (e) { /* progress optional */ }
         Tone.Transport.stop();
         if (this.timerInterval) clearInterval(this.timerInterval);
         this.createWinExplosion();

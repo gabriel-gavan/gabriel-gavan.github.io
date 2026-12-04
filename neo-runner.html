@@ -230,6 +230,7 @@
       .mc-btn.pause { width: 92px; }
     }
   </style>
+<script src="/js/game-i18n.js"></script>
 </head>
 
 <body>
@@ -242,8 +243,8 @@
 
     <!-- GAME HEADER -->
     <div class="game-header">
-      <div class="title">Neo Runner – Campaign</div>
-      <div><a href="index.html">⬅ Back to Hub</a></div>
+      <div class="title">Neo Runner – <span data-i18n="neo_campaign">Campaign</span></div>
+      <div><a href="index.html" data-i18n="g_back">⬅ Back to Hub</a></div>
     </div>
 
     <!-- GAME CANVAS -->
@@ -259,7 +260,7 @@
 
       <div class="mc-actions">
         <button class="mc-btn pause" id="btnPause" type="button">⏸</button>
-        <button class="mc-btn jump" id="btnJump" type="button">JUMP</button>
+        <button class="mc-btn jump" id="btnJump" type="button" data-i18n="neo_jump">JUMP</button>
       </div>
     </div>
 	<div class="pc-only" style="max-width:1200px;margin:40px auto;padding:20px;color:#e5e7eb;font-size:12px;line-height:1.65;">
@@ -299,6 +300,14 @@ platforms, shifting hazards, and razor-thin jump windows. One mistake — and th
   const TAU = Math.PI * 2;
 
   // ---------- LEVEL DEFINITIONS ----------
+  // translated text (shared game helper); English fallback when a key is missing
+  function L(k, fb, vars) {
+    let v = window.GI18N ? GI18N.t(k, vars) : "";
+    if (!v || v === k) { v = fb; Object.keys(vars || {}).forEach(n => { v = v.split("{" + n + "}").join(vars[n]); }); }
+    return v;
+  }
+  const MOVE_HELP_MOBILE = () => L("neo_help_mobile", "Move: Joystick below · Jump: Tap/JUMP (double) · Pause: ⏸");
+  const MOVE_HELP_PC = () => L("neo_help_pc", "Move: A / D or Arrows · Jump: Space / W / ↑ (double jump)");
   const LEVELS = [
   {
     sector: 1, stage: 1,
@@ -687,10 +696,12 @@ platforms, shifting hazards, and razor-thin jump windows. One mistake — and th
       else if (game.state === "paused") game.state = "playing";
     }
 
-    if (e.key === "enter") {
-      if (game.state === "menu" || game.state === "gameover") {
+    if (e.key === "Enter") {
+      if (game.state === "menu") {
         game.levelIndex = 0;
         startRun();
+      } else if (game.state === "gameover") {
+        startRun(); // retry this level, as the game-over screen says
       } else if (game.state === "victory") {
         game.levelIndex = (game.levelIndex < LEVELS.length - 1) ? (game.levelIndex + 1) : 0;
         startRun();
@@ -737,9 +748,11 @@ platforms, shifting hazards, and razor-thin jump windows. One mistake — and th
     if (!pMoved) {
       if (game.state === "playing") {
         virtual.jumpQueued = true;
-      } else if (game.state === "menu" || game.state === "gameover") {
+      } else if (game.state === "menu") {
         game.levelIndex = 0;
         startRun();
+      } else if (game.state === "gameover") {
+        startRun(); // retry this level
       } else if (game.state === "victory") {
         game.levelIndex = (game.levelIndex < LEVELS.length - 1) ? (game.levelIndex + 1) : 0;
         startRun();
@@ -1205,6 +1218,7 @@ platforms, shifting hazards, and razor-thin jump windows. One mistake — and th
       player.hp = 0;
       game.state = "gameover";
       game.bestScore = Math.max(game.bestScore, game.score);
+      try { if (window.NeonProgress) NeonProgress.report({ score: game.score, stars: game.score >= 1600 ? 3 : game.score >= 800 ? 2 : game.score >= 300 ? 1 : 0 }); } catch (e) { /* progress optional */ }
     }
   }
 
@@ -1312,13 +1326,17 @@ platforms, shifting hazards, and razor-thin jump windows. One mistake — and th
       game.state = "victory";
       game.score += 200 * (game.levelIndex + 1);
       game.bestScore = Math.max(game.bestScore, game.score);
+      try { if (window.NeonProgress) NeonProgress.report({ score: game.score, stars: 3, win: true }); } catch (e) { /* progress optional */ }
     }
   }
 
   function startRun() {
+    // a retry after game over starts from the score you had when the level began (no farming points by dying)
+    const retrying = game.state === "gameover";
     game.state = "playing";
     game.time = 0;
-    game.score = game.levelIndex === 0 ? 0 : game.score;
+    game.score = game.levelIndex === 0 ? 0 : retrying ? (game.levelStartScore || 0) : game.score;
+    game.levelStartScore = game.score;
     game.distance = 0;
 
     player.hp = player.maxHp;
@@ -1750,14 +1768,14 @@ platforms, shifting hazards, and razor-thin jump windows. One mistake — and th
     ctx.font = "13px system-ui";
     ctx.textAlign = "right";
     ctx.textBaseline = "top";
-    ctx.fillText(`Score: ${game.score}`, WIDTH - 18, 10);
-    ctx.fillText(`Best: ${game.bestScore}`, WIDTH - 18, 26);
+    ctx.fillText(`${L("g_score", "Score")}: ${game.score}`, WIDTH - 18, 10);
+    ctx.fillText(`${L("g_best", "Best")}: ${game.bestScore}`, WIDTH - 18, 26);
 
     ctx.textAlign = "center";
     ctx.font = "11px system-ui";
     ctx.fillStyle = "#9ca3af";
     ctx.fillText(
-      `Level ${game.levelIndex + 1}/${LEVELS.length} – ${cfg.shortName} – Distance: ${Math.floor(game.distance)} / ${game.levelLength}`,
+      L("neo_hud_line", "Level {l}/{n} – {name} – Distance: {d} / {len}", { l: game.levelIndex + 1, n: LEVELS.length, name: cfg.shortName, d: Math.floor(game.distance), len: game.levelLength }),
       WIDTH / 2,
       10
     );
@@ -1766,9 +1784,7 @@ platforms, shifting hazards, and razor-thin jump windows. One mistake — and th
     ctx.font = "10px system-ui";
     ctx.fillStyle = "#9ca3af";
     ctx.fillText(
-      IS_MOBILE
-        ? "Move: Joystick below · Jump: Tap/JUMP (double) · Pause: ⏸"
-        : "Move: A / D or Arrows · Jump: Space / W / ↑ (double jump)",
+      IS_MOBILE ? MOVE_HELP_MOBILE() : MOVE_HELP_PC(),
       16, 50
     );
 
@@ -1794,22 +1810,20 @@ platforms, shifting hazards, and razor-thin jump windows. One mistake — and th
       ctx.fillText("NEO RUNNER", cx, cy - 70);
 
       ctx.font = "16px system-ui";
-      ctx.fillText("Futuristic runner with levels, hazards and dashes.", cx, cy - 30);
+      ctx.fillText(L("neo_tagline", "Futuristic runner with levels, hazards and dashes."), cx, cy - 30);
 
       ctx.font = "15px system-ui";
       ctx.fillText(
-        IS_MOBILE
-          ? "Move: Joystick below · Jump: Tap/JUMP (double) · Pause: ⏸"
-          : "Move: A / D or Arrows · Jump: Space / W / ↑ (double jump)",
+        IS_MOBILE ? MOVE_HELP_MOBILE() : MOVE_HELP_PC(),
         cx, cy
       );
 
       ctx.font = "13px system-ui";
       ctx.fillStyle = "#9ca3af";
-      ctx.fillText(`Campaign: ${LEVELS.length} sectors · Starting at Level 1/${LEVELS.length}`, cx, cy + 54);
+      ctx.fillText(L("neo_campaign_line", "Campaign: {n} sectors · Starting at Level 1/{n}", { n: LEVELS.length }), cx, cy + 54);
 
       ctx.fillStyle = "#e5e7eb";
-      ctx.fillText(IS_MOBILE ? "Tap to start" : "Press ENTER or click to start", cx, cy + 80);
+      ctx.fillText(IS_MOBILE ? L("neo_tap_start", "Tap to start") : L("neo_enter_start", "Press ENTER or click to start"), cx, cy + 80);
     }
     else if (game.state === "paused") {
       ctx.fillStyle = "rgba(15,23,42,0.6)";
@@ -1817,9 +1831,9 @@ platforms, shifting hazards, and razor-thin jump windows. One mistake — and th
 
       ctx.fillStyle = "#e5e7eb";
       ctx.font = "26px system-ui";
-      ctx.fillText("PAUSED", cx, cy - 10);
+      ctx.fillText(L("neo_paused", "PAUSED"), cx, cy - 10);
       ctx.font = "14px system-ui";
-      ctx.fillText(IS_MOBILE ? "Tap ⏸ to resume" : "Press P to resume", cx, cy + 18);
+      ctx.fillText(IS_MOBILE ? L("neo_tap_resume", "Tap ⏸ to resume") : L("neo_p_resume", "Press P to resume"), cx, cy + 18);
     }
     else if (game.state === "gameover") {
       ctx.fillStyle = "rgba(15,23,42,0.85)";
@@ -1827,19 +1841,19 @@ platforms, shifting hazards, and razor-thin jump windows. One mistake — and th
 
       ctx.fillStyle = "#f97373";
       ctx.font = "28px system-ui";
-      ctx.fillText("RUN TERMINATED", cx, cy - 60);
+      ctx.fillText(L("neo_terminated", "RUN TERMINATED"), cx, cy - 60);
 
       ctx.fillStyle = "#e5e7eb";
       ctx.font = "15px system-ui";
-      ctx.fillText(`Level ${game.levelIndex + 1} / ${LEVELS.length} – ${cfg.shortName}`, cx, cy - 22);
+      ctx.fillText(L("neo_level_line", "Level {l} / {n} – {name}", { l: game.levelIndex + 1, n: LEVELS.length, name: cfg.shortName }), cx, cy - 22);
 
       ctx.font = "14px system-ui";
-      ctx.fillText(`Distance: ${Math.floor(game.distance)} / ${game.levelLength}`, cx, cy + 2);
-      ctx.fillText(`Score: ${game.score} · Best: ${game.bestScore}`, cx, cy + 26);
+      ctx.fillText(L("neo_distance", "Distance: {d} / {len}", { d: Math.floor(game.distance), len: game.levelLength }), cx, cy + 2);
+      ctx.fillText(L("neo_score_best", "Score: {s} · Best: {b}", { s: game.score, b: game.bestScore }), cx, cy + 26);
 
       ctx.font = "13px system-ui";
       ctx.fillStyle = "#9ca3af";
-      ctx.fillText(IS_MOBILE ? "Tap to retry from Level 1" : "Press ENTER or click to retry this level", cx, cy + 56);
+      ctx.fillText(IS_MOBILE ? L("neo_tap_retry", "Tap to retry this level") : L("neo_enter_retry", "Press ENTER or click to retry this level"), cx, cy + 56);
     }
     else if (game.state === "victory") {
       ctx.fillStyle = "rgba(15,23,42,0.85)";
@@ -1847,17 +1861,17 @@ platforms, shifting hazards, and razor-thin jump windows. One mistake — and th
 
       ctx.fillStyle = "#22c55e";
       ctx.font = "28px system-ui";
-      ctx.fillText("SECTOR CLEARED!", cx, cy - 60);
+      ctx.fillText(L("neo_cleared", "SECTOR CLEARED!"), cx, cy - 60);
 
       ctx.fillStyle = "#e5e7eb";
       ctx.font = "15px system-ui";
-      ctx.fillText(`Level ${game.levelIndex + 1} / ${LEVELS.length} – ${cfg.shortName}`, cx, cy - 24);
-      ctx.fillText(`Distance: ${Math.floor(game.distance)} / ${game.levelLength}`, cx, cy + 0);
-      ctx.fillText(`Score: ${game.score} · Best: ${game.bestScore}`, cx, cy + 24);
+      ctx.fillText(L("neo_level_line", "Level {l} / {n} – {name}", { l: game.levelIndex + 1, n: LEVELS.length, name: cfg.shortName }), cx, cy - 24);
+      ctx.fillText(L("neo_distance", "Distance: {d} / {len}", { d: Math.floor(game.distance), len: game.levelLength }), cx, cy + 0);
+      ctx.fillText(L("neo_score_best", "Score: {s} · Best: {b}", { s: game.score, b: game.bestScore }), cx, cy + 24);
 
       ctx.font = "13px system-ui";
       ctx.fillStyle = "#9ca3af";
-      ctx.fillText(IS_MOBILE ? "Tap for next level" : "Press ENTER or click for next level", cx, cy + 54);
+      ctx.fillText(IS_MOBILE ? L("neo_tap_next", "Tap for next level") : L("neo_enter_next", "Press ENTER or click for next level"), cx, cy + 54);
     }
 
     ctx.restore();
@@ -1886,7 +1900,7 @@ platforms, shifting hazards, and razor-thin jump windows. One mistake — and th
   // ---------- Main Loop ----------
   let lastTime = performance.now();
   function loop(ts) {
-    const dt = (ts - lastTime) / 1000;
+    const dt = Math.min(0.05, Math.max(0, (ts - lastTime) / 1000)); // a hidden tab must not jump the game forward
     lastTime = ts;
     update(dt);
     draw();
@@ -1904,6 +1918,7 @@ platforms, shifting hazards, and razor-thin jump windows. One mistake — and th
   // ✅ Ensure particles exist at startup
   spawnInitParticles();
 
+  window.__nr = game;
   requestAnimationFrame(loop);
 })();
 </script>

@@ -245,6 +245,9 @@
     let lastTime = 0;
     let spawnTimer = 0;
     let score = 0;
+    // near misses: passing a car closely without touching it pays a bonus that grows with the streak
+    let nearStreak = 0, popups = [], best = parseInt(localStorage.getItem("neonracer_best") || "0", 10) || 0;
+    const tr = (k, fb, vars) => { let v = (typeof t === "function") ? t(k) : k; if (!v || v === k) v = fb; Object.keys(vars || {}).forEach(n => { v = v.split("{" + n + "}").join(vars[n]); }); return v; };
     let gameRunning = false;
     let gamePaused = false;
     let gameOver = false;
@@ -298,6 +301,7 @@
       gameOver = false;
       gamePaused = false;
       spawnTimer = 0;
+      nearStreak = 0; popups = [];
       lastTime = performance.now();
       centerMessage.style.display = "none";
       gameRunning = true;
@@ -324,6 +328,10 @@
 
     window.addEventListener("keyup", (e) => {
       keys[e.key.toLowerCase()] = false;
+    });
+    window.addEventListener("blur", () => { for (const k in keys) keys[k] = false; });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && gameRunning && !gameOver && !gamePaused) { gamePaused = true; showMessage("Paused", "Press P to resume"); }
     });
 
     // Touch controls
@@ -497,6 +505,18 @@
         // world scroll based only on player speed
 		car.y += car.speed * dt - player.speed * 0.25 * dt;
 
+        // near miss: the car has passed the player's front without a hit, close to our lane
+        if (!car.hit && !car.passed && car.y > player.y + player.height * 0.6) {
+          car.passed = true;
+          const gap = Math.abs((car.x + car.width / 2) - (player.x + player.width / 2));
+          if (gap < road.laneWidth * 0.85 && player.speed > 3) {
+            nearStreak++;
+            const bonus = 25 * Math.min(nearStreak, 8);
+            score += bonus;
+            popups.push({ x: player.x + player.width / 2, y: player.y - 10, text: tr("race_close", "CLOSE! +{n}", { n: bonus }), life: 900 });
+          }
+        }
+
         // Remove cars that go far below
         if (car.y > canvas.height + car.height * 2) {
           traffic.splice(i, 1);
@@ -510,7 +530,9 @@
         }
 
         // Collision
-        if (!gameOver && rectsOverlap(player, car)) {
+        if (!gameOver && !car.hit && rectsOverlap(player, car)) {
+          car.hit = true;
+          nearStreak = 0;
           const impact = Math.abs(player.speed - car.speed);
           const dmg = Math.min(30, 8 + impact * 2);
           player.hp -= dmg;
@@ -529,10 +551,15 @@
             player.hp = 0;
             gameOver = true;
             gameRunning = false;
-            showMessage("Totaled!", "Your car is destroyed. Click Start Race to try again.");
+            const isBest = Math.floor(score) > best;
+            if (isBest) { best = Math.floor(score); try { localStorage.setItem("neonracer_best", String(best)); } catch (e) { } }
+            showMessage(isBest ? tr("race_new_best", "🏆 New best!") : "Totaled!", tr("race_over", "Score {s} · Best {b}. Click Start Race to try again.", { s: Math.floor(score), b: best }));
+            try { if (window.NeonProgress) NeonProgress.report({ score: Math.floor(score), stars: score >= 6000 ? 3 : score >= 3000 ? 2 : score >= 1000 ? 1 : 0 }); } catch (e) { /* progress optional */ }
           }
         }
       }
+
+      for (let i = popups.length - 1; i >= 0; i--) { popups[i].life -= deltaMs; popups[i].y -= 0.6 * dt; if (popups[i].life <= 0) popups.splice(i, 1); }
 
       // ----- Particles -----
       for (let i = particles.length - 1; i >= 0; i--) {
@@ -740,11 +767,17 @@
 
     function gameLoop(timestamp) {
       if (!lastTime) lastTime = timestamp;
-      const delta = timestamp - lastTime;
+      const delta = Math.min(50, Math.max(0, timestamp - lastTime));
       lastTime = timestamp;
 
       update(delta);
       render();
+      if (popups.length) {
+        ctx.save();
+        ctx.font = "bold 18px system-ui"; ctx.textAlign = "center";
+        for (const q of popups) { ctx.globalAlpha = Math.min(1, q.life / 400); ctx.fillStyle = "#facc15"; ctx.fillText(q.text, q.x, q.y); }
+        ctx.restore();
+      }
 
       requestAnimationFrame(gameLoop);
     }

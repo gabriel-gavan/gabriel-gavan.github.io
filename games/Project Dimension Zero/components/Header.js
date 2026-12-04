@@ -1,4 +1,5 @@
 import React from 'react';
+import { T } from './i18n.js';
 import { Terminal, Award, UserCircle, BarChart2, Cpu, ShoppingBag, Trophy, Home } from 'lucide-react';
 import html from './html.js';
 
@@ -56,7 +57,7 @@ const Header = ({ onProfileClick, onLeaderboardClick, onSkillTreeClick, onShopCl
           onMouseOver=${(e) => { e.target.style.background = 'rgba(0, 255, 255, 0.2)'; e.target.style.boxShadow = '0 0 10px rgba(0, 255, 255, 0.3)'; }}
           onMouseOut=${(e) => { e.target.style.background = 'rgba(0, 255, 255, 0.1)'; e.target.style.boxShadow = 'none'; }}
         >
-          BACK TO HUB [/index.html]
+          ${T('pdz_back_hub', 'BACK TO HUB [/index.html]')}
         </a>
       </div>
       <div style=${{ display: 'flex', gap: '30px', alignItems: 'center' }}>
@@ -77,7 +78,7 @@ const Header = ({ onProfileClick, onLeaderboardClick, onSkillTreeClick, onShopCl
               transition: 'opacity 0.2s'
             }}
           >
-            <${ShoppingBag} size=${18} /> SHOP
+            <${ShoppingBag} size=${18} /> ${T('pdz_shop', 'SHOP')}
           </button>
           <button 
             onClick=${onSkillTreeClick}
@@ -113,7 +114,7 @@ const Header = ({ onProfileClick, onLeaderboardClick, onSkillTreeClick, onShopCl
               transition: 'opacity 0.2s'
             }}
           >
-            <${Trophy} size=${18} /> BADGES
+            <${Trophy} size=${18} /> ${T('pdz_badges', 'BADGES')}
           </button>
           <button 
             onClick=${onLeaderboardClick}
@@ -131,7 +132,7 @@ const Header = ({ onProfileClick, onLeaderboardClick, onSkillTreeClick, onShopCl
               transition: 'opacity 0.2s'
             }}
           >
-            <${BarChart2} size=${18} /> LEADERBOARD
+            <${BarChart2} size=${18} /> ${T('pdz_leaderboard', 'LEADERBOARD')}
           </button>
         </div>
         <button 

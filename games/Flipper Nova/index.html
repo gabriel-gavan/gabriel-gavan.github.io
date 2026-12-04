@@ -133,7 +133,7 @@
 
   // ---------- state ----------
   let ball, score = 0, balls = 3, ballNo = 1, mult = 1, running = false, plunger = 0, charging = false;
-  let saveT = 0, flash = [], msg = "", msgT = 0, time = 0, inLane = true, targetResetT = 0;
+  let stuckT = 0, saveT = 0, flash = [], msg = "", msgT = 0, time = 0, inLane = true, targetResetT = 0;
   let best = parseInt(localStorage.getItem("flippernova_best") || "0", 10);
   document.getElementById("hBest").textContent = best;
   function newBall() {
@@ -218,6 +218,11 @@
     const sp = Math.hypot(ball.vx, ball.vy);
     if (sp > MAXV) { ball.vx *= MAXV / sp; ball.vy *= MAXV / sp; }
     if (ball.y > H + 20) drain();
+    // a ball wedged somewhere on the table (not cradled on a flipper) gets a small nudge
+    if (!inLane && ball.y < 560 && Math.hypot(ball.vx, ball.vy) < 25) {
+      stuckT += dt;
+      if (stuckT > 2.5) { stuckT = 0; ball.vx += (Math.random() - 0.5) * 160; ball.vy -= 120; say(T("fn_nudge")); }
+    } else stuckT = 0;
   }
   function drain() {
     if (saveT > 0) { say(T("fn_saved")); newBall(); return; }
@@ -267,7 +272,14 @@
   cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
   const keys = { left: false, right: false };
   document.addEventListener("keydown", e => {
-    if (!running) return;
+    if (!running) {
+      // Enter starts / restarts from the start or game-over card
+      if (e.key === "Enter") {
+        const ov = document.querySelector("#startOv.show, #endOv.show");
+        if (ov) { e.preventDefault(); (ov.id === "startOv" ? document.getElementById("startBtn") : document.getElementById("againBtn")).click(); }
+      }
+      return;
+    }
     const k = e.key.toLowerCase();
     if (k === "arrowleft" || k === "z") { keys.left = true; e.preventDefault(); }
     if (k === "arrowright" || k === "m" || k === "/") { keys.right = true; e.preventDefault(); }
@@ -281,6 +293,9 @@
     if ((k === " " || k === "arrowdown") && charging) launch();
     syncFlippers();
   });
+
+  // releasing every flipper when the window loses focus (otherwise a held key keeps them up)
+  window.addEventListener("blur", () => { keys.left = keys.right = false; activePtrs.clear(); if (charging) launch(); syncFlippers(); });
 
   // ---------- drawing ----------
   function line(x1, y1, x2, y2, c, w = 3, glow = 10) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.shadowColor = c; ctx.shadowBlur = glow; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.shadowBlur = 0; }

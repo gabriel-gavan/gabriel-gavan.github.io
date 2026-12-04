@@ -200,6 +200,20 @@
       letter-spacing: 0.02em;
       white-space: nowrap;
     }
+    .modes { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:4px 0 6px; }
+    .mode { appearance:none; border:1px solid rgba(148,163,184,0.3); background:rgba(2,6,23,0.5); color:#cbd5e1;
+      font-weight:800; font-size:12px; border-radius:999px; padding:7px 13px; cursor:pointer; }
+    .mode.on { border-color:#38bdf8; color:#e0f2fe; box-shadow:0 0 12px rgba(56,189,248,0.45); }
+    .rangewrap { max-width:560px; margin:14px auto 4px; }
+    .rangebar { position:relative; height:16px; border-radius:999px; background:rgba(30,41,59,0.8); border:1px solid #1f2937; overflow:hidden; }
+    .rangefill { position:absolute; top:0; bottom:0; background:linear-gradient(90deg,#22d3ee,#a855f7); box-shadow:0 0 14px rgba(168,85,247,0.6); transition:left .35s ease, width .35s ease; }
+    .rangemark { position:absolute; top:-2px; bottom:-2px; width:2px; background:#f8fafc; opacity:.75; }
+    .rangelbl { display:flex; justify-content:space-between; font-size:12px; color:#94a3b8; margin-top:5px; font-weight:800; }
+    .rangelbl b { color:#e0f2fe; }
+    .history { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-top:12px; min-height:28px; }
+    .hchip { font-weight:900; font-size:12px; padding:5px 9px; border-radius:8px; border:1px solid #334155; background:rgba(2,6,23,0.55); }
+    .hchip.up { color:#fbbf24; } .hchip.down { color:#60a5fa; } .hchip.hit { color:#22c55e; border-color:#22c55e; }
+    .input:disabled { opacity:.5; }
 	/* PC-only SEO text container */
 	.pc-only {
 	  display: block;
@@ -242,28 +256,29 @@
 
     <!-- GAME FRAME -->
     <div class="frame" role="application" aria-label="Guess the number game">
-      <div class="subtext" data-i18n="gtn_intro">I’m thinking of a number from <b>1</b> to <b>100</b>. Can you guess it?
-</div>
-
+      <div class="modes" id="modes">
+        <button class="mode" type="button" data-max="50" id="mEasy">Easy · 1–50</button>
+        <button class="mode" type="button" data-max="100" id="mNormal">Normal · 1–100</button>
+        <button class="mode" type="button" data-max="1000" id="mHard">Hard · 1–1000</button>
+      </div>
+      <div class="subtext" id="intro">I’m thinking of a number from 1 to 100. Can you guess it?</div>
       <div class="controls">
-        <input id="guess" class="input" type="number" min="1" max="100" inputmode="numeric" placeholder="Enter 1–100" />
-        <button class="btn primary" id="btnTry" type="button" data-i18n="gtn_try">
-			Try
-			</button>
-
-			<button class="btn" id="btnRestart" type="button" data-i18n="gtn_restart">
-			Restart
-			</button>
+        <input id="guess" class="input" type="number" min="1" max="100" inputmode="numeric" placeholder="1–100" />
+        <button class="btn primary" id="btnTry" type="button">Try</button>
+        <button class="btn" id="btnRestart" type="button">Restart</button>
       </div>
-
+      <div class="rangewrap">
+        <div class="rangebar" id="rangebar"><div class="rangefill" id="rangefill"></div></div>
+        <div class="rangelbl"><span id="rangeLo">1</span><span id="rangeMid"></span><span id="rangeHi">100</span></div>
+      </div>
       <div class="pill-row">
-        <div class="pill" id="triesPill" data-i18n="gtn_tries">Tries: 0</div>
-		<div class="pill" id="bestPill" data-i18n="gtn_best">Best: —</div>
+        <div class="pill" id="triesPill">Tries: 0</div>
+        <div class="pill" id="parPill">Par: 7</div>
+        <div class="pill" id="bestPill">Best: —</div>
       </div>
-
       <p class="msg" id="msg"></p>
-      <div class="hint" data-i18n="gtn_hint">Tip: Press <b>Enter</b> to submit your guess.
-</div>
+      <div class="history" id="history"></div>
+      <div class="hint" id="hint">Tip: Press Enter to submit your guess.</div>
     </div>
 	<div class="pc-only" style="max-width:1200px;margin:40px auto;padding:20px;color:#e5e7eb;font-size:12px;line-height:1.65;">
   
@@ -319,78 +334,91 @@ This neon version highlights each feedback state in glowing colors for instant r
 </div>
 
 <script>
+// Guess the Number: three ranges, a live range bar that narrows with each hint, and a par of
+// ceil(log2(N+1)) tries (what perfect binary search guarantees). Guesses outside the known range are free.
 (() => {
-  const guessEl = document.getElementById("guess");
-  const msgEl = document.getElementById("msg");
-  const btnTry = document.getElementById("btnTry");
-  const btnRestart = document.getElementById("btnRestart");
-  const triesPill = document.getElementById("triesPill");
-  const bestPill = document.getElementById("bestPill");
+  const tr = (k, fb, vars) => { let v = (typeof t === "function") ? t(k) : k; if (!v || v === k) v = fb; Object.keys(vars || {}).forEach(n => { v = v.split("{" + n + "}").join(vars[n]); }); return v; };
+  const $ = id => document.getElementById(id);
+  const guessEl = $("guess"), msgEl = $("msg");
+  const MODES = { 50: { key: "guess_best_easy", name: ["gtn_mode_easy", "Easy"] }, 100: { key: "guess_best", name: ["gtn_mode_normal", "Normal"] }, 1000: { key: "guess_best_hard", name: ["gtn_mode_hard", "Hard"] } };
+  let max = parseInt(localStorage.getItem("guess_mode") || "100", 10); if (!MODES[max]) max = 100;
+  let target = 0, tries = 0, lo = 1, hi = 100, won = false, history = [];
+  const par = () => Math.ceil(Math.log2(max + 1));
+  const best = () => { const v = parseInt(localStorage.getItem(MODES[max].key) || "", 10); return Number.isFinite(v) ? v : null; };
 
-  let target = 0;
-  let tries = 0;
-  let best = Number.isFinite(parseInt(localStorage.getItem("guess_best") || "", 10))
-    ? parseInt(localStorage.getItem("guess_best"), 10)
-    : null;
-
-  function newTarget() {
-    target = (Math.random() * 100 | 0) + 1;
-    tries = 0;
-    msgEl.textContent = "";
-    triesPill.textContent = t("gtn_tries") + ": 0";
-    if (best != null) bestPill.textContent = t("gtn_best") + ": " + best;
-    else bestPill.textContent = t("gtn_best") + ": —";
-    guessEl.value = "";
-    guessEl.focus();
+  function labels() {
+    $("mEasy").textContent = tr("gtn_mode_easy", "Easy") + " · 1–50";
+    $("mNormal").textContent = tr("gtn_mode_normal", "Normal") + " · 1–100";
+    $("mHard").textContent = tr("gtn_mode_hard", "Hard") + " · 1–1000";
+    document.querySelectorAll(".mode").forEach(b => b.classList.toggle("on", +b.dataset.max === max));
+    $("intro").textContent = tr("gtn_intro2", "I’m thinking of a number from 1 to {max}. Can you guess it?", { max });
+    $("btnTry").textContent = tr("gtn_try", "Try");
+    $("btnRestart").textContent = won ? tr("gtn_next", "Next number") : tr("gtn_restart", "Restart");
+    $("hint").textContent = tr("gtn_hint2", "Par is the most tries perfect halving ever needs. Guesses outside the glowing range are free.");
+    guessEl.placeholder = "1–" + max; guessEl.max = String(max);
   }
-
+  function hud() {
+    $("triesPill").textContent = tr("gtn_tries", "Tries") + ": " + tries;
+    $("parPill").textContent = tr("gtn_par", "Par") + ": " + par();
+    const b = best(); $("bestPill").textContent = tr("gtn_best", "Best") + ": " + (b == null ? "—" : b);
+    const span = max - 1 || 1;
+    $("rangefill").style.left = ((lo - 1) / span * 100) + "%";
+    $("rangefill").style.width = (Math.max(0.6, (hi - lo) / span * 100)) + "%";
+    $("rangeLo").innerHTML = "<b>" + lo + "</b>"; $("rangeHi").innerHTML = "<b>" + hi + "</b>";
+    $("rangeMid").textContent = won ? "" : tr("gtn_left", "{n} possible", { n: hi - lo + 1 });
+    $("rangebar").querySelectorAll(".rangemark").forEach(m => m.remove());
+    history.forEach(h => { const m = document.createElement("div"); m.className = "rangemark"; m.style.left = ((h.v - 1) / span * 100) + "%"; $("rangebar").appendChild(m); });
+    $("history").innerHTML = history.map(h => '<span class="hchip ' + h.c + '">' + h.v + (h.c === "up" ? " ⬆" : h.c === "down" ? " ⬇" : " ✓") + "</span>").join("");
+  }
+  function newTarget() {
+    target = (Math.random() * max | 0) + 1;
+    tries = 0; lo = 1; hi = max; won = false; history = [];
+    msgEl.textContent = ""; guessEl.disabled = false; guessEl.value = "";
+    labels(); hud();
+    try { guessEl.focus(); } catch (e) { }
+  }
   function setMessage(text, kind) {
     msgEl.textContent = text;
-    if (kind === "win") msgEl.style.color = "#22c55e";
-    else if (kind === "warn") msgEl.style.color = "#facc15";
-    else msgEl.style.color = "#e5e7eb";
+    msgEl.style.color = kind === "win" ? "#22c55e" : kind === "warn" ? "#facc15" : "#e5e7eb";
   }
-
   function check() {
+    if (won) { newTarget(); return; }
     const v = parseInt(guessEl.value, 10);
-    if (!Number.isFinite(v)) {
-      setMessage(t("gtn_type_number"), "warn");
-      return;
-    }
-    if (v < 1 || v > 100) {
-      setMessage(t("gtn_range_warning"), "warn");
-      return;
-    }
-
+    if (!Number.isFinite(v)) { setMessage(tr("gtn_type_number", "Type a number first 🙂"), "warn"); return; }
+    if (v < 1 || v > max) { setMessage(tr("gtn_range_warning2", "Keep it between 1 and {max}.", { max }), "warn"); return; }
+    if (v < lo) { setMessage(tr("gtn_known_low", "Free hint: you already know it’s at least {n}.", { n: lo }), "warn"); guessEl.select(); return; }
+    if (v > hi) { setMessage(tr("gtn_known_high", "Free hint: you already know it’s at most {n}.", { n: hi }), "warn"); guessEl.select(); return; }
     tries++;
-    triesPill.textContent = t("gtn_tries") + ": " + tries;
-
     if (v === target) {
-      setMessage(t("gtn_correct") + " " + target + ".", "win");
-      if (best == null || tries < best) {
-        best = tries;
-        localStorage.setItem("guess_best", String(best));
-        bestPill.textContent = t("gtn_best") + ": " + best;
-      }
+      won = true; lo = hi = v; history.push({ v, c: "hit" });
+      const p = par(), stars = tries <= p ? 3 : tries <= p + 2 ? 2 : 1;
+      const b = best(), isBest = b == null || tries < b;
+      if (isBest) localStorage.setItem(MODES[max].key, String(tries));
+      setMessage(tr("gtn_correct", "✅ Correct! The number was") + " " + target + ". " + "★".repeat(stars) + "☆".repeat(3 - stars) + (isBest && b != null ? " 🏆" : ""), "win");
+      guessEl.disabled = true;
+      // Only Normal (1–100) feeds the hub best score, so the three ranges never mix.
+      try { if (window.NeonProgress) NeonProgress.report(max === 100 ? { score: tries, lower: true, win: true, stars } : { win: true, stars }); } catch (e) { /* progress optional */ }
+      labels(); hud();
+      try { $("btnRestart").focus(); } catch (e) { }
       setTimeout(() => window.NeonGameBreak && window.NeonGameBreak(), 350);
-    } else if (v < target) {
-      setMessage(t("gtn_too_low"), "");
-    } else {
-      setMessage(t("gtn_too_high"), "");
+      return;
     }
+    if (v < target) { lo = v + 1; history.push({ v, c: "up" }); setMessage(tr("gtn_too_low", "Too low. Try higher ⬆️"), ""); }
+    else { hi = v - 1; history.push({ v, c: "down" }); setMessage(tr("gtn_too_high", "Too high. Try lower ⬇️"), ""); }
+    guessEl.value = ""; hud();
   }
-
-  btnTry.addEventListener("click", (e) => { e.preventDefault(); check(); });
-  btnRestart.addEventListener("click", (e) => { e.preventDefault(); newTarget(); });
-
-  guessEl.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") check();
+  $("btnTry").addEventListener("click", e => { e.preventDefault(); check(); });
+  $("btnRestart").addEventListener("click", e => { e.preventDefault(); newTarget(); });
+  guessEl.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+  window.addEventListener("keydown", e => { if (e.key === "Enter" && won && document.activeElement !== guessEl) { e.preventDefault(); newTarget(); } });
+  $("modes").addEventListener("click", e => {
+    const b = e.target.closest(".mode"); if (!b) return;
+    max = +b.dataset.max; localStorage.setItem("guess_mode", String(max)); newTarget();
   });
-
   newTarget();
+  setTimeout(() => { labels(); hud(); }, 700); // translations load async
 })();
 </script>
-
 <script id="neon-game-break-helper">
 window.NeonGameBreak = window.NeonGameBreak || (function () {
   let lastAdTime = 0;

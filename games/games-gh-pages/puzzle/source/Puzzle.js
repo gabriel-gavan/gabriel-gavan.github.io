@@ -337,6 +337,7 @@ export default class Puzzle {
         if (!this.#metrics.isComplete) {
             return;
         }
+        try { if (window.NeonProgress) NeonProgress.report({ win: true, stars: 3 }); } catch (e) { /* progress optional */ }
 
         if (this.interval) {
             window.clearInterval(this.interval);

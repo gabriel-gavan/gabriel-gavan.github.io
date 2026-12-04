@@ -11,6 +11,7 @@
 </script>
   <meta charset="UTF-8">
   <title>Whack-a-Mole</title>
+  <script src="/js/game-i18n.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
 
@@ -198,7 +199,18 @@
     .cell.mole {
       border-color: rgba(34,197,94,0.7);
       background: rgba(34,197,94,0.12);
+      animation: wamPop 140ms ease-out;
     }
+    .cell.gold { border-color: rgba(250,204,21,0.9); background: rgba(250,204,21,0.16); box-shadow: 0 0 22px rgba(250,204,21,0.45); }
+    .cell.bomb { border-color: rgba(248,113,113,0.8); background: rgba(248,113,113,0.12); }
+    .cell.clock { border-color: rgba(56,189,248,0.85); background: rgba(56,189,248,0.14); }
+    .cell.hit { background: rgba(99,102,241,0.35); transform: scale(0.92); }
+    .cell.bad { background: rgba(239,68,68,0.35); }
+    @keyframes wamPop { from { transform: scale(0.6); } to { transform: scale(1); } }
+    #wamHud { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 4px 0 8px; }
+    #wamHud span { padding: 4px 10px; border-radius: 999px; background: rgba(15,23,42,0.85); border: 1px solid rgba(148,163,184,0.25); font-size: 0.85rem; }
+    #wamCombo.hot { color: #facc15; border-color: rgba(250,204,21,0.6); }
+    #wamBest { color: #facc15; }
 
     #msg {
       min-height: 26px;
@@ -256,20 +268,21 @@
     <!-- GAME HEADER -->
     <div class="game-header">
       <div class="title">🐹 Whack-a-Mole</div>
-      <div><a href="index.html">⬅ Back to Hub</a></div>
+      <div><a href="index.html" data-i18n="g_back">⬅ Back to Hub</a></div>
     </div>
 
     <!-- STATUS / CONTROLS -->
     <div class="panel">
       <div class="pill" id="statusPill">Score: 0 · Time: 30</div>
       <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
-        <button class="btn primary" id="btnRestart" type="button">Restart</button>
+        <button class="btn primary" id="btnRestart" type="button" data-i18n="wam_start">Start</button>
       </div>
     </div>
 
     <!-- GAME FRAME -->
     <div class="frame">
-      <div class="subtext">Click the mole as it appears. You have <b>30 seconds</b>.</div>
+      <div class="subtext" data-i18n="wam_rules">30 seconds. Hit 🐹 (+1), golden 🌟 (+3) and ⏱ (+3 s). Never hit 💣! Hits in a row build a combo.</div>
+      <div id="wamHud"><span id="wamCombo"></span><span id="wamBest"></span></div>
 
       <div id="grid" aria-label="Whack a Mole grid"></div>
       <p id="msg"></p>
@@ -277,7 +290,7 @@
 
     <!-- ✅ EXTRA RESTART BELOW (desktop + mobile) -->
     <div class="controls-below">
-      <button class="btn primary" id="btnRestartBelow" type="button">Restart</button>
+      <button class="btn primary" id="btnRestartBelow" type="button" data-i18n="wam_start">Start</button>
     </div>
 	<div class="pc-only" style="max-width:1200px;margin:40px auto;padding:20px;color:#e5e7eb;font-size:12px;line-height:1.65;">
   
@@ -297,106 +310,146 @@ Speed increases over time, turning this into a thrilling reflex test.
 
 <script>
 (() => {
+  // Neon Whack-a-Mole: moles speed up and multiply over the 30 seconds, golden moles and clocks
+  // are worth chasing, bombs cost points, and hits in a row build a x2/x3 combo.
+  const T = (k, v) => (window.GI18N ? GI18N.t(k, v) : k);
   const grid = document.getElementById("grid");
   const statusPill = document.getElementById("statusPill");
   const msg = document.getElementById("msg");
+  const comboEl = document.getElementById("wamCombo"), bestEl = document.getElementById("wamBest");
+  const ROUND = 30;
+  const KINDS = { mole: { icon: "🐹", pts: 1 }, gold: { icon: "🌟", pts: 3 }, bomb: { icon: "💣", pts: -3 }, clock: { icon: "⏱", pts: 0 } };
+  let score = 0, time = ROUND, combo = 0, hits = 0, running = false, endAt = 0, raf = 0, nextSpawn = 0, startedAt = 0;
+  let live = []; // { i, kind, until }
+  const best = () => parseInt(localStorage.getItem("whack_best") || "0", 10);
 
-  const btnRestart = document.getElementById("btnRestart");
-  const btnRestartBelow = document.getElementById("btnRestartBelow");
-
-  let score = 0;
-  let time = 30;
-  let timer = null;
-  let moleIndex = -1;
-  let running = false;
-
-  // Build grid once
   const cells = [];
   for (let i = 0; i < 9; i++) {
     const d = document.createElement("div");
     d.className = "cell";
     d.setAttribute("role", "button");
     d.setAttribute("aria-label", "Cell " + (i + 1));
-    d.addEventListener("click", () => hit(i));
+    d.addEventListener("pointerdown", e => { e.preventDefault(); hit(i); });
     grid.appendChild(d);
     cells.push(d);
   }
 
+  let actx = null;
+  function beep(f, dur, type) {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || "square"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.08, actx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+      o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime + dur);
+    } catch (e) { /* no audio */ }
+  }
+
+  const mult = () => combo >= 10 ? 3 : combo >= 5 ? 2 : 1;
   function updateStatus() {
-    statusPill.textContent = `Score: ${score} · Time: ${time}`;
+    statusPill.textContent = T("wam_status", { score, time: Math.max(0, Math.ceil(time)) });
+    comboEl.textContent = T("wam_combo", { n: combo, x: mult() });
+    comboEl.classList.toggle("hot", mult() > 1);
+    const b = best();
+    bestEl.textContent = T("wam_best", { n: b });
+    bestEl.hidden = !b;
   }
-
-  function clearMole() {
-    for (let i = 0; i < cells.length; i++) {
-      cells[i].classList.remove("mole");
-      cells[i].textContent = "";
-    }
-    moleIndex = -1;
+  function draw(i) {
+    const m = live.find(x => x.i === i), c = cells[i];
+    c.classList.remove("mole", "gold", "bomb", "clock");
+    c.textContent = "";
+    if (!m) return;
+    c.classList.add("mole");
+    if (m.kind !== "mole") c.classList.add(m.kind);
+    c.textContent = KINDS[m.kind].icon;
   }
+  function flashCell(i, cls) { const c = cells[i]; c.classList.add(cls); setTimeout(() => c.classList.remove(cls), 140); }
 
-  function spawnMole() {
-    clearMole();
-    moleIndex = (Math.random() * 9) | 0;
-    cells[moleIndex].classList.add("mole");
-    cells[moleIndex].textContent = "🐹";
+  function spawn(now) {
+    const t = (now - startedAt) / 1000; // seconds into the round
+    const free = [...Array(9).keys()].filter(i => !live.some(m => m.i === i));
+    if (!free.length) return;
+    const i = free[(Math.random() * free.length) | 0];
+    const r = Math.random();
+    const kind = t > 4 && r < 0.14 ? "bomb" : r < 0.24 ? "gold" : r < 0.28 ? "clock" : "mole";
+    const life = Math.max(520, 1150 - t * 22) * (kind === "gold" ? 0.75 : kind === "bomb" ? 1.4 : 1);
+    live.push({ i, kind, until: now + life });
+    draw(i);
   }
-
   function hit(i) {
     if (!running) return;
-    if (i === moleIndex) {
-      score++;
-      updateStatus();
-      // immediately remove so you can't double-tap it
-      cells[moleIndex].classList.remove("mole");
-      cells[moleIndex].textContent = "";
-      moleIndex = -1;
+    const k = live.findIndex(m => m.i === i);
+    if (k < 0) { combo = 0; flashCell(i, "bad"); updateStatus(); return; } // whiffed: combo lost
+    const m = live[k];
+    live.splice(k, 1); draw(i);
+    if (m.kind === "bomb") { score = Math.max(0, score - 3); combo = 0; flashCell(i, "bad"); beep(110, 0.3, "sawtooth"); }
+    else {
+      combo++; hits++;
+      if (m.kind === "clock") { endAt += 3000; beep(880, 0.12, "triangle"); }
+      score += KINDS[m.kind].pts * mult();
+      flashCell(i, "hit");
+      beep(m.kind === "gold" ? 990 : 520 + Math.min(combo, 12) * 30, 0.07);
     }
-  }
-
-  function endGame() {
-  try{ window.NeonGameAds && window.NeonGameAds.trigger('end_game_function'); }catch(e){}
-    running = false;
-    if (timer) { clearInterval(timer); timer = null; }
-    clearMole();
-    msg.textContent = `⏱ Time's up! Final score: ${score}`;
-  }
-
-  function tick() {
-    if (!running) return;
-
-    time--;
     updateStatus();
-
-    if (time <= 0) {
-      endGame();
-    } else {
-      spawnMole();
-    }
   }
-
+  function loop(now) {
+    if (!running) return;
+    time = (endAt - now) / 1000;
+    // moles that got away break the combo (bombs and clocks just leave)
+    for (let k = live.length - 1; k >= 0; k--) {
+      const m = live[k];
+      if (now >= m.until) { live.splice(k, 1); draw(m.i); if (m.kind === "mole" || m.kind === "gold") combo = 0; }
+    }
+    if (now >= nextSpawn) {
+      const t = (now - startedAt) / 1000;
+      const maxLive = t > 18 ? 3 : t > 8 ? 2 : 1;
+      if (live.length < maxLive) spawn(now);
+      nextSpawn = now + Math.max(330, 800 - t * 16) * (0.7 + Math.random() * 0.6);
+    }
+    updateStatus();
+    if (time <= 0) { endGame(); return; }
+    raf = requestAnimationFrame(loop);
+  }
+  function endGame() {
+    try { window.NeonGameAds && window.NeonGameAds.trigger('end_game_function'); } catch (e) {}
+    running = false; cancelAnimationFrame(raf);
+    live = []; for (let i = 0; i < 9; i++) draw(i);
+    time = 0;
+    const b = best(), isBest = score > b;
+    if (isBest) localStorage.setItem("whack_best", String(score));
+    msg.textContent = T("wam_end", { score }) + (isBest && score > 0 ? " " + T("wam_new_best") : "");
+    updateStatus();
+    setStartLabel(T("wam_again"));
+    try { if (window.NeonProgress) NeonProgress.report({ score: score, stars: score >= 120 ? 3 : score >= 70 ? 2 : score >= 30 ? 1 : 0 }); } catch (e) { /* progress optional */ }
+  }
+  function setStartLabel(text) {
+    ["btnRestart", "btnRestartBelow"].forEach(id => { const b = document.getElementById(id); b.textContent = text; b.removeAttribute("data-i18n"); });
+  }
   function start() {
-    score = 0;
-    time = 30;
+    cancelAnimationFrame(raf);
+    score = 0; combo = 0; hits = 0; live = [];
+    for (let i = 0; i < 9; i++) draw(i);
     msg.textContent = "";
     running = true;
+    startedAt = performance.now(); endAt = startedAt + ROUND * 1000; nextSpawn = startedAt + 350; time = ROUND;
+    setStartLabel(T("wam_restart"));
     updateStatus();
-
-    clearMole();
-    spawnMole();
-
-    if (timer) clearInterval(timer);
-    timer = setInterval(tick, 1000);
+    raf = requestAnimationFrame(loop);
   }
+  document.getElementById("btnRestart").addEventListener("click", e => { e.preventDefault(); start(); });
+  document.getElementById("btnRestartBelow").addEventListener("click", e => { e.preventDefault(); start(); });
 
-  btnRestart.addEventListener("click", (e) => { e.preventDefault(); start(); });
-  btnRestartBelow.addEventListener("click", (e) => { e.preventDefault(); start(); });
-
-  // Optional: press R to restart
-  window.addEventListener("keydown", (e) => {
-    if (e.key.toLowerCase() === "r") start();
+  // keyboard: Q W E / A S D / Z X C or the number pad (7 8 9 on top); R restarts
+  const KEYMAP = { q: 0, w: 1, e: 2, a: 3, s: 4, d: 5, z: 6, x: 7, c: 8, "7": 0, "8": 1, "9": 2, "4": 3, "5": 4, "6": 5, "1": 6, "2": 7, "3": 8 };
+  window.addEventListener("keydown", e => {
+    const k = e.key.toLowerCase();
+    if (k === "r") { start(); return; }
+    if (k in KEYMAP && running) hit(KEYMAP[k]);
   });
 
-  start();
+  updateStatus();
+  msg.textContent = "";
+  if (window.GI18N) GI18N.ready.then(() => { updateStatus(); if (!running && !msg.textContent) msg.textContent = T("wam_ready"); });
 })();
 </script>
 

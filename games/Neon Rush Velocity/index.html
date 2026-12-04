@@ -11,7 +11,7 @@
 </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Game Title</title>
+    <title>Neon Rush Velocity – 3D Neon Racer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
@@ -935,7 +935,7 @@
       <!-- NEW: INTRO SCREEN -->
       <div id="intro-screen">
         <div class="intro-title">NEON RUNNER</div>
-        <div class="tap-to-enter" id="tap-to-enter">TAP TO ENTER</div>
+        <div class="tap-to-enter" id="tap-to-enter" data-i18n="nrv_tap">TAP TO ENTER</div>
       </div>
 
       <!-- NEW START SCREEN OVERLAY -->
@@ -953,7 +953,7 @@
         </div>
 
         <div class="side-menu left">
-			<div class="icon-btn" id="back-to-hub-btn" title="Back to Hub">🏠</div>
+			<div class="icon-btn" id="back-to-hub-btn" title="Back to Hub" data-i18n-title="nrv_hub_title">🏠</div>
             <div class="icon-btn" id="open-missions-btn">✅<div class="notif-dot">!</div></div>
             <div class="icon-btn">🏆</div>
             <div class="icon-btn">🎁</div>
@@ -986,7 +986,7 @@
             </div>
         </div>
 
-        <div class="btn" id="shop-back-btn">Back</div>
+        <div class="btn" id="shop-back-btn" data-i18n="nrv_back">Back</div>
 
         <!-- Carousel for Skins and Boards -->
         <div class="shop-carousel-container" id="shop-carousel">
@@ -1005,37 +1005,37 @@
         </div>
 
         <div class="shop-footer-tabs">
-            <button class="footer-tab-btn active" data-tab="characters">Skins</button>
-            <button class="footer-tab-btn" data-tab="boards">Boards</button>
-            <button class="footer-tab-btn" data-tab="upgrades">Upgrades</button>
+            <button class="footer-tab-btn active" data-tab="characters" data-i18n="nrv_skins">Skins</button>
+            <button class="footer-tab-btn" data-tab="boards" data-i18n="nrv_boards">Boards</button>
+            <button class="footer-tab-btn" data-tab="upgrades" data-i18n="nrv_upgrades">Upgrades</button>
         </div>
       </div>
 
       <div id="missions-menu" style="display:none">
         <img src="assets/player-front-run-f3.webp" class="game-over-hero-bg" alt="hero background">
         <div class="missions-frame">
-            <div class="missions-header">DAILY MISSIONS</div>
+            <div class="missions-header" data-i18n="nrv_daily_missions">DAILY MISSIONS</div>
             <div class="mission-cards-container" id="main-missions">
                 <!-- Mission Cards -->
             </div>
-            <button class="btn" id="close-missions-btn">CONTINUE</button>
+            <button class="btn" id="close-missions-btn" data-i18n="nrv_continue">CONTINUE</button>
         </div>
       </div>
 
       <div id="settings-menu" style="display:none">
         <img src="assets/player-front-run-f3.webp" class="game-over-hero-bg" alt="hero background">
-        <h1>SETTINGS</h1>
+        <h1 data-i18n="nrv_settings">SETTINGS</h1>
         <div style="width: 300px; display: flex; flex-direction: column; gap: 20px; margin: 30px 0;">
             <div style="display:flex; justify-content: space-between; align-items: center;">
-                <span>Audio</span>
+                <span data-i18n="nrv_audio">Audio</span>
                 <input type="range" min="0" max="1" step="0.1" value="1" id="audio-slider" style="pointer-events: auto;">
             </div>
             <div style="display:flex; justify-content: space-between; align-items: center;">
-                <span>Vibration</span>
+                <span data-i18n="nrv_vibration">Vibration</span>
                 <input type="checkbox" checked id="vibrate-toggle" style="pointer-events: auto; width: 20px; height: 20px;">
             </div>
         </div>
-        <button class="btn" id="close-settings-btn">Back</button>
+        <button class="btn" id="close-settings-btn" data-i18n="nrv_back">Back</button>
       </div>
 
       <div id="hud-ui">
@@ -1043,7 +1043,7 @@
             <div class="pause-btn" id="pause-btn">⏸</div>
             <div class="hud-score-pod">
                 <div class="hud-multiplier" id="hud-combo">x1</div>
-                <div style="font-size: 10px; opacity: 0.6;">SCORE</div>
+                <div style="font-size: 10px; opacity: 0.6;" data-i18n="nrv_score_caps">SCORE</div>
                 <div id="score-val" style="font-size: 24px; font-weight: bold;">0</div>
             </div>
             <div class="hud-coin-pod">
@@ -1077,34 +1077,35 @@
 
       <div id="game-over">
         <img src="assets/player-front-run-f3.webp" class="game-over-hero-bg" alt="hero background">
-        <div class="game-over-title">GAME OVER</div>
+        <div class="game-over-title" data-i18n="nrv_game_over">GAME OVER</div>
         
         <div class="game-over-content">
             <div class="stats-banner">
-                <div class="best-badge">BEST</div>
-                <div class="stats-label">Score</div>
+                <div class="best-badge" data-i18n="nrv_best">BEST</div>
+                <div class="stats-label" data-i18n="g_score">Score</div>
                 <div id="final-score" class="stats-value">0</div>
             </div>
             
             <div class="stats-banner gold">
-                <div class="stats-label">Coins</div>
+                <div class="stats-label" data-i18n="nrv_coins">Coins</div>
                 <div id="final-coins" class="stats-value">0</div>
             </div>
 
             <div style="margin-top: 20px; align-self: center; text-align: center; width: 100%;">
-                <div style="font-size: 14px; opacity: 0.8; margin-bottom: 10px;">Distance: <span id="final-distance">0</span>m</div>
+                <div style="font-size: 14px; opacity: 0.8; margin-bottom: 10px;"><span data-i18n="nrv_distance">Distance</span>: <span id="final-distance">0</span>m</div>
                 <div class="mission-list" id="end-missions" style="width: 100%; max-width: 350px; margin: 0 auto;"></div>
             </div>
         </div>
 
         <div class="bottom-action-bar">
-            <div class="action-btn" id="back-to-hub-over-btn" title="Back to Hub">🌐</div>
-            <div class="action-btn" id="go-home-btn" title="Main Menu">🏠</div>
+            <div class="action-btn" id="back-to-hub-over-btn" title="Back to Hub" data-i18n-title="nrv_hub_title">🌐</div>
+            <div class="action-btn" id="go-home-btn" title="Main Menu" data-i18n-title="sr_menu">🏠</div>
             <div class="action-btn" id="open-upgrades-btn">🔝</div>
-            <div class="action-btn play" id="restart-btn">Retry</div>
+            <div class="action-btn play" id="restart-btn" data-i18n="nrv_retry">Retry</div>
         </div>
       </div>
     </div>
+    <script src="/js/game-i18n.js"></script>
     <script type="module" src="main.js"></script>
     <script src="https://storage.googleapis.com/rosebud_staticfiles/ChatManager.js"></script>
     <script src="https://storage.googleapis.com/rosebud_staticfiles/ImageGenerator.js"></script>

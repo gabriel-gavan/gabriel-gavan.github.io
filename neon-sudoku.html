@@ -10,7 +10,7 @@
   gtag('config', 'AW-18053605335');
 </script>
 <meta charset="UTF-8">
-<title>Neon Arena – Sudoku Deluxe</title>
+<title>Neon Sudoku Deluxe</title>
 <meta name="viewport"      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
 <style>
@@ -326,6 +326,7 @@ body {
 
 
 </style>
+<script src="/js/game-i18n.js"></script>
 </head>
 
 <body>
@@ -369,7 +370,7 @@ body {
          border-radius:8px;
          box-shadow:0 0 10px rgba(56,189,248,0.45);
        ">
-      ⬅ Back to Hub
+      <span data-i18n="g_back">⬅ Back to Hub</span>
     </a>
   </div>
 </div>
@@ -380,16 +381,16 @@ body {
 
         <div class="sidebar">
           <div class="sbtitle">
-            <span>Controls</span>
+            <span data-i18n="ns_controls">Controls</span>
             <span class="badge" id="difficultyBadge">Medium</span>
           </div>
 
-          <div class="metric"><span>Time</span><b id="timeTxt">00:00</b></div>
-          <div class="metric"><span>Moves</span><b id="movesTxt">0</b></div>
+          <div class="metric"><span data-i18n="ns_time">Time</span><b id="timeTxt">00:00</b></div>
+          <div class="metric"><span data-i18n="ns_moves">Moves</span><b id="movesTxt">0</b></div>
 
           <div class="row">
-            <button class="sbbtn" onclick="newClassic()">New Game</button>
-            <button class="sbbtn secondary" onclick="startDaily()">Daily</button>
+            <button class="sbbtn" onclick="newClassic()" data-i18n="ns_new">New Game</button>
+            <button class="sbbtn secondary" onclick="startDaily()" data-i18n="ns_daily">Daily</button>
           </div>
 
           <select id="diff" class="sbsel" onchange="setDifficulty(this.value)">
@@ -400,29 +401,27 @@ body {
           </select>
 
           <div class="row">
-            <button class="sbbtn" onclick="checkWin()">Check</button>
-            <button class="sbbtn" onclick="solvePuzzle()">Solve</button>
+            <button class="sbbtn" onclick="checkWin()" data-i18n="ns_check">Check</button>
+            <button class="sbbtn" onclick="solvePuzzle()" data-i18n="ns_solve">Solve</button>
           </div>
 
           <div class="sbsep"></div>
 
           <div class="row">
-            <button class="sbbtn secondary" onclick="showLeaderboard()">Leaderboard</button>
-            <button class="sbbtn danger secondary" onclick="clearAutosave()">Clear Autosave</button>
+            <button class="sbbtn secondary" onclick="showLeaderboard()" data-i18n="ns_lb">Leaderboard</button>
+            <button class="sbbtn danger secondary" onclick="clearAutosave()" data-i18n="ns_clear_auto">Clear Autosave</button>
           </div>
 
-          <div class="small" id="hintTxt">
-            Tip: click a cell then type 1–9. Backspace to clear.
-          </div>
+          <div class="small" id="hintTxt" data-i18n="ns_tip">Tip: click a cell then type 1–9. Backspace to clear.</div>
 			<div class="sbsep"></div>
 
-			  <b style="color:#38bdf8;">How to Play</b><br>
-			  • Click a cell to select it<br>
-			  • Press 1–9 to fill<br>
-			  • Backspace to clear<br>
-			  • Check = validate<br>
-			  • Solve = auto-complete<br>
-			  <button class="sbbtn secondary" onclick="openHTP()" style="margin-top:10px;">More…</button>
+			  <b style="color:#38bdf8;" data-i18n="ns_htp">How to Play</b><br>
+			  <div style="white-space:pre-line" data-i18n="ns_htp_short">• Click a cell to select it
+			  • Press 1–9 to fill
+			  • Backspace to clear
+			  • Check = validate
+			  • Solve = auto-complete</div>
+			  <button class="sbbtn secondary" onclick="openHTP()" style="margin-top:10px;" data-i18n="ns_more">More…</button>
 			</div>
         </div>
  
@@ -545,6 +544,7 @@ let solution=[...Array(9)].map(()=>Array(9).fill(0));
 let fixed=[...Array(9)].map(()=>Array(9).fill(false));
 let selected=null;
 let moves=0;
+let assisted=false; // set by Solve: a solved-for-you board never counts as a win
 
 let mode="classic"; // classic | daily
 let currentDifficultyClues=35; // clues count
@@ -562,18 +562,32 @@ function fmtTime(s){
   const ss=s%60;
   return (m<10?'0':'')+m+':'+(ss<10?'0':'')+ss;
 }
+// translated text (shared game helper); English fallback when a key is missing
+function L(k, fb, vars){
+  let v = window.GI18N ? GI18N.t(k, vars) : "";
+  if (!v || v === k) { v = fb; Object.keys(vars || {}).forEach(n => { v = v.split("{" + n + "}").join(vars[n]); }); }
+  return v;
+}
+function diffName(v){ return v>=40?L("ns_easy","Easy"):v>=35?L("ns_medium","Medium"):v>=30?L("ns_hard","Hard"):L("ns_expert","Expert"); }
+function applyDynamicText(){
+  setModeLabel(); setDifficultyBadge();
+  document.querySelectorAll("#diff option").forEach(o => { o.textContent = L("ns_opt", "{d} ({n} clues)", { d: diffName(+o.value), n: o.value }); });
+  const st = document.getElementById("statusLabel");
+  if (st && st.textContent.trim() === "Autosave: ON") st.textContent = L("ns_autosave_on", "Autosave: ON");
+}
+if (window.GI18N) GI18N.ready.then(() => { try { applyDynamicText(); } catch (e) { /* page not ready */ } });
 function setModeLabel(){
   const el=document.getElementById("modeLabel");
   if(mode==="daily"){
-    el.textContent="Daily • "+dailySeed();
+    el.textContent=L("ns_daily_label","Daily • {d}",{d:dailySeed()});
   } else {
-    el.textContent="Classic";
+    el.textContent=L("ns_classic","Classic");
   }
 }
 function setDifficultyBadge(){
   const badge=document.getElementById("difficultyBadge");
   const v=currentDifficultyClues;
-  badge.textContent = (v>=40?"Easy":v>=35?"Medium":v>=30?"Hard":"Expert");
+  badge.textContent = diffName(v);
 }
 function toast(msg){
   const t=document.getElementById("toast");
@@ -658,10 +672,17 @@ function focusMobileInput() {
 /* ==========================
    Input handling
 ========================== */
+function afterInput(){
+  // the board checks itself once every cell is filled
+  if(!assisted && puzzle.every(row=>row.every(v=>v!==0)) && timerInt) checkWin();
+}
 document.addEventListener("keydown",e=>{
   if(!selected) return;
   const {r,c}=selected;
-  if(fixed[r][c]) { toast("This cell is fixed."); return; }
+  const mv={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];
+  if(mv){ e.preventDefault(); selectCell((r+mv[0]+9)%9,(c+mv[1]+9)%9); return; }
+  if(!/^[1-9]$/.test(e.key) && e.key!=="Backspace" && e.key!=="Delete" && e.key!=="0") return;
+  if(fixed[r][c]) { toast(L("ns_fixed","This cell is fixed.")); return; }
 
   if(e.key>='1' && e.key<='9'){
     const n=parseInt(e.key);
@@ -670,8 +691,9 @@ document.addEventListener("keydown",e=>{
     document.getElementById("movesTxt").textContent=String(moves);
     render(); selectCell(r,c);
     autosaveSoon();
+    afterInput();
   }
-  if(e.key==="Backspace" || e.key==="Delete"){
+  if(e.key==="Backspace" || e.key==="Delete" || e.key==="0"){
     puzzle[r][c]=0;
     moves++;
     document.getElementById("movesTxt").textContent=String(moves);
@@ -694,7 +716,9 @@ document.getElementById("mobileInput").addEventListener("input", e => {
     render();
     selectCell(r,c);
     autosaveSoon();
+    afterInput();
   }
+  e.target.value = "";
 });
 
 
@@ -774,19 +798,59 @@ function generateSolvedWithSeed(seedInt){
   fill();
   return b;
 }
+// Counts solutions up to `limit` with bitmasks and "fewest candidates first", fast enough to test every hole.
+function countSolutions(b, limit){
+  const g=b.map(row=>row.slice());
+  const rowM=Array(9).fill(0), colM=Array(9).fill(0), boxM=Array(9).fill(0);
+  for(let r=0;r<9;r++) for(let c=0;c<9;c++){ const v=g[r][c]; if(v){ const bit=1<<v; rowM[r]|=bit; colM[c]|=bit; boxM[(r/3|0)*3+(c/3|0)]|=bit; } }
+  let count=0;
+  function go(){
+    let br=-1, bc=-1, bestMask=0, bestN=10;
+    for(let r=0;r<9;r++) for(let c=0;c<9;c++){
+      if(g[r][c]) continue;
+      const m=~(rowM[r]|colM[c]|boxM[(r/3|0)*3+(c/3|0)]) & 0x3FE;
+      let n=0, x=m; while(x){ x&=x-1; n++; }
+      if(n<bestN){ bestN=n; br=r; bc=c; bestMask=m; if(n<=1) break; }
+    }
+    if(br<0){ count++; return count>=limit; }
+    if(bestN===0) return false;
+    const bx=(br/3|0)*3+(bc/3|0);
+    for(let v=1;v<=9;v++){
+      const bit=1<<v; if(!(bestMask&bit)) continue;
+      g[br][bc]=v; rowM[br]|=bit; colM[bc]|=bit; boxM[bx]|=bit;
+      if(go()) return true;
+      g[br][bc]=0; rowM[br]&=~bit; colM[bc]&=~bit; boxM[bx]&=~bit;
+    }
+    return false;
+  }
+  go();
+  return count;
+}
 function makePuzzleFromSolution(sol, clues, seedInt){
   const rand=rng(seedInt+1337);
   const p=JSON.parse(JSON.stringify(sol));
-  let removed=81-clues;
-  while(removed>0){
-    const r=Math.floor(rand()*9);
-    const c=Math.floor(rand()*9);
-    if(p[r][c]!==0){
-      p[r][c]=0;
-      removed--;
-    }
+  const cells=shuffled([...Array(81).keys()], rand);
+  let left=81;
+  for(const k of cells){
+    if(left<=clues) break;
+    const r=(k/9)|0, c=k%9, keep=p[r][c];
+    p[r][c]=0;
+    if(countSolutions(p,2)!==1) p[r][c]=keep; else left--;
   }
   return p;
+}
+// A board is solved when every row, column and box holds 1-9 and the given clues are untouched,
+// so any correct solution counts, not only the stored one.
+function isSolvedGrid(){
+  for(let i=0;i<9;i++){
+    const R=new Set(), C=new Set(), B=new Set();
+    for(let j=0;j<9;j++){
+      R.add(puzzle[i][j]); C.add(puzzle[j][i]);
+      B.add(puzzle[(i/3|0)*3+(j/3|0)][(i%3)*3+j%3]);
+    }
+    if(R.has(0)||R.size!==9||C.size!==9||B.size!==9) return false;
+  }
+  return true;
 }
 function buildFixedFromPuzzle(p){
   fixed=[...Array(9)].map(()=>Array(9).fill(false));
@@ -811,21 +875,16 @@ function newClassic(){
   setModeLabel();
   setDifficultyBadge();
   resetCounters();
-  const b=[...Array(9)].map(()=>Array(9).fill(0));
-  solveBoard(b);
-  solution=JSON.parse(JSON.stringify(b));
-  puzzle=JSON.parse(JSON.stringify(b));
-  // remove to get clues
-  let rem=81-currentDifficultyClues;
-  while(rem>0){
-    const r=Math.floor(Math.random()*9), c=Math.floor(Math.random()*9);
-    if(puzzle[r][c]!==0){ puzzle[r][c]=0; rem--; }
-  }
+  assisted=false;
+  // A fresh random grid every time (a plain backtracking solve of an empty board always gives the same one).
+  const seed=1+Math.floor(Math.random()*2147483000);
+  solution=generateSolvedWithSeed(seed);
+  puzzle=makePuzzleFromSolution(solution, currentDifficultyClues, seed);
   buildFixedFromPuzzle(puzzle);
   render();
   startTimer();
   autosaveSoon(true);
-  toast("New classic puzzle");
+  toast(L("ns_new_toast","New classic puzzle"));
 }
 
 function startDaily(){
@@ -833,6 +892,7 @@ function startDaily(){
   setModeLabel();
   setDifficultyBadge();
   resetCounters();
+  assisted=false;
   const seedStr=dailySeed();
   const seedInt=parseInt(seedStr,10);
   solution=generateSolvedWithSeed(seedInt);
@@ -841,7 +901,7 @@ function startDaily(){
   render();
   startTimer();
   autosaveSoon(true);
-  toast("Daily puzzle loaded");
+  toast(L("ns_daily_loaded","Daily puzzle loaded"));
 }
 
 /* ==========================
@@ -858,7 +918,7 @@ function markErrors(){
       }
     }
   }
-  if(badCount>0) toast(`${badCount} incorrect cell(s) highlighted`);
+  if(badCount>0) toast(L("ns_incorrect","{n} incorrect cell(s) highlighted",{n:badCount}));
   return badCount;
 }
 
@@ -866,16 +926,11 @@ function checkWin(){
   // clear previous bad flags (keep selection highlight done by selectCell)
   document.querySelectorAll(".cell").forEach(e=>e.classList.remove("bad"));
 
-  // fast validate
-  let ok=true;
-  for(let r=0;r<9;r++){
-    for(let c=0;c<9;c++){
-      if(puzzle[r][c]!==solution[r][c]){ ok=false; }
-    }
-  }
+  if(assisted){ toast(L("ns_assisted","Solved with the Solve button — start a new game to score.")); return; }
+  const ok=isSolvedGrid();
   if(!ok){
     markErrors();
-    alert("❌ Incorrect. I highlighted wrong cells.");
+    toast(L("ns_not_quite","❌ Not quite — the wrong cells are highlighted."));
     return;
   }
 
@@ -891,17 +946,23 @@ function checkWin(){
   };
   addToLeaderboard(entry);
   clearAutosave(true);
-  alert(`🎉 Correct!\nTime: ${fmtTime(time)}\nMoves: ${moves}`);
+  try { if (window.NeonProgress) NeonProgress.report({ win: true, stars: time < 600 ? 3 : time < 1200 ? 2 : 1 }); } catch (e) { /* progress optional */ }
+  toast(L("ns_win","🎉 Solved! Time {t} · {m} moves",{t:fmtTime(time),m:moves}));
+  // the ad helper looks for English "puzzle solved" text; call it directly so every language gets the break
+  setTimeout(() => { try { if (window.NeonGameAds && NeonGameAds.trigger) NeonGameAds.trigger("puzzle_solved"); } catch (e) { /* ads optional */ } }, 1800);
+  const tEl = document.getElementById("toast");
+  if (tEl) { clearTimeout(toast._tm); toast._tm = setTimeout(() => tEl.classList.remove("show"), 5000); }
 }
 
 function solvePuzzle(){
-  if(!confirm("Solve will fill in the entire puzzle. Continue?")) return;
+  if(!confirm(L("ns_confirm_solve","Solve will fill in the entire puzzle. Continue?"))) return;
   puzzle=JSON.parse(JSON.stringify(solution));
   buildFixedFromPuzzle(puzzle);
+  assisted=true;
   render();
   stopTimer();
   autosaveSoon(true);
-  toast("Solved");
+  toast(L("ns_solved","Solved"));
 }
 
 /* ==========================
@@ -952,34 +1013,34 @@ function showLeaderboard(tab){
   let html = `
     <h2>${title}</h2>
     <div class="lbTabs">
-      ${tabBtn("classic","Classic")}
-      ${tabBtn("daily","Daily")}
+      ${tabBtn("classic",L("ns_classic","Classic"))}
+      ${tabBtn("daily",L("ns_daily","Daily"))}
     </div>
     <table class="lbTable">
       <thead>
         <tr>
           <th>#</th>
-          <th>${current==="daily" ? "Date" : "Mode"}</th>
-          <th>Difficulty</th>
-          <th class="lbRight">Time</th>
-          <th class="lbRight">Moves</th>
+          <th>${current==="daily" ? L("ns_date","Date") : L("ns_mode","Mode")}</th>
+          <th>${L("ns_difficulty","Difficulty")}</th>
+          <th class="lbRight">${L("ns_time","Time")}</th>
+          <th class="lbRight">${L("ns_moves","Moves")}</th>
         </tr>
       </thead>
       <tbody>
         ${rows.length? rows.map((e,i)=>`
           <tr>
             <td>${i+1}</td>
-            <td>${current==="daily" ? (e.date||"-") : "Classic"}</td>
-            <td>${e.difficulty} clues</td>
+            <td>${current==="daily" ? (e.date||"-") : L("ns_classic","Classic")}</td>
+            <td>${L("ns_clues_n","{n} clues",{n:e.difficulty})}</td>
             <td class="lbRight">${fmtTime(e.time)}</td>
             <td class="lbRight">${e.moves}</td>
           </tr>
-        `).join("") : `<tr><td colspan="5" style="color:#94a3b8;padding:10px;">No scores yet. Finish a puzzle to record one.</td></tr>`}
+        `).join("") : `<tr><td colspan="5" style="color:#94a3b8;padding:10px;">${L("ns_no_scores","No scores yet. Finish a puzzle to record one.")}</td></tr>`}
       </tbody>
     </table>
     <div class="lbFooter">
-      <button class="sbbtn secondary" id="lbClose">Close</button>
-      <button class="sbbtn danger secondary" id="lbClear">Clear Leaderboard</button>
+      <button class="sbbtn secondary" id="lbClose">${L("g_close","Close")}</button>
+      <button class="sbbtn danger secondary" id="lbClear">${L("ns_clear_lb","Clear Leaderboard")}</button>
     </div>
   `;
   panel.innerHTML=html;
@@ -990,7 +1051,7 @@ function showLeaderboard(tab){
   });
   panel.querySelector("#lbClose").onclick=closeLB;
   panel.querySelector("#lbClear").onclick=()=>{
-    if(confirm("Clear leaderboard?")){
+    if(confirm(L("ns_confirm_clear","Clear leaderboard?"))){
       localStorage.removeItem(LB_KEY);
       showLeaderboard(current);
     }
@@ -1022,13 +1083,14 @@ function autosaveNow(){
     moves,
     puzzle,
     solution,
-    fixed
+    fixed,
+    assisted
   };
   try{
     localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(data));
-    document.getElementById("statusLabel").textContent="Autosave: ON";
+    document.getElementById("statusLabel").textContent=L("ns_autosave_on","Autosave: ON");
   }catch(e){
-    document.getElementById("statusLabel").textContent="Autosave: FAILED";
+    document.getElementById("statusLabel").textContent=L("ns_autosave_fail","Autosave: FAILED");
   }
 }
 function loadAutosave(){
@@ -1057,7 +1119,8 @@ function loadAutosave(){
     moves=parseInt(data.moves||0);
     puzzle=data.puzzle;
     solution=data.solution;
-    fixed=data.fixed || buildFixedFromPuzzle(puzzle);
+    if(data.fixed) fixed=data.fixed; else buildFixedFromPuzzle(puzzle);
+    assisted=!!data.assisted;
 
     setModeLabel();
     setDifficultyBadge();
@@ -1066,7 +1129,7 @@ function loadAutosave(){
     document.getElementById("movesTxt").textContent=String(moves);
     render();
     startTimer();
-    toast("Autosave restored");
+    toast(L("ns_restored","Autosave restored"));
     return true;
   }catch(e){
     return false;
@@ -1074,7 +1137,7 @@ function loadAutosave(){
 }
 function clearAutosave(silent=false){
   localStorage.removeItem(AUTOSAVE_KEY);
-  if(!silent) toast("Autosave cleared");
+  if(!silent) toast(L("ns_cleared","Autosave cleared"));
 }
 
 /* ==========================
@@ -1095,19 +1158,19 @@ if(!loadAutosave()){
 
 <div id="htpOverlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);display:none;justify-content:center;align-items:center;z-index:99999;">
   <div style="background:#0f172a;padding:20px;border-radius:12px;border:2px solid #38bdf8;max-width:600px;max-height:80vh;overflow:auto;box-shadow:0 0 25px rgba(56,189,248,0.55);color:white;">
-    <h2 style="color:#38bdf8;text-align:center;margin-bottom:10px;">How to Play Sudoku</h2>
-    <p><b>Goal:</b> Fill the 9×9 grid so every row, column, and 3×3 block contains digits 1 to 9 exactly once.</p>
-    <p><b>Select:</b> Click a cell. Its row, column and block will highlight.</p>
-    <p><b>Enter Numbers:</b> Press keys 1–9 on your keyboard.</p>
-    <p><b>Erase:</b> Press Backspace/Delete to clear the selected cell.</p>
-    <p><b>Fixed Cells:</b> Blue numbers cannot be changed.</p>
-    <p><b>Daily Mode:</b> Generates a new puzzle every day (same for everyone).</p>
-    <p><b>Check:</b> Highlights incorrect cells.</p>
-    <p><b>Solve:</b> Instantly completes the board.</p>
-    <p><b>Autosave:</b> Your progress auto-loads when you return.</p>
-    <p><b>Leaderboard:</b> Tracks fastest times (Classic & Daily).</p>
+    <h2 style="color:#38bdf8;text-align:center;margin-bottom:10px;" data-i18n="ns_htp_title">How to Play Sudoku</h2>
+    <p><b data-i18n="ns_h_goal">Goal:</b> <span data-i18n="ns_h_goal_t">Fill the 9×9 grid so every row, column, and 3×3 block contains digits 1 to 9 exactly once.</span></p>
+    <p><b data-i18n="ns_h_select">Select:</b> <span data-i18n="ns_h_select_t">Click a cell. Its row, column and block will highlight.</span></p>
+    <p><b data-i18n="ns_h_enter">Enter Numbers:</b> <span data-i18n="ns_h_enter_t">Press keys 1–9 on your keyboard.</span></p>
+    <p><b data-i18n="ns_h_erase">Erase:</b> <span data-i18n="ns_h_erase_t">Press Backspace/Delete to clear the selected cell.</span></p>
+    <p><b data-i18n="ns_h_fixed">Fixed Cells:</b> <span data-i18n="ns_h_fixed_t">Blue numbers cannot be changed.</span></p>
+    <p><b data-i18n="ns_h_dailym">Daily Mode:</b> <span data-i18n="ns_h_dailym_t">Generates a new puzzle every day (same for everyone).</span></p>
+    <p><b data-i18n="ns_h_check">Check:</b> <span data-i18n="ns_h_check_t">Highlights incorrect cells.</span></p>
+    <p><b data-i18n="ns_h_solve">Solve:</b> <span data-i18n="ns_h_solve_t">Instantly completes the board.</span></p>
+    <p><b data-i18n="ns_h_auto">Autosave:</b> <span data-i18n="ns_h_auto_t">Your progress auto-loads when you return.</span></p>
+    <p><b data-i18n="ns_h_lb">Leaderboard:</b> <span data-i18n="ns_h_lb_t">Tracks fastest times (Classic & Daily).</span></p>
     <div style="text-align:center;margin-top:12px;">
-      <button class="sbbtn" onclick="closeHTP()">Close</button>
+      <button class="sbbtn" onclick="closeHTP()" data-i18n="g_close">Close</button>
     </div>
   </div>
 </div>

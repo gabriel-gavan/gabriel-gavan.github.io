@@ -11,7 +11,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title> data-i18n="tictactoe_title">Tic Tac Toe — Neon Edition</title>
+<title data-i18n="tictactoe_title">Tic Tac Toe — Neon Edition</title>
 
 <style>
 /* ---------- GLOBAL ---------- */
@@ -140,6 +140,19 @@ h1 {
     text-shadow: 0 0 16px #f472b6, 0 0 28px #f472b6;
 }
 
+/* difficulty, results, winning tiles */
+.control-panel { max-width: 92vw; box-sizing: border-box; }
+.diff { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-bottom:6px; }
+.control-panel .diff button { padding:6px 12px; font-size:13px; background:rgba(2,6,23,0.4); border-color:rgba(148,163,184,0.4); }
+.control-panel .diff button.on { background:rgba(56,189,248,0.3); border-color:#38bdf8; box-shadow:0 0 12px rgba(56,189,248,0.5); }
+.record { font-size:14px; opacity:.9; margin-top:6px; }
+.record b.w { color:#38bdf8; } .record b.l { color:#f472b6; } .record b.d { color:#cbd5e1; }
+.tile.win { background: rgba(56,189,248,0.22) !important; box-shadow: 0 0 30px #38bdf8, inset 0 0 18px rgba(56,189,248,0.4) !important; animation: tttwin .6s ease infinite alternate; }
+.tile.win.o-win { background: rgba(244,114,182,0.2) !important; box-shadow: 0 0 30px #f472b6, inset 0 0 18px rgba(244,114,182,0.4) !important; }
+#board.locked .tile { cursor: default; }
+#board.locked .tile:hover { transform:none; }
+@keyframes tttwin { to { transform: scale(1.05); } }
+
 /* Win line */
 .win-line {
     position: absolute;
@@ -197,12 +210,14 @@ h1 {
     <div id="aiThinking" data-i18n="tictactoe_ai_thinking">🤖 AI is thinking...</div>
 
     <div class="control-panel">
-        <button onclick="restartGame()" data-i18n="tictactoe_restart">Restart</button>
-		<button onclick="resetScore()" data-i18n="tictactoe_reset_score">Reset Score</button>
-        <<p style="margin-top:6px;font-size:14px;opacity:0.8;">
-        <span data-i18n="tictactoe_score_label">Score:</span>
-        <span id="scoreX">0</span> – <span id="scoreO">0</span>
-    </p>
+        <div class="diff" id="diff">
+            <button type="button" data-d="easy">Easy</button>
+            <button type="button" data-d="normal">Normal</button>
+            <button type="button" data-d="hard">Impossible</button>
+        </div>
+        <button type="button" id="btnRestart">Restart</button>
+        <button type="button" id="btnReset">Reset Score</button>
+        <div class="record" id="record"></div>
     </div>
 
     <div class="board-frame">
@@ -213,242 +228,143 @@ h1 {
 </div>
 
 <script>
-/* GAME STATE */
-let board = ["","","","","","","","",""];
-let current = "X";
-let scoreX = 0, scoreO = 0;
-let gameOver = false;
+// Neon Tic Tac Toe: three AI levels, the first move alternates every round, a full board is a draw,
+// and the board is locked while the AI is thinking. Results per level are kept in localStorage.
+(() => {
+const tr = (k, fb, vars) => { let v = (typeof t === "function") ? t(k) : k; if (!v || v === k) v = fb; Object.keys(vars || {}).forEach(n => { v = v.split("{" + n + "}").join(vars[n]); }); return v; };
+const $ = id => document.getElementById(id);
+const WINS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const boardEl = $("board"), statusEl = $("status"), aiThinking = $("aiThinking");
+let board, over, busy, round = 0, aiTimer = null;
+let diff = localStorage.getItem("ttt_diff"); if (!["easy","normal","hard"].includes(diff)) diff = "normal";
+const loadRec = () => { try { return JSON.parse(localStorage.getItem("ttt_record") || "{}"); } catch (e) { return {}; } };
+let rec = loadRec();
+const recOf = d => rec[d] || (rec[d] = { w: 0, l: 0, d: 0 });
 
-const boardEl = document.getElementById("board");
-const statusEl = document.getElementById("status");
-const aiThinking = document.getElementById("aiThinking");
-
-function init() {
-    boardEl.innerHTML = "";
-    gameOver = false;
-    board.forEach((v,i)=>{
-        const t = document.createElement("div");
-        t.className="tile";
-        t.dataset.i=i;
-        t.onclick=tileClick;
-        boardEl.appendChild(t);
-    });
+function winner(b) {
+  for (const w of WINS) if (b[w[0]] && b[w[0]] === b[w[1]] && b[w[0]] === b[w[2]]) return { p: b[w[0]], line: w };
+  return b.every(v => v) ? { p: "draw" } : null;
 }
-init();
-
-/* HUMAN MOVE */
-function tileClick() {
-    const i = this.dataset.i;
-    if (board[i] || gameOver) return;
-
-    board[i] = "X";
-    render();
-    if (checkWin()) return;
-
-    adaptiveAIMove();
+function minimax(b, turn, depth) {
+  const r = winner(b);
+  if (r) return r.p === "O" ? 10 - depth : r.p === "X" ? depth - 10 : 0;
+  let best = turn === "O" ? -Infinity : Infinity;
+  for (let i = 0; i < 9; i++) if (!b[i]) {
+    b[i] = turn; const v = minimax(b, turn === "O" ? "X" : "O", depth + 1); b[i] = "";
+    best = turn === "O" ? Math.max(best, v) : Math.min(best, v);
+  }
+  return best;
+}
+function bestMoves() {
+  let best = -Infinity, moves = [];
+  for (let i = 0; i < 9; i++) if (!board[i]) {
+    board[i] = "O"; const v = minimax(board, "X", 1); board[i] = "";
+    if (v > best) { best = v; moves = [i]; } else if (v === best) moves.push(i);
+  }
+  return moves;
+}
+function lineMove(p) {
+  for (const [a, b, c] of WINS) {
+    const cells = [board[a], board[b], board[c]];
+    if (cells.filter(v => v === p).length === 2 && cells.includes("")) return [a, b, c][cells.indexOf("")];
+  }
+  return null;
+}
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+function aiMove() {
+  const empty = board.map((v, i) => v ? null : i).filter(v => v != null);
+  if (diff === "hard") return rnd(bestMoves());
+  if (diff === "normal") {
+    // Normal always takes a win and usually blocks, but only plays perfectly 55% of the time.
+    const w = lineMove("O"); if (w != null) return w;
+    const bl = lineMove("X"); if (bl != null && Math.random() < 0.85) return bl;
+    return Math.random() < 0.55 ? rnd(bestMoves()) : rnd(empty);
+  }
+  const w = lineMove("O"); if (w != null && Math.random() < 0.6) return w;
+  const bl = lineMove("X"); if (bl != null && Math.random() < 0.35) return bl;
+  return rnd(empty);
 }
 
-/* RENDER BOARD */
 function render() {
-    [...boardEl.children].forEach((t,i)=>{
-        t.innerHTML =
-            board[i]==="X" ? `<span class="x">X</span>` :
-            board[i]==="O" ? `<span class="o">O</span>` : "";
-    });
+  [...boardEl.children].forEach((el, i) => {
+    el.innerHTML = board[i] === "X" ? '<span class="x">X</span>' : board[i] === "O" ? '<span class="o">O</span>' : "";
+  });
+  boardEl.classList.toggle("locked", over || busy);
 }
-
-/* ADAPTIVE AI */
-function adaptiveAIMove() {
-    aiThinking.style.opacity = 1;
-
-    setTimeout(()=>{
-        let move;
-
-        // If player is strong → switch to minimax
-        if (playerIsStrong()) {
-            move = aiMoveHard();
-        }
-        else {
-            // Medium intelligent
-            move = aiMoveMedium();
-        }
-
-        if (move == null) return;
-
-        board[move] = "O";
-
-        highlightAIMove(move);
-        render();
-        aiThinking.style.opacity = 0;
-
-        checkWin();
-
-    }, 500);
+function labels() {
+  document.querySelectorAll("#diff button").forEach(b => {
+    b.textContent = tr("ttt_diff_" + b.dataset.d, { easy: "Easy", normal: "Normal", hard: "Impossible" }[b.dataset.d]);
+    b.classList.toggle("on", b.dataset.d === diff);
+  });
+  $("btnRestart").textContent = over ? tr("ttt_next_round", "Next round") : tr("tictactoe_restart", "Restart");
+  $("btnReset").textContent = tr("tictactoe_reset_score", "Reset Score");
+  const r = recOf(diff);
+  $("record").innerHTML = tr("ttt_record", "You {w} · AI {l} · Draws {d}", { w: '<b class="w">' + r.w + "</b>", l: '<b class="l">' + r.l + "</b>", d: '<b class="d">' + r.d + "</b>" });
 }
-
-/* Detect if player is strong */
-function playerIsStrong() {
-    let filled = board.filter(v=>v!=="").length;
-    return filled >= 3; // adaptive trigger
+function newRound() {
+  clearTimeout(aiTimer); busy = false; over = false;
+  board = Array(9).fill("");
+  boardEl.innerHTML = "";
+  for (let i = 0; i < 9; i++) {
+    const el = document.createElement("div");
+    el.className = "tile"; el.dataset.i = i;
+    el.addEventListener("click", () => play(i));
+    boardEl.appendChild(el);
+  }
+  const aiFirst = round % 2 === 1; round++;
+  statusEl.textContent = aiFirst ? tr("ttt_ai_starts", "AI starts this round") : tr("ttt_you_start", "Your move — you are X");
+  render(); labels();
+  if (aiFirst) think();
 }
-
-/* MEDIUM AI */
-function aiMoveMedium() {
-    // Try winning move
-    for (let [a,b,c] of wins) {
-        if (board[a]==="O" && board[b]==="O" && board[c]==="") return c;
-        if (board[a]==="O" && board[b]==="" && board[c]==="O") return b;
-        if (board[a]==="" && board[b]==="O" && board[c]==="O") return a;
-    }
-    // Block player
-    for (let [a,b,c] of wins) {
-        if (board[a]==="X" && board[b]==="X" && board[c]=="") return c;
-        if (board[a]==="X" && board[b]=="" && board[c]==="X") return b;
-        if (board[a]=="" && board[b]==="X" && board[c]==="X") return a;
-    }
-
-    // Otherwise random
-    let empty = [];
-    board.forEach((v,i)=>{ if(!v) empty.push(i); });
-    return empty[Math.floor(Math.random()*empty.length)];
+function think() {
+  busy = true; aiThinking.style.opacity = 1; render();
+  aiTimer = setTimeout(() => {
+    const m = aiMove();
+    board[m] = "O"; busy = false; aiThinking.style.opacity = 0;
+    const el = boardEl.children[m]; el.classList.add("ai-flash"); setTimeout(() => el.classList.remove("ai-flash"), 350);
+    render();
+    if (!finish()) statusEl.textContent = tr("ttt_your_turn", "Your turn");
+  }, 450);
 }
-
-/* HARD AI (Minimax) */
-function aiMoveHard() {
-    let bestScore=-Infinity, bestMove=null;
-    for (let i=0;i<9;i++){
-        if (!board[i]) {
-            board[i]="O";
-            let score = minimax(board,0,false);
-            board[i]="";
-            if (score > bestScore) {
-                bestScore=score;
-                bestMove=i;
-            }
-        }
-    }
-    return bestMove;
+function play(i) {
+  if (over || busy || board[i]) return;
+  board[i] = "X"; render();
+  if (!finish()) think();
 }
-
-function minimax(board, depth, isMaximizing) {
-    let winner = silentWinner();
-    if (winner==="O") return 10-depth;
-    if (winner==="X") return depth-10;
-    if (board.every(v=>v)) return 0;
-
-    if (isMaximizing) {
-        let best=-Infinity;
-        for (let i=0;i<9;i++){
-            if (!board[i]) {
-                board[i]="O";
-                best=Math.max(best, minimax(board,depth+1,false));
-                board[i]="";
-            }
-        }
-        return best;
-    } else {
-        let best=Infinity;
-        for (let i=0;i<9;i++){
-            if (!board[i]) {
-                board[i]="X";
-                best=Math.min(best, minimax(board,depth+1,true));
-                board[i]="";
-            }
-        }
-        return best;
-    }
+function finish() {
+  const r = winner(board);
+  if (!r) return false;
+  over = true; busy = false; aiThinking.style.opacity = 0;
+  const rr = recOf(diff);
+  if (r.p === "draw") { rr.d++; statusEl.textContent = tr("ttt_draw", "🤝 Draw!"); }
+  else {
+    r.line.forEach(k => boardEl.children[k].classList.add("win", r.p === "O" ? "o-win" : "x-win"));
+    if (r.p === "X") rr.w++; else rr.l++;
+    statusEl.textContent = r.p === "X" ? tr("ttt_you_win", "🎉 You win!") : tr("ttt_ai_wins", "🤖 AI wins!");
+  }
+  localStorage.setItem("ttt_record", JSON.stringify(rec));
+  render(); labels();
+  // Stars: a win on Normal or a draw against Impossible is worth 3; an Easy win is 1.
+  const won = r.p === "X";
+  const stars = won ? (diff === "easy" ? 1 : 3) : (r.p === "draw" && diff === "hard" ? 3 : r.p === "draw" && diff === "normal" ? 1 : 0);
+  const lifetimeWins = Object.values(rec).reduce((n, x) => n + (x.w || 0), 0);
+  try { if (window.NeonProgress) NeonProgress.report({ score: lifetimeWins, win: won, stars }); } catch (e) { /* progress optional */ }
+  return true;
 }
-
-/* AI move highlight */
-function highlightAIMove(i) {
-    const tile = boardEl.children[i];
-    tile.classList.add("ai-flash");
-    setTimeout(()=>tile.classList.remove("ai-flash"),350);
-}
-
-/* CHECK WIN */
-const wins = [
-    [0,1,2],[3,4,5],[6,7,8],
-    [0,3,6],[1,4,7],[2,5,8],
-    [0,4,8],[2,4,6]
-];
-
-function checkWin() {
-    for (const w of wins) {
-        const [a,b,c] = w;
-        if (board[a] && board[a]===board[b] && board[a]===board[c]) {
-            drawWinLine(w);
-
-            gameOver=true;
-            statusEl.innerHTML = t("tictactoe_player_wins")
-					.replace("{player}", board[a]);
-
-            if (board[a]==="X") scoreX++; else scoreO++;
-            document.getElementById("scoreX").innerHTML=scoreX;
-            document.getElementById("scoreO").innerHTML=scoreO;
-
-            return true;
-        }
-    }
-    return false;
-}
-
-/* Silent winner (used for minimax) */
-function silentWinner() {
-    for (const [a,b,c] of wins) {
-        if (board[a] && board[a]===board[b] && board[a]===board[c])
-            return board[a];
-    }
-    return null;
-}
-
-/* WIN LINE */
-function drawWinLine(w) {
-    const tiles=[...boardEl.children];
-    const first=tiles[w[0]].getBoundingClientRect();
-    const last=tiles[w[2]].getBoundingClientRect();
-
-    const line=document.createElement("div");
-    line.className="win-line";
-
-    line.style.top=(first.top+last.top)/2+"px";
-    line.style.left=(first.left+last.left)/2+"px";
-    line.style.width=Math.hypot(last.left-first.left,last.top-first.top)+"px";
-    line.style.transform=
-      `translate(-50%, -50%) rotate(${Math.atan2(last.top-first.top,last.left-first.left)}rad)`;
-
-    document.body.appendChild(line);
-}
-
-/* PARTICLES */
-function spawnParticles() {
-    for (let i=0;i<14;i++){
-        const p=document.createElement("div");
-        p.className="particle";
-        p.style.left=(window.innerWidth/2 + (Math.random()*120-60))+"px";
-        p.style.top=(window.innerHeight/2 + (Math.random()*120-60))+"px";
-        document.body.appendChild(p);
-        setTimeout(()=>p.remove(),900);
-    }
-}
-
-/* Restart */
-function restartGame() {
-    board=["","","","","","","","",""];
-    current="X";
-    statusEl.innerHTML="";
-    gameOver=false;
-    document.querySelectorAll(".win-line").forEach(l=>l.remove());
-    init();
-}
-
-/* Reset score */
-function resetScore() {
-    scoreX=0;
-    scoreO=0;
-    document.getElementById("scoreX").innerHTML=0;
-    document.getElementById("scoreO").innerHTML=0;
-}
+$("btnRestart").addEventListener("click", newRound);
+$("btnReset").addEventListener("click", () => { rec[diff] = { w: 0, l: 0, d: 0 }; localStorage.setItem("ttt_record", JSON.stringify(rec)); labels(); });
+$("diff").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  diff = b.dataset.d; localStorage.setItem("ttt_diff", diff); round = 0; newRound();
+});
+window.addEventListener("keydown", e => {
+  if (/^[1-9]$/.test(e.key)) { const k = +e.key; play(k <= 3 ? k + 5 : k >= 7 ? k - 7 : k - 1); } // numpad layout: 7 8 9 on top
+  else if ((e.key === "Enter" || e.key === " ") && over) { e.preventDefault(); newRound(); }
+});
+window.TTT = { state: () => ({ board: board.slice(), over, busy, diff }) };
+newRound();
+document.addEventListener("i18n-ready", () => { labels(); if (!over && !busy && board.every(v => !v)) statusEl.textContent = tr("ttt_you_start", "Your move — you are X"); });
+})();
 </script>
 <div style="text-align:center; margin:15px 0;">
   <a id="backToHub" href="index.html" data-i18n="tictactoe_back_hub"

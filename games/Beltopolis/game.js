@@ -3,6 +3,67 @@
 (() => {
 // desktop docked-panel state (see DESKTOP LAYOUT); declared first so any early UI call can read DESK.on
 const DESK = { on:false, mq: null, home: null };
+
+// translated text (shared game helper /js/game-i18n.js); English fallback when a key is missing
+const L = (k, fb, vars) => {
+  let v = window.GI18N ? window.GI18N.t(k, vars) : '';
+  if (!v || v === k) { v = fb; Object.keys(vars || {}).forEach(n => { v = v.split('{' + n + '}').join(vars[n]); }); }
+  return v;
+};
+// toast() messages are written in English across the code; translate them in one place
+const BT_MSG = {
+  "🌉 Belt bridge! Belts hop over each other automatically — items pass straight through both ways": "bt_t_bridge",
+  "Not enough resources": "bt_t_nores",
+  "🏝️ Archipelago — belts auto-build causeways over water to island resources": "bt_t_arch",
+  "No room for a belt to reach the Hub": "bt_t_noroom",
+  "📡 Nearby buildings now deliver to the closest Hub": "bt_t_nearhub",
+  "No open 4×4 spot here for a Hub Extension": "bt_t_noext",
+  "Place your Main Hub first": "bt_t_hubfirst",
+  "Tap a new open spot for your Hub · tap the old Hub to cancel": "bt_t_hubspot",
+  "Hub stayed put": "bt_t_hubstay",
+  "Hub moved — belts reconnected. Storage is safe.": "bt_t_hubmoved",
+  "Tap a new grassy spot to move it": "bt_t_movespot",
+  "Frame your factory, then tap Take Photo": "bt_t_frame",
+  "Could not open the photo": "bt_t_noopen",
+  "Could not capture the photo": "bt_t_nocap",
+  "Could not share this photo": "bt_t_noshare",
+  "Tap or long-press-drag to add more": "bt_t_addmore",
+  "Zooming in — tap open grass to place your Main Hub": "bt_t_zoom",
+  "Move cancelled": "bt_t_movecancel",
+  "Tap Done to leave selection": "bt_t_tapdone",
+  "Hub placed! Now tap a tree to build a Wood Cutter (first one is free)": "bt_t_hubplaced",
+  "That's water": "bt_t_water",
+  "Nothing to build here": "bt_t_nothing",
+  "Locked — keep completing quests": "bt_t_locked",
+  "Available in the Beltopolis app on the App Store": "bt_t_appstore",
+  "Coming soon": "bt_t_soon",
+  "Purchase pending — it will arrive once approved": "bt_t_pending",
+  "Restore works in the Beltopolis app on the App Store": "bt_t_restoreapp",
+  "Restoring purchases…": "bt_t_restoring",
+  "🏝️ This Ascension is an archipelago — Hub on the main island; belts bridge the water": "bt_t_ascarch",
+  "Place your Hub near the middle — it needs room around it for belts": "bt_t_middle",
+  "None of those on the map": "bt_t_none",
+  "New game — place your Hub and connect your first Wood Cutter, then claim today’s free Daily Spin": "bt_t_newgame",
+  "Earn this from the Weekly Event": "bt_t_weekly",
+  "Owned! Place it from the build menu, or tap Place.": "bt_t_owned",
+  "Could not make the picture": "bt_t_nopic",
+  "⚡ Speed Boost on — 2× factory speed": "bt_t_boost_on",
+  "Speed Boost off": "bt_t_boost_off",
+  "Couldn't reach the App Store — try again": "bt_t_noreach",
+  "No purchases to restore on this Apple ID": "bt_t_nopurch"
+};
+const BT_PAT = [
+  [/^Need (\d+) ✦$/, 'bt_need'], [/^Level (\d+)!$/, 'bt_level_n'], [/^Reach Level (\d+) to unlock$/, 'bt_reach_lv'],
+  [/^(.+): new game! Tap the map to place your Hub$/, 'bt_slot_new'], [/^Loaded (.+)$/, 'bt_loaded'], [/^(.+) deleted$/, 'bt_deleted'],
+];
+function btMsg(m){
+  if (typeof m !== 'string') return m;
+  if (BT_MSG[m]) return L(BT_MSG[m], m);
+  const pre = "Purchase didn't go through";
+  if (m.startsWith(pre)) return L('bt_iap_fail', pre) + m.slice(pre.length);
+  for (const [re, key] of BT_PAT){ const r = m.match(re); if (r) return L(key, m, { n: r[1] }); }
+  return m;
+}
 // ============================== DATA (easy to expand) ==============================
 const ITEMS = {
   wood:{name:'Wood'}, plank:{name:'Planks'},
@@ -49,7 +110,7 @@ const harvKeyOf = (type, key) => {
   return null;
 };
 const GOLD_HARV_LINE = {wood:'Wood harvesters', stone:'Stone harvesters', iron:'Iron harvesters', copper:'Copper harvesters', coal:'Coal harvesters', silver:'Silver harvesters', gold:'Gold harvesters', quartz:'Quartz harvesters', titanium:'Titanium harvesters', quantum:'Quantum harvesters'};
-const goldBonusLine = k => 'Ascension bonus: '+(GOLD_HARV_LINE[k]||'These harvesters')+' are free and 25% faster.';
+const goldBonusLine = k => L('bt_goldbonus', 'Ascension bonus: {x} are free and 25% faster.', { x: GOLD_HARV_LINE[k] || L('bt_these_harv', 'These harvesters') });
 const isGoldB = b => { if (!b || !BUILDINGS[b.type] || !BUILDINGS[b.type].on) return false; const tv = harvTvOf(b); return tv != null && RES[tv] && isGoldKey(RES[tv].key); };
 const RES_BY_KEY = {}; for (const t in RES) RES_BY_KEY[RES[t].key] = +t;
 const BUILDINGS = {
@@ -186,6 +247,8 @@ function gainXp(id, n){
   }
   R.dirty = true;
   if (ups){
+    // Neon Minigame Hub: the factory level is this game's best score (final:false keeps the "Play next" card away)
+    try { if (window.NeonProgress) NeonProgress.report({ score: S.level, final: false, stars: S.level >= 30 ? 3 : S.level >= 15 ? 2 : S.level >= 5 ? 1 : 0 }); } catch (e) {}
     if (R.quiet){
       const prev = R.pendLv || {to:S.level, ups:0, pps:0};
       prev.to = S.level; prev.ups += ups; prev.pps += pps; R.pendLv = prev;
@@ -520,16 +583,16 @@ function paceQuest(e){          // multiplies the era's base quest target
   }
   return base * ascMul * rbMul;
 }
-const eraName = e => (e|0) >= capOf() ? `Ascension ★${ascN()+1}` : (ERAS[e] && ERAS[e].name) || ('Era '+(e+1));
+const eraName = e => (e|0) >= capOf() ? L('bt_asc_n', 'Ascension ★{n}', { n: ascN()+1 }) : (ERAS[e] && ERAS[e].name) || L('bt_era_x', 'Era {n}', { n: e+1 });
 function eraUnlocks(e){ const u = []; const top = Math.min(e|0, ERAS.length-1); for (let i=0;i<=top;i++) for (const x of ERAS[i].unlock) if (!u.includes(x)) u.push(x); return u; }
 function eraQuest(e){ const E = eraOf(e); return {item:E.q.item, n:Math.ceil(E.q.n*paceQuest(e)), tip:E.tip, era:e}; }
 // what an era reveals (for the quest card and the rebirth celebration)
 function eraReveal(e){
-  if ((e|0) >= capOf() || (e|0) >= ERAS.length){ const k = ASC_ORDER[ascN()]; return k && RES_BY_KEY[k] != null ? {kind:'Ascension', item:RES[RES_BY_KEY[k]].item, text:`Back to Era 1 — ${HARV_NAME[k]} turn GOLD & FREE`} : {kind:'Ascension', item:'qcomp', text:'Back to Era 1 — all harvesters are already gold'}; }
+  if ((e|0) >= capOf() || (e|0) >= ERAS.length){ const k = ASC_ORDER[ascN()]; return k && RES_BY_KEY[k] != null ? {kind:L('bt_k_asc', 'Ascension'), item:RES[RES_BY_KEY[k]].item, text:L('bt_back1_gold', 'Back to Era 1 — {x} turn GOLD & FREE', { x: HARV_NAME[k] })} : {kind:L('bt_k_asc', 'Ascension'), item:'qcomp', text:L('bt_back1_all', 'Back to Era 1 — all harvesters are already gold')}; }
   const u = ERAS[e].unlock, res = u.find(x=>x.startsWith('res:')), bld = u.filter(x=>x.startsWith('b:')).map(x=>BUILDINGS[x.slice(2)] && BUILDINGS[x.slice(2)].name).filter(Boolean), rec = u.filter(x=>x.startsWith('r:')).map(x=>x.slice(2));
-  if (res){ const tv = RES_BY_KEY[res.slice(4)]; return {kind:'New resource', item:RES[tv].item, text:RES[tv].name + (bld.length?' + '+bld.join(', '):'') + (rec.length?' → '+rec.map(r=>ITEMS[r].name).join(', '):'')}; }
-  if (rec.length) return {kind:'New product', item:rec[0], text:rec.map(r=>ITEMS[r].name).join(', ') + (bld.length?' + '+bld.join(', '):'')};
-  return {kind:'Start', item:'wood', text:'Wood'};
+  if (res){ const tv = RES_BY_KEY[res.slice(4)]; return {kind:L('bt_k_newres', 'New resource'), item:RES[tv].item, text:RES[tv].name + (bld.length?' + '+bld.join(', '):'') + (rec.length?' → '+rec.map(r=>ITEMS[r].name).join(', '):'')}; }
+  if (rec.length) return {kind:L('bt_k_newprod', 'New product'), item:rec[0], text:rec.map(r=>ITEMS[r].name).join(', ') + (bld.length?' + '+bld.join(', '):'')};
+  return {kind:L('bt_k_start', 'Start'), item:'wood', text:ITEMS.wood.name};
 }
 // One upgrade track (Lv1–Lv5): each level = faster + higher double chance. Clear panel in openInfo.
 const MAX_LV = 5;
@@ -1573,7 +1636,7 @@ function icon(id){
 }
 const img = (id, cls) => `<img src="${icon(id)}" ${cls?`class="${cls}"`:''} alt="">`;
 const ONE = {box:'Box'};
-const iname = (id, n) => n===1 ? (ONE[id] || (ITEMS[id]&&ITEMS[id].one) || ITEMS[id].name.replace(/s$/,'')) : ITEMS[id].name;
+const iname = (id, n) => n===1 && btEn() ? (ONE[id] || (ITEMS[id]&&ITEMS[id].one) || ITEMS[id].name.replace(/s$/,'')) : ITEMS[id].name;
 // icon + amount + item name, kept together as one unbreakable chip (wraps between chips)
 const itag = (id, n, cls) => `<span class="it${cls?' '+cls:''}">${img(id)}<span class="iq">${n}</span> <span class="nm">${iname(id, typeof n==='number'?n:2)}</span></span>`;
 function drawBuildingIcon(c, type, x, y, s){
@@ -3396,7 +3459,7 @@ function showPhotoPreview(can, blob){
   try { prepareNativeShareFile(blob); } catch(e){}
   el.classList.remove('hint');
   el.innerHTML = `<div class="pp-box"><img alt="Your Beltopolis factory" src="${url}" draggable="false">
-    <div class="row"><button type="button" class="btn green pp-share" data-a="sh">Save / Share</button><button type="button" class="btn" data-a="x">Close</button></div></div>`;
+    <div class="row"><button type="button" class="btn green pp-share" data-a="sh">Save / Share</button><button type="button" class="btn" data-a="x">${L('bt_close', 'Close')}</button></div></div>`;
   el.classList.add('show');
   const bar = $('photoBar'); if (bar) bar.classList.remove('show');
   const closePrev = ev => { if (ev) ev.preventDefault(); closePhotoPreview(); if (R.photo){ const b=$('photoBar'); if (b) b.classList.add('show'); } };
@@ -4693,7 +4756,7 @@ function frame(now){
 // ============================== MULTI-SELECT (bulk upgrade) ==============================
 // Long-press a building (~350ms) then drag: every building of that SAME type inside the drag rectangle is selected.
 // While selecting, taps toggle buildings of that type; the bar at the bottom opens the bulk panel or exits.
-const plural = n => n.endsWith('y') ? n.slice(0,-1)+'ies' : n+'s';
+const plural = n => btEn() ? (n.endsWith('y') ? n.slice(0,-1)+'ies' : n+'s') : n;
 const bName = (type, k) => k===1 ? BUILDINGS[type].name : plural(BUILDINGS[type].name);
 const addCost = (a, c) => { for (const k in c) a[k] = (a[k]||0) + c[k]; return a; };
 const costKnown = c => Object.keys(c).every(itemKnown);
@@ -5779,7 +5842,7 @@ function openInfo(b){
 }
 const ascendPts = n => 10 * Math.max(1, n|0); // arriving at ★N grants 10×N ✦
 const rebirthPoints = () => (S.rebirths >= lastEraOf() ? ascendPts((S.asc|0) + 1) : 1);
-const eraLabel = e => `Era ${e+1}/${capOf()}`;
+const eraLabel = e => L('bt_era_of', 'Era {n}/{m}', { n: e+1, m: capOf() });
 
 // ============================== IN-APP PURCHASES (iOS app only, StoreKit 2 via @capgo/native-purchases) ==============================
 // Web/Safari has no store: shop rows show "Available in the App Store" and Ascension is never paywalled there.
@@ -5975,16 +6038,16 @@ function openIapScreen(k, opts){
   const owned = !!(IAP_PERM[k] && IAP.owned(k));
   const soon = iapComingSoon(k);
   const spent = perkSpent(S.perks);
-  const extra = k==='respec' ? `<div class="iap-note">${spent ? `You'll get back <b>${spent} ✦</b>` : 'You haven\'t spent any ✦ on perks yet'}</div>`
-              : k==='pp25' ? `<div class="iap-note">You have <b>${S.pp|0} ✦</b> → <b>${(S.pp|0)+25} ✦</b></div>`
-              : k==='respack' ? `<div class="iap-note rp-note">You'd get right now:${respackHTML()}</div>`
-              : k==='boost' ? `<div class="iap-note">${owned ? (boostOn() ? 'Speed Boost is on — turn it off anytime in the Menu.' : 'Speed Boost is off — turn it on anytime in the Menu.') : 'One-time unlock. Turn it on or off anytime in the Menu.'}</div>`
-              : (opts.gate ? `<div class="iap-note">Ascension ★1 was free. Get the Pass to start <b>Ascension ★${(S.asc|0)+1}</b>.</div>` : '');
+  const extra = k==='respec' ? `<div class="iap-note">${spent ? L('bt_iap_back', "You'll get back <b>{n} ✦</b>", { n: spent }) : L('bt_iap_nospent', "You haven't spent any ✦ on perks yet")}</div>`
+              : k==='pp25' ? `<div class="iap-note">${L('bt_iap_have', 'You have <b>{a} ✦</b> → <b>{b} ✦</b>', { a: S.pp|0, b: (S.pp|0)+25 })}</div>`
+              : k==='respack' ? `<div class="iap-note rp-note">${L('bt_iap_rp', "You'd get right now:")}${respackHTML()}</div>`
+              : k==='boost' ? `<div class="iap-note">${owned ? (boostOn() ? L('bt_iap_bon', 'Speed Boost is on — turn it off anytime in the Menu.') : L('bt_iap_boff', 'Speed Boost is off — turn it on anytime in the Menu.')) : L('bt_iap_bone', 'One-time unlock. Turn it on or off anytime in the Menu.')}</div>`
+              : (opts.gate ? `<div class="iap-note">${L('bt_iap_gate', 'Ascension ★1 was free. Get the Pass to start <b>Ascension ★{n}</b>.', { n: (S.asc|0)+1 })}</div>` : '');
   const can = IAP.native && !owned && !soon && !(k==='respec' && !spent);
-  const btn = !IAP.native ? `<div class="iap-store">Available in the App Store</div>`
-            : owned ? `<button class="iap-buy owned" disabled>✓ Owned</button>`
-            : soon ? `<button class="iap-buy" disabled>Coming soon</button>`
-            : `<button class="iap-buy" data-a="buy" ${can?'':'disabled'}><span>${IAP_PERM[k]?'Unlock':'Buy'} for</span><b>${IAP.price(k)}</b></button>`;
+  const btn = !IAP.native ? `<div class="iap-store">${L('bt_iap_avail', 'Available in the App Store')}</div>`
+            : owned ? `<button class="iap-buy owned" disabled>✓ ${L('bt_owned', 'Owned')}</button>`
+            : soon ? `<button class="iap-buy" disabled>${L('bt_t_soon', 'Coming soon')}</button>`
+            : `<button class="iap-buy" data-a="buy" ${can?'':'disabled'}><span>${IAP_PERM[k]?L('bt_iap_unlockfor', 'Unlock for'):L('bt_iap_buyfor', 'Buy for')}</span><b>${IAP.price(k)}</b></button>`;
   el.className = 'show th-' + I.theme;
   el.innerHTML = `<div class="iap-box">
     <button class="iap-x" data-a="x" aria-label="Close">✕</button>
@@ -5994,8 +6057,8 @@ function openIapScreen(k, opts){
     <ul class="iap-list">${I.lines.map(t=>`<li><i>✓</i>${t}</li>`).join('')}</ul>
     ${extra}
     ${btn}
-    ${(IAP_PERM[k] && IAP.native && !owned) ? '<button class="iap-link" data-a="restore">Restore Purchases</button>' : ''}
-    <button class="iap-link dim" data-a="x">${opts.gate?'Not now':'Close'}</button>
+    ${(IAP_PERM[k] && IAP.native && !owned) ? `<button class="iap-link" data-a="restore">${L('bt_m_restore', 'Restore Purchases')}</button>` : ''}
+    <button class="iap-link dim" data-a="x">${opts.gate?L('bt_notnow', 'Not now'):L('bt_close', 'Close')}</button>
   </div>`;
   const close = () => { el.className = ''; el.innerHTML = ''; };
   el.querySelectorAll('[data-a=x]').forEach(b => b.onclick = () => { sfx('click'); close(); if (opts.onClose) opts.onClose(); });
@@ -6008,31 +6071,31 @@ function openIapScreen(k, opts){
 // Shop rows for the Perk shop
 function iapShopHTML(){
   const row = k => { const I = IAP_INFO[k], own = !!(IAP_PERM[k] && IAP.owned(k)), soon = iapComingSoon(k);
-    const right = !IAP.native ? '<span class="iap-pill store">App Store</span>' : own ? '<span class="iap-pill own">✓ Owned</span>' : soon ? '<span class="iap-pill soon">Coming soon</span>' : `<span class="iap-pill">${IAP.price(k)}</span>`;
+    const right = !IAP.native ? '<span class="iap-pill store">App Store</span>' : own ? `<span class="iap-pill own">✓ ${L('bt_owned', 'Owned')}</span>` : soon ? `<span class="iap-pill soon">${L('bt_t_soon', 'Coming soon')}</span>` : `<span class="iap-pill">${IAP.price(k)}</span>`;
     const sub = k==='respack' ? `<span class="rp-row">${respackItems().map(p => `<span class="rp-c">${img(p.id)}${fmt(p.n)}</span>`).join('')}</span>` : `<small>${I.lines[0]}</small>`;
     return `<button class="iap-row th-${I.theme}${k==='respack'?' rp':''}${soon?' soon':''}${own?' owned':''}" data-iap="${k}" ${soon?'disabled':''}><span class="iap-ri"><span>${I.ic}</span></span><span class="iap-rb"><b>${I.name}</b>${sub}</span>${right}</button>`; };
-  return `<div class="pk-sec">Store <span>· ${IAP.native ? 'support Pocket Rivet' : 'available in the App Store'}</span></div><div class="iap-shop">${row('boost')}${row('respack')}${row('pp25')}${row('respec')}${row('asc')}</div>`;
+  return `<div class="pk-sec">${L('bt_m_store', 'Store')} <span>· ${IAP.native ? L('bt_store_sup', 'support Pocket Rivet') : L('bt_store_av', 'available in the App Store')}</span></div><div class="iap-shop">${row('boost')}${row('respack')}${row('pp25')}${row('respec')}${row('asc')}</div>`;
 }
 const ascGated = () => IAP.native && (S.asc|0) >= 1 && !IAP.owned('asc');
 function openPerks(){
   R.dkTab = 'perk';
   const render = () => {
     const can = S.finalDone, q = eraQuest(S.rebirths), nx = eraReveal(S.rebirths+1);
-    openSheet(`<div class="shop-tabs"><button class="stab on" data-go="perks">✦ Perks</button><button class="stab" data-go="cos">🎨 Styles</button></div>
-      <h2>Rebirth & Perks</h2>
+    openSheet(`<div class="shop-tabs"><button class="stab on" data-go="perks">✦ ${L('bt_tab_perks', 'Perks')}</button><button class="stab" data-go="cos">🎨 ${L('bt_tab_styles', 'Styles')}</button></div>
+      <h2>${L('bt_rb_perks', 'Rebirth & Perks')}</h2>
       <div class="rb-card${can?' ready':''}">
         <div class="rb-row"><div><div class="rb-era">${eraLabel(S.rebirths)} · ${eraName(S.rebirths)}</div>
-          <div class="rb-q">${can ? '✅ Quest done! Ready to rebirth' : `Quest: deliver ${fmt(q.n)} ${ITEMS[q.item].name} (${fmt(Math.min(S.qprog,q.n))}/${fmt(q.n)})`}</div></div>
+          <div class="rb-q">${can ? L('bt_q_done', '✅ Quest done! Ready to rebirth') : `${L('bt_q_deliver', 'Quest: deliver {n} {item}', { n: fmt(q.n), item: ITEMS[q.item].name })} (${fmt(Math.min(S.qprog,q.n))}/${fmt(q.n)})`}</div></div>
           <div class="rb-pp"><span>✦</span>${S.pp}</div></div>
-        <div class="rb-next">${img(nx.item)}<div><small>Next era: ${eraName(S.rebirths+1)}</small><b>${nx.kind}: ${nx.text}</b></div></div>
-        ${can ? `<button class="btn gold rb-go" data-a="rb">${S.rebirths>=lastEraOf()?(ascGated()?"⭐ Ascend now · Ascension Pass":`Ascend now · +${ascendPts((S.asc|0)+1)} ✦`):"Rebirth now · +1 ✦"}</button>` : `<div class="rb-lock">🔒 Finish this era's quest to rebirth. Each rebirth gives 1 ✦; Ascending gives 10 ✦, then 20, then 30…</div>`}
+        <div class="rb-next">${img(nx.item)}<div><small>${L('bt_next_era', 'Next era: {x}', { x: eraName(S.rebirths+1) })}</small><b>${nx.kind}: ${nx.text}</b></div></div>
+        ${can ? `<button class="btn gold rb-go" data-a="rb">${S.rebirths>=lastEraOf()?(ascGated()?L('bt_ascend_pass', '⭐ Ascend now · Ascension Pass'):L('bt_ascend_now', 'Ascend now · +{n} ✦', { n: ascendPts((S.asc|0)+1) })):L('bt_rb_now', 'Rebirth now · +1 ✦')}</button>` : `<div class="rb-lock">${L('bt_rb_lock', "🔒 Finish this era's quest to rebirth. Each rebirth gives 1 ✦; Ascending gives 10 ✦, then 20, then 30…")}</div>`}
       </div>
-      <h3 class="sl-h">Perk shop <span class="pk-sub">permanent · banked ✦ stay forever</span></h3>` +
+      <h3 class="sl-h">${L('bt_perkshop', 'Perk shop')} <span class="pk-sub">${L('bt_perkshop_sub', 'permanent · banked ✦ stay forever')}</span></h3>` +
       (() => {
-        const row = p => { const L = perk(p.id), cost = perkCost(p.id), max = L>=p.max;
-          return `<div class="opt pk${p.mega?' mega':''}"><div class="oi pk-ic">${p.ic}</div><div class="ob"><div class="on">${p.name}${p.mega?' <span class="mega-tag">MEGA</span>':''}</div>${p.max>1?`<div class="pk-pips">${Array.from({length:p.max},(_,i)=>`<i class="${i<L?'on':''}"></i>`).join('')}</div>`: (L?`<div class="pk-own">✓ Unlocked</div>`:`<div class="pk-costline">${cost} ✦ once</div>`)}<div class="od">${p.desc}</div></div><button class="btn gold" data-p="${p.id}" ${max||S.pp<cost?'disabled':''}>${max?'OWNED':cost+' ✦'}</button></div>`; };
+        const row = p => { const lv = perk(p.id), cost = perkCost(p.id), max = lv>=p.max;
+          return `<div class="opt pk${p.mega?' mega':''}"><div class="oi pk-ic">${p.ic}</div><div class="ob"><div class="on">${p.name}${p.mega?' <span class="mega-tag">MEGA</span>':''}</div>${p.max>1?`<div class="pk-pips">${Array.from({length:p.max},(_,i)=>`<i class="${i<lv?'on':''}"></i>`).join('')}</div>`: (lv?`<div class="pk-own">✓ ${L('bt_unlocked', 'Unlocked')}</div>`:`<div class="pk-costline">${L('bt_once', '{n} ✦ once', { n: cost })}</div>`)}<div class="od">${p.desc}</div></div><button class="btn gold" data-p="${p.id}" ${max||S.pp<cost?'disabled':''}>${max?L('bt_owned_caps', 'OWNED'):cost+' ✦'}</button></div>`; };
         const basic = PERKS.filter(p=>!p.cost), mid = PERKS.filter(p=>p.cost>0&&!p.mega), mega = PERKS.filter(p=>p.mega);
-        return `<div class="pk-sec">Core upgrades <span>· level N costs N ✦</span></div>${basic.map(row).join('')}<div class="pk-sec">Factory boosts <span>· mid sinks</span></div>${mid.map(row).join('')}<div class="pk-sec">Mega buildings <span>· unlock then build</span></div>${mega.map(row).join('')}`;
+        return `<div class="pk-sec">${L('bt_core_up', 'Core upgrades')} <span>· ${L('bt_core_sub', 'level N costs N ✦')}</span></div>${basic.map(row).join('')}<div class="pk-sec">${L('bt_fboost', 'Factory boosts')} <span>· ${L('bt_fboost_sub', 'mid sinks')}</span></div>${mid.map(row).join('')}<div class="pk-sec">${L('bt_mega_b', 'Mega buildings')} <span>· ${L('bt_mega_sub', 'unlock then build')}</span></div>${mega.map(row).join('')}`;
       })());
     const rb = sheet.querySelector('[data-a=rb]'); if (rb) rb.onclick = () => doRebirth();
     sheet.querySelectorAll('[data-iap]').forEach(el => el.onclick = () => openIapScreen(el.dataset.iap, {onDone: () => { if (sheetWrap.classList.contains('open')) render(); }}));
@@ -6059,15 +6122,15 @@ function celebrate(from, pts){
   let el = $('celebrate'); if (!el){ el = document.createElement('div'); el.id = 'celebrate'; document.body.appendChild(el); }
   const canBuy = PERKS.some(p => perk(p.id) < p.max && perkCost(p.id) <= S.pp);
   el.innerHTML = `<div class="cb-box">
-    <div class="cb-top">${eraLabel(from)} complete!</div>
-    <h1>Rebirth!</h1>
-    <div class="cb-pp"><span>+${pts} ✦</span><small>Prestige points: ${S.pp}</small></div>
+    <div class="cb-top">${L('bt_x_complete', '{x} complete!', { x: eraLabel(from) })}</div>
+    <h1>${L('bt_rebirth_h', 'Rebirth!')}</h1>
+    <div class="cb-pp"><span>+${pts} ✦</span><small>${L('bt_pp', 'Prestige points: {n}', { n: S.pp })}</small></div>
     <div class="cb-reveal"><div class="cb-rays"></div><img src="${icon(nx.item)}" alt=""></div>
     <div class="cb-kind">${nx.kind}!</div>
     <div class="cb-name">${nx.text}</div>
     <div class="cb-era">${eraLabel(e)} · ${eraName(e)}</div>
-    <div class="cb-q">Quest: deliver <b>${fmt(q.n)} ${ITEMS[q.item].name}</b></div>
-    <div class="row">${canBuy?`<button class="btn gold" data-c="perk">Spend ✦</button>`:''}<button class="btn green" data-c="go">Start ${eraLabel(e).split('/')[0]}</button></div>
+    <div class="cb-q">${L('bt_q_deliver_b', 'Quest: deliver <b>{n} {item}</b>', { n: fmt(q.n), item: ITEMS[q.item].name })}</div>
+    <div class="row">${canBuy?`<button class="btn gold" data-c="perk">${L('bt_spend', 'Spend ✦')}</button>`:''}<button class="btn green" data-c="go">${L('bt_start_x', 'Start {x}', { x: eraLabel(e).split('/')[0] })}</button></div>
   </div>`;
   el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
   const close = () => { el.classList.remove('show'); if (q.tip) setTimeout(()=>toast(q.tip, 3800), 300); };
@@ -6093,18 +6156,18 @@ function eraUnlockHTML(u, extra){
   if (!u) return '';
   if (u.cap){
     return `<div class="era-unlock cap">
-      <div class="eu-k">Cycle complete</div>
+      <div class="eu-k">${L('bt_cyc_done', 'Cycle complete')}</div>
       <div class="eu-art eu-capart"><span class="eu-fifty">50</span></div>
-      <div class="eu-line">All ${MAX_ERAS} eras unlocked</div>
-      <div class="eu-craft">Every era is now in this cycle — no further eras will be added.</div>
+      <div class="eu-line">${L('bt_all_eras', 'All {n} eras unlocked', { n: MAX_ERAS })}</div>
+      <div class="eu-craft">${L('bt_cyc_full', 'Every era is now in this cycle — no further eras will be added.')}</div>
       ${extra||''}
     </div>`;
   }
   const craft = u.bldName
-    ? (u.newCrafter ? `Processed in a new <b>${u.bldName}</b>` : `Processed in the <b>${u.bldName}</b>`)
+    ? (u.newCrafter ? L('bt_proc_new', 'Processed in a new <b>{b}</b>', { b: u.bldName }) : L('bt_proc', 'Processed in the <b>{b}</b>', { b: u.bldName }))
     : '';
   return `<div class="era-unlock">
-    <div class="eu-k">Era ${u.era} unlocked</div>
+    <div class="eu-k">${L('bt_era_unl', 'Era {n} unlocked', { n: u.era })}</div>
     <div class="eu-art">${img(u.raw)}<span class="eu-arrow">→</span>${img(u.prod)}</div>
     <div class="eu-line">${u.rawName} → ${u.prodName}</div>
     <div class="eu-sub">${u.eraName}${craft ? ' · '+craft : ''}</div>
@@ -6132,15 +6195,15 @@ function showEraNewsCatchup(){
   const first = Math.max(BASE_ERAS+1, (S.eraNews|0)+1);
   const lastNew = u.cap ? MAX_ERAS : u.era;
   const extra2 = lastNew > first
-    ? `<div class="eu-more">Your Ascensions added Eras ${first}–${lastNew} to this cycle.</div>`
+    ? `<div class="eu-more">${L('bt_asc_added', 'Your Ascensions added Eras {a}–{b} to this cycle.', { a: first, b: lastNew })}</div>`
     : '';
   let el = $('celebrate'); if (!el){ el = document.createElement('div'); el.id='celebrate'; document.body.appendChild(el); }
   el.innerHTML = `<div class="cb-box asc">
-    <div class="cb-top">Your cycle grew</div>
-    <h1 class="asc-h">${u.cap ? 'ALL 50 ERAS' : 'New era!'}</h1>
+    <div class="cb-top">${L('bt_cyc_grew', 'Your cycle grew')}</div>
+    <h1 class="asc-h">${u.cap ? L('bt_all50', 'ALL 50 ERAS') : L('bt_new_era', 'New era!')}</h1>
     ${eraUnlockHTML(u, extra2)}
-    <div class="cb-q">This cycle has <b>${capOf()} eras</b>. New ones appear after Quantum Computer.</div>
-    <div class="row"><button class="btn gold" data-c="go">Got it</button></div>
+    <div class="cb-q">${L('bt_cyc_has', 'This cycle has <b>{n} eras</b>. New ones appear after Quantum Computer.', { n: capOf() })}</div>
+    <div class="row"><button class="btn gold" data-c="go">${L('bt_gotit', 'Got it')}</button></div>
   </div>`;
   el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
   el.querySelector('[data-c=go]').onclick = () => { sfx('click'); el.classList.remove('show'); };
@@ -6152,31 +6215,59 @@ function celebrateAscension(n, pts){
   const u = eraUnlockOf(n);
   let el = $('celebrate'); if (!el){ el = document.createElement('div'); el.id = 'celebrate'; document.body.appendChild(el); }
   const gold = ASC_ORDER.slice(0, Math.min(n, GOLD_HUB_AT)).map(k => `<span class="asc-chip">${img(RES[RES_BY_KEY[k]].item)}</span>`).join('');
-  const capNote = (u && !u.cap && u.era===MAX_ERAS) ? `<div class="eu-more">That's the last one — all ${MAX_ERAS} eras are now in this cycle.</div>` : '';
+  const capNote = (u && !u.cap && u.era===MAX_ERAS) ? `<div class="eu-more">${L('bt_last_one', "That's the last one — all {n} eras are now in this cycle.", { n: MAX_ERAS })}</div>` : '';
   const reveal = eraUnlockHTML(u, capNote);
   el.innerHTML = `<div class="cb-box asc">
-    <div class="cb-top">All ${cycleLen(n-1)} eras complete!</div>
-    <h1 class="asc-h">ASCENSION ★${n}</h1>
-    <div class="cb-pp"><span>+${pts} ✦</span><small>Prestige points: ${S.pp}</small></div>
+    <div class="cb-top">${L('bt_all_done', 'All {n} eras complete!', { n: cycleLen(n-1) })}</div>
+    <h1 class="asc-h">${L('bt_asc_caps', 'ASCENSION ★{n}', { n })}</h1>
+    <div class="cb-pp"><span>+${pts} ✦</span><small>${L('bt_pp', 'Prestige points: {n}', { n: S.pp })}</small></div>
     ${reveal}
-    <div class="cb-name asc-n">${k ? `${img(item,'asc-gico')} ${HARV_NAME[k]} are now GOLD &amp; FREE!` : 'Every harvester is already gold!'}</div>
-    <div class="cb-era">${k ? 'Free to build, no limit, and 25% faster — forever' : 'Keep ascending for glory'}</div>
-    <div class="asc-world"><img class="aw-prev" src="${worldPreview(n)}" alt=""/><div><div class="aw-l">New World</div><b>${worldName(n)}</b><small>${isIslandAsc(n)?'🏝️ Archipelago — belts bridge the water':'Look only — same resources &amp; recipes'}</small></div></div>
+    <div class="cb-name asc-n">${k ? `${img(item,'asc-gico')} ${L('bt_now_gold', '{x} are now GOLD &amp; FREE!', { x: HARV_NAME[k] })}` : L('bt_all_gold', 'Every harvester is already gold!')}</div>
+    <div class="cb-era">${k ? L('bt_free_forever', 'Free to build, no limit, and 25% faster — forever') : L('bt_keep_asc', 'Keep ascending for glory')}</div>
+    <div class="asc-world"><img class="aw-prev" src="${worldPreview(n)}" alt=""/><div><div class="aw-l">${L('bt_new_world', 'New World')}</div><b>${worldName(n)}</b><small>${isIslandAsc(n)?L('bt_arch_short', '🏝️ Archipelago — belts bridge the water'):L('bt_look_only', 'Look only — same resources &amp; recipes')}</small></div></div>
     <div class="asc-row">${gold}</div>
-    <div class="asc-prog"><div class="gp-h"><b>Gold harvesters</b><span>${Math.min(n,10)}/10</span></div><div class="bar gold"><i style="width:${Math.min(n,10)*10}%"></i></div></div>
-    ${n===10 ? `<div class="gh-win">👑 <b>GOLDEN HUB UNLOCKED!</b><br>All 10 original harvester types are gold — your Hub turns gold and <b>everything produces +25%, forever</b>.</div>` : n<10 ? `<div class="asc-hint">Make all 10 original types gold to unlock the 👑 Golden Hub (+25% all production)</div>` : `<div class="asc-hint">New cosmic drills also turn gold, one per Ascension.</div>`}
-    <div class="cb-q">Back to Era 1 · Quest: deliver <b>${fmt(q.n)} ${ITEMS[q.item].name}</b></div>
-    <div class="row"><button class="btn gold" data-c="go">Start Ascension ★${n}</button></div>
+    <div class="asc-prog"><div class="gp-h"><b>${L('bt_gold_harv', 'Gold harvesters')}</b><span>${Math.min(n,10)}/10</span></div><div class="bar gold"><i style="width:${Math.min(n,10)*10}%"></i></div></div>
+    ${n===10 ? `<div class="gh-win">👑 ${L('bt_ghub_win', '<b>GOLDEN HUB UNLOCKED!</b><br>All 10 original harvester types are gold — your Hub turns gold and <b>everything produces +25%, forever</b>.')}</div>` : n<10 ? `<div class="asc-hint">${L('bt_ghub_hint', 'Make all 10 original types gold to unlock the 👑 Golden Hub (+25% all production)')}</div>` : `<div class="asc-hint">${L('bt_cosmic_gold', 'New cosmic drills also turn gold, one per Ascension.')}</div>`}
+    <div class="cb-q">${L('bt_back1', 'Back to Era 1')} · ${L('bt_q_deliver_b', 'Quest: deliver <b>{n} {item}</b>', { n: fmt(q.n), item: ITEMS[q.item].name })}</div>
+    <div class="row"><button class="btn gold" data-c="go">${L('bt_start_x', 'Start {x}', { x: L('bt_asc_n', 'Ascension ★{n}', { n }) })}</button></div>
   </div>`;
   el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); if (n===GOLD_HUB_AT || n===ASC_ORDER.length || (u && (u.cap || u.era===MAX_ERAS))){ setTimeout(confetti, 900); setTimeout(confetti, 1300); setTimeout(()=>sfx('quest'), 1000); }
   el.querySelector('[data-c=go]').onclick = () => {
     sfx('click'); el.classList.remove('show');
-    const t = (u && !u.cap) ? `Era ${u.era} unlocked: ${u.rawName} → ${u.prodName}` : (u && u.cap) ? 'All 50 eras unlocked' : `★ Gold ${k ? HARV_NAME[k] : 'harvesters'}: free & 25% faster`;
+    const t = (u && !u.cap) ? `${L('bt_era_unl', 'Era {n} unlocked', { n: u.era })}: ${u.rawName} → ${u.prodName}` : (u && u.cap) ? L('bt_all_eras', 'All {n} eras unlocked', { n: 50 }) : L('bt_gold_toast', '★ Gold {x}: free & 25% faster', { x: k ? HARV_NAME[k] : L('bt_harvesters', 'harvesters') });
     setTimeout(()=>toast(t, 4200), 300);
     try { requestNativeReview(); } catch(e){}
   };
   confetti(); setTimeout(confetti, 350); setTimeout(confetti, 800); sfx('quest'); setTimeout(()=>sfx('upgrade'), 650); setTimeout(()=>sfx('quest'), 1300); vibrate(60);
   markEraNews(S, n); try { save(); } catch(e){}
+}
+
+
+// ---- translated game data: names, descriptions, era tips, perks, styles and store text ----
+// Runs once the shared translations are loaded (GI18N.ready); English keeps the built-in text.
+const btEn = () => !window.GI18N || !window.GI18N.lang || window.GI18N.lang === 'en';
+const btTr = k => { const v = window.GI18N ? window.GI18N.t(k) : ''; return v && v !== k ? v : null; };
+function btLocalizeData(){
+  if (btEn()) return false;
+  const set = (o, f, k) => { const v = btTr(k); if (v) o[f] = v; };
+  for (const id in ITEMS){ const v = btTr('bt_it_' + id); if (v){ ITEMS[id].name = v; ITEMS[id].one = v; } }
+  for (const t in RES){ const R0 = RES[t]; if (+t === TREE) set(R0, 'name', 'bt_res_tree'); else if (ITEMS[R0.item]) R0.name = ITEMS[R0.item].name; }
+  for (const k in HARV_NAME){
+    const v = btTr('bt_harv_' + k);
+    if (v) HARV_NAME[k] = v;
+    else { const t = RES_BY_KEY[k]; if (t != null && RES[t] && RES[t].art) HARV_NAME[k] = L('bt_harv_post', '{x} Drills', { x: ITEMS[RES[t].item].name }); }
+    GOLD_HARV_LINE[k] = HARV_NAME[k];
+  }
+  for (const t in BUILDINGS){ set(BUILDINGS[t], 'name', 'bt_b_' + t + '_n'); set(BUILDINGS[t], 'desc', 'bt_b_' + t + '_d'); }
+  for (const t in POST_BLD){ set(POST_BLD[t], 'name', 'bt_b_' + t + '_n'); set(POST_BLD[t], 'desc', 'bt_b_' + t + '_d'); }
+  ERAS.forEach((E, i) => { set(E, 'name', 'bt_era_' + i + '_n'); set(E, 'tip', 'bt_era_' + i + '_t'); });
+  POST_ERAS.forEach((E, i) => { const X = ERAS[BASE_ERAS + i]; if (X){ E.era = X.name; E.tip = X.tip; } if (ITEMS[E.raw]) E.rawName = E.oneRaw = ITEMS[E.raw].name; if (ITEMS[E.prod]) E.prodName = E.oneProd = ITEMS[E.prod].name; });
+  for (const p of PERKS){ set(p, 'name', 'bt_pk_' + p.id + '_n'); set(p, 'desc', 'bt_pk_' + p.id + '_d'); }
+  for (const w of WORLDS) set(w, 'name', 'bt_w_' + w.id);
+  for (const c of COSMETICS){ set(c, 'name', 'bt_cos_' + c.id + '_n'); set(c, 'desc', 'bt_cos_' + c.id + '_d'); }
+  for (const k in MAP_PALETTES) set(MAP_PALETTES[k], 'name', 'bt_cos_' + k + '_n');
+  for (const k in IAP_INFO){ const I = IAP_INFO[k]; set(I, 'name', 'bt_iap_' + k + '_n'); set(I, 'tag', 'bt_iap_' + k + '_tag'); I.lines = I.lines.map((t, j) => btTr('bt_iap_' + k + '_l' + j) || t); }
+  return true;
 }
 
 // ============================== RECIPE BOOK ==============================
@@ -6205,19 +6296,19 @@ function recipeTreeHTML(id, mul, depth, seen){
       return `<div class="rt-ing">${recipeTreeHTML(k, need, depth+1, seen)}</div>`;
     }).join('<div class="rt-plus">+</div>');
     body = `<div class="rt-ins">${rows}</div>
-      <div class="rt-arrow">▼ ${craft?BUILDINGS[craft].name:'Craft'} · ${r.time}s → <b>×${r.out*mul}</b></div>`;
+      <div class="rt-arrow">▼ ${craft?BUILDINGS[craft].name:L('bt_craft', 'Craft')} · ${r.time}s → <b>×${r.out*mul}</b></div>`;
   } else if (tv!=null){
-    const H = {2:'Wood Cutter',3:'Quarry'}[tv] || 'Ore Drill';
-    body = `<div class="rt-raw">⛏ Harvested by <b>${H}</b> · every ${RES[tv].iv}s</div>`;
+    const H = BUILDINGS[tv===TREE ? 'cutter' : tv===STONE ? 'quarry' : 'drill'].name;
+    body = `<div class="rt-raw">${L('bt_harv_by', '⛏ Harvested by <b>{b}</b> · every {s}s', { b: H, s: RES[tv].iv })}</div>`;
   }
   const used = usedIn(id);
-  const usedHtml = depth===0 && used.length ? `<div class="rt-used"><div class="rt-uh">Used in</div>${used.map(u => {
+  const usedHtml = depth===0 && used.length ? `<div class="rt-used"><div class="rt-uh">${L('bt_used_in', 'Used in')}</div>${used.map(u => {
     const ok = itemKnown(u);
     return `<button class="rt-chip${ok?'':' dim'}" data-goto="${u}">${ok?img(u)+' '+ITEMS[u].name:'❓ ???'}</button>`;
   }).join('')}</div>` : '';
   return `<div class="rt-node${lock?' lock':''}" style="--d:${depth}">
     <div class="rt-head">${lock?'<span class="rt-ic">❓</span>':img(id)}<div><b>${lock?'???':ITEMS[id].name}</b>
-      <small>${lock?'Locked — keep completing eras':(r?`Craft ×${mul}`:`Raw ×${mul}`)}${!lock && S.stock[id]!=null?` · have ${fmt(S.stock[id]||0)}`:''}</small></div></div>
+      <small>${lock?L('bt_lock_eras', 'Locked — keep completing eras'):(r?L('bt_craft_x', 'Craft ×{n}', { n: mul }):L('bt_raw_x', 'Raw ×{n}', { n: mul }))}${!lock && S.stock[id]!=null?` · ${L('bt_have', 'have {n}', { n: fmt(S.stock[id]||0) })}`:''}</small></div></div>
     ${lock?'':body}${usedHtml}</div>`;
 }
 function openRecipeBook(focus){
@@ -6233,17 +6324,17 @@ function openRecipeBook(focus){
   // ensure every item appears once
   const seen = new Set(groups.flatMap(g=>g.ids));
   const orphan = Object.keys(ITEMS).filter(id => !seen.has(id));
-  if (orphan.length) groups.push({e:99, name:'Other', ids:orphan});
-  let html = `<h2>📖 Recipe Book</h2><div class="sub">Tap any item to see what makes it — and what it is used in.</div>`;
+  if (orphan.length) groups.push({e:99, name:L('bt_other', 'Other'), ids:orphan});
+  let html = `<h2>📖 ${L('bt_m_book', 'Recipe Book')}</h2><div class="sub">${L('bt_rbk_sub', 'Tap any item to see what makes it — and what it is used in.')}</div>`;
   for (const g of groups){
-    html += `<div class="rbk-h">Era ${g.e===99?'—':g.e+1} · ${g.name}</div><div class="rbk-grid">`;
+    html += `<div class="rbk-h">${L('bt_era_x', 'Era {n}', { n: g.e===99?'—':g.e+1 })} · ${g.name}</div><div class="rbk-grid">`;
     for (const id of g.ids){
       const ok = itemKnown(id);
       html += `<button class="rbk-item${ok?'':' dim'}" data-id="${id}">${ok?img(id):'<span class="rbk-q">❓</span>'}<span>${ok?ITEMS[id].name:'???'}</span></button>`;
     }
     html += `</div>`;
   }
-  html += `<div class="row"><button class="btn" data-a="x">Close</button></div>`;
+  html += `<div class="row"><button class="btn" data-a="x">${L('bt_close', 'Close')}</button></div>`;
   openSheet(html);
   sheet.querySelector('[data-a=x]').onclick = closeSheet;
   sheet.querySelectorAll('[data-id]').forEach(el => el.onclick = () => { sfx('click'); openRecipeTree(el.dataset.id); });
@@ -6252,10 +6343,10 @@ function openRecipeBook(focus){
 function openRecipeTree(id){
   R.dkTab = 'book';
   const ok = itemKnown(id);
-  openSheet(`<h2>${ok?img(id)+' '+ITEMS[id].name:'❓ Locked item'}</h2>
-    <div class="sub">${ok?'Full ingredient chain down to raw resources.':'Finish more eras to unlock this recipe.'}</div>
+  openSheet(`<h2>${ok?img(id)+' '+ITEMS[id].name:'❓ '+L('bt_locked_item', 'Locked item')}</h2>
+    <div class="sub">${ok?L('bt_full_chain', 'Full ingredient chain down to raw resources.'):L('bt_more_eras', 'Finish more eras to unlock this recipe.')}</div>
     <div class="rt-wrap">${recipeTreeHTML(id, 1, 0)}</div>
-    <div class="row"><button class="btn gray" data-a="back">← All recipes</button><button class="btn" data-a="x">Close</button></div>`);
+    <div class="row"><button class="btn gray" data-a="back">← ${L('bt_all_recipes', 'All recipes')}</button><button class="btn" data-a="x">${L('bt_close', 'Close')}</button></div>`);
   sheet.querySelector('[data-a=x]').onclick = closeSheet;
   sheet.querySelector('[data-a=back]').onclick = () => { sfx('click'); openRecipeBook(); };
   sheet.querySelectorAll('[data-goto]').forEach(el => el.onclick = () => { sfx('click'); openRecipeTree(el.dataset.goto); });
@@ -6265,10 +6356,10 @@ function openRecipeTree(id){
 function openStore(){
   R.dkTab = 'menu';
   const render = () => {
-    openSheet(`<h2>🛒 Store</h2>
+    openSheet(`<h2>🛒 ${L('bt_m_store', 'Store')}</h2>
       ${iapShopHTML()}
-      ${IAP.native ? `<button class="opt achbtn" data-a="restore"><span class="ach-ic">🛍️</span><span class="ob"><b>Restore Purchases</b><small>${[IAP.owned('asc')&&'Ascension Pass ✓',IAP.owned('boost')&&'Speed Boost ✓'].filter(Boolean).join(' · ')||'Get back your purchases on this device'}</small></span><span class="chev">›</span></button>` : ''}
-      <div class="row"><button class="btn gray" data-a="back">‹ Menu</button><button class="btn" data-a="x">Close</button></div>`);
+      ${IAP.native ? `<button class="opt achbtn" data-a="restore"><span class="ach-ic">🛍️</span><span class="ob"><b>${L('bt_m_restore', 'Restore Purchases')}</b><small>${[IAP.owned('asc')&&'Ascension Pass ✓',IAP.owned('boost')&&'Speed Boost ✓'].filter(Boolean).join(' · ')||L('bt_m_restore_d', 'Get back your purchases on this device')}</small></span><span class="chev">›</span></button>` : ''}
+      <div class="row"><button class="btn gray" data-a="back">‹ ${L('bt_menu', 'Menu')}</button><button class="btn" data-a="x">${L('bt_close', 'Close')}</button></div>`);
     navSel('bMenu');
     sheet.querySelectorAll('[data-iap]').forEach(el => el.onclick = () => openIapScreen(el.dataset.iap, {onDone: () => { if (sheetWrap.classList.contains('open')) render(); }}));
     const rsp = sheet.querySelector('[data-a=restore]'); if (rsp) rsp.onclick = async () => { sfx('click'); await iapRestore(); if (sheetWrap.classList.contains('open')) render(); };
@@ -6383,7 +6474,7 @@ function openMyBuildings(){
       <span class="mb-n">×${g.n}</span>
       <span class="chev">›</span>
     </button>`).join('');
-  openSheet(`<div class="shop-tabs"><button class="stab" data-a="back">‹ Menu</button><button class="stab on">My Buildings</button></div>
+  openSheet(`<div class="shop-tabs"><button class="stab" data-a="back">‹ ${L('bt_menu', 'Menu')}</button><button class="stab on">My Buildings</button></div>
     <h2>My Buildings</h2>
     <div class="sub">${total? (total+' built · tap a row to jump there') : 'No workshops, smelters, or hubs placed yet.'}</div>
     <div class="mb-list">${rows||''}</div>`);
@@ -6407,30 +6498,30 @@ function openMenu(){
   R.dkTab = 'menu';
   try { ensureEvents(); } catch(e){}
   const ds = dailyState(), spinDone = S.daily && S.daily.last === today();
-  const dSub = ds ? '🎰 Free spin ready — prizes scale with your level' : (spinDone ? 'Already spun today — come back tomorrow' : 'Come back tomorrow for a free spin');
+  const dSub = ds ? L('bt_spin_ready', '🎰 Free spin ready — prizes scale with your level') : (spinDone ? L('bt_spin_done', 'Already spun today — come back tomorrow') : L('bt_spin_later', 'Come back tomorrow for a free spin'));
   const dc = dailyChCounts();
   const wk = S.weekEvent || {};
   const wkClaimed = wk.state==='claimed';
   const wkSub = wkClaimed ? ((COS_BY_ID[wk.beltId]&&COS_BY_ID[wk.beltId].name)||'Belt')+' unlocked' : ((wk.name||'Weekly Event')+' · ends in '+fmtRemain(msUntilWeekEnd()));
   openSheet(`<h2>Beltopolis</h2>
-    <button class="opt achbtn ratebtn" data-a="rate"><span class="ach-ic">⭐</span><span class="ob"><b>Rate Beltopolis</b><small>Enjoying the game? A quick review really helps!</small></span><span class="chev">›</span></button>
-    <button class="opt achbtn" data-a="dailych"><span class="ach-ic">🎯</span><span class="ob"><b>Daily Challenges</b><small>${dc.done} of ${dc.n} done · New in ${fmtRemain(msUntilMidnight())}</small></span><span class="ch-badge">${dc.done}/${dc.n}</span></button>
-    <button class="opt achbtn" data-a="weekly"><span class="ach-ic">📅</span><span class="ob"><b>Weekly Event</b><small>${wkSub}</small></span><span class="ch-badge ${wkClaimed?'':'live'}">${wkClaimed?'DONE':(wk.state==='ready'?'CLAIM':'LIVE')}</span></button>
-    <button class="opt achbtn storebtn" data-a="store"><span class="ach-ic">🛒</span><span class="ob"><b>Store</b><small>${IAP.native ? 'Speed Boost · Resource Pack · +25 ✦ · Perk Respec · Ascension Pass' + (IAP.owned('asc')||IAP.owned('boost')?' ✓':'') : 'Purchases · available in the App Store'}</small></span><span class="chev">›</span></button>
-    <button class="opt achbtn" data-a="spin"><span class="ach-ic">🎰</span><span class="ob"><b>Daily Spin</b><small>${dSub}</small></span><span class="chev">›</span></button>
-    <button class="opt achbtn" data-a="myblds"><span class="ach-ic">🏭</span><span class="ob"><b>My Buildings</b><small>Tap a type to jump to it on the map</small></span><span class="chev">›</span></button>
-    <button class="opt achbtn" data-a="ach"><span class="ach-ic">🏆</span><span class="ob"><b>Achievements</b><small>${ACH.filter(a=>S.ach[a.id]).length}/${ACH.length} unlocked · Gold harvesters ${Math.min(ascN(),10)}/10</small></span><span class="chev">›</span></button>
+    <button class="opt achbtn ratebtn" data-a="rate"><span class="ach-ic">⭐</span><span class="ob"><b>${L('bt_m_rate', 'Rate Beltopolis')}</b><small>${L('bt_m_rate_d', 'Enjoying the game? A quick review really helps!')}</small></span><span class="chev">›</span></button>
+    <button class="opt achbtn" data-a="dailych"><span class="ach-ic">🎯</span><span class="ob"><b>${L('bt_m_daily', 'Daily Challenges')}</b><small>${L('bt_m_daily_d', '{done} of {n} done · New in {t}', { done: dc.done, n: dc.n, t: fmtRemain(msUntilMidnight()) })}</small></span><span class="ch-badge">${dc.done}/${dc.n}</span></button>
+    <button class="opt achbtn" data-a="weekly"><span class="ach-ic">📅</span><span class="ob"><b>${L('bt_m_weekly', 'Weekly Event')}</b><small>${wkSub}</small></span><span class="ch-badge ${wkClaimed?'':'live'}">${wkClaimed?'DONE':(wk.state==='ready'?'CLAIM':'LIVE')}</span></button>
+    <button class="opt achbtn storebtn" data-a="store"><span class="ach-ic">🛒</span><span class="ob"><b>${L('bt_m_store', 'Store')}</b><small>${IAP.native ? 'Speed Boost · Resource Pack · +25 ✦ · Perk Respec · Ascension Pass' + (IAP.owned('asc')||IAP.owned('boost')?' ✓':'') : L('bt_m_store_sub', 'Purchases · available in the App Store')}</small></span><span class="chev">›</span></button>
+    <button class="opt achbtn" data-a="spin"><span class="ach-ic">🎰</span><span class="ob"><b>${L('bt_m_spin', 'Daily Spin')}</b><small>${dSub}</small></span><span class="chev">›</span></button>
+    <button class="opt achbtn" data-a="myblds"><span class="ach-ic">🏭</span><span class="ob"><b>${L('bt_m_myb', 'My Buildings')}</b><small>${L('bt_m_myb_d', 'Tap a type to jump to it on the map')}</small></span><span class="chev">›</span></button>
+    <button class="opt achbtn" data-a="ach"><span class="ach-ic">🏆</span><span class="ob"><b>${L('bt_m_ach', 'Achievements')}</b><small>${L('bt_m_ach_sub', '{a}/{b} unlocked · Gold harvesters {c}/10', {a:ACH.filter(a=>S.ach[a.id]).length, b:ACH.length, c:Math.min(ascN(),10)})}</small></span><span class="chev">›</span></button>
     ${medalMenuBtn()}
-    <button class="opt achbtn" data-a="book"><span class="ach-ic">📖</span><span class="ob"><b>Recipe Book</b><small>What makes what — full ingredient trees</small></span><span class="chev">›</span></button>
-    <button class="opt achbtn cosbtn" data-a="cos"><span class="ach-ic">🎨</span><span class="ob"><b>Style Shop</b><small>Spend ✦ on looks · belts, buildings, maps, trails & landmarks · Lv ${S.level||1}</small></span><span class="chev">›</span></button>
-    ${IAP.native ? `<button class="opt achbtn" data-a="restore"><span class="ach-ic">🛍️</span><span class="ob"><b>Restore Purchases</b><small>${[IAP.owned('asc')&&'Ascension Pass ✓',IAP.owned('boost')&&'Speed Boost ✓'].filter(Boolean).join(' · ')||'Get back your purchases on this device'}</small></span><span class="chev">›</span></button>` : ''}
-    ${S.hub ? `<button class="opt achbtn" data-a="mvhub"><span class="ach-ic">🏠</span><span class="ob"><b>Move Hub</b><small>Pick it up and place it on a new open spot</small></span><span class="chev">›</span></button>` : ''}
-    <button class="opt achbtn" data-a="photo"><span class="ach-ic">📷</span><span class="ob"><b>Photo Mode</b><small>Hide the UI and share a picture of your factory</small></span><span class="chev">›</span></button>
-    <div class="world-tag">${world().ic} <b>${world().name}</b><small>${S.terrGen===TERR_GEN_ISLANDS?'Archipelago · belts bridge water':'Ascension world · look only'}</small></div><h3 class="sl-h">Saves</h3><div id="slots">${slotCards()}</div>
+    <button class="opt achbtn" data-a="book"><span class="ach-ic">📖</span><span class="ob"><b>${L('bt_m_book', 'Recipe Book')}</b><small>${L('bt_m_book_d', 'What makes what — full ingredient trees')}</small></span><span class="chev">›</span></button>
+    <button class="opt achbtn cosbtn" data-a="cos"><span class="ach-ic">🎨</span><span class="ob"><b>${L('bt_m_cos', 'Style Shop')}</b><small>${L('bt_m_cos_sub', 'Spend ✦ on looks · belts, buildings, maps, trails & landmarks · Lv {n}', {n:S.level||1})}</small></span><span class="chev">›</span></button>
+    ${IAP.native ? `<button class="opt achbtn" data-a="restore"><span class="ach-ic">🛍️</span><span class="ob"><b>${L('bt_m_restore', 'Restore Purchases')}</b><small>${[IAP.owned('asc')&&'Ascension Pass ✓',IAP.owned('boost')&&'Speed Boost ✓'].filter(Boolean).join(' · ')||L('bt_m_restore_d', 'Get back your purchases on this device')}</small></span><span class="chev">›</span></button>` : ''}
+    ${S.hub ? `<button class="opt achbtn" data-a="mvhub"><span class="ach-ic">🏠</span><span class="ob"><b>${L('bt_m_mvhub', 'Move Hub')}</b><small>${L('bt_m_mvhub_d', 'Pick it up and place it on a new open spot')}</small></span><span class="chev">›</span></button>` : ''}
+    <button class="opt achbtn" data-a="photo"><span class="ach-ic">📷</span><span class="ob"><b>${L('bt_m_photo', 'Photo Mode')}</b><small>${L('bt_m_photo_d', 'Hide the UI and share a picture of your factory')}</small></span><span class="chev">›</span></button>
+    <div class="world-tag">${world().ic} <b>${world().name}</b><small>${S.terrGen===TERR_GEN_ISLANDS?L('bt_w_arch', 'Archipelago · belts bridge water'):L('bt_w_look', 'Ascension world · look only')}</small></div><h3 class="sl-h">${L('bt_saves', 'Saves')}</h3><div id="slots">${slotCards()}</div>
     ${boostOwned() ? `<button class="opt achbtn" data-a="boost"><span class="ach-ic">⚡</span><span class="ob"><b>Speed Boost</b><small>${boostOn()?'On · factory runs at 2× — tap to turn off':'Off · tap to run your factory at 2×'}</small></span><span class="chev">${boostOn()?'On':'Off'}</span></button>` : ''}
-    <div class="row"><button class="btn gray" data-a="snd">Sound: ${S.sound?'On':'Off'}</button><button class="btn red" data-a="reset">Reset this slot</button></div>
-    <div class="sub" style="margin-top:12px"><b>How to play</b><br>1. Place your Main Hub, then tap trees, rocks or ore to build harvesters — belts lay themselves to the Hub. When two belts cross at a right angle they hop over each other on a 🌉 bridge — items pass straight through both ways.<br>2. Tap open grass to build crafters (Workshop, Smelter, Assembler, Quantum Lab, and later a Fusion Forge, Collider, Starforge and Nexus). They pull ingredients from the Hub (blue belt) and send products back (orange belt).<br>3. Every era has ONE quest. Finish it, then Rebirth: you get 1 ✦ prestige point and a brand-new world with something new — Wood → Planks → Stone → … → Quantum.<br>4. Spend ✦ in the Perk shop (Rebirth button) on permanent upgrades — faster harvesters, crafting and belts, cheaper buildings and more. They're the only factory-wide upgrades, and they stay forever.<br>5. Finish every era in the cycle to ASCEND: back to Era 1 with your ✦ and perks, plus 10 ✦ for ★1, 20 ✦ for ★2, 30 ✦ for ★3, and so on. One more resource's harvesters turn GOLD — free, unlimited and 25% faster (Wood first, then Stone, Iron…). Each Ascension also adds one new era with a brand-new resource after Quantum, up to 50 eras.<br>6. Tap any building to upgrade just that one: Tiers 1–5 (more speed) and Double Output. The gold tile shows how many times you've reborn.<br>Drag to pan, pinch to zoom — pinch all the way out (or tap 🗺 Map) to see the whole map; tap 🏠 Hub to jump back to your base. 📷 Photo Mode is in this Menu. Progress saves automatically and keeps going at full speed while you're away (24h, more with Night Shift).<br>🏝️ Every 3rd Ascension from ★3 onward (★3, ★6, ★9, ★12…) is an island chain — belts cross water on causeways (no boats). 🎁 Open the game every day for one free Daily Spin — prizes scale with your level and Ascension, with a streak bonus and a rare Style Shop jackpot. 🏆 Achievements and the 📖 Recipe Book are in this Menu. Tap the quest card to see that item's recipe. 🌍 Each Ascension loads a new themed world — same resources, new look. 🪓 The Woodcutter's Hut and Quarry Hut are 5✦ perks: you can place up to 3 of each, all free. A worker walks out, brings back 1 Wood or Stone per trip (no belts), and a tree or rock takes 5 trips before it's gone for good. Demolish a hut to free a slot. ⭐ You have a Player Level that never resets — harvesting and crafting earn XP while you are playing (not while away). Every 10 levels grants +1 ✦ up to Level 100, then every 25 levels. Every 25 levels also earns a Medal. Spend ✦ in the Style Shop (Menu or the Rebirth tab) on belt colors, building looks, building styles, map themes and item trails. Looks only — unequip anytime. Tap a Hub on the map to open it.</div>
-    <div class="row"><button class="btn" data-a="x">Close</button></div>`);
+    <div class="row"><button class="btn gray" data-a="snd">${L('bt_sound', 'Sound: {s}', { s: S.sound ? L('bt_on', 'On') : L('bt_off', 'Off') })}</button><button class="btn red" data-a="reset">${L('bt_reset', 'Reset this slot')}</button></div>
+    <div class="sub" style="margin-top:12px"><b>${L('bt_howto', 'How to play')}</b><br>${L('bt_h1', '1. Place your Main Hub, then tap trees, rocks or ore to build harvesters — belts lay themselves to the Hub. When two belts cross at a right angle they hop over each other on a 🌉 bridge — items pass straight through both ways.')}<br>${L('bt_h2', '2. Tap open grass to build crafters (Workshop, Smelter, Assembler, Quantum Lab, and later a Fusion Forge, Collider, Starforge and Nexus). They pull ingredients from the Hub (blue belt) and send products back (orange belt).')}<br>${L('bt_h3', '3. Every era has ONE quest. Finish it, then Rebirth: you get 1 ✦ prestige point and a brand-new world with something new — Wood → Planks → Stone → … → Quantum.')}<br>${L('bt_h4', '4. Spend ✦ in the Perk shop (Rebirth button) on permanent upgrades — faster harvesters, crafting and belts, cheaper buildings and more. They\'re the only factory-wide upgrades, and they stay forever.')}<br>${L('bt_h5', '5. Finish every era in the cycle to ASCEND: back to Era 1 with your ✦ and perks, plus 10 ✦ for ★1, 20 ✦ for ★2, 30 ✦ for ★3, and so on. One more resource\'s harvesters turn GOLD — free, unlimited and 25% faster (Wood first, then Stone, Iron…). Each Ascension also adds one new era with a brand-new resource after Quantum, up to 50 eras.')}<br>${L('bt_h6', '6. Tap any building to upgrade just that one: Tiers 1–5 (more speed) and Double Output. The gold tile shows how many times you\'ve reborn.')}<br>${L('bt_h7', 'Drag to pan, pinch to zoom — pinch all the way out (or tap 🗺 Map) to see the whole map; tap 🏠 Hub to jump back to your base. 📷 Photo Mode is in this Menu. Progress saves automatically and keeps going at full speed while you\'re away (24h, more with Night Shift).')}<br>${L('bt_h8', '🏝️ Every 3rd Ascension from ★3 onward (★3, ★6, ★9, ★12…) is an island chain — belts cross water on causeways (no boats). 🎁 Open the game every day for one free Daily Spin — prizes scale with your level and Ascension, with a streak bonus and a rare Style Shop jackpot. 🏆 Achievements and the 📖 Recipe Book are in this Menu. Tap the quest card to see that item\'s recipe. 🌍 Each Ascension loads a new themed world — same resources, new look. 🪓 The Woodcutter\'s Hut and Quarry Hut are 5✦ perks: you can place up to 3 of each, all free. A worker walks out, brings back 1 Wood or Stone per trip (no belts), and a tree or rock takes 5 trips before it\'s gone for good. Demolish a hut to free a slot. ⭐ You have a Player Level that never resets — harvesting and crafting earn XP while you are playing (not while away). Every 10 levels grants +1 ✦ up to Level 100, then every 25 levels. Every 25 levels also earns a Medal. Spend ✦ in the Style Shop (Menu or the Rebirth tab) on belt colors, building looks, building styles, map themes and item trails. Looks only — unequip anytime. Tap a Hub on the map to open it.')}</div>
+    <div class="row"><button class="btn" data-a="x">${L('bt_close', 'Close')}</button></div>`);
   wireSlots(); navSel('bMenu');
   const rateBtn = sheet.querySelector('[data-a=rate]'); if (rateBtn) rateBtn.onclick = () => { sfx('click'); openReviewPage(); };
   const dch = sheet.querySelector('[data-a=dailych]'); if (dch) dch.onclick = () => { sfx('click'); openDailyChallenges(); };
@@ -6454,16 +6545,16 @@ function slotSummary(d){
   if (!d) return null;
   const nb = (d.b||[]).length, e = d.rebirths|0;
   return { line1: `${d.asc?'★'+d.asc+' · ':''}Lv ${d.level||1} · ${eraLabel(e)} · ${eraName(e)} · ✦ ${d.pp|0}${d.quest?' · ✅ ready to rebirth':''}`,
-           line2: `${worldName(d.asc|0)} · ` + (d.hub ? `${nb} building${nb===1?'':'s'} · ${fmt(Object.values(d.totalDelivered||{}).reduce((a,b)=>a+(+b||0),0))} delivered` : 'Hub not placed yet') };
+           line2: `${worldName(d.asc|0)} · ` + (d.hub ? `${nb} building${nb===1?'':'s'} · ${fmt(Object.values(d.totalDelivered||{}).reduce((a,b)=>a+(+b||0),0))} delivered` : L('bt_hub_none', 'Hub not placed yet')) };
 }
 function slotCards(){
   let h = '';
   for (let n = 1; n <= SLOTS; n++){
     const act = n === META.active, d = act ? JSON.parse(JSON.stringify({v:SAVE_V, b:S.b.map(()=>0), quest:S.quest, rebirths:S.rebirths, asc:S.asc|0, pp:S.pp, hub:S.hub?1:null, totalDelivered:S.totalDelivered, level:S.level||1})) : slotData(n), sm = slotSummary(d);
     h += `<div class="slot${act?' on':''}${sm?'':' empty'}" data-slot="${n}">
-      <div class="sl-top"><b class="sl-n">${esc(slotName(n))}</b><button class="sl-ed" data-s="ren" title="Rename">✏️</button>${act?'<span class="sl-tag">▶ Playing</span>':''}</div>
-      ${sm ? `<div class="sl-s">${sm.line1}</div><div class="sl-s">${sm.line2}</div><div class="sl-t">${act?'Playing now':'Last played '+ago(d.last||0)}</div>` : '<div class="sl-s">Empty slot</div>'}
-      <div class="sl-b">${act ? '' : sm ? `<button class="btn green" data-s="load">Load</button><button class="btn red" data-s="del">Delete</button>` : `<button class="btn" data-s="new">New Game</button>`}</div></div>`;
+      <div class="sl-top"><b class="sl-n">${esc(slotName(n))}</b><button class="sl-ed" data-s="ren" title="Rename">✏️</button>${act?'<span class="sl-tag">' + L('bt_playing', '▶ Playing') + '</span>':''}</div>
+      ${sm ? `<div class="sl-s">${sm.line1}</div><div class="sl-s">${sm.line2}</div><div class="sl-t">${act?L('bt_playing_now', 'Playing now'):'Last played '+ago(d.last||0)}</div>` : '<div class="sl-s">' + L('bt_empty', 'Empty slot') + '</div>'}
+      <div class="sl-b">${act ? '' : sm ? `<button class="btn green" data-s="load">${L('bt_load', 'Load')}</button><button class="btn red" data-s="del">${L('bt_delete', 'Delete')}</button>` : `<button class="btn" data-s="new">${L('bt_new_game', 'New Game')}</button>`}</div></div>`;
   }
   return h;
 }
@@ -6474,7 +6565,7 @@ function wireSlots(){
     q('ren').onclick = ev => { ev.stopPropagation(); const v = prompt('Name this save', slotName(n)); if (v !== null){ renameSlot(n, v); openMenu(); } };
     if (q('load')) q('load').onclick = () => { switchSlot(n); toast(`Loaded ${slotName(n)}`); };
     if (q('new')) q('new').onclick = () => { switchSlot(n); toast(`${slotName(n)}: new game! Tap the map to place your Hub`, 2600); };
-    const del = q('del'); if (del) del.onclick = () => { if (del.dataset.c){ deleteSlot(n); toast(`${slotName(n)} deleted`); openMenu(); } else { del.dataset.c = 1; del.textContent = 'Tap again to delete'; } };
+    const del = q('del'); if (del) del.onclick = () => { if (del.dataset.c){ deleteSlot(n); toast(`${slotName(n)} deleted`); openMenu(); } else { del.dataset.c = 1; del.textContent = L('bt_tap_del', 'Tap again to delete'); } };
   });
 }
 function welcomeBack(sec, gains){
@@ -6616,7 +6707,7 @@ function openCosmetics(){
     {id:'item', ic:'📦', name:'Items'},
     {id:'fx', ic:'🎉', name:'Moments'},
     {id:'land', ic:'🏛️', name:'Landmarks'},
-  ];
+  ].map(c => ({ ...c, name: L('bt_cat_' + c.id, c.name) }));
   const cat = R.cosCat || 'belt';
   const lv = S.level||1, need = xpNeed(lv), have = S.xp||0, f = need ? Math.min(1, have/need) : 0;
   const nextPp = xpNextPp(lv);
@@ -6632,14 +6723,14 @@ function openCosmetics(){
   };
   const card = c => {
     const own = cosOwned(c.id), eq = c.slot!=='land' && cosEq(c.slot)===c.id;
-    const label = c.slot==='land' ? (own ? 'Place' : (c.cost+' ✦')) : (eq ? 'Equipped' : own ? 'Equip' : (c.cost+' ✦'));
+    const label = c.slot==='land' ? (own ? L('bt_place', 'Place') : (c.cost+' ✦')) : (eq ? L('bt_equipped', 'Equipped') : own ? L('bt_equip', 'Equip') : (c.cost+' ✦'));
     const dis = !own && (S.pp|0) < c.cost ? ' disabled' : '';
     return `<div class="cos-card${own?' own':''}${eq?' eq':''}"><div aria-hidden="true">${swatch(c)}</div><div class="cos-info"><b>${c.ic} ${c.name}</b><small>${c.desc}</small></div><button class="btn ${eq?'gold':own?'green':'gold'}" data-c="${c.id}"${dis}>${label}</button></div>`;
   };
-  openSheet(`<div class="shop-tabs"><button class="stab" data-go="perks">✦ Perks</button><button class="stab on" data-go="cos">🎨 Styles</button></div>
-    <div class="lv-hero"><div class="lv-badge">LV<br>${lv}</div><div class="lv-meta"><b>Player Level</b><small>Stays through Rebirth & Ascension · +1 ✦ every 10 levels to Lv 100, then every 25</small><div class="lv-bar"><i style="width:${(f*100).toFixed(1)}%"></i></div><div class="lv-n">${fmt(have)} / ${fmt(need)} XP · next ✦ at Lv ${nextPp}</div></div><div class="rb-pp"><span>✦</span>${S.pp|0}</div></div>
+  openSheet(`<div class="shop-tabs"><button class="stab" data-go="perks">✦ ${L('bt_tab_perks', 'Perks')}</button><button class="stab on" data-go="cos">🎨 ${L('bt_tab_styles', 'Styles')}</button></div>
+    <div class="lv-hero"><div class="lv-badge">LV<br>${lv}</div><div class="lv-meta"><b>${L('bt_plv', 'Player Level')}</b><small>${L('bt_plv_sub', 'Stays through Rebirth & Ascension · +1 ✦ every 10 levels to Lv 100, then every 25')}</small><div class="lv-bar"><i style="width:${(f*100).toFixed(1)}%"></i></div><div class="lv-n">${L('bt_xp_line', '{a} / {b} XP · next ✦ at Lv {n}', { a: fmt(have), b: fmt(need), n: nextPp })}</div></div><div class="rb-pp"><span>✦</span>${S.pp|0}</div></div>
     <div class="cos-cats">${cats.map(k => `<button class="cos-cat${k.id===cat?' on':''}" data-cat="${k.id}"><span class="cos-cat-ic">${k.ic}</span>${k.name}</button>`).join('')}</div>
-    <div class="sub">Looks only — nothing changes how the factory runs. Tap Equipped to take it off.</div>
+    <div class="sub">${L('bt_cos_sub', 'Looks only — nothing changes how the factory runs. Tap Equipped to take it off.')}</div>
     ${COSMETICS.filter(c=>c.slot===cat && (!c.event || cosOwned(c.id))).map(card).join('')}`);
   navSel('bMenu');
   const pk = sheet.querySelector('[data-go=perks]'); if (pk) pk.onclick = () => { sfx('click'); openPerks(); };
@@ -6663,10 +6754,10 @@ function updateUI(){
   try { ensureEvents(); } catch(e){}
   const qe = $('quest'), q = eraQuest(S.rebirths);
   if (!S.finalDone){ const n = q.n, f = Math.min(1, S.qprog/n);
-    const ww = world(); const qh = `<div class="qi">${img(q.item)}</div><div class="qb"><div class="qt">${eraLabel(S.rebirths)} · ${eraName(S.rebirths)} · <span class="ww">${ww.ic} ${ww.name}</span></div><div class="qn">Deliver ${fmt(n)} ${ITEMS[q.item].name}</div><div class="bar"><i style="width:${f*100}%"></i></div><div class="qr"><b>${fmt(S.qprog)}/${fmt(n)}</b> · then Rebirth for +1 ✦</div></div>`;
+    const ww = world(); const qh = `<div class="qi">${img(q.item)}</div><div class="qb"><div class="qt">${eraLabel(S.rebirths)} · ${eraName(S.rebirths)} · <span class="ww">${ww.ic} ${ww.name}</span></div><div class="qn">${L('bt_deliver', 'Deliver {n} {item}', { n: fmt(n), item: ITEMS[q.item].name })}</div><div class="bar"><i style="width:${f*100}%"></i></div><div class="qr"><b>${fmt(S.qprog)}/${fmt(n)}</b> · ${L('bt_then_rb', 'then Rebirth for +1 ✦')}</div></div>`;
     if (qe.dataset.h !== qh){ qe.dataset.h = qh; qe.innerHTML = qh; qe.classList.remove('ready'); }
   } else {
-    const qh = `<div class="qi" style="font-size:26px">🌟</div><div class="qb"><div class="qt">${eraLabel(S.rebirths)} complete!</div><div class="qn">Tap here to Rebirth (+1 ✦)</div><div class="qr">Next: ${eraName(S.rebirths+1)} · ${eraReveal(S.rebirths+1).text}</div></div>`;
+    const qh = `<div class="qi" style="font-size:26px">🌟</div><div class="qb"><div class="qt">${L('bt_x_complete', '{x} complete!', { x: eraLabel(S.rebirths) })}</div><div class="qn">${L('bt_tap_rb', 'Tap here to Rebirth (+1 ✦)')}</div><div class="qr">${L('bt_next', 'Next: {x}', { x: eraName(S.rebirths+1) + ' · ' + eraReveal(S.rebirths+1).text })}</div></div>`;
     if (qe.dataset.h !== qh){ qe.dataset.h = qh; qe.innerHTML = qh; qe.classList.add('ready'); }
   }
   const keys = Object.keys(ITEMS).filter(k => (S.stock[k]||0) > 0 || (S.totalDelivered[k]||0) > 0);
@@ -6709,8 +6800,8 @@ function uiTick(dt){
   $('hint').textContent = sheetWrap.classList.contains('open') || R.multi ? '' : h;
 }
 let toastTimer;
-function toast(msg, ms=1800){ const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), ms); }
-function showBanner(a, b){ const e = $('banner'); e.innerHTML = `<b>${a}</b><span>${b}</span>`; e.classList.add('show'); setTimeout(()=>e.classList.remove('show'), 2200); }
+function toast(msg, ms=1800){ const t = $('toast'); t.textContent = btMsg(msg); t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), ms); }
+function showBanner(a, b){ const e = $('banner'); a = a === 'Era Complete!' ? L('bt_era_done', a) : btMsg(a); e.innerHTML = `<b>${a}</b><span>${b}</span>`; e.classList.add('show'); setTimeout(()=>e.classList.remove('show'), 2200); }
 function vibrate(ms){ try { navigator.vibrate && navigator.vibrate(ms); } catch(e){} }
 
 // ============================== SOUND ==============================
@@ -7044,7 +7135,7 @@ function openDailyChallenges(){
       ${action}
     </div>`;
   }).join('');
-  openSheet(`<div class="shop-tabs"><button class="stab" data-a="back">‹ Menu</button><button class="stab on">Daily Challenges</button></div>
+  openSheet(`<div class="shop-tabs"><button class="stab" data-a="back">‹ ${L('bt_menu', 'Menu')}</button><button class="stab on">Daily Challenges</button></div>
     <div class="dc-head">
       <div>
         <h2>Daily Challenges</h2>
@@ -7103,7 +7194,7 @@ function openWeeklyEvent(){
     : (st==='claimed' ? (()=>{ const on = !!(S.cosEq && cos.slot && S.cosEq[cos.slot]===w.beltId);
         return `<div class="dc-claimed">${on?'✅ ON — your belts use '+(cos.name||'this color'):'Off — your belts use your normal color'}</div>
         <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ${on?'':'green'}" style="flex:1" data-a="wktoggle">${on?'Turn off':'Turn on'}</button><button class="btn" style="flex:1" data-a="wkstyles">🎨 All belt colors</button></div>`; })() : '');
-  openSheet(`<div class="shop-tabs"><button class="stab" data-a="back">‹ Menu</button><button class="stab on">Weekly Event</button></div>
+  openSheet(`<div class="shop-tabs"><button class="stab" data-a="back">‹ ${L('bt_menu', 'Menu')}</button><button class="stab on">Weekly Event</button></div>
     <div class="wk-card ${st}">
       <div class="wk-meta">${live?`<span class="wk-live">${st==='ready'?'CLAIM':'LIVE'}</span>`:`<span class="wk-live done">DONE</span>`}<span class="wk-ends">Ends in <b>${fmtRemain(msUntilWeekEnd())}</b></span></div>
       <h2>${w.name||'Weekly Event'}</h2>
@@ -7496,7 +7587,7 @@ function openAch(){
     <div class="achs">${ACH.filter(a=>!a.L).map(row).join('')}</div>
     <div class="lg-h"><span>✦ LEGENDARY ✦</span><small>${nl}/${LG.length} · the long haul — weeks to months each</small></div>
     <div class="achs">${LG.map(row).join('')}</div>
-    <div class="row"><button class="btn" data-a="x">Close</button></div>`);
+    <div class="row"><button class="btn" data-a="x">${L('bt_close', 'Close')}</button></div>`);
   sheet.querySelector('[data-a=x]').onclick = closeSheet;
 }
 
@@ -7849,7 +7940,7 @@ function showMedalPop(i){
 // ---- Menu → Medals wall ----
 function medalMenuBtn(){
   const e = medalEarned(), fresh = medalNewList().length > 0, nx = e < MEDAL_N ? medalLv(e) : 0;
-  return `<button class="opt achbtn medalbtn${fresh?' medal-new':''}" data-a="medals"><span class="ach-ic md-ic${e?'':' lock'}"><img alt="" src="${medalURL(e ? e-1 : 0, 40, true)}"></span><span class="ob"><b>Medals${fresh?' <i class="md-newtag">NEW</i>':''}</b><small>${e}/${MEDAL_N} earned · ${nx ? 'next at Lv '+nx : 'all earned!'}</small></span><span class="chev">›</span></button>`;
+  return `<button class="opt achbtn medalbtn${fresh?' medal-new':''}" data-a="medals"><span class="ach-ic md-ic${e?'':' lock'}"><img alt="" src="${medalURL(e ? e-1 : 0, 40, true)}"></span><span class="ob"><b>${L('bt_medals', 'Medals')}${fresh?' <i class="md-newtag">NEW</i>':''}</b><small>${nx ? L('bt_medals_sub', '{a}/{b} earned · next at Lv {n}', {a:e, b:MEDAL_N, n:nx}) : L('bt_medals_all', '{a}/{b} earned · all earned!', {a:e, b:MEDAL_N})}</small></span><span class="chev">›</span></button>`;
 }
 function openMedals(){
   R.dkTab = 'menu'; R.medalWall = true;
@@ -7861,12 +7952,12 @@ function openMedals(){
   const tiers = MEDAL_TIERS.map((t, ti) => { const ms = MEDALS.filter(m => m.ti === ti), g = ms.filter(m => m.i < earned).length;
     return `<div class="md-tier"><span>${ti===11?'✦ Legend':t.n}</span><small>${g}/${ms.length}</small></div><div class="md-grid">${ms.map(tile).join('')}</div>`; }).join('');
   const heroI = earned ? earned-1 : 0;
-  openSheet(`<div class="shop-tabs"><button class="stab" data-a="back">‹ Menu</button><button class="stab on">🏅 Medals</button></div>
+  openSheet(`<div class="shop-tabs"><button class="stab" data-a="back">‹ ${L('bt_menu', 'Menu')}</button><button class="stab on">🏅 Medals</button></div>
     <div class="md-hero"><div class="md-hi ${earned?medalFx(heroI):'lock'}"><img alt="" src="${medalURL(heroI, 80, true)}"></div><div class="md-hm"><b>${earned}/${MEDAL_N} Medals</b><small>One every ${MEDAL_EVERY} levels · you're Lv ${lv}</small>
       <div class="lv-bar"><i style="width:${(f*100).toFixed(1)}%"></i></div><div class="lv-n">${next ? `Next: <b>Level ${next} Medal</b> · ${next - top} level${next-top===1?'':'s'} to go` : 'Every medal earned — legendary!'}</div></div></div>
     <div class="sub">Tap an earned medal to show it off. Greyed medals unlock at the level shown.</div>
     ${tiers}
-    <div class="row"><button class="btn" data-a="x">Close</button></div>`, () => { R.medalWall = false; });
+    <div class="row"><button class="btn" data-a="x">${L('bt_close', 'Close')}</button></div>`, () => { R.medalWall = false; });
   navSel('bMenu');
   sheet.querySelector('[data-a=back]').onclick = () => { sfx('click'); openMenu(); };
   sheet.querySelector('[data-a=x]').onclick = closeSheet;
@@ -7892,7 +7983,7 @@ function openMedalView(i){
     <div class="mv-art big ${medalFx(i)}"><div class="mv-rays"></div><img alt="Level ${medalLv(i)} medal" src="${big}"><div class="mv-shine" style="-webkit-mask-image:url(${big});mask-image:url(${big})"></div></div>
     <h2>Level ${medalLv(i)}</h2><div class="mp-sub">${medalName(i)}</div><div class="mv-meta">${esc(medalMeta(i))}</div>
     <div class="row"><button type="button" class="btn mv-nav" data-a="p" ${i<=0?'disabled':''} aria-label="Previous medal">‹</button><button type="button" class="btn green mv-share" data-a="sh">Save / Share</button><button type="button" class="btn mv-nav" data-a="n" ${i>=earned-1?'disabled':''} aria-label="Next medal">›</button></div>
-    <button type="button" class="btn mv-close" data-a="x">Close</button></div>`;
+    <button type="button" class="btn mv-close" data-a="x">${L('bt_close', 'Close')}</button></div>`;
   const close = () => { el.classList.remove('show'); if (R.medalWall && sheetWrap.classList.contains('open')) openMedals(); setTimeout(medalPump, 300); };
   el.querySelector('[data-a=x]').onclick = () => { sfx('click'); close(); };
   el.querySelector('[data-a=p]').onclick = () => { sfx('click'); openMedalView(i-1); };
@@ -7999,6 +8090,8 @@ function deskApply(){
 addEventListener('resize', resize); addEventListener('orientationchange', () => setTimeout(resize, 200)); if (window.visualViewport) visualViewport.addEventListener('resize', resize); resize();
 try { load(); } catch(e){ try { if (!S) S = freshState(); retainInit(S); if (!R.terr) setupWorld(); } catch(e2){} }
 try { bootTestSandbox(); } catch(e){}
+// translated names arrive after the first draw: swap them in and redraw
+if (window.GI18N && window.GI18N.ready) window.GI18N.ready.then(() => { try { if (btLocalizeData()){ R.dirty = true; updateUI(); } } catch(e){} });
 setTimeout(maybeDaily, 900);
 try { iapInit().catch(()=>{}); } catch(e){}
 // leaving the app records the time; coming back to it catches up everything that happened meanwhile

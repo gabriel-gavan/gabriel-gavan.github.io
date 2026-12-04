@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { T, localizePuzzle } from './i18n.js';
 import html from './html.js';
 import Header from './Header.js';
 import TerminalHub from './TerminalHub.js';
@@ -51,7 +52,7 @@ const App = () => {
   const addBadgeWithToast = (badges, badgeId, label) => {
     if (!badges.includes(badgeId)) {
       badges.push(badgeId);
-      addToast('New Achievement!', label || badgeId.replace('_', ' '), 'ACHIEVEMENT');
+      addToast(T('pdz_new_ach', 'New Achievement!'), label || badgeId.replace('_', ' '), 'ACHIEVEMENT');
       return true;
     }
     return false;
@@ -83,7 +84,7 @@ const App = () => {
     // Load puzzles from JSON
     fetch('./data/puzzles.json')
       .then(res => res.json())
-      .then(data => setPuzzles(data))
+      .then(data => setPuzzles(data.map(localizePuzzle)))
       .catch(err => console.error("Failed to load puzzles:", err));
 
     // Load progress and solve times from localStorage
@@ -172,9 +173,9 @@ const App = () => {
         const newProgress = Math.min(c.requirement, c.progress + amount);
         if (newProgress > c.progress) {
           if (newProgress >= c.requirement) {
-            addToast('Contract Fulfilled', `${c.type.replace('_', ' ')}: Objective Achieved`, 'CONTRACT');
+            addToast(T('pdz_contract_done', 'Contract Fulfilled'), T('pdz_objective_ok', '{n}: Objective Achieved', { n: c.type.replace('_', ' ') }), 'CONTRACT');
           } else {
-            addToast('Contract Progress', `${c.type.replace('_', ' ')} updated: ${newProgress}/${c.requirement}`, 'CONTRACT');
+            addToast(T('pdz_contract_prog', 'Contract Progress'), T('pdz_updated', '{n} updated: {a}/{b}', { n: c.type.replace('_', ' '), a: newProgress, b: c.requirement }), 'CONTRACT');
           }
         }
         return { ...c, progress: newProgress };
@@ -208,6 +209,11 @@ const App = () => {
     setSolveTimes(updatedTimes);
     localStorage.setItem('neon_mystery_times', JSON.stringify(updatedTimes));
 
+    // Neon Minigame Hub progress: cases solved is the score (stars for using no hints)
+    try {
+      if (window.NeonProgress) window.NeonProgress.report({ score: updatedCompleted.length, win: true, stars: usedHints ? 2 : 3 });
+    } catch (e) {}
+
     // Audio Feedback
     audioService.playPuzzleComplete();
 
@@ -221,7 +227,7 @@ const App = () => {
     const bonusFactor = 1 + (userSkills.DATA_MINER || 0) * 0.25;
     const earned = Math.floor(baseShards * bonusFactor);
     setShards(prev => prev + earned);
-    addToast('Shards Detected', `+${earned} Neon Shards extracted`, 'INFO');
+    addToast(T('pdz_shards_detected', 'Shards Detected'), T('pdz_shards_extracted', '+{n} Neon Shards extracted', { n: earned }), 'INFO');
 
     // Update shard collector daily progress
     updateDailyProgress('SHARD_COLLECTOR', earned);
@@ -277,7 +283,7 @@ const App = () => {
     const bonusFactor = 1 + (userSkills.DATA_MINER || 0) * 0.25;
     const earned = Math.floor(hackBaseShards * bonusFactor);
     setShards(prev => prev + earned);
-    addToast('Bypass Bonus', `+${earned} Neon Shards decrypted`, 'INFO');
+    addToast(T('pdz_bypass_bonus', 'Bypass Bonus'), T('pdz_shards_decrypted', '+{n} Neon Shards decrypted', { n: earned }), 'INFO');
 
     // Update shard collector daily progress
     updateDailyProgress('SHARD_COLLECTOR', earned);
@@ -347,7 +353,7 @@ const App = () => {
     if (contract && contract.progress >= contract.requirement && !contract.claimed) {
       audioService.playContractClaim();
       setShards(prev => prev + contract.reward);
-      addToast('Contract Claimed', `+${contract.reward} Shards deposited`, 'CONTRACT');
+      addToast(T('pdz_contract_claimed', 'Contract Claimed'), T('pdz_shards_deposited', '+{n} Shards deposited', { n: contract.reward }), 'CONTRACT');
       setDailyContracts(prev => prev.map((c, i) => i === index ? { ...c, claimed: true } : c));
       
       const newBadges = [...profile.badges];

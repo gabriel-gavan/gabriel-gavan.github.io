@@ -566,8 +566,36 @@ Visual effects react dynamically to combos and streaks, enhancing immersion.
     src.start(0);
   }
 
-  function packBase(){
-    return `sounds/${audioState.pack}`;
+  const PACK_RATE = { arcade: 1, electro: 1.3, drum: 0.78 };
+
+  // Built-in beat: a synthesized kick on every beat and a hat on the off-beat, so the player hears the tempo.
+  // Notes are timed to land exactly on a beat, so the kick and the notes line up.
+  let noiseBuf = null;
+  function beatKick(accent){
+    if (!audioReady || !layerDrum.checked) return;
+    const t0 = audioCtx.currentTime;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.frequency.setValueAtTime(accent ? 140 : 115, t0);
+    o.frequency.exponentialRampToValueAtTime(42, t0 + 0.12);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime((accent ? 0.55 : 0.4) * getMasterVol() + 0.0001, t0 + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2);
+    o.connect(g); g.connect(audioMaster);
+    o.start(t0); o.stop(t0 + 0.22);
+  }
+  function beatHat(){
+    if (!audioReady || !layerElectro.checked) return;
+    if (!noiseBuf) {
+      noiseBuf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.05, audioCtx.sampleRate);
+      const d = noiseBuf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+    }
+    const t0 = audioCtx.currentTime;
+    const src = audioCtx.createBufferSource(), f = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
+    src.buffer = noiseBuf; f.type = "highpass"; f.frequency.value = 7000;
+    g.gain.value = 0.12 * getMasterVol();
+    src.connect(f); f.connect(g); g.connect(audioMaster);
+    src.start(t0);
   }
 
   // Main per-judgement sounds (pack-based)
@@ -579,8 +607,8 @@ Visual effects react dynamically to combos and streaks, enhancing immersion.
     const buf = await loadBuffer(url);
     if (!buf) return;
 
-    // subtle combo pitch lift (feels good)
-    const rate = 1 + Math.min(combo * 0.01, 0.18);
+    // subtle combo pitch lift (feels good); each pack tunes the shared samples differently
+    const rate = (PACK_RATE[audioState.pack] || 1) * (1 + Math.min(combo * 0.01, 0.18));
     const gain = name === "miss" ? 0.75 : 0.9;
     playBuffer(buf, {gain, rate});
   }
@@ -683,7 +711,10 @@ Visual effects react dynamically to combos and streaks, enhancing immersion.
     state.notes = [];
     state.spawnTimer = 0;
     state.musicGrid = 0;
-
+    state.maxCombo = 0;
+    state.perfects = 0;
+    state.beatCount = 0;
+    state.halfDone = false;
     setDifficulty(difficultySel.value);
     setHUD();
   }
@@ -692,13 +723,15 @@ Visual effects react dynamically to combos and streaks, enhancing immersion.
     const d = DIFFS[name] || DIFFS.normal;
     state.diff = d;
 
-    // Notes travel time: ~1.1s from top to hit line
-    // speed computed so notes reach hit line on beat
-    const travel = 1.10; // seconds
+    // Notes travel a whole number of beats (about 1.1 s), so they reach the hit line on a beat
+    const beat = 60 / d.bpm;
+    const travel = beat * Math.max(2, Math.round(1.1 / beat));
     state.speed = (hitY - (trackY + 40)) / travel; // px/s
   }
 
   // Beat model
+  const SET_SECONDS = 75;
+  function gradeOf(acc){ return acc >= 95 ? "S" : acc >= 88 ? "A" : acc >= 75 ? "B" : acc >= 60 ? "C" : "D"; }
   function beatSeconds(){
     return 60 / state.diff.bpm;
   }
@@ -718,6 +751,10 @@ Visual effects react dynamically to combos and streaks, enhancing immersion.
     }
     setHUD();
     setTimeout(() => window.NeonGameBreak && window.NeonGameBreak(), 350);
+    const acc = state.total > 0 ? Math.round((state.hits / state.total) * 100) : 0;
+    const byScore = state.score >= 15000 ? 3 : state.score >= 8000 ? 2 : state.score >= 3000 ? 1 : 0;
+    const byAcc = acc >= 90 ? 3 : acc >= 75 ? 2 : acc >= 50 ? 1 : 0;
+    try { if (window.NeonProgress) NeonProgress.report({ score: Math.floor(state.score), win: acc >= 75, stars: Math.min(byScore, byAcc) }); } catch (e) { /* progress optional */ }
   }
 
   function togglePause(){
@@ -734,11 +771,11 @@ Visual effects react dynamically to combos and streaks, enhancing immersion.
   function spawnNote(lane){
     state.notes.push({
       lane,
-      y: trackY + 40,
+      y: trackY + 40 + state.musicGrid * state.speed,
       hit:false,
       miss:false,
       // reference: time when this note should cross hit line
-      tHit: state.t + ((hitY - (trackY + 40)) / state.speed)
+      tHit: state.t - state.musicGrid + ((hitY - (trackY + 40)) / state.speed)
     });
   }
 
@@ -818,6 +855,8 @@ Visual effects react dynamically to combos and streaks, enhancing immersion.
       note.hit = true;
       state.hits++;
       state.combo++;
+      state.perfects++;
+      state.maxCombo = Math.max(state.maxCombo, state.combo);
       state.score += 120 + state.combo * 2;
       state.lastJudge = t("beat_perfect");
       state.judgeFlash = 0.35;
@@ -830,6 +869,7 @@ Visual effects react dynamically to combos and streaks, enhancing immersion.
       note.hit = true;
       state.hits++;
       state.combo++;
+      state.maxCombo = Math.max(state.maxCombo, state.combo);
       state.score += 80 + state.combo;
       state.lastJudge = t("beat_good")
       state.judgeFlash = 0.30;
@@ -979,10 +1019,16 @@ Visual effects react dynamically to combos and streaks, enhancing immersion.
     const beat = beatSeconds();
     state.musicGrid += dt;
 
+    if (!state.halfDone && state.musicGrid >= beat / 2){ state.halfDone = true; beatHat(); }
     while(state.musicGrid >= beat){
       state.musicGrid -= beat;
-      const pattern = choosePattern();
-      pattern.forEach(spawnNote);
+      state.halfDone = false;
+      beatKick(state.beatCount % 4 === 0);
+      state.beatCount++;
+      if (state.t < SET_SECONDS - 1.5){
+        const pattern = choosePattern();
+        pattern.forEach(spawnNote);
+      }
     }
 
     // move notes
@@ -1010,7 +1056,7 @@ Visual effects react dynamically to combos and streaks, enhancing immersion.
     // cleanup old notes
     for(let i=state.notes.length-1;i>=0;i--){
       const n = state.notes[i];
-      if ((n.hit || n.miss) && n.y > H + 80) state.notes.splice(i,1);
+      if (n.hit || n.miss) state.notes.splice(i,1);
       else if (n.y > H + 120) state.notes.splice(i,1);
       else if ((n.hit || n.miss) && n.y > hitY + 260) state.notes.splice(i,1);
     }
@@ -1034,7 +1080,7 @@ Visual effects react dynamically to combos and streaks, enhancing immersion.
 
     // end condition (short “song” loop style): after some time, end and show results
     // Keeps it arcade-friendly like your hub games.
-    if (state.t >= 75){
+    if (state.t >= SET_SECONDS){
       endGame();
     }
 
@@ -1267,15 +1313,16 @@ Visual effects react dynamically to combos and streaks, enhancing immersion.
       );
     } else if (state.mode === "over"){
       const acc = state.total > 0 ? Math.round((state.hits / state.total) * 100) : 0;
+      const trb = (k, fb) => { const v = t(k); return !v || v === k ? fb : v; };
       drawCenterPanel(
-        t("beat_set_complete"),
-        `${t("beat_score")}: ${Math.floor(state.score)}   •   ${t("beat_accuracy")}: ${acc}%`,
-		t("beat_play_again")
+        t("beat_set_complete") + "  ·  " + gradeOf(acc),
+        `${t("beat_score")}: ${Math.floor(state.score)}   •   ${t("beat_accuracy")}: ${acc}%\n${trb("beat_max_combo", "Max combo")}: ${state.maxCombo || 0}   •   ${t("beat_perfect")}: ${state.perfects || 0}`,
+        t("beat_play_again")
       );
     }
   }
 
-  function drawCenterPanel(title, body){
+  function drawCenterPanel(title, body, foot){
     ctx.save();
     ctx.fillStyle = "rgba(2,6,23,0.72)";
     roundRect(W*0.14, H*0.22, W*0.72, H*0.44, 18);
@@ -1299,7 +1346,7 @@ Visual effects react dynamically to combos and streaks, enhancing immersion.
 
     ctx.fillStyle = "rgba(156,163,175,0.95)";
     ctx.font = "12px system-ui";
-    ctx.fillText(t("beat_audio_tip"), W/2, H*0.56);
+    if (foot) ctx.fillText(foot, W/2, H*0.58);
 
     ctx.restore();
   }
@@ -1324,6 +1371,12 @@ Visual effects react dynamically to combos and streaks, enhancing immersion.
     }
 
     draw();
+    if (state.mode === "play" || (state.mode === "menu" && state.t > 0)){
+      ctx.fillStyle = "rgba(148,163,184,0.18)";
+      ctx.fillRect(trackX, trackY - 10, trackW, 4);
+      ctx.fillStyle = theme.neonB;
+      ctx.fillRect(trackX, trackY - 10, trackW * Math.min(1, state.t / SET_SECONDS), 4);
+    }
     requestAnimationFrame(loop);
   }
 

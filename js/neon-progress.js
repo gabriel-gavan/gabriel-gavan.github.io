@@ -18,7 +18,11 @@
   // Leaderboard API: workers/leaderboard (Cloudflare Worker). If it is not deployed, requests just fail
   // quietly and no leaderboard is shown.
   var LB_URL = "https://neon-leaderboard.gabi-gabz.workers.dev";
-  var LB_GAMES = { "fusion-drop": "", "flipper-nova": "", "neon-putt": "", "neon-deckrunner": " / 8", "neon-heist": " ★" }; // id -> unit
+  var LB_GAMES = { "fusion-drop": "", "flipper-nova": "", "neon-putt": "", "neon-putt-18": "", "neon-deckrunner": "", "neon-heist": " ★", "neon-heist-daily": " 👣", "neondash": "", "fusion-drop-daily": "",
+    "neon-runner-rush": "", "survivor-arena": "", "neon-beat-tap": "", "starfall-squadron": "", "neon-orbit-collector": "", "neon-arena": "",
+    "neo-runner": "", "tetris": "", "pacman": "", "snake-classic": "", "snake": "", "typing-speed": " wpm", "reaction-test": " ms",
+    "whack-a-mole": "", "simon": "", "pattern-lock": "", "timer-bomb": " 💣", "higher-lower": "" }; // id -> unit
+  var LB_EXTRA = { "neon-heist-daily": 1, "fusion-drop-daily": 1, "neon-putt-18": 1 }; // boards that are not a game in games.json (a game reports to them with r.board)
 
   // ---------- storage ----------
   function readJSON(key, fallback) {
@@ -135,6 +139,12 @@
     ch_word4: "Solve a Word Glow puzzle in 4 guesses or fewer",
     ch_deck: "Reach floor {n} in Neon Deckrunner",
     ch_deckwin: "Win a full Neon Deckrunner run",
+    ch_whack: "Score {n} points in Whack-a-Mole", ch_bomb: "Defuse {n} bombs in one Timer Bomb chain", ch_pattern: "Clear {n} levels in Pattern Lock",
+    ch_simon: "Reach a score of {n} in Simon", ch_hilo: "Score {n} points in Higher / Lower", ch_slide4: "Solve a 4×4 or 5×5 Sliding Puzzle",
+    ch_rps: "Beat the learning CPU at Rock Paper Scissors",
+    ch_mines: "Clear a Minesweeper board on Intermediate or Expert", ch_sudoku: "Solve a Neon Sudoku in under 10 minutes",
+    ch_memory: "Clear a Memory Grid board with 3 stars", ch_ttt: "Beat the Normal AI or draw with Impossible at Tic Tac Toe",
+    ch_reaction: "Average {n} ms or faster in a Reaction Test set", ch_guess: "Guess the number within par", ch_snake: "Score {n} in Neon Snake",
     ach_first: "First Game", ach_first_d: "Play your first game",
     ach_explorer: "Explorer", ach_explorer_d: "Play 5 different games",
     ach_globe: "Globetrotter", ach_globe_d: "Play 15 different games",
@@ -178,6 +188,10 @@
     np_word_title: "🔤 Daily Word", np_word_new: "Today's word is waiting for you",
     np_word_mid: "{n}/6 guesses — finish today's word", np_word_won: "✅ Solved in {n}/6!",
     np_word_lost: "❌ Not today — a new word tomorrow", np_word_done: "✅ Done — a new word tomorrow",
+    np_heist_title: "🕵️ Daily Heist", np_heist_new: "Today's map is waiting — fewest moves wins",
+    np_heist_done: "✅ Today: {n} moves — can you do fewer?",
+    np_drop_title: "🔮 Daily Drop", np_drop_new: "Same drops for everyone today — top score wins",
+    np_drop_done: "✅ Today: {n} points — beat it?",
     np_recent_title: "🕹️ Recently played", np_recent_sub: "Jump back into your last games.",
     np_lb_title: "🏆 Leaderboard", np_lb_day: "Today", np_lb_week: "This week", np_lb_all: "All time",
     np_lb_you: "You: #{rank} of {total}", np_lb_empty: "No scores yet — be the first!",
@@ -242,17 +256,31 @@
   // Rotates through this list, one per day; the same challenge for everyone on a given date.
   var CHALLENGES = [
     { game: "neon-heist", key: "ch_heist3", test: function (r) { return r.stars >= 3; } },
-    { game: "fusion-drop", key: "ch_fusion", n: 1500, test: function (r, c) { return r.score >= c.n; } },
+    { game: "fusion-drop", key: "ch_fusion", n: 2500, test: function (r, c) { return r.score >= c.n; } },
     { game: "word-glow", key: "ch_word", test: function (r) { return !!r.win; } },
     { game: "flipper-nova", key: "ch_flipper", n: 20000, test: function (r, c) { return r.score >= c.n; } },
     { game: "neon-putt", key: "ch_putt", test: function (r) { return !!r.win; } },
-    { game: "neon-deckrunner", key: "ch_deck", n: 4, test: function (r, c) { return r.score >= c.n; } },
+    { game: "neon-deckrunner", key: "ch_deck", n: 4, test: function (r, c) { return (r.floor || 0) >= c.n; } },
     { game: "word-glow", key: "ch_word4", test: function (r) { return r.win && r.stars >= 2; } },
-    { game: "fusion-drop", key: "ch_fusion", n: 3000, test: function (r, c) { return r.score >= c.n; } },
+    { game: "fusion-drop", key: "ch_fusion", n: 5000, test: function (r, c) { return r.score >= c.n; } },
     { game: "neon-putt", key: "ch_putt_par", test: function (r) { return r.stars >= 3; } },
     { game: "flipper-nova", key: "ch_flipper", n: 40000, test: function (r, c) { return r.score >= c.n; } },
     { game: "neon-heist", key: "ch_heist3", test: function (r) { return r.stars >= 3; } },
-    { game: "neon-deckrunner", key: "ch_deckwin", test: function (r) { return !!r.win; } }
+    { game: "neon-deckrunner", key: "ch_deckwin", test: function (r) { return !!r.win; } },
+    { game: "whack-a-mole", key: "ch_whack", n: 60, test: function (r, c) { return r.score >= c.n; } },
+    { game: "timer-bomb", key: "ch_bomb", n: 5, test: function (r, c) { return r.score >= c.n; } },
+    { game: "pattern-lock", key: "ch_pattern", n: 6, test: function (r, c) { return r.score >= c.n; } },
+    { game: "simon", key: "ch_simon", n: 8, test: function (r, c) { return r.score >= c.n; } },
+    { game: "higher-lower", key: "ch_hilo", n: 40, test: function (r, c) { return r.score >= c.n; } },
+    { game: "sliding-puzzle", key: "ch_slide4", test: function (r) { return r.win && r.stars >= 2; } },
+    { game: "rps", key: "ch_rps", test: function (r) { return !!r.win; } },
+    { game: "minesweeper", key: "ch_mines", test: function (r) { return r.win && r.stars >= 2; } },
+    { game: "neon-sudoku", key: "ch_sudoku", test: function (r) { return r.win && r.stars >= 3; } },
+    { game: "memory-grid", key: "ch_memory", test: function (r) { return r.win && r.stars >= 3; } },
+    { game: "tictactoe-ai", key: "ch_ttt", test: function (r) { return r.stars >= 3; } },
+    { game: "reaction-test", key: "ch_reaction", n: 300, test: function (r, c) { return r.score != null && r.score <= c.n; } },
+    { game: "guess-number", key: "ch_guess", test: function (r) { return r.win && r.stars >= 3; } },
+    { game: "snake", key: "ch_snake", n: 200, test: function (r, c) { return r.score >= c.n; } }
   ];
   function todaysChallenge() {
     var n = dayNumber();
@@ -492,11 +520,11 @@
     var home = document.createElement("a"); home.href = "/"; home.textContent = "🏠 " + t("np_all_games");
     foot.appendChild(home);
     var btns = document.createElement("div"); btns.className = "btns";
-    if (LB_GAMES.hasOwnProperty(cur.id)) {
+    if (LB_GAMES.hasOwnProperty(cur.id) || (result && result.board)) {
       var lb = document.createElement("button"); lb.type = "button"; lb.className = "share";
       lb.textContent = "🏆";
       lb.setAttribute("aria-label", t("np_lb_title"));
-      lb.onclick = function () { openBoard(cur); };
+      lb.onclick = function () { openBoard(result && result.board ? result.board : cur); };
       btns.appendChild(lb);
     }
     if (result) {
@@ -600,7 +628,7 @@
     var x = boardEl.querySelector(".x");
     x.setAttribute("aria-label", t("np_close"));
     x.onclick = closeBoard;
-    boardEl.querySelector("h3").textContent = t("np_lb_title") + " · " + gameTitle(g);
+    boardEl.querySelector("h3").textContent = t("np_lb_title") + " · " + (g.name || gameTitle(g));
     var rows = boardEl.querySelector(".rows"), you = boardEl.querySelector(".you"), tabs = boardEl.querySelector(".tabs");
     var show = function (which) {
       [].forEach.call(tabs.children, function (b) { b.classList.toggle("on", b.dataset.p === which); });
@@ -650,7 +678,7 @@
   function renderLeaders(list) {
     var box = document.getElementById("np-leaders");
     if (!box) return;
-    var ids = Object.keys(LB_GAMES), c = todaysChallenge();
+    var ids = Object.keys(LB_GAMES).filter(function (k) { return !LB_EXTRA[k]; }), c = todaysChallenge();
     var id = LB_GAMES.hasOwnProperty(c.game) ? c.game : ids[((dayNumber() % ids.length) + ids.length) % ids.length];
     var g = null;
     list.forEach(function (x) { if (x.id === id) g = x; });
@@ -689,6 +717,9 @@
       if (!cur) return;
       var p = load(), g = p.games[cur.id] || {}, msgs = [];
       var score = typeof r.score === "number" && isFinite(r.score) ? r.score : null;
+      // r.board: the score belongs to another leaderboard of this game (e.g. the Daily Heist), not to its best score
+      var board = r.board && LB_GAMES.hasOwnProperty(r.board) ? r.board : null;
+      if (board) { if (score != null) submitScore(board, score); score = null; }
       var beat = readSession("nr_beat"), beaten = null;
       if (beat && beat.id === cur.id && score != null && (r.lower ? score < beat.n : score > beat.n)) {
         beaten = beat.n;
@@ -707,7 +738,7 @@
       p.games[cur.id] = g;
 
       var c = todaysChallenge(), day = today();
-      if (c.game === cur.id && !p.daily.done[day] && c.test({ score: score, stars: r.stars || 0, win: !!r.win }, c)) {
+      if (c.game === cur.id && !p.daily.done[day] && c.test({ score: score, stars: r.stars || 0, win: !!r.win, floor: r.floor }, c)) {
         p.daily.done = {}; p.daily.done[day] = 1; // keep only today's entry
         p.daily.count = (p.daily.count || 0) + 1;
         p.daily.streak = p.daily.last === yesterday() ? (p.daily.streak || 0) + 1 : 1;
@@ -730,7 +761,7 @@
       // "Play next": after the ad break has had its moment, and not more than every 3 minutes.
       if (r.final !== false && Date.now() - lastNextAt > 180000) {
         lastNextAt = Date.now();
-        var result = { score: score, max: r.max, stars: r.stars, win: !!r.win, beaten: beaten };
+        var result = { score: score, max: r.max, stars: r.stars, win: !!r.win, beaten: beaten, board: board ? { id: board, name: r.boardName } : null };
         setTimeout(function () { whenNoBreakAd(function () { showNext(list, cur, result); }); }, 1600);
       }
     });
@@ -949,6 +980,27 @@
     a.href = g.url;
     a.textContent = state === "new" || state === "mid" ? "▶ " + t("np_daily_play") : "📊";
     a.setAttribute("aria-label", t("np_daily_play"));
+    // the other daily puzzles, in the same style, right below the word
+    var prev = box;
+    [["neon-heist", "np-dheist", "neonheist_daily", "np_heist"], ["fusion-drop", "np-ddrop", "fusiondrop_daily", "np_drop"]].forEach(function (d) {
+      var game = null;
+      list.forEach(function (x) { if (x.id === d[0]) game = x; });
+      var el = document.getElementById(d[1]);
+      if (!game) { if (el) el.hidden = true; return; }
+      if (!el) { el = document.createElement("div"); el.id = d[1]; prev.parentNode.insertBefore(el, prev.nextSibling); }
+      prev = el;
+      var s = readJSON(d[2], null), x = new Date();
+      var today = Math.floor(Date.UTC(x.getUTCFullYear(), x.getUTCMonth(), x.getUTCDate()) / 864e5);
+      var done = s && s.day === today && s.best;
+      el.hidden = false;
+      el.className = "np-word " + (done ? "won" : "new");
+      el.innerHTML = "<span class=\"np-word-title\"></span><span class=\"np-word-text\"></span><a class=\"np-btn np-word-play\"></a>";
+      el.querySelector(".np-word-title").textContent = t(d[3] + "_title");
+      el.querySelector(".np-word-text").textContent = done ? t(d[3] + "_done", { n: fmt(s.best) }) : t(d[3] + "_new");
+      var b = el.querySelector(".np-word-play");
+      b.href = gameHref(game) + "?daily=1";
+      b.textContent = "▶ " + t("np_daily_play");
+    });
   }
   function renderLevel(p) {
     var box = document.getElementById("np-level");

@@ -1,7 +1,7 @@
 /* Shared translation helper for game pages.
    - Uses the language picked on the hub (localStorage "site-lang"), English otherwise.
    - Loads /lang/en.json + /lang/<lang>.json; anything missing falls back to English.
-   - Fills elements with data-i18n="key" (text) and data-i18n-aria="key" (aria-label).
+   - Fills elements with data-i18n="key" (text), data-i18n-aria="key" (aria-label) and data-i18n-title="key" (title).
    - In code: GI18N.t("key", { n: 3 }) replaces {n}; await GI18N.ready before first use. */
 (function () {
   "use strict";
@@ -27,6 +27,9 @@
     });
     (root || document).querySelectorAll("[data-i18n-aria]").forEach(function (el) {
       var k = el.getAttribute("data-i18n-aria"); if (dict[k] != null) el.setAttribute("aria-label", dict[k]);
+    });
+    (root || document).querySelectorAll("[data-i18n-title]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-title"); if (dict[k] != null) el.setAttribute("title", dict[k]);
     });
   }
   var ready = fetchLang("en").catch(function () { return {}; }).then(function (en) {

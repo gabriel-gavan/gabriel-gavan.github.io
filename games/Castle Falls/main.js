@@ -306,6 +306,7 @@ class Game {
             if (this.lives <= 0) {
                 this.isGameOver = true;
                 this.gameState.saveScore(this.currentLevel, this.distance);
+                try { if (window.NeonProgress) NeonProgress.report({ score: Math.floor(this.distance), stars: 0 }); } catch (e) { /* progress optional */ }
                 this.uiManager.showGameOver(this.distance, this.currentLevel, this.gameState.progress.leaderboard);
                 this.maybeShowInterstitialAd({ force: true, pauseGame: false });
                 audioManager.playGameOver();
@@ -490,6 +491,7 @@ class Game {
             if (this.distance >= this.targetDistance) {
                 this.isPaused = true;
                 this.gameState.completeLevel(this.currentLevel);
+                try { if (window.NeonProgress) NeonProgress.report({ score: Math.floor(this.distance), win: true, stars: this.lives >= 3 ? 3 : this.lives >= 2 ? 2 : 1 }); } catch (e) { /* progress optional */ }
                 this.uiManager.renderCampaigns(this.gameState);
                 this.uiManager.showLevelComplete(this.currentLevel, this.distance, this.currentLevel + 1);
                 this.completedLevelsSinceAd++;
@@ -710,7 +712,7 @@ class Game {
             const currentCkp = Math.floor(this.distance / 250) * 250;
             if (currentCkp > this.lastCheckpointDist) {
                 this.lastCheckpointDist = currentCkp;
-                this.uiManager.showStatus("Checkpoint Reached!");
+                this.uiManager.showStatus(this.uiManager.t('cf_checkpoint', 'Checkpoint Reached!'));
                 this.checkpointsSinceAd++;
                 if (this.checkpointsSinceAd >= 3) {
                     this.checkpointsSinceAd = 0;
@@ -735,4 +737,5 @@ class Game {
     }
 }
 
-new Game();
+// the menus are built once, in the UI constructor: wait (briefly) for the translations first
+Promise.race([window.GI18N ? window.GI18N.ready : Promise.resolve(), new Promise(r => setTimeout(r, 2500))]).then(() => new Game());

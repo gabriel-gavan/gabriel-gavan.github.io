@@ -148,7 +148,12 @@ async function loadGames() {
     // BEST games: standouts from the rest of the catalog (distinct from Top Picks).
     // Pinned games (e.g. the Roblox game) always come first in Trending Now.
     const pinned = Array.isArray(games.trendingFirst) ? games.trendingFirst : [];
-    const bestGames = [...pinned, ...otherGames.slice(0, Math.max(0, BEST_COUNT - pinned.length))];
+    // games.json "trendingIds": the hand-picked order for this row; the rest of the catalog fills any gap.
+    const byId = gamesById();
+    const picked = (Array.isArray(games.trendingIds) ? games.trendingIds : []).map(id => byId[id]).filter(Boolean);
+    const pickedIds = new Set(picked.map(g => g.id));
+    const trendPool = [...picked, ...otherGames.filter(g => !pickedIds.has(g.id))];
+    const bestGames = [...pinned, ...trendPool.slice(0, Math.max(0, BEST_COUNT - pinned.length))];
 
     // Most addictive:
     // - sort the whole catalog by local plays
@@ -159,7 +164,18 @@ async function loadGames() {
 
     const addictiveGames = topPlayed.length > 0
         ? topPlayed
-        : otherGames.slice(BEST_COUNT, BEST_COUNT + ADDICTIVE_COUNT);
+        : (() => {
+            // new visitor: take turns from each category (each list is ordered best first),
+            // leaving out partner demos and the tiny filler games
+            const FALLBACK_SKIP = new Set(["p2e-command", "tictactoe-ai", "guess-number"]);
+            const lists = ["strategy", "skill", "classic"].map(k => (Array.isArray(games[k]) ? games[k] : [])
+                .filter(g => !topPickIds.has(g.id) && !bestGames.some(b => b.id === g.id) && !FALLBACK_SKIP.has(g.id)));
+            const out = [];
+            for (let i = 0; out.length < ADDICTIVE_COUNT && lists.some(l => i < l.length); i++) {
+                lists.forEach(l => { if (l[i] && out.length < ADDICTIVE_COUNT && !out.includes(l[i])) out.push(l[i]); });
+            }
+            return out;
+        })();
 
     fillGrid("grid-best", bestGames);
     fillGrid("grid-addictive", addictiveGames);

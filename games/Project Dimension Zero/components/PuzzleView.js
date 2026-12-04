@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { T } from './i18n.js';
 import { ArrowLeft, Lightbulb, CheckCircle, XCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import html from './html.js';
@@ -63,7 +64,7 @@ const PuzzleView = ({ puzzle, onBack, onComplete }) => {
             fontSize: '1rem'
           }}
         >
-          <${ArrowLeft} size=${20} /> RETURN TO HUB
+          <${ArrowLeft} size=${20} /> ${T('pdz_return_hub', 'RETURN TO HUB')}
         </button>
         <a 
           href="/index.html"
@@ -82,7 +83,7 @@ const PuzzleView = ({ puzzle, onBack, onComplete }) => {
           onMouseOver=${(e) => { e.target.style.background = 'rgba(0, 255, 255, 0.2)'; e.target.style.boxShadow = '0 0 10px rgba(0, 255, 255, 0.3)'; }}
           onMouseOut=${(e) => { e.target.style.background = 'rgba(0, 255, 255, 0.1)'; e.target.style.boxShadow = 'none'; }}
         >
-          BACK TO HUB [/index.html]
+          ${T('pdz_back_hub', 'BACK TO HUB [/index.html]')}
         </a>
       </div>
 
@@ -113,7 +114,7 @@ const PuzzleView = ({ puzzle, onBack, onComplete }) => {
             }}
           >
             <${Lightbulb} size=${24} /> 
-            <span style=${{ fontSize: '0.8rem' }}>${showHints ? 'HIDE HINTS' : 'REQUEST HINT'}</span>
+            <span style=${{ fontSize: '0.8rem' }}>${showHints ? T('pdz_hide_hints', 'HIDE HINTS') : T('pdz_request_hint', 'REQUEST HINT')}</span>
           </button>
         </div>
 
@@ -151,7 +152,7 @@ const PuzzleView = ({ puzzle, onBack, onComplete }) => {
             type="text" 
             value=${inputValue}
             onChange=${handleInputChange}
-            placeholder="ENTER DECODED DATA..."
+            placeholder=${T('pdz_enter_data', 'ENTER DECODED DATA...')}
             style=${{
               flex: 1,
               background: 'rgba(0, 0, 0, 0.5)',
@@ -177,7 +178,7 @@ const PuzzleView = ({ puzzle, onBack, onComplete }) => {
               transition: 'all 0.2s'
             }}
           >
-            SUBMIT
+            ${T('pdz_submit', 'SUBMIT')}
           </button>
         </form>
 
@@ -190,7 +191,7 @@ const PuzzleView = ({ puzzle, onBack, onComplete }) => {
                 style=${{ color: '#39ff14', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px', fontSize: '1.2rem' }}
               >
                 <div style=${{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <${CheckCircle} /> ACCESS GRANTED. TERMINAL CLEAR.
+                  <${CheckCircle} /> ${T('pdz_granted_clear', 'ACCESS GRANTED. TERMINAL CLEAR.')}
                 </div>
                 <div style=${{ fontSize: '0.9rem', opacity: 0.8 }}>TIME TAKEN: ${solveTime}s</div>
               </${motion.div}>
@@ -201,7 +202,7 @@ const PuzzleView = ({ puzzle, onBack, onComplete }) => {
                 animate=${{ opacity: 1, scale: 1 }}
                 style=${{ color: '#ff00ff', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.2rem' }}
               >
-                <${XCircle} /> INVALID CODE. RETRYING...
+                <${XCircle} /> ${T('pdz_invalid', 'INVALID CODE. RETRYING...')}
               </${motion.div}>
             `}
           </${AnimatePresence}>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { T } from './i18n.js';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Target, Zap, Clock, ShieldCheck, Trophy, Info } from 'lucide-react';
 import html from './html.js';
@@ -60,10 +61,10 @@ const DailyContracts = ({ contracts, onClaimReward, onClose }) => {
         }}>
           <div>
             <h2 style=${{ margin: 0, fontFamily: "'Orbitron', sans-serif", fontSize: '1.5rem', color: '#ff00ff' }}>
-              DAILY CONTRACTS
+              ${T('pdz_daily', 'DAILY CONTRACTS')}
             </h2>
             <p style=${{ margin: '5px 0 0', fontSize: '0.8rem', opacity: 0.7, letterSpacing: '1px' }}>
-              LIMITED-TIME HACKING OBJECTIVES
+              ${T('pdz_daily_sub', 'LIMITED-TIME HACKING OBJECTIVES')}
             </p>
           </div>
           <button onClick=${onClose} style=${{ background: 'none', border: 'none', color: '#ff00ff', cursor: 'pointer' }}>
@@ -113,7 +114,7 @@ const DailyContracts = ({ contracts, onClaimReward, onClose }) => {
                           alignItems: 'center', 
                           gap: '4px' 
                         }}>
-                          +${typeInfo.reward} <span style=${{ fontSize: '0.7rem' }}>SHARDS</span>
+                          +${typeInfo.reward} <span style=${{ fontSize: '0.7rem' }}>${T('pdz_shards', 'SHARDS')}</span>
                         </span>
                       </div>
                       <p style=${{ margin: '5px 0 15px', fontSize: '0.85rem', opacity: 0.7 }}>${typeInfo.desc}</p>
@@ -129,7 +130,7 @@ const DailyContracts = ({ contracts, onClaimReward, onClose }) => {
                         }} />
                       </div>
                       <div style=${{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem' }}>
-                        <span style=${{ opacity: 0.5 }}>STATUS: ${isCompleted ? 'STABLE' : 'PENDING'}</span>
+                        <span style=${{ opacity: 0.5 }}>${T('pdz_status', 'STATUS')}: ${isCompleted ? T('pdz_stable', 'STABLE') : T('pdz_pending', 'PENDING')}</span>
                         <span style=${{ color: isCompleted ? '#39ff14' : '#ff00ff' }}>${contract.progress} / ${contract.requirement}</span>
                       </div>
                     </div>
@@ -153,7 +154,7 @@ const DailyContracts = ({ contracts, onClaimReward, onClose }) => {
                         fontFamily: "'Share Tech Mono', monospace"
                       }}
                     >
-                      CLAIM REWARD
+                      ${T('pdz_claim', 'CLAIM REWARD')}
                     </${motion.button}>
                   `}
 
@@ -187,7 +188,7 @@ const DailyContracts = ({ contracts, onClaimReward, onClose }) => {
           gap: '10px'
         }}>
           <${Info} size=${12} />
-          NEW CONTRACTS WILL BE ASSIGNED IN 24 HOURS
+          ${T('pdz_new_contracts', 'NEW CONTRACTS WILL BE ASSIGNED IN 24 HOURS')}
         </div>
       </${motion.div}>
     </${motion.div}>

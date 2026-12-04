@@ -4,6 +4,13 @@ import { Car } from './Car.js';
 import { Track } from './Track.js';
 import { CampaignData } from './CampaignData.js';
 
+// translated text (shared game helper loaded by index.html); English fallback when a key is missing
+const L = (k, fb, vars) => {
+    let v = window.GI18N ? window.GI18N.t(k, vars) : '';
+    if (!v || v === k) { v = fb; Object.keys(vars || {}).forEach(n => { v = v.split('{' + n + '}').join(vars[n]); }); }
+    return v;
+};
+
 class Game {
     constructor() {
         this.scene = new THREE.Scene();
@@ -81,8 +88,8 @@ class Game {
         `;
         modal.innerHTML = `
             <div style="background: #111; border: 2px solid #00ffff; padding: 40px; text-align: center; box-shadow: 0 0 30px #00ffff;">
-                <h2 style="color: #00ffff; margin-top: 0;">ENTER PILOT ID</h2>
-                <input type="text" id="usernameInput" maxlength="12" placeholder="PILOT NAME" style="
+                <h2 style="color: #00ffff; margin-top: 0;">${L("nvc_enter_id", "ENTER PILOT ID")}</h2>
+                <input type="text" id="usernameInput" maxlength="12" placeholder="${L("nvc_pilot_name", "PILOT NAME")}" style="
                     background: #000; border: 1px solid #00ffff; color: #00ffff; padding: 10px; 
                     font-family: 'Orbitron'; font-size: 18px; text-align: center; margin-bottom: 20px;
                     outline: none;
@@ -91,7 +98,7 @@ class Game {
                 <button id="saveUsername" style="
                     background: #00ffff; color: #000; border: none; padding: 10px 30px; 
                     font-family: 'Orbitron'; font-size: 16px; cursor: pointer; font-weight: bold;
-                ">INITIALIZE</button>
+                ">${L("nvc_init", "INITIALIZE")}</button>
             </div>
         `;
         document.body.appendChild(modal);
@@ -226,9 +233,9 @@ class Game {
         hud.innerHTML = `
             <div id="pilotName" style="color: #ff00ff; margin-bottom: 5px;"></div>
             <div id="trackName"></div>
-            <div id="lap">LAP: 1 / ${Config.LAPS_TO_WIN}</div>
-            <div id="time">TIME: 0.0s</div>
-            <div id="speed">SPEED: 0</div>
+            <div id="lap">${L("nvc_lap", "LAP: {n} / {t}", { n: 1, t: Config.LAPS_TO_WIN })}</div>
+            <div id="time">${L("nvc_time", "TIME: {t}s", { t: "0.0" })}</div>
+            <div id="speed">${L("nvc_speed", "SPEED: {n}", { n: 0 })}</div>
             <div id="standings" style="margin-top: 10px; font-size: 14px; opacity: 0.9;"></div>
             <canvas id="minimap" width="120" height="120" style="
                 margin-top: 10px; border: 2px solid rgba(0,255,255,0.3);
@@ -251,8 +258,8 @@ class Game {
                 <div id="btnRight" style="width: 70px; height: 70px; background: rgba(0,255,255,0.2); border: 2px solid #00ffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; color: #00ffff;">→</div>
             </div>
             <div style="display: flex; gap: 20px;">
-                <div id="btnBackward" style="width: 70px; height: 70px; background: rgba(255,0,255,0.2); border: 2px solid #ff00ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #ff00ff;">BRAKE</div>
-                <div id="btnForward" style="width: 80px; height: 80px; background: rgba(0,255,255,0.2); border: 2px solid #00ffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #00ffff; font-weight: bold;">GAS</div>
+                <div id="btnBackward" style="width: 70px; height: 70px; background: rgba(255,0,255,0.2); border: 2px solid #ff00ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #ff00ff;">${L("nvc_brake", "BRAKE")}</div>
+                <div id="btnForward" style="width: 80px; height: 80px; background: rgba(0,255,255,0.2); border: 2px solid #00ffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #00ffff; font-weight: bold;">${L("nvc_gas", "GAS")}</div>
             </div>
         `;
         document.body.appendChild(mobileControls);
@@ -366,8 +373,8 @@ class Game {
             </style>
             <div style="width: 100%; max-width: 800px; margin-bottom: 30px; text-align: center; padding: 0 20px;">
                 <h1 style="color: #00ffff; font-family: 'Orbitron'; font-size: ${isMobile ? '28px' : '56px'}; text-shadow: 0 0 30px #00ffff; margin: 0; letter-spacing: 6px; font-weight: 900;">NEON RACING</h1>
-                <div style="color: #ff00ff; font-family: 'Orbitron'; font-size: 14px; letter-spacing: 4px; margin-top: 5px; opacity: 0.8;">WELCOME PILOT: ${this.username}</div>
-                <div style="color: #00ffff; font-family: 'Orbitron'; font-size: 12px; letter-spacing: 2px; margin-top: 10px; opacity: 0.6; cursor: pointer;" onclick="window.gameInstance.showUsernamePrompt()">[ CHANGE ID ]</div>
+                <div style="color: #ff00ff; font-family: 'Orbitron'; font-size: 14px; letter-spacing: 4px; margin-top: 5px; opacity: 0.8;">${L("nvc_welcome", "WELCOME PILOT: {n}", { n: this.username })}</div>
+                <div style="color: #00ffff; font-family: 'Orbitron'; font-size: 12px; letter-spacing: 2px; margin-top: 10px; opacity: 0.6; cursor: pointer;" onclick="window.gameInstance.showUsernamePrompt()">[ ${L("nvc_change_id", "CHANGE ID")} ]</div>
             </div>
             <div id="trackList" style="display: grid; grid-template-columns: ${isMobile ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)'}; gap: 15px; width: 95%; max-width: 900px;"></div>
 			            
@@ -385,7 +392,7 @@ class Game {
                     clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
                     text-transform: uppercase;
                 " onmouseover="this.style.background='rgba(255,0,255,0.1)'; this.style.boxShadow='0 0 15px #ff00ff';" onmouseout="this.style.background='transparent'; this.style.boxShadow='none';">
-                    Return to Hub
+                    ${L("nvc_return", "Return to Hub")}
                 </button>
             </div>
         `;
@@ -401,7 +408,7 @@ class Game {
             btn.innerHTML = `
                 <div style="font-size: ${isMobile ? '13px' : '16px'}; color: #fff; font-family: 'Orbitron'; font-weight: bold; text-shadow: 0 0 10px var(--glow); text-transform: uppercase; letter-spacing: 1px;">${track.name}</div>
                 <div style="font-size: 10px; margin-top: 8px; color: var(--glow); font-family: 'Orbitron'; letter-spacing: 1px; font-weight: bold;">
-                    ${isCompleted ? '✓ CLEARED' : (isUnlocked ? 'ENGAGE >' : 'ACCESS DENIED')}
+                    ${isCompleted ? '✓ ' + L('nvc_cleared', 'CLEARED') : (isUnlocked ? L('nvc_engage', 'ENGAGE') + ' >' : L('nvc_denied', 'ACCESS DENIED'))}
                 </div>
             `;
             if (isUnlocked) {
@@ -427,7 +434,7 @@ class Game {
             if (count > 0) {
                 display.innerText = count;
             } else if (count === 0) {
-                display.innerText = 'GO!';
+                display.innerText = L('nvc_go', 'GO!');
                 this.gameState = 'playing';
                 this.startTime = Date.now();
             } else {
@@ -439,12 +446,12 @@ class Game {
 
     updateUI() {
         if (!this.player) return;
-        document.getElementById('pilotName').innerText = `PILOT: ${this.username}`;
+        document.getElementById('pilotName').innerText = L('nvc_pilot', 'PILOT: {n}', { n: this.username });
         document.getElementById('trackName').innerText = CampaignData.tracks[this.currentTrackIndex].name.toUpperCase();
-        document.getElementById('lap').innerText = `LAP: ${Math.max(1, Math.min(this.player.lap + 1, this.lapsToWin))} / ${this.lapsToWin}`;
+        document.getElementById('lap').innerText = L('nvc_lap', 'LAP: {n} / {t}', { n: Math.max(1, Math.min(this.player.lap + 1, this.lapsToWin)), t: this.lapsToWin });
         const elapsed = (Date.now() - this.startTime) / 1000;
-        document.getElementById('time').innerText = `TIME: ${elapsed.toFixed(1)}s`;
-        document.getElementById('speed').innerText = `SPEED: ${Math.abs(Math.floor(this.player.speed * 120))}`;
+        document.getElementById('time').innerText = L('nvc_time', 'TIME: {t}s', { t: elapsed.toFixed(1) });
+        document.getElementById('speed').innerText = L('nvc_speed', 'SPEED: {n}', { n: Math.abs(Math.floor(this.player.speed * 120)) });
 
         // Simple Rankings
         const allCars = [this.player, ...this.aiCars];
@@ -453,7 +460,7 @@ class Game {
             return b.currentWaypointIndex - a.currentWaypointIndex;
         });
 
-        let standingsHTML = 'STANDINGS:<br>';
+        let standingsHTML = L('nvc_standings', 'STANDINGS:') + '<br>';
         allCars.forEach((car, i) => {
             const color = car.isPlayer ? '#00ffff' : (car === this.aiCars[0] ? '#ff00ff' : '#ffff00');
             standingsHTML += `<span style="color: ${color}">${i + 1}. ${car.name}</span><br>`;
@@ -529,8 +536,9 @@ class Game {
             this.completedTracks.push(this.currentTrackIndex);
             localStorage.setItem('neon_campaign_progress', JSON.stringify(this.completedTracks));
         }
+        this.hubReport(true);
         const msg = document.getElementById('message');
-        msg.innerHTML = `${this.username} WINS!<br><span style="font-size: 24px; color: #00ffff">TRACK COMPLETED</span>`;
+        msg.innerHTML = `${L("nvc_wins", "{n} WINS!", { n: this.username })}<br><span style="font-size: 24px; color: #00ffff">${L("nvc_track_done", "TRACK COMPLETED")}</span>`;
         msg.style.display = 'block';
 
         this.racesSinceInterstitial++;
@@ -542,10 +550,17 @@ class Game {
         setTimeout(() => this.returnToMenu(), 3000);
     }
 
+    // Neon Minigame Hub progress: tracks completed in the campaign (of all tracks) is the score
+    hubReport(win) {
+        const n = this.completedTracks.length, total = CampaignData.tracks.length;
+        try { if (window.NeonProgress) window.NeonProgress.report({ score: n, max: total, win, stars: n >= total ? 3 : n >= Math.ceil(total / 2) ? 2 : n > 0 ? 1 : 0 }); } catch (e) {}
+    }
+
     handleLoss(winner) {
         this.gameState = 'lost';
+        this.hubReport(false);
         const msg = document.getElementById('message');
-        msg.innerHTML = `${winner.name} WON!<br><span style="font-size: 24px; color: #ff0000">TRY AGAIN</span>`;
+        msg.innerHTML = `${L("nvc_won", "{n} WON!", { n: winner.name })}<br><span style="font-size: 24px; color: #ff0000">${L("nvc_try_again", "TRY AGAIN")}</span>`;
         msg.style.display = 'block';
 
         this.racesSinceInterstitial++;
@@ -568,7 +583,7 @@ class Game {
 
     animate() {
         requestAnimationFrame(() => this.animate());
-        const dt = this.clock.getDelta() * 1000;
+        const dt = Math.min(this.clock.getDelta(), 0.1) * 1000; // no catch-up jump after a hidden tab
 
         if (this.gameState === 'playing') {
             this.player.update(dt, this.input);
@@ -618,3 +633,8 @@ class Game {
 }
 
 window.gameInstance = new Game();
+// the menu is built before the translations arrive: rebuild it once they do
+if (window.GI18N) window.GI18N.ready.then(() => {
+    const g = window.gameInstance, menu = document.getElementById('menu');
+    if (g && menu && g.gameState === 'menu') g.renderCampaignMenu(menu);
+});

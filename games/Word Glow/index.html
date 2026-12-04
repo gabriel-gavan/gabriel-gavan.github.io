@@ -166,7 +166,7 @@
   }
 
   // ---------- state ----------
-  let mode = "daily", answer, guesses = [], current = "", over = false, keyState = {};
+  let gameId = 0, mode = "daily", answer, guesses = [], current = "", over = false, keyState = {};
   const board = document.getElementById("board"), msgEl = document.getElementById("msg");
   const storeKey = () => `wordglow_${mode}_${lang}`;
 
@@ -221,7 +221,7 @@
   function say(t, ms = 1600) { msgEl.textContent = t; clearTimeout(say.t); if (ms) say.t = setTimeout(() => (msgEl.textContent = ""), ms); }
 
   function newGame(fresh) {
-    over = false; guesses = []; current = ""; keyState = {};
+    over = false; guesses = []; current = ""; keyState = {}; gameId++;
     buildBoard();
     if (mode === "daily") {
       answer = dailyWord(lang);
@@ -232,7 +232,11 @@
       } catch (e) { /* ignore */ }
     } else {
       const list = LISTS[lang];
-      let pick; do { pick = list[Math.floor(Math.random() * list.length)]; } while (!fresh && answer && pick.key === answer.key && list.length > 1);
+      // never repeat the last word, and never hand out today's daily word (it would spoil it)
+      const avoid = new Set([answer && answer.key, dailyWord(lang).key]);
+      const pool = list.filter(w => !avoid.has(w.key));
+      const from = pool.length ? pool : list;
+      const pick = from[Math.floor(Math.random() * from.length)];
       answer = pick;
     }
     guesses.forEach((g, r) => {
@@ -263,7 +267,8 @@
       over = true;
       recordStats(won, guesses.length);
       progress({ win: won, stars: won ? (guesses.length <= 3 ? 3 : guesses.length <= 5 ? 2 : 1) : 0 });
-      setTimeout(() => showEnd(won), 1100);
+      const id = gameId;
+      setTimeout(() => { if (id === gameId) showEnd(won); }, 1100);
       say(won ? T("wg_praise" + guesses.length) : "", 0);
     }
   }

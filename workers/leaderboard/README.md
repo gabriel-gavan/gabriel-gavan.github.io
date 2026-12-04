@@ -1,8 +1,12 @@
 # Neon leaderboard (Cloudflare Worker + D1)
 
-Leaderboards for the games that report a score: Fusion Drop, Flipper Nova, Neon Putt,
-Neon Deckrunner and Neon Heist. There are three boards per game: today, this week and all time.
-Days and weeks use UTC, so everyone shares the same boards.
+Leaderboards for the games that report a score (the list is `GAMES` in [`worker.js`](worker.js)), including
+the two daily boards: the Daily Heist (fewest moves) and the Daily Drop in Fusion Drop. There are three
+boards per game: today, this week and all time. Days and weeks use UTC, so everyone shares the same boards.
+
+**Updating:** when `GAMES` changes, open the Worker in the Cloudflare dashboard, click **Edit code**, paste
+the new `worker.js` and click **Deploy**. The database does not change. A game missing from the deployed
+Worker shows "The leaderboard is not available right now" in its leaderboard window until then.
 
 The website (`js/neon-progress.js`) calls this Worker at:
 
