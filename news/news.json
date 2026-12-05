@@ -1,181 +1,181 @@
 {
-  "updated": "2026-12-05T07:43:45.350Z",
+  "updated": "2026-12-05T20:28:19.668Z",
   "items": [
     {
-      "title": "Pipedream Cybersecurity Incident",
-      "summary": "",
-      "url": "https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-05T05:43:42.000Z"
-    },
-    {
-      "title": "BetterSPICE is a free, open-source SPICE circuit simulator",
-      "summary": "",
-      "url": "https://bspicesim.com/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-05T04:52:49.000Z"
-    },
-    {
-      "title": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
-      "summary": "Explaining why its quarterly report is late, the company pointed to a problem with the \"tone at the top.\"",
-      "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-05T01:29:08.000Z"
-    },
-    {
-      "title": "A new technology 'that will literally change your future' will be revealed at The Game Awards, says Geoff Keighley",
-      "summary": "Something called \"Soul\" will supposedly put all of our lives on a new trajectory.",
-      "url": "https://www.pcgamer.com/gaming-industry/events-conferences/a-new-technology-that-will-literally-change-your-future-will-be-revealed-at-the-game-awards-says-geoff-keighley/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-05T00:41:02.000Z"
-    },
-    {
-      "title": "OpenAI’s annualized revenue reportedly hovers at $50B",
-      "summary": "Revenue was reportedly stagnant for the quarter, but the company also had a billing issue with its two new frontier models, it said, and ad revenue may be improving.",
-      "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-05T00:14:47.000Z"
-    },
-    {
-      "title": "YouTube is cutting off AI music from subscription revenue",
-      "summary": "YouTube isn't banning AI music, but it is taking a step down that path.",
-      "url": "https://www.engadget.com/2336963/youtube-is-cutting-off-ai-music-from-subscription-revenue/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-04T23:38:51.000Z"
-    },
-    {
-      "title": "Twitch's new CEO donated more than $160,000 to MAGA-aligned politicians and PACs over the past 4 years",
-      "summary": "Stephen Gillett is taking over Twitch in January, and some users have concerns about where the company is headed.",
-      "url": "https://www.pcgamer.com/hardware/streaming/twitchs-new-ceo-donated-more-than-usd160-000-to-maga-aligned-politicians-and-pacs-over-the-past-4-years/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-04T23:38:18.000Z"
-    },
-    {
-      "title": "Chamberlain is giving itself a permanent license to your data and may use it to train AI",
-      "summary": "Chamberlain Group, the company behind the vast majority of garage door openers in the United States through its LiftMaster, MyQ, and Chamberlain brands, seems to be giving itself…",
-      "url": "https://www.theverge.com/tech/1050757/chamberlain-garage-door-smart-home-camera-tos-terms-service-train-ai-license",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-04T23:32:35.000Z"
-    },
-    {
-      "title": "Scientists discover a hidden rule of chemistry that could make fuel cells cheaper",
-      "summary": "Scientists have uncovered a hidden chemical principle that explains why pairs of atoms can outperform individual atoms in critical energy conversion reactions. The discovery…",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261130075031.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-04T23:09:11.000Z"
-    },
-    {
-      "title": "TSMC breaks ground on fifth Arizona chipmaking plant",
-      "summary": "Taiwan Semiconductor Manufacturing Company (TSMC) broke ground on its fifth chipmaking facility in Arizona on Friday, CNBC and the Associated Press report. President Donald Trump…",
-      "url": "https://www.theverge.com/gadgets/1050784/tsmc-us-chipmaking-groundbreaking-3nm",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-04T22:57:28.000Z"
-    },
-    {
-      "title": "California to chatbot-weary customers: Starting in 2027, you can demand a human agent",
-      "summary": "Large companies must offer a real person within 15 minutes or schedule a call.",
-      "url": "https://arstechnica.com/tech-policy/2026/12/california-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent/",
+      "title": "China's military conducted the 'first ever' test of a new kind of space weapon",
+      "summary": "\"China appears to have done something the United States has not done.\"",
+      "url": "https://arstechnica.com/space/2026/12/chinas-military-conducted-the-first-ever-test-of-a-new-kind-of-space-weapon/",
       "source": "Ars Technica",
       "topic": "tech",
-      "date": "2026-12-04T22:52:03.000Z"
+      "date": "2026-12-05T20:24:32.000Z"
     },
     {
-      "title": "One of the world’s largest insects is making an incredible comeback",
-      "summary": "Once driven to the brink of extinction, one of the world’s heaviest insects is making a remarkable recovery in New Zealand. Conservationists have released more than 11,000 giant…",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261130075024.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-04T22:35:33.000Z"
+      "title": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
+      "summary": "OpenAI and Anthropic released a joint statement discussing recent research that apparently set off alarms at federal security agencies.",
+      "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-05T20:22:40.000Z"
     },
     {
-      "title": "Paramount sued for allegedly failing to protect employees from a data breach",
-      "summary": "A new class-action lawsuit claims a group called Inception stole 5.9 terabytes of the company's employee data.",
-      "url": "https://www.engadget.com/2336894/paramount-sued-for-allegedly-failing-to-protect-employees-from-a-data-breach/",
+      "title": "VRM is not VRAM, but both are crucial for your computer",
+      "summary": "Computing is full of acronyms, some of which are close enough to cause confusion. But VRM and VRAM, despite their similar names, are very different.",
+      "url": "https://www.engadget.com/2332068/vrm-vs-vram-crucial-computer-parts/",
       "source": "Engadget",
       "topic": "tech",
-      "date": "2026-12-04T22:16:37.000Z"
+      "date": "2026-12-05T20:15:00.000Z"
     },
     {
-      "title": "Canadian moron enrages LA Fire Department, gets nabbed by ICE after social media stunt",
-      "summary": "LA used 100+ people and 2 helicopters in search for man.",
-      "url": "https://arstechnica.com/tech-policy/2026/12/canadian-moron-enrages-la-fire-department-gets-nabbed-by-ice-after-social-media-stunt/",
+      "title": "How is the Amazon Echo Time different from the rest of the lineup?",
+      "summary": "Amazon's Echo Time wants to wake you up at the right moment. Here's what sets it apart from other Echo devices and who should think about buying one.",
+      "url": "https://www.engadget.com/2332037/what-makes-amazon-echo-time-different/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-05T20:00:00.000Z"
+    },
+    {
+      "title": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
+      "summary": "OpenAI and Anthropic released a joint statement saying they had separately identified weaknesses in the cryptography that underlies internet security. These flaws are baked into…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-05T19:49:32.000Z"
+    },
+    {
+      "title": "DKIM was introduced at a unlucky time; or, happy 20 years of CVE-2008-0166",
+      "summary": "",
+      "url": "https://dreamstation.systems/personal/dkimdebian.html",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-05T19:12:56.000Z"
+    },
+    {
+      "title": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
+      "summary": "YouTube stopped short of removing or fully demonetizing AI-generated music.",
+      "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-05T18:51:03.000Z"
+    },
+    {
+      "title": "WoW: Forever's profession overhaul needs a lot more care before it exists as-promised",
+      "summary": "Unfinished recipe.",
+      "url": "https://www.pcgamer.com/games/world-of-warcraft/wow-forevers-profession-overhaul-needs-a-lot-more-care-before-it-exists-as-promised/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-05T18:00:00.000Z"
+    },
+    {
+      "title": "Deus Ex: Invisible War devs had to sacrifice 'huge, gigantic levels' just like the first game's when they realised how limited console tech…",
+      "summary": "This is like the burning of the Library of Alexandria, to me.",
+      "url": "https://www.pcgamer.com/games/sim/deus-ex-invisible-war-devs-had-to-sacrifice-huge-gigantic-levels-just-like-the-first-games-when-they-realised-how-limited-console-tech-was/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-05T18:00:00.000Z"
+    },
+    {
+      "title": "Nearly 10,000 patients reveal what really works for knee arthritis pain",
+      "summary": "An analysis of 139 clinical trials involving nearly 10,000 people found that knee braces, hydrotherapy, and exercise were the most promising non-drug treatments for knee…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261202040559.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-05T17:50:11.000Z"
+    },
+    {
+      "title": "Yes, P-256 is probably cooked",
+      "summary": "",
+      "url": "https://www.int08h.com/post/how-cooked-are-your-keys/",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-05T17:37:21.000Z"
+    },
+    {
+      "title": "Scientists finally crack the secret code of a 400-year-old shipwreck lock",
+      "summary": "Scientists have used advanced CT scanning technology to crack the secret four-letter code of a combination lock recovered from a shipwreck more than 400 years old. The discovery…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261201005910.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-05T16:49:51.000Z"
+    },
+    {
+      "title": "Telepathic Instruments co-founder Charl Laubscher feels ‘gross’ about how much he relies on Google",
+      "summary": "Charl Laubscher doesn't have the name recognition of Tame Impala's Kevin Parker. But without him, the viral sensation that is the Orchid synth would not exist. Fourteen years ago…",
+      "url": "https://www.theverge.com/tech/1050315/telepathic-instruments-charl-laubscher-interview",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-05T16:00:00.000Z"
+    },
+    {
+      "title": "GL.iNet admits using reverse shells on routers during breach response",
+      "summary": "GL.iNet has confirmed it initiated reverse-shell connections to customer routers while responding to a November security breach, using an IP address security researchers had…",
+      "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-05T15:05:15.000Z"
+    },
+    {
+      "title": "CTM360: Fake Google Play and App Store pages push casino scams",
+      "summary": "[...]",
+      "url": "https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-05T14:10:19.000Z"
+    },
+    {
+      "title": "Vagueposting Is Fueling AI-Related Encryption Panic",
+      "summary": "Thanks to a week of confusing statements, misleading speculation, and unhelpful silence from major voices in tech, you’d be forgiven for freaking out about rumors that encryption…",
+      "url": "https://www.wired.com/story/ai-vagueposting-is-fueling-encryption-panic/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-05T13:00:00.000Z"
+    },
+    {
+      "title": "How TikTok turns teenage insecurity into an algorithmic rabbit hole",
+      "summary": "Researchers say one in four recommended videos violated TikTok's own safety policies.",
+      "url": "https://arstechnica.com/tech-policy/2026/12/tiktok-pushed-looksmaxxing-self-harm-videos-to-fake-teen-accounts/",
       "source": "Ars Technica",
       "topic": "tech",
-      "date": "2026-12-04T22:14:15.000Z"
+      "date": "2026-12-05T12:00:40.000Z"
     },
     {
-      "title": "G.SKILL website hacked to distribute malware in software downloads",
-      "summary": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a…",
-      "url": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-04T21:56:42.000Z"
-    },
-    {
-      "title": "Crusader Kings 3 game director admits he used AI to help write new scenes that \"did not meet our quality standards\"",
-      "summary": "Crusader Kings 3 's Silk and Silver update recently went live with some events that were written using AI, which sparked backlash from the acclaimed strategy game's playerbase…",
-      "url": "https://www.eurogamer.net/crusader-kings-3-director-ai-new-scenes",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-04T20:08:50.000Z"
-    },
-    {
-      "title": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
-      "summary": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-04T19:18:19.000Z"
-    },
-    {
-      "title": "GTA 6 players manage to boundary break into the zombie minigame, and some fans reckon it looks a lot like Liberty City",
-      "summary": "GTA 6 players have managed to break into a map housing the crime fest's playable zombie minigame, and what they've found is an area that seems almost too detailed and too similar…",
-      "url": "https://www.eurogamer.net/gta-6-liberty-city-zombie-minigame",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-04T19:12:30.000Z"
-    },
-    {
-      "title": "Dawn of War 4 has me hankering for a Warhammer 40K game as lop-sided as terrific boardgame Root",
-      "summary": "I find Warhammer 40,000: Dawn of War 4 most entertaining when its four major factions make least sense to one another - when each side's atrocious technologies and malignant…",
-      "url": "https://www.rockpapershotgun.com/dawn-of-war-4-has-me-hankering-for-a-warhammer-40k-game-as-lop-sided-as-terrific-boardgame-root",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-04T18:00:00.000Z"
-    },
-    {
-      "title": "Alien Trilogy, the 90s shooter which handed you a gun, pointed at the Xenomorph and said good luck, is getting the Nightdive remaster…",
-      "summary": "Alien Trilogy, the 90s horror shooter adaptation of everyone's favourite tales about endoparasitoids from outer space who've got fairly phallic heads and just want their crawly…",
-      "url": "https://www.rockpapershotgun.com/alien-trilogy-the-90s-shooter-which-handed-you-a-gun-pointed-at-the-xenomorph-and-said-good-luck-is-getting-the-nightdive-remaster-treatment",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-04T16:53:10.000Z"
-    },
-    {
-      "title": "Jensen Huang’s Testimony Was an Embarrassment",
-      "summary": "The reinstated Nvidia CEO came across as unrepentant, testy, and naive in congressional hearings this week. It’s time for him to go.",
-      "url": "https://www.wired.com/story/jensen-huangs-testimony-was-an-embarrassment/",
+      "title": "Scientists Found the Universe’s Oldest ‘Little Red Dot’ Yet. They Still Don’t Know What It Is",
+      "summary": "The James Webb Space Telescope has recorded many of these mysterious spots, and finding the oldest ones might help uncover how these enigmatic cosmic structures came to be.",
+      "url": "https://www.wired.com/story/scientists-found-the-universes-oldest-little-red-dot-yet-they-still-dont-know-what-it-is/",
       "source": "Wired",
       "topic": "tech",
-      "date": "2026-12-04T16:00:00.000Z"
+      "date": "2026-12-05T12:00:00.000Z"
     },
     {
-      "title": "Uncrustables Is the Nvidia of Snacks",
-      "summary": "The popular Smucker’s pocket sandwich got a surprise shoutout during Jensen Huang’s congressional testimony. It makes more sense than you might think.",
-      "url": "https://www.wired.com/story/uncrustables-is-the-nvidia-of-snacks/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-04T15:39:27.000Z"
+      "title": "Thousand Hells is this year's most charming storyteller, with a bottomless bag of twists",
+      "summary": "You're knocking back your third flagon of mead when the stranger slides onto the bench in front of you, a towering figure decked in scarlet fur, eyes glinting through a thicket of…",
+      "url": "https://www.rockpapershotgun.com/thousand-hells-is-this-years-most-charming-storyteller-with-a-bottomless-bag-of-twists",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-05T12:00:00.000Z"
+    },
+    {
+      "title": "From Umurangi Generation to Penguin Colony: the small indigenous developer tackling the world's biggest issues",
+      "summary": "\"Next time with our games, when the title or logo shows, we're just gonna have someone say the word,\" laughs Naphtali Faulkner, founder of Origame Digital, the studio behind…",
+      "url": "https://www.eurogamer.net/umurangi-generation-penguin-colony-origame-digital-interview",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-05T11:40:40.000Z"
+    },
+    {
+      "title": "What are we all playing this weekend?",
+      "summary": "I’m bringing WAWAPTW back to its roots: short intros. Here's the games we're playing. Read more",
+      "url": "https://www.rockpapershotgun.com/what-are-we-all-playing-this-weekend-411",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-05T09:00:00.000Z"
+    },
+    {
+      "title": "What we've been playing - \"it was deliriously ridiculous in a way that reminded me sharply of TV series 24\"",
+      "summary": "Remember, remember, the fifth of December. I think it goes like that? Don't at me. Welcome back to our regular feature where we say a bit about the games we've been playing! This…",
+      "url": "https://www.eurogamer.net/what-weve-been-playing-reminded-me-of-24",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-05T08:00:00.000Z"
     },
     {
       "title": "Rethinking governance for AI at scale",
