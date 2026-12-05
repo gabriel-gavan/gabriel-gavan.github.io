@@ -1,21 +1,125 @@
 {
-  "updated": "2026-12-04T20:49:21.982Z",
+  "updated": "2026-12-05T07:43:45.350Z",
   "items": [
     {
-      "title": "Robo-soldier startup imploding after co-founder firing, missed payrolls",
-      "summary": "Co-founder’s lawsuit accuses Foundation’s CEO of being a “serial fraudster.”",
-      "url": "https://arstechnica.com/ai/2026/12/robo-soldier-startup-imploding-after-co-founder-firing-missed-payrolls/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-04T20:37:49.000Z"
+      "title": "Pipedream Cybersecurity Incident",
+      "summary": "",
+      "url": "https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-05T05:43:42.000Z"
     },
     {
-      "title": "Chrome will stop trusting popular HTTPS certificates in March",
-      "summary": "Google is suddenly hitting the gas on post-quantum HTTPS.",
-      "url": "https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/",
+      "title": "BetterSPICE is a free, open-source SPICE circuit simulator",
+      "summary": "",
+      "url": "https://bspicesim.com/",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-05T04:52:49.000Z"
+    },
+    {
+      "title": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
+      "summary": "Explaining why its quarterly report is late, the company pointed to a problem with the \"tone at the top.\"",
+      "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-05T01:29:08.000Z"
+    },
+    {
+      "title": "A new technology 'that will literally change your future' will be revealed at The Game Awards, says Geoff Keighley",
+      "summary": "Something called \"Soul\" will supposedly put all of our lives on a new trajectory.",
+      "url": "https://www.pcgamer.com/gaming-industry/events-conferences/a-new-technology-that-will-literally-change-your-future-will-be-revealed-at-the-game-awards-says-geoff-keighley/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-05T00:41:02.000Z"
+    },
+    {
+      "title": "OpenAI’s annualized revenue reportedly hovers at $50B",
+      "summary": "Revenue was reportedly stagnant for the quarter, but the company also had a billing issue with its two new frontier models, it said, and ad revenue may be improving.",
+      "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-05T00:14:47.000Z"
+    },
+    {
+      "title": "YouTube is cutting off AI music from subscription revenue",
+      "summary": "YouTube isn't banning AI music, but it is taking a step down that path.",
+      "url": "https://www.engadget.com/2336963/youtube-is-cutting-off-ai-music-from-subscription-revenue/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-04T23:38:51.000Z"
+    },
+    {
+      "title": "Twitch's new CEO donated more than $160,000 to MAGA-aligned politicians and PACs over the past 4 years",
+      "summary": "Stephen Gillett is taking over Twitch in January, and some users have concerns about where the company is headed.",
+      "url": "https://www.pcgamer.com/hardware/streaming/twitchs-new-ceo-donated-more-than-usd160-000-to-maga-aligned-politicians-and-pacs-over-the-past-4-years/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-04T23:38:18.000Z"
+    },
+    {
+      "title": "Chamberlain is giving itself a permanent license to your data and may use it to train AI",
+      "summary": "Chamberlain Group, the company behind the vast majority of garage door openers in the United States through its LiftMaster, MyQ, and Chamberlain brands, seems to be giving itself…",
+      "url": "https://www.theverge.com/tech/1050757/chamberlain-garage-door-smart-home-camera-tos-terms-service-train-ai-license",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-04T23:32:35.000Z"
+    },
+    {
+      "title": "Scientists discover a hidden rule of chemistry that could make fuel cells cheaper",
+      "summary": "Scientists have uncovered a hidden chemical principle that explains why pairs of atoms can outperform individual atoms in critical energy conversion reactions. The discovery…",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261130075031.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-04T23:09:11.000Z"
+    },
+    {
+      "title": "TSMC breaks ground on fifth Arizona chipmaking plant",
+      "summary": "Taiwan Semiconductor Manufacturing Company (TSMC) broke ground on its fifth chipmaking facility in Arizona on Friday, CNBC and the Associated Press report. President Donald Trump…",
+      "url": "https://www.theverge.com/gadgets/1050784/tsmc-us-chipmaking-groundbreaking-3nm",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-04T22:57:28.000Z"
+    },
+    {
+      "title": "California to chatbot-weary customers: Starting in 2027, you can demand a human agent",
+      "summary": "Large companies must offer a real person within 15 minutes or schedule a call.",
+      "url": "https://arstechnica.com/tech-policy/2026/12/california-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent/",
       "source": "Ars Technica",
       "topic": "tech",
-      "date": "2026-12-04T20:09:20.000Z"
+      "date": "2026-12-04T22:52:03.000Z"
+    },
+    {
+      "title": "One of the world’s largest insects is making an incredible comeback",
+      "summary": "Once driven to the brink of extinction, one of the world’s heaviest insects is making a remarkable recovery in New Zealand. Conservationists have released more than 11,000 giant…",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261130075024.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-04T22:35:33.000Z"
+    },
+    {
+      "title": "Paramount sued for allegedly failing to protect employees from a data breach",
+      "summary": "A new class-action lawsuit claims a group called Inception stole 5.9 terabytes of the company's employee data.",
+      "url": "https://www.engadget.com/2336894/paramount-sued-for-allegedly-failing-to-protect-employees-from-a-data-breach/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-04T22:16:37.000Z"
+    },
+    {
+      "title": "Canadian moron enrages LA Fire Department, gets nabbed by ICE after social media stunt",
+      "summary": "LA used 100+ people and 2 helicopters in search for man.",
+      "url": "https://arstechnica.com/tech-policy/2026/12/canadian-moron-enrages-la-fire-department-gets-nabbed-by-ice-after-social-media-stunt/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-04T22:14:15.000Z"
+    },
+    {
+      "title": "G.SKILL website hacked to distribute malware in software downloads",
+      "summary": "The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a…",
+      "url": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-04T21:56:42.000Z"
     },
     {
       "title": "Crusader Kings 3 game director admits he used AI to help write new scenes that \"did not meet our quality standards\"",
@@ -24,30 +128,6 @@
       "source": "Eurogamer",
       "topic": "gaming",
       "date": "2026-12-04T20:08:50.000Z"
-    },
-    {
-      "title": "Measuring model capabilities for pacing the frontier",
-      "summary": "",
-      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-04T19:32:35.000Z"
-    },
-    {
-      "title": "The Verge’s 2026 holiday gift guide",
-      "summary": "Gift-giving isn't just about grabbing something solid under a determined spending limit. It's an expression of love, a way to show someone how well you really know them. That…",
-      "url": "https://www.theverge.com/gadgets/1026041/holiday-gift-guide-2026",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-04T19:27:07.000Z"
-    },
-    {
-      "title": "Hafenbaron – an economic simulation in the style of 'Ports of Call'",
-      "summary": "",
-      "url": "https://amiga-news.de/en/news/AN-2026-12-00023-EN.html",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-04T19:23:31.000Z"
     },
     {
       "title": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
@@ -66,68 +146,12 @@
       "date": "2026-12-04T19:12:30.000Z"
     },
     {
-      "title": "Darktide's design director was 'really scared' about adding a Meltagun, but it's now his 'favorite weapon we've ever made'",
-      "summary": "\"There's a lot of responsibility to making a really good Meltagun.\"",
-      "url": "https://www.pcgamer.com/games/fps/darktides-design-director-was-really-scared-about-adding-a-meltagun-but-its-now-his-favorite-weapon-weve-ever-made/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-04T19:00:00.000Z"
-    },
-    {
-      "title": "Darktide's new Sisters of Battle class can whip teammates to make them fight harder: 'This is lifted straight from the tabletop game'",
-      "summary": "\"Allies hit by your Neural Whip are gently encouraged.\"",
-      "url": "https://www.pcgamer.com/games/fps/darktides-new-sisters-of-battle-class-can-whip-teammates-to-make-them-fight-harder-this-is-lifted-straight-from-the-tabletop-game/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-04T19:00:00.000Z"
-    },
-    {
-      "title": "Jensen Huang’s testimony has made Nvidia’s mess a lot bigger",
-      "summary": "Jensen Huang went to Capitol Hill to shut down a chip-smuggling story and it had the opposite effect.",
-      "url": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-04T18:52:15.000Z"
-    },
-    {
-      "title": "Trump is flip-flopping on Jensen Huang — or is he?",
-      "summary": "President Donald Trump is sticking by embattled Nvidia CEO Jensen Huang - for now. Friday morning, after Huang's two-day grilling before the Senate Banking Committee, Trump told…",
-      "url": "https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-04T18:45:03.000Z"
-    },
-    {
-      "title": "Commodore (yes that one) just launched an old-school flip phone and a cellular service plan",
-      "summary": "This is the same company behind some of the most iconic, though ancient, PCs of all time.",
-      "url": "https://www.engadget.com/2336387/commodore-yes-that-one-just-launched-an-old-school-flip-phone-and-a-cellular-service-plan/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-04T18:31:49.000Z"
-    },
-    {
-      "title": "Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings",
-      "summary": "Google has announced that Chrome will stop trusting digital certificates issued by certificate authorities using ECDSA P-256 keys in March 2027, as the company accelerates its…",
-      "url": "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-04T18:09:49.000Z"
-    },
-    {
       "title": "Dawn of War 4 has me hankering for a Warhammer 40K game as lop-sided as terrific boardgame Root",
       "summary": "I find Warhammer 40,000: Dawn of War 4 most entertaining when its four major factions make least sense to one another - when each side's atrocious technologies and malignant…",
       "url": "https://www.rockpapershotgun.com/dawn-of-war-4-has-me-hankering-for-a-warhammer-40k-game-as-lop-sided-as-terrific-boardgame-root",
       "source": "Rock Paper Shotgun",
       "topic": "gaming",
       "date": "2026-12-04T18:00:00.000Z"
-    },
-    {
-      "title": "US teens, and only teens, can now opt out of the Instagram algorithm",
-      "summary": "Meta made the change as part of its multibillion-dollar settlement with state attorneys general.",
-      "url": "https://www.engadget.com/2336210/us-teens-and-only-teens-can-now-opt-out-of-the-instagram-algorithm/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-04T17:04:48.000Z"
     },
     {
       "title": "Alien Trilogy, the 90s shooter which handed you a gun, pointed at the Xenomorph and said good luck, is getting the Nightdive remaster…",
@@ -138,44 +162,20 @@
       "date": "2026-12-04T16:53:10.000Z"
     },
     {
+      "title": "Jensen Huang’s Testimony Was an Embarrassment",
+      "summary": "The reinstated Nvidia CEO came across as unrepentant, testy, and naive in congressional hearings this week. It’s time for him to go.",
+      "url": "https://www.wired.com/story/jensen-huangs-testimony-was-an-embarrassment/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-04T16:00:00.000Z"
+    },
+    {
       "title": "Uncrustables Is the Nvidia of Snacks",
       "summary": "The popular Smucker’s pocket sandwich got a surprise shoutout during Jensen Huang’s congressional testimony. It makes more sense than you might think.",
       "url": "https://www.wired.com/story/uncrustables-is-the-nvidia-of-snacks/",
       "source": "Wired",
       "topic": "tech",
       "date": "2026-12-04T15:39:27.000Z"
-    },
-    {
-      "title": "No, Amazon didn’t lay off Goodreads’ entire engineering team (just some of them)",
-      "summary": "The layoffs at the popular book-tracking app have reignited longtime fears that Amazon will eventually abandon Goodreads.",
-      "url": "https://techcrunch.com/2026/12/04/no-amazon-didnt-lay-off-goodreads-entire-engineering-team-just-some-of-them/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-04T14:29:53.000Z"
-    },
-    {
-      "title": "Researchers Posed as Insecure Teen Boys on TikTok. They Were Flooded With Looksmaxxing Content",
-      "summary": "Thirteen-year-old boys with body anxiety are funneled into “rabbit holes of suicide and self-harm content,” according to a report from the Center for Countering Digital Harm.",
-      "url": "https://www.wired.com/story/researchers-posed-as-insecure-teen-boys-on-tiktok-they-were-flooded-with-looksmaxxing-content/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-04T12:00:00.000Z"
-    },
-    {
-      "title": "Scientists discover a hidden bone-building switch that could fight osteoporosis",
-      "summary": "Scientists have discovered a molecular switch that helps build stronger bones while preventing their breakdown, offering a promising new approach to treating osteoporosis. An…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261202040430.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-04T07:36:17.000Z"
-    },
-    {
-      "title": "Two gorillas form an ingenious “living ladder” to outsmart an electric fence",
-      "summary": "Two female gorillas have surprised researchers by repeatedly forming a “living ladder” to reach food that neither could access alone. One willingly positions herself as a platform…",
-      "url": "https://www.sciencedaily.com/releases/2026/11/261130075010.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-04T04:21:49.000Z"
     },
     {
       "title": "Rethinking governance for AI at scale",
