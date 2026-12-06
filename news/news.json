@@ -1,157 +1,157 @@
 {
-  "updated": "2026-12-06T07:29:14.493Z",
+  "updated": "2026-12-06T20:29:36.737Z",
   "items": [
     {
-      "title": "A Statement on Replacing Ed25519, and on Quantum-Secure Polyproto",
-      "summary": "",
-      "url": "https://polyproto.org/blog/2026/12/04/pqc-situation/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-06T05:32:56.000Z"
-    },
-    {
-      "title": "New York court bars Kalshi from offering sports bets to users under 21",
-      "summary": "",
-      "url": "https://www.reuters.com/legal/government/new-york-ag-says-court-bars-kalshi-offering-sports-bets-user-under-21-2026-12-02/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-06T04:38:39.000Z"
-    },
-    {
-      "title": "Stardew Valley players are theorizing next year's 1.7 update will expand the soulless corporate JojaMart route",
-      "summary": "Which will make the people who hate Pierre happy.",
-      "url": "https://www.pcgamer.com/games/life-sim/stardew-valley-players-are-theorizing-next-years-1-7-update-will-expand-the-soulless-corporate-jojamart-route/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-06T02:39:00.000Z"
-    },
-    {
-      "title": "How to rename a Bluetooth device on your iPhone, iPad and Mac",
-      "summary": "Long and confusing Bluetooth device names don't help anyone. Rename your devices on Apple hardware to keep track of what's connected.",
-      "url": "https://www.engadget.com/2333440/how-to-rename-bluetooth-device-on-iphone-ipad-mac/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-06T01:30:00.000Z"
-    },
-    {
-      "title": "How long do solar batteries usually last?",
-      "summary": "How many years can you really expect from a solar battery? Get the lowdown on lifespan, warranties and the signs it's time for a replacement.",
-      "url": "https://www.engadget.com/2332945/how-long-solar-batteries-last/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-06T01:00:00.000Z"
-    },
-    {
-      "title": "Jensen Huang said 'I don't know' and 'I do not recall' a total of 260 times during closed-door testimony",
-      "summary": "That's 138 times he did not know something and 122 he did not recall.",
-      "url": "https://www.pcgamer.com/software/ai/jensen-huang-said-i-dont-know-and-i-do-not-recall-a-total-of-260-times-during-closed-door-testimony/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-06T00:14:51.000Z"
-    },
-    {
-      "title": "Brooklyn art space faces backlash after hosting Palantir holiday party",
-      "summary": "Pioneer Works, a non-profit arts venue in Red Hook, Brooklyn, is facing intense backlash and has been forced to apologize after hosting Palantir's holiday party. Dozens of…",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-05T22:46:47.000Z"
-    },
-    {
-      "title": "Yo, one of the most pointless apps ever, is back",
-      "summary": "A decade after it originally shut down, Yo is back. In 2014, one of the silliest apps ever created, Yo, debuted. It allowed you to send a \"yo\" to a friend - literally just the…",
-      "url": "https://www.theverge.com/tech/1050940/yo-social-app-back",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-05T20:55:57.000Z"
-    },
-    {
-      "title": "Mixpanel discloses new security breach impacting customers",
-      "summary": "Analytics platform Mixpanel has disclosed a new security incident after threat actors exploited a vulnerability in third-party software to gain unauthorized access to its systems…",
-      "url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-05T20:33:30.000Z"
-    },
-    {
-      "title": "US official: China tested a new kind of space weapon nobody else has",
-      "summary": "\"China appears to have done something the United States has not done.\"",
-      "url": "https://arstechnica.com/space/2026/12/chinas-military-conducted-the-first-ever-test-of-a-new-kind-of-space-weapon/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-05T20:24:32.000Z"
-    },
-    {
-      "title": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
-      "summary": "OpenAI and Anthropic released a joint statement discussing recent research that apparently set off alarms at federal security agencies.",
-      "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+      "title": "Attorney General Todd Blanche doesn’t think Nvidia committed any crimes",
+      "summary": "The U.S. attorney general appeared on multiple Sunday news shows to defend Nvidia.",
+      "url": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/",
       "source": "TechCrunch",
       "topic": "tech",
-      "date": "2026-12-05T20:22:40.000Z"
+      "date": "2026-12-06T20:29:22.000Z"
     },
     {
-      "title": "Anthropic, OpenAI confirm flaws in cryptography securing the internet",
-      "summary": "Anthropic and OpenAI have disclosed that researchers at both companies independently discovered weaknesses in cryptography currently used to secure the internet. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-05T19:29:11.000Z"
-    },
-    {
-      "title": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
-      "summary": "YouTube stopped short of removing or fully demonetizing AI-generated music.",
-      "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
-      "source": "TechCrunch",
+      "title": "Why you should never dock your Nintendo Switch 2 without a screen protector",
+      "summary": "The Switch 2 is a big upgrade over the original model, but can still fall victim to scratches in a similar way.",
+      "url": "https://www.engadget.com/2334412/nintendo-switch-2-docking-without-screen-protector-warning/",
+      "source": "Engadget",
       "topic": "tech",
-      "date": "2026-12-05T18:51:03.000Z"
+      "date": "2026-12-06T20:15:00.000Z"
     },
     {
-      "title": "Nearly 10,000 patients reveal what really works for knee arthritis pain",
-      "summary": "An analysis of 139 clinical trials involving nearly 10,000 people found that knee braces, hydrotherapy, and exercise were the most promising non-drug treatments for knee…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261202040559.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-05T17:50:11.000Z"
-    },
-    {
-      "title": "Scientists finally crack the secret code of a 400-year-old shipwreck lock",
-      "summary": "Scientists have used advanced CT scanning technology to crack the secret four-letter code of a combination lock recovered from a shipwreck more than 400 years old. The discovery…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261201005910.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-05T16:49:51.000Z"
-    },
-    {
-      "title": "Vagueposting Is Fueling AI-Related Encryption Panic",
-      "summary": "Thanks to a week of confusing statements, misleading speculation, and unhelpful silence from major voices in tech, you’d be forgiven for freaking out about rumors that encryption…",
-      "url": "https://www.wired.com/story/ai-vagueposting-is-fueling-encryption-panic/",
-      "source": "Wired",
+      "title": "Don't throw away your old security cameras – use them to deter burglars instead",
+      "summary": "Making your home an unlikely burglary target involves several layers, which decommissioned cameras can be a part of.",
+      "url": "https://www.engadget.com/2334399/dont-throw-away-old-security-cameras-use-deter-burglars/",
+      "source": "Engadget",
       "topic": "tech",
-      "date": "2026-12-05T13:00:00.000Z"
+      "date": "2026-12-06T20:00:00.000Z"
     },
     {
-      "title": "How TikTok turns teenage insecurity into an algorithmic rabbit hole",
-      "summary": "Researchers say one in four recommended videos violated TikTok's own safety policies.",
-      "url": "https://arstechnica.com/tech-policy/2026/12/tiktok-pushed-looksmaxxing-self-harm-videos-to-fake-teen-accounts/",
-      "source": "Ars Technica",
+      "title": "GTA 6 gave Steam a weaker November than the previous year for the first time ever and 83% of new Steam games failed to crack 10 concurrent…",
+      "summary": "It's a weird time for enjoying games on the personal computer.",
+      "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-gave-steam-a-weaker-november-than-the-previous-year-for-the-first-time-ever-and-83-percent-of-new-steam-games-failed-to-crack-10-concurrent-players-but-its-still-on-track-for-a-record-breaking-2026/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-06T19:39:10.000Z"
+    },
+    {
+      "title": "Apple could build an App Store for AI agents",
+      "summary": "We know Apple is racing to turn Siri into a fully agentic AI chatbot and is working to integrate it with third-party services. There had been speculation that those third-party…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
+      "source": "The Verge",
       "topic": "tech",
-      "date": "2026-12-05T12:00:40.000Z"
+      "date": "2026-12-06T19:11:59.000Z"
     },
     {
-      "title": "Scientists Found the Universe’s Oldest ‘Little Red Dot’ Yet. They Still Don’t Know What It Is",
-      "summary": "The James Webb Space Telescope has recorded many of these mysterious spots, and finding the oldest ones might help uncover how these enigmatic cosmic structures came to be.",
-      "url": "https://www.wired.com/story/scientists-found-the-universes-oldest-little-red-dot-yet-they-still-dont-know-what-it-is/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-05T12:00:00.000Z"
-    },
-    {
-      "title": "Thousand Hells is this year's most charming storyteller, with a bottomless bag of twists",
-      "summary": "You're knocking back your third flagon of mead when the stranger slides onto the bench in front of you, a towering figure decked in scarlet fur, eyes glinting through a thicket of…",
-      "url": "https://www.rockpapershotgun.com/thousand-hells-is-this-years-most-charming-storyteller-with-a-bottomless-bag-of-twists",
+      "title": "PlayerUnknown Productions are seemingly no more, having filed for bankruptcy mere months after ending development on Prologue: Go Wayback",
+      "summary": "Earlier this year, PlayerUnknown Productions, the studio behind Prologue: Go Wayback that was founded by PUBG creator Brendan \"PlayerUnknown\" Greene, laid off an unspecified…",
+      "url": "https://www.rockpapershotgun.com/playerunknown-productions-are-seemingly-no-more-having-filed-for-bankruptcy-mere-months-after-ending-development-on-prologue-go-wayback",
       "source": "Rock Paper Shotgun",
       "topic": "gaming",
-      "date": "2026-12-05T12:00:00.000Z"
+      "date": "2026-12-06T18:53:00.000Z"
+    },
+    {
+      "title": "Principal Financial Group hit by cyberattack, takes systems offline",
+      "summary": "Principal Financial Group suffered a security breach that prompted the company to take all its systems offline, causing service disruptions for customers over the past several…",
+      "url": "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-06T18:36:49.000Z"
+    },
+    {
+      "title": "Modder breaks into GTA 6's zombie minigame as Jason & Lucia to discover shockingly detailed city",
+      "summary": "Neat.",
+      "url": "https://www.pcgamer.com/games/grand-theft-auto/modder-breaks-into-gta-6s-zombie-minigame-as-jason-and-lucia-to-discover-shockingly-detailed-city/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-06T18:27:58.000Z"
+    },
+    {
+      "title": "The uncredited father of the CD has died",
+      "summary": "James T. Russell conceived the idea of replacing the phonograph needle with a beam of light and storing music digitally as far back as 1964. He even developed an error correction…",
+      "url": "https://www.theverge.com/tech/1051076/the-uncredited-father-of-the-cd-has-died",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-06T18:25:27.000Z"
+    },
+    {
+      "title": "Forager: Kingdoms is an incremental city-building take on the survival idle original that has echoes of Farmville, of all games",
+      "summary": "Whenever I see Forager I think, \"oh, the main guy from Fez jumped ship, did he?\" I'm being reductive here to be sure, especially because the former is a neat puzzler and the…",
+      "url": "https://www.rockpapershotgun.com/forager-kingdoms-is-an-incremental-city-building-take-on-the-survival-idle-original-that-has-echoes-of-farmville-of-all-games",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-06T18:10:30.000Z"
+    },
+    {
+      "title": "Prime Video drops Vought Rising trailer at CCXP Brazil",
+      "summary": "\"We will transform you from tools of the military into symbols of prosperity.\"",
+      "url": "https://arstechnica.com/culture/2026/12/prime-video-drops-vought-rising-trailer-at-ccxp-brazil/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-06T17:29:12.000Z"
+    },
+    {
+      "title": "FBI urges automated defenses against AI-powered cyberattacks",
+      "summary": "The FBI is warning that hackers are using artificial intelligence to automate cyberattacks against government agencies and private sector organizations worldwide, urging defenders…",
+      "url": "https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-06T17:23:14.000Z"
+    },
+    {
+      "title": "TechCrunch Mobility: Motional CEO on Zoox, AI, and Hyundai’s role in scaling robotaxis",
+      "summary": "Welcome back to TechCrunch Mobility, your hub for the future of transportation and, now more than ever, the role AI is playing in it.",
+      "url": "https://techcrunch.com/2026/12/06/techcrunch-mobility-motional-ceo-on-zoox-ai-and-hyundais-role-in-scaling-robotaxis/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-06T17:05:00.000Z"
+    },
+    {
+      "title": "One in five cancers may share the same hidden weakness",
+      "summary": "Researchers have uncovered a previously hidden mechanism behind genetic mutations found in roughly one in five human cancers. These mutations allow a protein to reorganize the…",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261130075014.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-06T12:31:54.000Z"
+    },
+    {
+      "title": "Steam's canceled Next Fest leaves indie developers scrambling to survive",
+      "summary": "Waiting four more months isn't an option for developers “on the cusp of insolvency.\"",
+      "url": "https://arstechnica.com/gaming/2026/12/steams-canceled-next-fest-leaves-indie-developers-scrambling-to-survive/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-06T12:15:42.000Z"
+    },
+    {
+      "title": "Rockstar's past is key to understanding GTA 6's present: its message on America is more clear than ever",
+      "summary": "For the last 10 years, it's been my job to watch what Rockstar has been saying about America. As someone who researches historical video games and their marketing, I'm…",
+      "url": "https://www.eurogamer.net/rockstars-past-gta-6-present-message-on-america",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-06T12:14:50.000Z"
+    },
+    {
+      "title": "Tidal Is Building a Safe Haven From AI Music Slop",
+      "summary": "Tidal is about to scrub 29 million AI-generated songs from its platform and will ban any future uploads. It’s part of an effort to appease artists and listeners.",
+      "url": "https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-06T12:00:00.000Z"
+    },
+    {
+      "title": "8 Best Space Heaters (2026): Tested, Measured, and Mistreated",
+      "summary": "These portable heaters will heat a room quickly, quietly, and safely.",
+      "url": "https://www.wired.com/gallery/the-best-space-heaters/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-06T11:30:00.000Z"
+    },
+    {
+      "title": "The same physics that holds matter together could be driving the universe apart",
+      "summary": "One of the greatest mysteries in modern physics may have an unexpectedly familiar explanation. Researchers at the University of British Columbia and the University of Sheffield…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261201005902.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-06T07:34:35.000Z"
     },
     {
       "title": "From Umurangi Generation to Penguin Colony: the small indigenous developer tackling the world's biggest issues",
@@ -160,22 +160,6 @@
       "source": "Eurogamer",
       "topic": "gaming",
       "date": "2026-12-05T11:40:40.000Z"
-    },
-    {
-      "title": "What are we all playing this weekend?",
-      "summary": "I’m bringing WAWAPTW back to its roots: short intros. Here's the games we're playing. Read more",
-      "url": "https://www.rockpapershotgun.com/what-are-we-all-playing-this-weekend-411",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-05T09:00:00.000Z"
-    },
-    {
-      "title": "What we've been playing - \"it was deliriously ridiculous in a way that reminded me sharply of TV series 24\"",
-      "summary": "Remember, remember, the fifth of December. I think it goes like that? Don't at me. Welcome back to our regular feature where we say a bit about the games we've been playing! This…",
-      "url": "https://www.eurogamer.net/what-weve-been-playing-reminded-me-of-24",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-05T08:00:00.000Z"
     },
     {
       "title": "Rethinking governance for AI at scale",
