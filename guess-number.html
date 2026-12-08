@@ -236,6 +236,7 @@
     }
   </style>
    <script src="js/translation.js?v=5"></script>
+<!-- about-css --><link rel="stylesheet" href="/css/game-about.css"><!-- /about-css -->
 <!-- seo:start -->
 <meta name="description" content="Find the hidden number in as few tries as possible. Three ranges up to 1–1000, a live range bar and a par to beat.">
 <link rel="canonical" href="https://neonminigamehub.com/guess-number.html">
@@ -296,55 +297,19 @@
       <div class="history" id="history"></div>
       <div class="hint" id="hint">Tip: Press Enter to submit your guess.</div>
     </div>
-	<div class="pc-only" style="max-width:1200px;margin:40px auto;padding:20px;color:#e5e7eb;font-size:12px;line-height:1.65;">
-  
-  <!-- PLACE THE LONG HTML CONTENT FOR THIS GAME HERE -->
-  <!-- Example placeholder: -->
-  <h1 data-i18n="gtn_seo_title">Guess the Number – Neon Guessing Challenge</h1>
-
-<h2 data-i18n="gtn_seo_h1">Find the Hidden Neon Number</h2>
-
-<p data-i18n="gtn_seo_p1">
-Guess the Number is a simple yet highly addictive logic game where the goal is to uncover
-a secret number chosen randomly by the system.
-</p>
-
-<h2 data-i18n="gtn_how_title">How to Play</h2>
-
-<p data-i18n="gtn_how_text">
-Enter a number into the input box and submit your guess. The game will immediately respond
-with a neon-highlighted hint.
-</p>
-
-<h2 data-i18n="gtn_controls">Controls</h2>
-
-<p data-i18n="gtn_controls_desktop"><strong>Desktop:</strong> Type a number and press Enter or click Guess.</p>
-
-<p data-i18n="gtn_controls_mobile"><strong>Mobile:</strong> Tap the number field and use the on-screen keyboard.</p>
-
-<h2 data-i18n="gtn_strategy">Tips & Strategy</h2>
-
-<ul>
-<li data-i18n="gtn_tip1">Use binary search: always guess the middle of the remaining range.</li>
-<li data-i18n="gtn_tip2">Adjust quickly after each hint.</li>
-<li data-i18n="gtn_tip3">Try to beat your previous best attempt count.</li>
-</ul>
-
-<h2 data-i18n="gtn_dev">Developer Insights</h2>
-
-<p data-i18n="gtn_dev_text">
-This neon version highlights each feedback state in glowing colors for instant recognition.
-</p>
-
-<h2 data-i18n="gtn_faq">FAQ</h2>
-
-<h3 data-i18n="gtn_faq_q1">What is the best strategy?</h3>
-<p data-i18n="gtn_faq_a1">The optimal method is binary search.</p>
-
-<h3 data-i18n="gtn_faq_q2">Does the game track best scores?</h3>
-<p data-i18n="gtn_faq_a2">Yes — many versions store your lowest attempt count locally.</p>
-
-  </main>
+	<!-- about:start -->
+<section class="game-about">
+  <h1 data-i18n="t_game_guess_number">Guess The Number</h1>
+  <p data-i18n="about_guess_number_intro">Guess the Number is a simple logic game: find the secret number in as few tries as possible.</p>
+  <h3 data-i18n="about_h_how">How to play</h3>
+  <p data-i18n="about_guess_number_how">Choose Easy (1–50), Normal (1–100) or Hard (1–1000) and type a guess. Each hint tells you if the secret number is higher or lower, and the range bar shrinks to show what's still possible. Try to finish at or below par.</p>
+  <h3 data-i18n="about_h_controls">Controls</h3>
+  <p data-i18n="about_guess_number_controls">Type a number and press Enter or tap Try.</p>
+  <h3 data-i18n="about_h_tips">Tips</h3>
+  <p data-i18n="about_guess_number_tips">Always guess the middle of the range that's left. This way, 1–100 takes at most 7 tries and 1–1000 at most 10.</p>
+</section>
+<!-- about:end -->
+</main>
 
 
 </div>

@@ -68,6 +68,7 @@ background:linear-gradient(135deg,#06b6d4,#6366f1);box-shadow:0 8px 20px rgba(99
 }
 </style>
  <script src="js/translation.js?v=5"></script>
+<!-- about-css --><link rel="stylesheet" href="/css/game-about.css"><!-- /about-css -->
 <!-- seo:start -->
 <meta name="description" content="Watch a lock pattern light up, then draw it from memory. Every level adds a dot, the grid grows to 4x4 and you only have 3 lives.">
 <link rel="canonical" href="https://neonminigamehub.com/pattern-lock.html">
@@ -105,54 +106,19 @@ background:linear-gradient(135deg,#06b6d4,#6366f1);box-shadow:0 8px 20px rgba(99
 <button class="plbtn" id="plStart" type="button" data-i18n="patternlock_start">Start</button>
 
 
-<div class="pc-only" style="max-width:1200px;margin:40px auto;padding:20px;color:#e5e7eb;font-size:12px;line-height:1.65;">
+<!-- about:start -->
+<section class="game-about">
+  <h1 data-i18n="t_game_pattern_lock">Pattern Lock</h1>
+  <p data-i18n="about_pattern_lock_intro">Pattern Lock is a memory game based on the unlock pattern of a phone screen.</p>
+  <h3 data-i18n="about_h_how">How to play</h3>
+  <p data-i18n="about_pattern_lock_how">Watch the glowing pattern, then draw it from memory in the same order. Every level adds a dot, the grid grows from 3×3 to 4×4, and you have 3 lives.</p>
+  <h3 data-i18n="about_h_controls">Controls</h3>
+  <p data-i18n="about_pattern_lock_controls">Click and drag across the dots with the mouse, or swipe over them with your finger without lifting it.</p>
+  <h3 data-i18n="about_h_tips">Tips</h3>
+  <p data-i18n="about_pattern_lock_tips">Remember the shape of the pattern rather than single dots, and split long patterns into short pieces you can say to yourself.</p>
+</section>
+<!-- about:end -->
 
-<h1 data-i18n="patternlock_article_title">
-Pattern Lock – Neon Connect-the-Dots Logic Puzzle
-</h1>
-
-<h2 data-i18n="patternlock_section_grid">
-Crack the Glowing Security Grid
-</h2>
-
-<p data-i18n="patternlock_desc">
-Pattern Lock reimagines the classic connect-the-dots unlocking system found on digital devices.
-Your task is to trace a glowing pattern across nodes in the exact sequence shown.
-With each level patterns grow longer and harder to memorize.
-</p>
-
-<h2 data-i18n="patternlock_how">How to Play</h2>
-
-<p data-i18n="patternlock_how_desc">
-A pattern preview appears briefly. Memorize the order then reproduce it by connecting the nodes.
-</p>
-
-<h2 data-i18n="patternlock_controls">Controls</h2>
-
-<p data-i18n="patternlock_controls_desktop">
-<strong>Desktop:</strong> Click and drag over nodes.
-</p>
-
-<p data-i18n="patternlock_controls_mobile">
-<strong>Mobile:</strong> Swipe continuously over the dots.
-</p>
-
-<h2 data-i18n="patternlock_tips">Tips</h2>
-
-<ul>
-<li data-i18n="patternlock_tip1">Focus on the pattern shape rather than points.</li>
-<li data-i18n="patternlock_tip2">Start slow until muscle memory improves.</li>
-<li data-i18n="patternlock_tip3">Break long patterns into smaller segments.</li>
-</ul>
-
-<h2 data-i18n="patternlock_dev">Developer Insights</h2>
-
-<p data-i18n="patternlock_dev_desc">
-This game uses gesture tracking for smooth pattern recognition
-and a mobile lock-screen style experience.
-</p>
-
-</div>
 
 
 <script>
