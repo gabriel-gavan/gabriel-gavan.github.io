@@ -1,0 +1,30 @@
+/* "About this game" text under each game (added by scripts/game_about.py).
+   Shown on every screen size: Google indexes the phone version of a page. */
+.game-about {
+  box-sizing: border-box;
+  display: block;
+  width: calc(100% - 24px);
+  max-width: 960px;
+  margin: 32px auto;
+  padding: 20px 22px;
+  color: #e5e7eb;
+  font: 15px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  text-align: left;
+  background: rgba(2, 6, 23, 0.6);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 14px;
+}
+.game-about h1,
+.game-about h2 { font-size: 22px; line-height: 1.3; margin: 0 0 10px; color: #fff; }
+.game-about h3 { font-size: 16px; margin: 18px 0 6px; color: #38bdf8; }
+.game-about p { margin: 0 0 8px; }
+
+/* Full-screen games that don't scroll: the text sits just below the screen */
+.game-about--below { position: absolute; left: 0; right: 0; top: 100vh; }
+
+@media (max-width: 700px) {
+  .game-about { margin: 16px auto; padding: 14px 16px; font-size: 14px; }
+}
+
+/* Older pages hid their description on phones; show it everywhere */
+html body .pc-only { display: block !important; }

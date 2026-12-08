@@ -53,6 +53,12 @@
         box-sizing: border-box;
       }
 
+      /* "About this game" text under the game */
+      .game-about { position: relative; z-index: 1; max-width: 900px; margin: 40px auto; padding: 20px; color: #cbd5e1; font-size: 15px; line-height: 1.65; }
+      .game-about h1 { font-size: 22px; color: #fff; margin: 0 0 12px; }
+      .game-about h2 { font-size: 17px; color: var(--neon-cyan); margin: 18px 0 6px; }
+      @media (max-width: 700px) { .game-about { margin: 16px auto; padding: 12px 14px; } }
+
       /* Scanline Effect */
       body::before {
         content: " ";
@@ -126,6 +132,7 @@
         box-shadow: 0 0 5px var(--neon-magenta), inset 0 0 5px var(--neon-magenta);
       }
     </style>
+<!-- about-css --><link rel="stylesheet" href="/css/game-about.css"><!-- /about-css -->
 <!-- seo:start -->
 <meta name="description" content="Weekly neon puzzle files: crack codes and logic puzzles to unlock the next case. Try solving them without hints.">
 <link rel="canonical" href="https://neonminigamehub.com/games/Project%20Dimension%20Zero/index.html">
@@ -145,6 +152,17 @@
 </head>
   <body>
     <div id="root"></div>
+    <!-- "About this game" text: read by search engines and shown under the game -->
+    <section class="game-about">
+      <h1 data-i18n="pdz_ab_title">Neon Mystery Files – Weekly Cipher and Logic Puzzles</h1>
+      <p data-i18n="pdz_ab_intro">Neon Mystery Files is a free puzzle game set in a neon hacker terminal. Each case file gives you a short story and a puzzle to crack: decode a cipher, solve a logic riddle or find the rule behind a pattern. Type your answer into the terminal to close the case.</p>
+      <h2 data-i18n="pdz_ab_h_cases">100 case files</h2>
+      <p data-i18n="pdz_ab_cases">There are 100 case files: 59 ciphers, 21 logic puzzles and 20 pattern puzzles. New files unlock week by week, so there is always a fresh case to come back to. Each file has hints if you get stuck, but the real challenge is to solve it without them.</p>
+      <h2 data-i18n="pdz_ab_h_more">More to do</h2>
+      <p data-i18n="pdz_ab_more">Take on daily contracts, play the hacking mini-game, unlock upgrades in the skill tree, collect achievements and compare your progress on the leaderboard.</p>
+      <h2 data-i18n="pdz_ab_h_tips">Tips</h2>
+      <p data-i18n="pdz_ab_tips">For ciphers, start with short words and repeated letters. For pattern puzzles, compare the differences between neighboring items. For logic puzzles, write down what you know for sure and rule out everything else.</p>
+    </section>
     <script src="/js/game-i18n.js"></script>
     <script type="module" src="main.js"></script>
     <script src="https://storage.googleapis.com/rosebud_staticfiles/ChatManager.js"></script>

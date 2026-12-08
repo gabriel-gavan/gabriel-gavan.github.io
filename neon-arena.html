@@ -44,16 +44,12 @@
       align-items: center;
       padding: 4px;
     }
-	/* PC-only SEO text container */
-	.pc-only {
-	  display: block;
-	}
-
-	/* Hide SEO text on mobile/tablet */
+	/* "About this game" text under the game (shown on every screen size: Google indexes the mobile page) */
+	.game-about { max-width: 1200px; margin: 40px auto; padding: 20px; color: #e5e7eb; font-size: 14px; line-height: 1.65; }
+	.game-about h1 { font-size: 22px; margin: 0 0 12px; }
+	.game-about h2 { font-size: 17px; margin: 18px 0 6px; color: #38bdf8; }
 	@media (max-width: 900px) {
-	  .pc-only {
-		display: none !important;
-	  }
+	  .game-about { margin: 16px auto; padding: 12px 14px; }
 	}
     @media (max-width: 1024px) {
       .side-banner { display: none; }
@@ -265,6 +261,7 @@
     }
   </style>
    <script src="js/translation.js?v=5"></script>
+<!-- about-css --><link rel="stylesheet" href="/css/game-about.css"><!-- /about-css -->
 <!-- seo:start -->
 <meta name="description" content="Dash, shoot and survive waves of enemies in a neon arena.">
 <link rel="canonical" href="https://neonminigamehub.com/neon-arena.html">
@@ -332,35 +329,18 @@
 		</div>
       </div>
     </div>
-	<div class="pc-only" style="max-width:1200px;margin:40px auto;padding:20px;color:#e5e7eb;font-size:12px;line-height:1.65;">
-  
-  <!-- PLACE THE LONG HTML CONTENT FOR THIS GAME HERE -->
-  <!-- Example placeholder: -->
-		<h1 data-i18n="arena_long_title">
-		Neon Arena – Classic Neon Top-Down Shooter
-		</h1>
-
-
-		<h2 data-i18n="arena_section_waves">
-		Fight Endless Waves
-		</h2>
-
-
-		<p data-i18n="arena_desc_1">
-		Neon Arena blends classic arcade shooter mechanics with a futuristic glow.
-		Enemies rush toward you from every direction, forcing you to dodge, circle,
-		and shoot your way out while collecting XP for upgrades.
-		</p>
-
-
-		<h2 data-i18n="arena_section_controls">
-		Controls
-		</h2>
-
-
-		<p data-i18n="arena_controls_text">
-		Move with WASD, aim with mouse or auto-aim.
-		</p>
+	<section class="game-about">
+		<h1 data-i18n="arena_long_title">Neon Arena – Classic Neon Top-Down Shooter</h1>
+		<p data-i18n="arena_ab_intro">Neon Arena is a free top-down shooter you can play in your browser on a computer, phone or tablet. Move, aim and dash through waves of glowing enemies, then take down the boss at the end of each zone.</p>
+		<h2 data-i18n="arena_ab_h_zones">Four campaign zones</h2>
+		<p data-i18n="arena_ab_zones">The campaign has four zones that unlock one after another: Neon District, Crystal Dunes, Void Sector and Final Nexus. Each zone sends several waves of enemies at you and ends with a boss fight. Beat the boss to unlock the next zone.</p>
+		<h2 data-i18n="arena_ab_h_enemies">Enemies and power-ups</h2>
+		<p data-i18n="arena_ab_enemies">Chasers run straight at you, fast enemies close the gap in a second, tanks take many hits and shooters attack from range. Later zones add lasers, rotating blades and walls that limit where you can move. Grab Speed and Rapid Fire power-ups to turn a hard wave around.</p>
+		<h2 data-i18n="arena_section_controls">Controls</h2>
+		<p data-i18n="arena_ab_controls">On a computer, move with WASD or the arrow keys, aim with the mouse and click to shoot. Space or Shift makes you dash, P pauses and M opens the campaign map. On a phone or tablet, use the joystick on the left, drag on the game to aim, hold SHOOT and tap DASH.</p>
+		<h2 data-i18n="arena_ab_h_tips">Tips</h2>
+		<p data-i18n="arena_ab_tips">Keep moving in wide circles so enemies bunch up behind you, and save your dash for when you are cornered. Take out shooters first, because they can hit you from across the arena. In boss fights, dodge first and shoot when you see an opening.</p>
+	</section>
   </main>
 
   <aside class="side-banner"></aside>
