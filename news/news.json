@@ -1,157 +1,189 @@
 {
-  "updated": "2026-12-08T01:58:19.942Z",
+  "updated": "2026-12-08T18:22:05.527Z",
   "items": [
     {
-      "title": "One WhatsApp setting could be slowly filling up your phone",
-      "summary": "You really don't need all those memes your friends send you.",
-      "url": "https://www.engadget.com/2335541/whatsapp-auto-download-media-setting-filling-up-phone/",
-      "source": "Engadget",
+      "title": "Microsoft says ‘humanity has lost control’ of AI, and it’s time to do something about it",
+      "summary": "Microsoft President Brad Smith delivered a stark warning to a crowd gathered in Washington, DC, on Tuesday: \"Humanity has lost control, collectively, over the AI we have created.\"…",
+      "url": "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety",
+      "source": "The Verge",
       "topic": "tech",
-      "date": "2026-12-08T01:30:00.000Z"
+      "date": "2026-12-08T18:21:20.000Z"
     },
     {
-      "title": "AARP takes systems offline over AI-related security concerns",
-      "summary": "AARP has taken some of its online systems offline to strengthen security safeguards amid what it describes as rapid changes in artificial intelligence, disrupting access to member…",
-      "url": "https://www.bleepingcomputer.com/news/security/aarp-takes-systems-offline-over-ai-related-security-concerns/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-08T01:25:53.000Z"
+      "title": "Xbox brings GTA VI to Samsung’s smart TVs, no console required",
+      "summary": "Microsoft is expanding access to Grand Theft Auto VI on Xbox Cloud Gaming today to Samsung smart TVs. Millions of Samsung smart TVs will now be able to stream GTA VI without…",
+      "url": "https://www.theverge.com/news/1052113/grand-theft-auto-6-xbox-cloud-gaming-samsung-smart-tvs",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-08T18:14:38.000Z"
     },
     {
-      "title": "Sidewalk Archive: How has ordinary life changed since the earliest films?",
+      "title": "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations",
       "summary": "",
-      "url": "https://www.sidewalkarchive.com",
+      "url": "https://www.inkl.com/news/19-senators-at-jensen-huangs-nvidia-china-chips-hearing-linked-to-1-2m-in-anthropic-related-donations",
       "source": "Hacker News",
       "topic": "dev",
-      "date": "2026-12-08T00:42:03.000Z"
+      "date": "2026-12-08T18:09:27.000Z"
     },
     {
-      "title": "Lego is beginning to ship 3D-printed parts, like this working clock gearbox",
-      "summary": "The Lego Smart Brick might not be the true technological marvel that The Lego Group's rolling out this year. The company's beginning to produce new Lego bricks that contain tiny…",
-      "url": "https://www.theverge.com/gadgets/1051747/lego-is-beginning-to-ship-3d-printed-parts-like-this-working-clock-gearbox",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-08T00:40:03.000Z"
-    },
-    {
-      "title": "Someone hid an anti-AI message in Rayman Legends Retold: 'You will never reach the same level of love, soul, and passion in your game'",
-      "summary": "The hidden message is unlocked with a complex cheat code and delivered via the text-to-speech accessibility feature.",
-      "url": "https://www.pcgamer.com/software/ai/someone-hid-an-anti-ai-message-in-rayman-legends-retold-you-will-never-reach-the-same-level-of-love-soul-and-passion-in-your-game/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-08T00:39:07.000Z"
-    },
-    {
-      "title": "Your Wi-Fi router can withstand more extreme temperatures than you think",
-      "summary": "Excessive temperatures can cause router troubles, but they're not the most likely culprit.",
-      "url": "https://www.engadget.com/2335539/wifi-router-temperature-limits-explained/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-08T00:30:00.000Z"
-    },
-    {
-      "title": "Jensen Huang and Nvidia’s Top Lawyer Can’t Get Their Stories Straight",
-      "summary": "In congressional testimony released Monday, Tim Teter offered a more cautious account than Jensen Huang of Nvidia’s efforts to comply with US export controls.",
-      "url": "https://www.wired.com/story/jensen-huang-and-nvidias-top-lawyer-cant-get-their-stories-straight/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-08T00:15:08.000Z"
-    },
-    {
-      "title": "Beyond the Theorem Economy",
-      "summary": "Previous writing by David Bessis includes his article “The fall of the theorem economy” (https://davidbessis.substack.com/p/the-fall-of-the-theorem-economy) which was widely…",
-      "url": "https://davidbessis.substack.com/p/beyond-the-theorem-economy",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-07T23:56:19.000Z"
-    },
-    {
-      "title": "Confirmed: Acer and Best Buy’s $1,300 gaming handheld price was too good to be true",
-      "summary": "Were you excited by the possibility of getting today's best handheld gaming processor for $1,300 from Acer, instead of the $1,800 you'd pay for an Intel G3 Extreme-equipped MSI?…",
-      "url": "https://www.theverge.com/games/1051715/acer-best-buy-atlas-8-handheld-price-hike",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-07T23:51:17.000Z"
-    },
-    {
-      "title": "Instinct and DoorDash team up for agent-led deliveries",
-      "summary": "Want AI to order a burrito for you? A new partnership between Instinct and DoorDash threatens to bring a new level of automation to food delivery.",
-      "url": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/",
+      "title": "Quiver debuts a newsreader that uses AI to organize articles by topic",
+      "summary": "Quiver's new app brings news, podcasts, videos, and social media posts into a single timeline, using on-device AI to help you filter content by topic.",
+      "url": "https://techcrunch.com/2026/12/08/quiver-debuts-a-newsreader-that-uses-ai-to-organize-articles-by-topic/",
       "source": "TechCrunch",
       "topic": "tech",
-      "date": "2026-12-07T23:21:34.000Z"
+      "date": "2026-12-08T18:04:02.000Z"
     },
     {
-      "title": "Hackers flood GitHub with fake Windows apps to spread infostealers",
-      "summary": "Threat actors are flooding GitHub with hundreds of fake repositories impersonating popular Windows applications to distribute information-stealing malware in ClickFix attacks…",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-07T22:32:02.000Z"
-    },
-    {
-      "title": "Recovered files expose years of bar exam tampering in Arkansas",
-      "summary": "Alleged tampering went on for 5 years.",
-      "url": "https://arstechnica.com/tech-policy/2026/12/shady-spreadsheets-altered-scantrons-arkansas-bar-exam-scandal-blows-wide-open/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-07T22:30:19.000Z"
-    },
-    {
-      "title": "BlizzCon won't be back until November 2028",
-      "summary": "After making its big return in 2026, Blizzard's big festival is going to be a no-show in '27.",
-      "url": "https://www.pcgamer.com/games/blizzcon-wont-be-back-until-november-2028/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-07T22:20:34.000Z"
-    },
-    {
-      "title": "New obesity drug, retatrutide, confirmed as most powerful yet in head-to-head",
-      "summary": "People on retatrutide lost up to 29% of weight, while those on tirzepatide lost up 23.5%.",
-      "url": "https://arstechnica.com/health/2026/12/new-obesity-drug-retatrutide-confirmed-as-most-powerful-yet-in-head-to-head/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-07T22:07:54.000Z"
-    },
-    {
-      "title": "The Farmer’s Dog First Impressions (2026): An Express Ticket to the Clean Plate Club",
-      "summary": "My goldendoodle Howie is seldom excited about food. The Farmer’s Dog changed that.",
-      "url": "https://www.wired.com/story/farmers-dog-food-treats-review-impressions/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-07T22:01:05.000Z"
-    },
-    {
-      "title": "Allstate CEO says widespread tech outage was ‘necessary’ and done ‘intentionally’",
-      "summary": "In an internal video obtained by TechCrunch, Allstate’s leadership discussed security threats but stopped short of confirming a cyberattack.",
-      "url": "https://techcrunch.com/2026/12/07/allstate-ceo-says-widespread-tech-outage-was-necessary-and-done-intentionally/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-07T21:52:18.000Z"
-    },
-    {
-      "title": "Overwatch confirms a collaboration with Bethesda's Fallout series, right in time for the shooter's new robot detective hero",
-      "summary": "Overwatch is continuing its hot streak of unexpected collaborations, this time with an upcoming Fallout crossover that should be landing during the shooter's Season 6: Chasing…",
-      "url": "https://www.eurogamer.net/overwatch-bethesda-fallout-collaboration",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-07T20:18:10.000Z"
-    },
-    {
-      "title": "Halo co-creator and 'Father of Master Chief' Marcus Lehto is interested in talking to Activision's new studio",
-      "summary": "Original Halo co-creator and art director Marcus Lehto - often cited as the father of Master Chief thanks to his work designing and re-designing the sci-fi mascot - is down to…",
-      "url": "https://www.eurogamer.net/halo-creator-master-chief-activision-new-studio",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-07T19:31:30.000Z"
-    },
-    {
-      "title": "Inside accessory creep: How hardware makers' dreams of \"owning the desk\" produced heaps of peculiar PC kit",
-      "summary": "PC peripherals that give you a pile of extra accessories are bad, actually. Read more",
-      "url": "https://www.rockpapershotgun.com/inside-accessory-creep-how-hardware-makers-dreams-of-owning-the-desk-produced-heaps-of-peculiar-pc-kit",
+      "title": "\"I don't think Telltale management believed\": How The Wolf Among Us survived false starts, sceptical execs and workplace \"madness\"",
+      "summary": "It’s a summer evening in New York City. The air is thick, the heat is oppressive, and two figures from fairytale are beating the mythical shit out of one another. One is the…",
+      "url": "https://www.rockpapershotgun.com/i-dont-think-telltale-management-believed-how-the-wolf-among-us-survived-false-starts-sceptical-execs-and-workplace-madness",
       "source": "Rock Paper Shotgun",
       "topic": "gaming",
-      "date": "2026-12-07T18:30:00.000Z"
+      "date": "2026-12-08T18:00:10.000Z"
+    },
+    {
+      "title": "Canva launches Cora, a new AI assistant, after layoffs and slowing growth",
+      "summary": "Canva is hoping to attract more users with its Cora assistant after growth slowdown",
+      "url": "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-08T18:00:00.000Z"
+    },
+    {
+      "title": "Here's what you can do when your Fitbit won't sync",
+      "summary": "Having trouble syncing your workout data from your Fitbit? Learn the most common causes of syncing issues and the steps that can get your tracker working again.",
+      "url": "https://www.engadget.com/2335587/what-do-fitbit-wont-sync/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-08T18:00:00.000Z"
+    },
+    {
+      "title": "Car prices to tick up as AI data centers gobble up chips needed by automakers",
+      "summary": "Car buyers prepare to pay the toll as memory chip shortage comes for automakers.",
+      "url": "https://arstechnica.com/cars/2026/12/ai-fueled-chip-shortage-will-add-300-to-new-car-prices-by-2027-report-says/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-08T17:53:05.000Z"
+    },
+    {
+      "title": "NYT sues SpaceX over copyright infringement",
+      "summary": "The suit claims that Grok \"recites Times content verbatim.\"",
+      "url": "https://www.engadget.com/2339649/nyt-sues-spacex-over-copyright-infringement/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-08T17:53:00.000Z"
+    },
+    {
+      "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+      "summary": "",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-08T17:50:55.000Z"
+    },
+    {
+      "title": "A tale of two production designs: Ramayana and Whalefall",
+      "summary": "Production designer Ramsey Avery faced very different challenges bringing two worlds to vivid life.",
+      "url": "https://arstechnica.com/culture/2026/12/a-tale-of-two-production-designs-ramayana-and-whalefall/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-08T17:42:47.000Z"
+    },
+    {
+      "title": "RuneScape: Dragonwilds' first big update lets you live out your elven roleplay dreams with some new cosmetics and a snazzy lyre",
+      "summary": "Don't worry, don't hide it, I know you want to be an elf. I know you saw Lord of the Rings as a child and imprinted our entire identity onto either Legolas or Arwen and never…",
+      "url": "https://www.rockpapershotgun.com/runescape-dragonwilds-first-big-update-lets-you-live-out-your-elven-roleplay-dreams-with-some-new-cosmetics-and-a-snazzy-lyre",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-08T17:30:00.000Z"
+    },
+    {
+      "title": "Google Wants AI Art to Grow Up—and Hired an Ex-Apple Designer to Lead the Effort",
+      "summary": "Former iPhone camera designer Johnnie Manzari, now at DeepMind, tells WIRED that AI image tools need to go beyond text prompts. Today, Google debuted a new interface for making…",
+      "url": "https://www.wired.com/story/google-wants-ai-art-to-grow-up-and-hired-an-ex-apple-designer-to-lead-the-effort/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-08T17:00:00.000Z"
+    },
+    {
+      "title": "The creator of Pokémon Go has built an AI model that mirrors the real world",
+      "summary": "Niantic Spatial has unveiled Vega, an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible. The company—a…",
+      "url": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/",
+      "source": "MIT Technology Review",
+      "topic": "ai",
+      "date": "2026-12-08T17:00:00.000Z"
+    },
+    {
+      "title": "Warframe creative director says it'll be playable even if hardware manufacturers 'abandon the gaming consumer altogether'",
+      "summary": "It's nice to know the space ninjas will always be there.",
+      "url": "https://www.pcgamer.com/games/third-person-shooter/warframe-creative-director-says-itll-be-playable-even-if-hardware-manufacturers-abandon-the-gaming-consumer-altogether/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-08T17:00:00.000Z"
+    },
+    {
+      "title": "You can start earning Guild Wars 3 goodies by playing Guild Wars 2 now",
+      "summary": "Complete achievements to earn rewards in both games.",
+      "url": "https://www.pcgamer.com/games/mmo/you-can-start-earning-guild-wars-3-goodies-by-playing-guild-wars-2-now/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-08T17:00:00.000Z"
+    },
+    {
+      "title": "Nestlé investigates cyberattack claimed by two hacking groups",
+      "summary": "Swiss food and beverage giant Nestlé is investigating a cybersecurity incident after two hacking groups claimed they breached the company's systems and stole corporate data. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-08T16:41:24.000Z"
+    },
+    {
+      "title": "When There Is No Patch: Five Layers an MSP Needs Against Zero-Day Attacks",
+      "summary": "Zero-day attacks leave managed service providers scrambling to protect client environments when no vendor patch is available. Acronis examines five layers of defense MSPs can…",
+      "url": "https://www.bleepingcomputer.com/news/security/when-there-is-no-patch-five-layers-an-msp-needs-against-zero-day-attacks/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-08T15:01:11.000Z"
+    },
+    {
+      "title": "Best Laptops for College Students (2026): MacBooks and Beyond",
+      "summary": "Laptops for college should be portable, offer long battery life, and be well priced. Based on testing hundreds of models, these are my top picks.",
+      "url": "https://www.wired.com/story/best-college-laptops/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-08T14:30:00.000Z"
+    },
+    {
+      "title": "Saturn’s icy moon may be making alien life easier to find",
+      "summary": "Saturn’s moon Enceladus may have a natural mechanism that makes searching for alien life significantly easier. Researchers discovered that droplets from its hidden ocean undergo a…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261207182459.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-08T13:42:23.000Z"
+    },
+    {
+      "title": "Your brain has a hidden filter that helps decide which memories to keep",
+      "summary": "Scientists have discovered that the amygdala acts as a powerful memory filter, helping the brain decide which experiences to preserve and which to forget. The breakthrough…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261202080920.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-08T13:25:08.000Z"
+    },
+    {
+      "title": "Why is Persona 4 Revival's nearly \"impossible\" Switch 2 version shipping three months late? Because of \"a lot of Unreal Engine features\"…",
+      "summary": "Persona 4 Revival lands on Xbox, PlayStation and PC early next year, but Nintendo Switch 2 players are going to have to wait a little bit longer before they can get their hands on…",
+      "url": "https://www.eurogamer.net/persona-4-revival-switch-2-late-port-unreal",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-08T13:04:40.000Z"
+    },
+    {
+      "title": "GTA 6's third big patch brings more autosave updates and critical mission fixes",
+      "summary": "Rockstar just released a new Grand Theft Auto 6 patch to address even more auto save bugs, and crucially, tackle several progress blockers in some of the game's biggest missions…",
+      "url": "https://www.eurogamer.net/grand-theft-auto-6-8th-december-patch-autosave-mission-fixes",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-08T12:21:30.000Z"
     },
     {
       "title": "AI’s cryptography scare exposed a communication problem that isn’t going away",
@@ -160,38 +192,6 @@
       "source": "MIT Technology Review",
       "topic": "ai",
       "date": "2026-12-07T18:28:21.000Z"
-    },
-    {
-      "title": "UK government ask for input on how they \"can best support\" game devs, \"including small and independent studios\", as part of freshly…",
-      "summary": "The UK government's Digital, Culture, Media and Sport Committee have decided to see what's up with them there video games. Specifically, they've set up an inquiry looking into how…",
-      "url": "https://www.rockpapershotgun.com/uk-government-ask-for-input-on-how-they-can-best-support-game-devs-including-small-and-independent-studios-as-part-of-freshly-launched-inquiry",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-07T17:30:00.000Z"
-    },
-    {
-      "title": "OpenAI’s chief scientist: “We must establish a stopping point”",
-      "summary": "Each time I speak to OpenAI’s chief scientist, Jakub Pachocki, he sounds more worried about the future than he did the time before. “The scenario I am most concerned about is that…",
-      "url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/",
-      "source": "MIT Technology Review",
-      "topic": "ai",
-      "date": "2026-12-07T11:21:08.000Z"
-    },
-    {
-      "title": "Stretching diamonds unlocks a hidden quantum power",
-      "summary": "Tiny imperfections in diamonds could become the foundation for a new generation of ultra-sensitive quantum sensors. Researchers discovered that stretching or compressing diamond…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261202080928.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-07T09:43:30.000Z"
-    },
-    {
-      "title": "A natural antibiotic disarms a deadly fungus without killing it",
-      "summary": "Researchers have discovered that a naturally occurring bacterial antibiotic called gladiolin can effectively switch off the aggressive behavior of a potentially deadly fungus. It…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261201200732.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-07T09:35:53.000Z"
     }
   ]
 }
