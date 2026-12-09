@@ -67,6 +67,10 @@
   #loading { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 11; opacity: .6; font-size: 13px; }
   #mute { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 12; pointer-events: auto; cursor: pointer;
     background: rgba(0, 0, 0, .3); border: 1px solid rgba(0, 240, 255, .5); color: #bdf; border-radius: 16px; padding: 4px 12px; font-size: 13px; }
+  /* The hub banner from /js/ads.js is added at the end of <body>. Nothing else on this full-screen page is in the page flow, so it would land
+     on top of the game, under the menu, where its buttons can't be clicked. Put it below the screen, with the about text after it. */
+  #game-ad { position: absolute !important; left: 0; right: 0; top: 100vh; margin: 24px auto !important; }
+  body .game-about--below { top: calc(100vh + 160px); }
   #back { position: fixed; bottom: 14px; left: 14px; z-index: 12; color: #9cf; font-size: 13px; text-decoration: none; opacity: .7; }
   body.playing #back { display: none; }
   /* touch controls */
