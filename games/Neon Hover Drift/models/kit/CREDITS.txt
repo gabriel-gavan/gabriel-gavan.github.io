@@ -1,0 +1,8 @@
+3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):
+- City Kit Commercial, City Kit Roads, City Kit Suburban, Car Kit, Platformer Kit, Space Kit by Kenney (www.kenney.nl)
+- Sci-Fi Essentials Kit and Ultimate Spaceships by Quaternius (quaternius.com)
+Bundled and resized by scripts/pack_models.py.
+
+These models are CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed for the game (rebuilt, resized, materials converted, textures compressed):
+- "Fictional supercar - V12 Goblin" by ollitei
+  https://sketchfab.com/3d-models/fictional-supercar-v12-goblin-0a20e49ad5774d778567cb5c3f345786

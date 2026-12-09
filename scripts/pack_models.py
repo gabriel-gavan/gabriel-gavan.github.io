@@ -1,0 +1,540 @@
+"""Bundle the free CC0 models the games use into small, self-contained .glb files.
+
+Source packs (downloaded to games/Assets for Games/, not committed; zips extracted to its extracted/ folder):
+  Kenney: City Kit Commercial, City Kit Roads, City Kit Suburban, Car Kit, Platformer Kit, Space Kit (kenney.nl, CC0)
+  Quaternius: Sci-Fi Essentials Kit (free version), Ultimate Spaceships (quaternius.com, CC0)
+  Sketchfab cars (CC BY, credited in CREDITS.txt and the game): see CC_BY below
+
+Usage: python scripts/pack_models.py
+Writes games/Neon Hover Drift/models/kit/*.glb and kit-data.js (the same files as base64, used only when
+the page is opened from disk). Each bundle holds several models as named top-level nodes; textures are
+embedded once and shrunk to at most MAX_TEX pixels. Needs Pillow (pip install pillow).
+"""
+import base64
+import copy
+import hashlib
+import io
+import json
+import os
+import struct
+
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "games", "Assets for Games", "extracted")
+OUT = os.path.join(ROOT, "games", "Neon Hover Drift", "models", "kit")
+MAX_TEX = 1024
+
+KC = "kenney-city-commercial/Models/GLB format/"
+KR = "kenney-city-roads/Models/GLB format/"
+KS = "kenney-city-suburban/Models/GLB format/"
+KCAR = "kenney-car-kit/Models/GLB format/"
+KP = "kenney-platformer/Models/GLB format/"
+QS = "quaternius-scifi-essentials/glTF/"
+QSHIP = "quaternius-spaceships/Ultimate Spaceships - May 2021/"
+KSP = "kenney-space/Models/GLTF format/"
+
+
+class Car:
+    """A realistic car downloaded from Sketchfab, rebuilt by clean_car() into the Kenney car layout."""
+
+    def __init__(self, path, name, skip=(), length=2.7):
+        self.path, self.name, self.skip, self.length = path, name, skip, length
+
+
+# CC BY models: they must be credited (CREDITS.txt, and the game's credits screen)
+CC_BY = [
+    ('"Fictional supercar - V12 Goblin" by ollitei', "https://sketchfab.com/3d-models/fictional-supercar-v12-goblin-0a20e49ad5774d778567cb5c3f345786"),
+]
+
+
+def ship(name, colour):
+    """A Quaternius ship with one of its colour textures swapped in."""
+    return (QSHIP + f"{name}/glTF/{name}.gltf", QSHIP + f"{name}/Textures/{name}_{colour}.png")
+
+BUNDLES = {
+    "city": [KC + f"building-{c}.glb" for c in "abcdefghijklmn"]
+    + [KC + f"building-skyscraper-{c}.glb" for c in "abcde"]
+    + [KC + f"low-detail-building-{c}.glb" for c in "abcdefghijklmn"]
+    + [KC + "low-detail-building-wide-a.glb", KC + "low-detail-building-wide-b.glb"]
+    + [KR + n + ".glb" for n in ("road-straight", "road-crossroad-path", "tile-low", "light-square", "light-square-double",
+                                 "traffic-light", "dumpster", "construction-cone", "construction-barrier", "road-sign-stop")]
+    + [KS + n + ".glb" for n in ("tree-large", "tree-small", "planter")],
+    "cars": [KCAR + n + ".glb" for n in ("sedan", "sedan-sports", "hatchback-sports", "taxi", "police", "suv", "suv-luxury",
+                                        "van", "truck", "delivery", "ambulance", "firetruck", "garbage-truck", "race-future", "race",
+                                        "kart-oozi", "kart-oobi", "kart-oopi")]
+    + [KSP + "craft_speederD.glb"]
+    + [Car("../goblin-supercar/fictional_supercar_-_v12_goblin.glb", "goblin", skip=("clearcoat", "shadow"))],
+    "pickups": [KP + n + ".glb" for n in ("jewel", "star", "heart", "bomb", "coin-gold")],
+    "drone": [QS + "Enemy_EyeDrone.gltf"],
+    "titan": [QS + "Enemy_Trilobite.gltf"],
+    # the spaceships ship with a blue texture; the red/orange/purple variants sit next to them
+    "hunter": [(QSHIP + "Striker/glTF/Striker.gltf", QSHIP + "Striker/Textures/Striker_Red.png")],
+    "hunter2": [(QSHIP + "Dispatcher/glTF/Dispatcher.gltf", QSHIP + "Dispatcher/Textures/Dispatcher_Purple.png")],
+    # later-wave enemy ships and the mothership boss (Imperial)
+    "ships": [ship("Spitfire", "Red"), ship("Omen", "Green"), ship("Zenith", "Orange"), ship("Executioner", "Red"),
+              ship("Insurgent", "Orange"), ship("Imperial", "Purple")],
+    "quadshell": [QS + "Enemy_QuadShell.gltf"],
+    # crash debris, knock-over street props, mines, turrets, ramps and mission pickups
+    "props": [KCAR + n + ".glb" for n in ("debris-tire", "debris-bumper", "debris-door", "debris-spoiler-a", "debris-plate-a", "box", "cone")]
+    + [KP + n + ".glb" for n in ("barrel", "crate", "crate-strong")]
+    + [KR + n + ".glb" for n in ("road-slant", "construction-light", "electricity-pole")]
+    + [QS + n + ".gltf" for n in ("Prop_Mine", "Prop_HealthPack", "Prop_KeyCard")]
+    + [KSP + n + ".glb" for n in ("turret_single", "turret_double")],
+    # the suburbs around downtown
+    "suburb": [KS + f"building-type-{c}.glb" for c in "abcdefghijklmnopqrstu"] + [KS + "fence-1x4.glb"],
+    # the monorail that loops over the streets
+    "rail": [KSP + n + ".glb" for n in ("monorail_trackStraight", "monorail_trackSupport", "monorail_trainFront",
+                                         "monorail_trainPassenger", "monorail_trainEnd")],
+}
+
+
+def load(path):
+    base = os.path.dirname(path)
+    if path.lower().endswith(".glb"):
+        d = open(path, "rb").read()
+        jl = struct.unpack("<I", d[12:16])[0]
+        g = json.loads(d[20:20 + jl])
+        off = 20 + jl
+        bins = [d[off + 8: off + 8 + struct.unpack("<I", d[off:off + 4])[0]]] if off < len(d) else []
+    else:
+        g = json.load(open(path, encoding="utf-8"))
+        bins = []
+        for b in g.get("buffers", []):
+            u = b["uri"]
+            bins.append(base64.b64decode(u.split(",", 1)[1]) if u.startswith("data:") else open(os.path.join(base, u.replace("%20", " ")), "rb").read())
+    return g, bins, base
+
+
+# ---------- realistic cars: flatten the node tree into a body plus four spinning wheels ----------
+
+def mat_mul(a, b):
+    return [sum(a[r + 4 * k] * b[k + 4 * c] for k in range(4)) for c in range(4) for r in range(4)]
+
+
+def node_matrix(n):
+    if "matrix" in n:
+        return list(n["matrix"])
+    tx, ty, tz = n.get("translation", (0, 0, 0))
+    x, y, z, w = n.get("rotation", (0, 0, 0, 1))
+    sx, sy, sz = n.get("scale", (1, 1, 1))
+    r = [1 - 2 * (y * y + z * z), 2 * (x * y + z * w), 2 * (x * z - y * w),
+         2 * (x * y - z * w), 1 - 2 * (x * x + z * z), 2 * (y * z + x * w),
+         2 * (x * z + y * w), 2 * (y * z - x * w), 1 - 2 * (x * x + y * y)]
+    return [r[0] * sx, r[1] * sx, r[2] * sx, 0, r[3] * sy, r[4] * sy, r[5] * sy, 0, r[6] * sz, r[7] * sz, r[8] * sz, 0, tx, ty, tz, 1]
+
+
+def read_accessor(g, bins, i):
+    a = g["accessors"][i]
+    v = g["bufferViews"][a["bufferView"]]
+    fmt, size = {5126: ("f", 4), 5125: ("I", 4), 5123: ("H", 2), 5121: ("B", 1)}[a["componentType"]]
+    n = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}[a["type"]]
+    stride = v.get("byteStride") or size * n
+    data = bins[v["buffer"]]
+    start = v.get("byteOffset", 0) + a.get("byteOffset", 0)
+    return [struct.unpack_from("<" + fmt * n, data, start + j * stride) for j in range(a["count"])]
+
+
+def channel(im, k):
+    return im.getchannel(k) if im.mode in ("RGB", "RGBA") else im.convert("LA").getchannel(min(k, 1) if k == 3 else 0)
+
+
+def convert_material(m, pil, new_images):
+    """A specular/glossiness material (old Sketchfab exports) as a metal/roughness one, with its maps re-baked.
+    pil(i) gives texture i as a PIL image; new_images collects (PIL image, prefer_jpeg) and returns the new texture index."""
+    sg = m.get("extensions", {}).get("KHR_materials_pbrSpecularGlossiness")
+    if not sg:
+        return m
+    out = {"name": m.get("name", "")}
+    for k in ("alphaMode", "alphaCutoff", "doubleSided", "emissiveFactor"):
+        if k in m:
+            out[k] = m[k]
+    df = sg.get("diffuseFactor", [1, 1, 1, 1])
+    sf = sg.get("specularFactor", [1, 1, 1])
+    gf = sg.get("glossinessFactor", 1)
+    pbr = {"baseColorFactor": list(df)}
+    sgt = pil(sg["specularGlossinessTexture"]["index"]).convert("RGBA") if "specularGlossinessTexture" in sg else None
+    ao = pil(m["occlusionTexture"]["index"]).convert("L") if "occlusionTexture" in m else None
+    if sgt is not None:
+        spec = sgt.convert("RGB")
+        if sum(sf) / 3 < 0.999:
+            spec = spec.point(lambda v, f=sum(sf) / 3: round(v * f))
+        lum = spec.convert("L")
+        metal = lum.point(lambda v: max(0, min(255, round((v - 10) * 255 / 245))))
+        rough = sgt.getchannel("A").point(lambda v: 255 - round(v * gf))
+    else:
+        s = sum(sf) / 3
+        pbr["metallicFactor"] = max(0, min(1, (s - 0.04) / 0.96))
+        pbr["roughnessFactor"] = 1 - gf
+        metal = rough = spec = None
+    if "diffuseTexture" in sg:
+        d = pil(sg["diffuseTexture"]["index"]).convert("RGBA")
+        lo, hi = zip(*d.getextrema())
+        if lo == hi:  # a flat texture: fold it into the factor
+            pbr["baseColorFactor"] = [df[k] * lo[k] / 255 for k in range(4)]
+        else:
+            if metal is not None:  # metals keep their colour in the specular map
+                rgb = Image.composite(spec.resize(d.size), d.convert("RGB"), metal.resize(d.size))
+                d = Image.merge("RGBA", (*rgb.split(), d.getchannel("A")))
+            opaque = d.getchannel("A").getextrema()[0] == 255
+            pbr["baseColorTexture"] = {"index": new_images(d.convert("RGB") if opaque else d, opaque)}
+    if metal is not None:
+        size = metal.size
+        orm = Image.merge("RGB", (ao.resize(size) if ao else Image.new("L", size, 255), rough, metal))
+        pbr["metallicRoughnessTexture"] = {"index": new_images(orm, True)}
+        if ao:
+            out["occlusionTexture"] = {"index": pbr["metallicRoughnessTexture"]["index"]}
+    elif ao:
+        out["occlusionTexture"] = {"index": new_images(ao.convert("RGB"), True)}
+    if "normalTexture" in m:
+        out["normalTexture"] = {"index": new_images(pil(m["normalTexture"]["index"]).convert("RGB"), True)}
+    out["pbrMetallicRoughness"] = pbr
+    return out
+
+
+WHEEL_NAMES = {"FL": "wheel-front-left", "FR": "wheel-front-right", "BL": "wheel-back-left", "BR": "wheel-back-right"}
+
+
+def clean_car(src):
+    """Rebuild a downloaded car as: body mesh + wheel-front-left/... nodes (centred on their axles, axle along X),
+    front towards +Z, wheels on y = 0, scaled to src.length. Returns (gltf, bins, base) like load()."""
+    import math
+    import re
+    g, bins, base = load(os.path.join(SRC, src.path))
+    nodes = g["nodes"]
+
+    def pil(tex_index):
+        im = g["images"][g["textures"][tex_index]["source"]]
+        return Image.open(io.BytesIO(image_bytes(g, bins, base, im)))
+
+    # world matrices, and which wheel (if any) each node belongs to
+    world, wheel_of = {}, {}
+
+    def walk(i, parent, wheel):
+        n = nodes[i]
+        world[i] = mat_mul(parent, node_matrix(n))
+        mt = re.search(r"wheel[_-]?([FB][LR])\b", n.get("name", ""), re.I) or re.search(r"wheel[_-]?([FB][LR])_", n.get("name", ""), re.I)
+        if mt and wheel is None:
+            wheel = mt.group(1).upper()
+            wheel_of.setdefault(wheel, i)
+        n["_wheel"] = wheel
+        for c in n.get("children", []):
+            walk(c, world[i], wheel)
+
+    for r in g["scenes"][g.get("scene", 0)]["nodes"]:
+        walk(r, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], None)
+    assert set(wheel_of) == set(WHEEL_NAMES), f"wheels found: {sorted(wheel_of)}"
+
+    def apply(m, p, w=1):
+        return [m[r] * p[0] + m[4 + r] * p[1] + m[8 + r] * p[2] + m[12 + r] * w for r in range(3)]
+
+    # geometry per group ('body' or a wheel) and material, in world space
+    groups = {}
+    for i, n in enumerate(nodes):
+        if "mesh" not in n or any(s in n.get("name", "").lower() for s in src.skip):
+            continue
+        m = world[i]
+        det = (m[0] * (m[5] * m[10] - m[9] * m[6]) - m[4] * (m[1] * m[10] - m[9] * m[2]) + m[8] * (m[1] * m[6] - m[5] * m[2]))
+        for p in g["meshes"][n["mesh"]]["primitives"]:
+            pos = [apply(m, v) for v in read_accessor(g, bins, p["attributes"]["POSITION"])]
+            nor = [apply(m, v, 0) for v in read_accessor(g, bins, p["attributes"]["NORMAL"])]
+            uv = read_accessor(g, bins, p["attributes"]["TEXCOORD_0"]) if "TEXCOORD_0" in p["attributes"] else [(0, 0)] * len(pos)
+            idx = [t[0] for t in read_accessor(g, bins, p["indices"])] if "indices" in p else list(range(len(pos)))
+            if det < 0:
+                for t in range(0, len(idx), 3):
+                    idx[t + 1], idx[t + 2] = idx[t + 2], idx[t + 1]
+            grp = groups.setdefault(n["_wheel"] or "body", {}).setdefault(p.get("material", -1), [[], [], [], []])
+            o = len(grp[0])
+            grp[0].extend(pos), grp[1].extend(nor), grp[2].extend(uv), grp[3].extend(o + t for t in idx)
+
+    # turn the front to +Z, scale to the wanted length, wheels on the ground, centred
+    centre = {k: apply(world[i], (0, 0, 0)) for k, i in wheel_of.items()}
+    fx = (centre["FL"][0] + centre["FR"][0] - centre["BL"][0] - centre["BR"][0]) / 2
+    fz = (centre["FL"][2] + centre["FR"][2] - centre["BL"][2] - centre["BR"][2]) / 2
+    a = -math.atan2(fx, fz)
+    ca, sa = math.cos(a), math.sin(a)
+
+    def rot(p):
+        return [p[0] * ca + p[2] * sa, p[1], -p[0] * sa + p[2] * ca]
+
+    for gm in groups.values():
+        for prim in gm.values():
+            prim[0] = [rot(p) for p in prim[0]]
+            prim[1] = [rot(p) for p in prim[1]]
+    centre = {k: rot(c) for k, c in centre.items()}
+    allp = [p for gm in groups.values() for prim in gm.values() for p in prim[0]]
+    lo = [min(p[k] for p in allp) for k in range(3)]
+    hi = [max(p[k] for p in allp) for k in range(3)]
+    k = src.length / (hi[2] - lo[2])
+    floor = min(p[1] for key in WHEEL_NAMES for prim in groups[key].values() for p in prim[0])
+    shift = [-(lo[0] + hi[0]) / 2, -floor, -(lo[2] + hi[2]) / 2]
+
+    def place(p):
+        return [(p[j] + shift[j]) * k for j in range(3)]
+
+    centre = {key: place(c) for key, c in centre.items()}
+    for key, gm in groups.items():
+        c = centre.get(key, (0, 0, 0))
+        for prim in gm.values():
+            prim[0] = [[q[j] - c[j] for j in range(3)] for q in map(place, prim[0])]
+            prim[1] = [[v / (math.sqrt(n[0] ** 2 + n[1] ** 2 + n[2] ** 2) or 1) for v in n] for n in prim[1]]
+    radius = max(max(abs(p[1]) for prim in groups["FL"].values() for p in prim[0]), 0.01)
+
+    # materials and their re-baked textures
+    out_images, out_textures = [], []
+
+    def new_image(im, prefer_jpeg):
+        buf = io.BytesIO()
+        if prefer_jpeg and im.mode == "RGB":
+            im.save(buf, "JPEG", quality=88)
+            mime = "image/jpeg"
+        else:
+            im.save(buf, "PNG", optimize=True)
+            mime = "image/png"
+        out_images.append({"uri": f"data:{mime};base64," + base64.b64encode(buf.getvalue()).decode("ascii")})
+        out_textures.append({"source": len(out_images) - 1, "sampler": 0})
+        return len(out_textures) - 1
+
+    used_mats = sorted({mi for gm in groups.values() for mi in gm if mi >= 0})
+    mat_index = {}
+    materials = []
+    for mi in used_mats:
+        materials.append(convert_material(g["materials"][mi], pil, new_image))
+        mat_index[mi] = len(materials) - 1
+    # car paint: a clear coat on the body material (stands in for the dropped clearcoat shell)
+    for m in materials:
+        if "body" in m["name"].lower() or "paint" in m["name"].lower():
+            m.setdefault("extensions", {})["KHR_materials_clearcoat"] = {"clearcoatFactor": 0.8, "clearcoatRoughnessFactor": 0.08}
+
+    # write it all as one buffer
+    blob = bytearray()
+    out = {"asset": {"version": "2.0"}, "scene": 0, "scenes": [{"nodes": []}], "nodes": [], "meshes": [], "accessors": [],
+           "bufferViews": [], "buffers": [], "materials": materials, "textures": out_textures, "images": out_images,
+           "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 10497, "wrapT": 10497}],
+           "extensionsUsed": ["KHR_materials_clearcoat"]}
+
+    def acc(values, fmt, comp, typ, target, minmax=False):
+        while len(blob) % 4:
+            blob.append(0)
+        off = len(blob)
+        for v in values:
+            blob.extend(struct.pack("<" + fmt, *v) if isinstance(v, (list, tuple)) else struct.pack("<" + fmt, v))
+        out["bufferViews"].append({"buffer": 0, "byteOffset": off, "byteLength": len(blob) - off, "target": target})
+        a = {"bufferView": len(out["bufferViews"]) - 1, "componentType": comp, "count": len(values), "type": typ}
+        if minmax:
+            a["min"] = [min(v[j] for v in values) for j in range(3)]
+            a["max"] = [max(v[j] for v in values) for j in range(3)]
+        out["accessors"].append(a)
+        return len(out["accessors"]) - 1
+
+    tris = 0
+    for key in ["body"] + list(WHEEL_NAMES):
+        prims = []
+        for mi, (pos, nor, uv, idx) in groups[key].items():
+            big = len(pos) > 65535
+            prims.append({"attributes": {"POSITION": acc(pos, "3f", 5126, "VEC3", 34962, True),
+                                         "NORMAL": acc(nor, "3f", 5126, "VEC3", 34962),
+                                         "TEXCOORD_0": acc(uv, "2f", 5126, "VEC2", 34962)},
+                          "indices": acc(idx, "I" if big else "H", 5125 if big else 5123, "SCALAR", 34963),
+                          "material": mat_index[mi]})
+            tris += len(idx) // 3
+        out["meshes"].append({"name": key, "primitives": prims})
+        node = {"name": WHEEL_NAMES.get(key, "body"), "mesh": len(out["meshes"]) - 1}
+        if key in centre:
+            node["translation"] = centre[key]
+        out["nodes"].append(node)
+        out["scenes"][0]["nodes"].append(len(out["nodes"]) - 1)
+    out["buffers"].append({"byteLength": len(blob)})
+    print(f"  {src.name}: {tris} triangles, wheel radius {radius:.3f}, size {[round((h - l) * k, 2) for l, h in zip(lo, hi)]}")
+    return out, [bytes(blob)], base
+
+
+def image_bytes(g, bins, base, im):
+    if "uri" in im:
+        u = im["uri"]
+        if u.startswith("data:"):
+            return base64.b64decode(u.split(",", 1)[1])
+        return open(os.path.join(base, u.replace("%20", " ")), "rb").read()
+    v = g["bufferViews"][im["bufferView"]]
+    o = v.get("byteOffset", 0)
+    return bins[v["buffer"]][o:o + v["byteLength"]]
+
+
+def shrink(data):
+    """Return (bytes, mime). Small images are kept as they are; big ones are resized (and JPEG'd if opaque)."""
+    im = Image.open(io.BytesIO(data))
+    if max(im.size) <= MAX_TEX:
+        return data, "image/png" if data[:4] == b"\x89PNG" else "image/jpeg"
+    k = MAX_TEX / max(im.size)
+    im = im.resize((max(1, round(im.size[0] * k)), max(1, round(im.size[1] * k))), Image.LANCZOS)
+    out = io.BytesIO()
+    if im.mode in ("RGBA", "LA", "P") and im.convert("RGBA").getextrema()[3][0] < 255:
+        im.convert("RGBA").save(out, "PNG", optimize=True)
+        return out.getvalue(), "image/png"
+    im.convert("RGB").save(out, "JPEG", quality=88)
+    return out.getvalue(), "image/jpeg"
+
+
+def remap_textures(obj, tex_map):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k.endswith("Texture") and isinstance(v, dict) and "index" in v:
+                v["index"] = tex_map[v["index"]]
+            remap_textures(v, tex_map)
+    elif isinstance(obj, list):
+        for v in obj:
+            remap_textures(v, tex_map)
+
+
+def bundle(name, sources):
+    out = {"asset": {"version": "2.0", "generator": "MiniGameHub pack_models.py"}, "scene": 0, "scenes": [{"nodes": []}],
+           "nodes": [], "meshes": [], "materials": [], "accessors": [], "bufferViews": [], "textures": [], "images": [],
+           "samplers": [], "skins": [], "animations": []}
+    blob = bytearray()
+    used_ext = set()
+    seen_images = {}
+
+    def add_view(data, extra=None):
+        while len(blob) % 4:
+            blob.append(0)
+        v = {"buffer": 0, "byteOffset": len(blob), "byteLength": len(data)}
+        if extra:
+            v.update(extra)
+        blob.extend(data)
+        out["bufferViews"].append(v)
+        return len(out["bufferViews"]) - 1
+
+    for src in sources:
+        if isinstance(src, Car):
+            (g, bins, base), swap, model = clean_car(src), None, src.name
+        else:
+            path, swap = (src if isinstance(src, tuple) else (src, None))
+            g, bins, base = load(os.path.join(SRC, path))
+            model = os.path.splitext(os.path.basename(path))[0]
+        used_ext.update(g.get("extensionsUsed", []))
+
+        bv_map = {}
+        image_views = {im["bufferView"] for im in g.get("images", []) if "bufferView" in im}
+        for i, v in enumerate(g.get("bufferViews", [])):
+            if i in image_views:
+                continue
+            o = v.get("byteOffset", 0)
+            extra = {k: v[k] for k in ("byteStride", "target") if k in v}
+            bv_map[i] = add_view(bins[v["buffer"]][o:o + v["byteLength"]], extra)
+        acc_map = {}
+        for i, a in enumerate(g.get("accessors", [])):
+            a = copy.deepcopy(a)
+            if "bufferView" in a:
+                a["bufferView"] = bv_map[a["bufferView"]]
+            out["accessors"].append(a)
+            acc_map[i] = len(out["accessors"]) - 1
+        img_map = {}
+        for i, im in enumerate(g.get("images", [])):
+            data = open(os.path.join(SRC, swap), "rb").read() if swap and i == 0 else image_bytes(g, bins, base, im)
+            data, mime = shrink(data)
+            h = hashlib.sha1(data).hexdigest()
+            if h not in seen_images:
+                out["images"].append({"bufferView": add_view(data), "mimeType": mime})
+                seen_images[h] = len(out["images"]) - 1
+            img_map[i] = seen_images[h]
+        smp_map = {}
+        for i, s in enumerate(g.get("samplers", [])):
+            out["samplers"].append(copy.deepcopy(s))
+            smp_map[i] = len(out["samplers"]) - 1
+        tex_map = {}
+        for i, t in enumerate(g.get("textures", [])):
+            t = copy.deepcopy(t)
+            if "source" in t:
+                t["source"] = img_map[t["source"]]
+            if "sampler" in t:
+                t["sampler"] = smp_map[t["sampler"]]
+            out["textures"].append(t)
+            tex_map[i] = len(out["textures"]) - 1
+        mat_map = {}
+        for i, m in enumerate(g.get("materials", [])):
+            m = copy.deepcopy(m)
+            remap_textures(m, tex_map)
+            out["materials"].append(m)
+            mat_map[i] = len(out["materials"]) - 1
+        mesh_map = {}
+        for i, me in enumerate(g.get("meshes", [])):
+            me = copy.deepcopy(me)
+            for p in me["primitives"]:
+                p["attributes"] = {k: acc_map[v] for k, v in p["attributes"].items()}
+                if "indices" in p:
+                    p["indices"] = acc_map[p["indices"]]
+                if "material" in p:
+                    p["material"] = mat_map[p["material"]]
+                if "targets" in p:
+                    p["targets"] = [{k: acc_map[v] for k, v in t.items()} for t in p["targets"]]
+            out["meshes"].append(me)
+            mesh_map[i] = len(out["meshes"]) - 1
+        node_base = len(out["nodes"])
+        skin_base = len(out["skins"])
+        for n in g.get("nodes", []):
+            n = copy.deepcopy(n)
+            if "mesh" in n:
+                n["mesh"] = mesh_map[n["mesh"]]
+            if "children" in n:
+                n["children"] = [c + node_base for c in n["children"]]
+            if "skin" in n:
+                n["skin"] = n["skin"] + skin_base
+            out["nodes"].append(n)
+        for s in g.get("skins", []):
+            s = copy.deepcopy(s)
+            s["joints"] = [j + node_base for j in s["joints"]]
+            if "skeleton" in s:
+                s["skeleton"] += node_base
+            if "inverseBindMatrices" in s:
+                s["inverseBindMatrices"] = acc_map[s["inverseBindMatrices"]]
+            out["skins"].append(s)
+        for an in g.get("animations", []):
+            an = copy.deepcopy(an)
+            for sm in an["samplers"]:
+                sm["input"] = acc_map[sm["input"]]
+                sm["output"] = acc_map[sm["output"]]
+            for ch in an["channels"]:
+                ch["target"]["node"] += node_base
+            out["animations"].append(an)
+        roots = [r + node_base for r in g["scenes"][g.get("scene", 0)]["nodes"]]
+        out["nodes"].append({"name": model, "children": roots})
+        out["scenes"][0]["nodes"].append(len(out["nodes"]) - 1)
+
+    for k in ("skins", "animations", "samplers", "textures", "images"):
+        if not out[k]:
+            del out[k]
+    if used_ext:
+        out["extensionsUsed"] = sorted(used_ext)
+    out["buffers"] = [{"byteLength": len(blob)}]
+    js = json.dumps(out, separators=(",", ":")).encode("utf-8")
+    js += b" " * (-len(js) % 4)
+    blob.extend(b"\0" * (-len(blob) % 4))
+    glb = struct.pack("<III", 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(blob))
+    glb += struct.pack("<II", len(js), 0x4E4F534A) + js + struct.pack("<II", len(blob), 0x004E4942) + bytes(blob)
+    with open(os.path.join(OUT, name + ".glb"), "wb") as f:
+        f.write(glb)
+    return glb
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    embedded = {}
+    for name, sources in BUNDLES.items():
+        data = bundle(name, sources)
+        embedded[name] = base64.b64encode(data).decode("ascii")
+        print(f"{name}.glb  {len(sources)} models  {len(data) / 1024:.0f} KB")
+    with open(os.path.join(OUT, "kit-data.js"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("// Generated by scripts/pack_models.py: the kit .glb files as base64, for pages opened from disk.\n")
+        f.write("window.NHD_KIT = " + json.dumps(embedded) + ";\n")
+    with open(os.path.join(OUT, "CREDITS.txt"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):\n"
+                "- City Kit Commercial, City Kit Roads, City Kit Suburban, Car Kit, Platformer Kit, Space Kit by Kenney (www.kenney.nl)\n"
+                "- Sci-Fi Essentials Kit and Ultimate Spaceships by Quaternius (quaternius.com)\n"
+                "Bundled and resized by scripts/pack_models.py.\n\n"
+                "These models are CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed for the game "
+                "(rebuilt, resized, materials converted, textures compressed):\n"
+                + "".join(f"- {t}\n  {u}\n" for t, u in CC_BY))
+
+
+if __name__ == "__main__":
+    main()
