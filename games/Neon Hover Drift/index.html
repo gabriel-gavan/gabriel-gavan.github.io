@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Neon Hover Drift - Free 3D Arena Game | Neon Mini Game Hub</title>
+<meta name="description" content="Drift sports cars through a sunny open city full of traffic, chain combos, smash drones, ships and walker titans with boost. Free 3D browser game for computer, phone and tablet.">
+<link rel="icon" href="/favicon.ico">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #05010f; color: #e8f6ff;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #game { position: fixed; inset: 0; }
+  #game canvas { display: block; }
+  #speedlines { position: fixed; inset: 0; z-index: 2; pointer-events: none; width: 100%; height: 100%; }
+  .hud { position: fixed; pointer-events: none; z-index: 5; text-shadow: 0 1px 3px rgba(0, 0, 0, .85), 0 0 8px rgba(0, 240, 255, .7); } /* dark edge keeps it readable against the bright sky */
+  #hud-left { top: 14px; left: 16px; }
+  #hud-right { top: 14px; right: 16px; text-align: right; }
+  .score { font-size: 34px; font-weight: 800; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+  .label { font-size: 12px; opacity: .7; letter-spacing: 2px; text-transform: uppercase; }
+  #mult { font-size: 22px; font-weight: 900; color: #ff4fd8; text-shadow: 0 0 10px #ff2bd0; transition: transform .1s; display: inline-block; }
+  #chainbar { width: 90px; height: 4px; margin-top: 4px; background: rgba(255, 79, 216, .2); border-radius: 2px; overflow: hidden; }
+  #chainfill { height: 100%; width: 0; background: #ff4fd8; box-shadow: 0 0 8px #ff4fd8; }
+  #shields { margin-top: 8px; display: flex; gap: 6px; justify-content: flex-end; }
+  .shield { width: 16px; height: 16px; transform: rotate(45deg); border: 2px solid #00f0ff; box-shadow: 0 0 8px #00f0ff; }
+  .shield.on { background: #00f0ff; }
+  #power { margin-top: 10px; font-size: 14px; font-weight: 800; letter-spacing: 2px; line-height: 1.6; }
+  #boost-wrap { bottom: 22px; left: 50%; transform: translateX(-50%); width: min(360px, 60vw); text-align: center; }
+  #boost-bar { height: 10px; border: 1px solid rgba(0, 240, 255, .7); border-radius: 6px; overflow: hidden; background: rgba(0, 20, 40, .6); margin-top: 4px; }
+  #boost-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #00f0ff, #ff4fd8); box-shadow: 0 0 12px #00f0ff; }
+  #boost-fill.over { background: linear-gradient(90deg, #ff4fd8, #ffe14f, #ff4fd8); }
+  #drift { bottom: 64px; left: 50%; transform: translateX(-50%); font-size: 26px; font-weight: 900; letter-spacing: 3px; color: #fff;
+    text-shadow: 0 2px 4px rgba(0,0,0,.8), 0 0 14px #ff2bd0, 0 0 4px #ff4fd8; opacity: 0; transition: opacity .15s; white-space: nowrap; }
+  #announce { top: 34%; left: 50%; transform: translate(-50%, -50%); font-size: clamp(30px, 6vw, 56px); font-weight: 900; letter-spacing: 6px;
+    opacity: 0; color: #fff; white-space: nowrap; text-shadow: 0 3px 6px rgba(0,0,0,.75), 0 0 18px var(--glow, #ff2bd0), 0 0 4px #fff; }
+  #announce.show { animation: ann 1.5s ease-out forwards; }
+  @keyframes ann { 0% { opacity: 0; transform: translate(-50%, -50%) scale(2.2); } 12% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    75% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -60%) scale(.95); } }
+  #boss { top: 52px; left: 50%; transform: translateX(-50%); width: min(420px, 70vw); text-align: center; display: none; }
+  #boss .label { color: #d58bff; opacity: 1; text-shadow: 0 0 10px #a020ff; font-weight: 800; }
+  #boss-bar { height: 8px; border: 1px solid #b04dff; border-radius: 4px; overflow: hidden; margin-top: 4px; background: rgba(40, 0, 60, .6); }
+  #boss-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #ff2bd0, #a020ff); box-shadow: 0 0 10px #a020ff; transition: width .2s; }
+  .pop { position: fixed; z-index: 6; pointer-events: none; font-weight: 900; font-size: 20px; transform: translate(-50%, -50%);
+    animation: pop .9s ease-out forwards; text-shadow: 0 2px 3px rgba(0,0,0,.85), 0 0 10px currentColor; white-space: nowrap; }
+  @keyframes pop { 0% { opacity: 1; margin-top: 0; transform: translate(-50%, -50%) scale(1.3); } 20% { transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; margin-top: -60px; } }
+  .overlay { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; text-align: center; padding: 20px; background: radial-gradient(ellipse at center, rgba(5, 1, 15, 0) 30%, rgba(5, 1, 15, .75)); }
+  .overlay.hidden { display: none; }
+  .title { font-size: clamp(36px, 8vw, 78px); font-weight: 900; letter-spacing: 4px; line-height: 1; font-style: italic;
+    background: linear-gradient(90deg, #00f0ff, #ff4fd8 55%, #ffb347); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 16px rgba(255, 79, 216, .55)); }
+  .sub { max-width: 540px; opacity: .85; line-height: 1.5; text-shadow: 0 1px 6px #000; }
+  .btn { pointer-events: auto; cursor: pointer; border: 2px solid #00f0ff; background: rgba(0, 240, 255, .12); color: #fff;
+    font-size: 22px; font-weight: 800; letter-spacing: 3px; padding: 14px 46px; border-radius: 40px; box-shadow: 0 0 18px rgba(0, 240, 255, .6);
+    transition: transform .1s, background .2s; animation: pulse 1.6s ease-in-out infinite; }
+  .btn:hover { background: rgba(0, 240, 255, .3); transform: scale(1.05); }
+  @keyframes pulse { 50% { box-shadow: 0 0 30px rgba(0, 240, 255, .95), 0 0 60px rgba(255, 79, 216, .35); } }
+  .keys { font-size: 13px; opacity: .65; line-height: 1.7; text-shadow: 0 1px 4px #000; }
+  .credits { font-size: 11px; opacity: .55; max-width: 560px; line-height: 1.5; text-shadow: 0 1px 4px #000; }
+  .credits a { color: inherit; }
+  .big { font-size: 60px; font-weight: 900; text-shadow: 0 0 20px #00f0ff; }
+  #newbest, #unlocked { color: #ffe14f; font-weight: 800; letter-spacing: 3px; text-shadow: 0 0 12px #ffb800; }
+  #minimap { position: fixed; right: 16px; bottom: 16px; z-index: 5; width: 170px; height: 170px; pointer-events: none; border-radius: 50%;
+    box-shadow: 0 0 16px rgba(0, 240, 255, .45); }
+  body.touch #minimap { right: auto; left: 16px; bottom: auto; top: 128px; width: 110px; height: 110px; }
+  #loading { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 11; opacity: .6; font-size: 13px; }
+  #mute { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 12; pointer-events: auto; cursor: pointer;
+    background: rgba(0, 0, 0, .3); border: 1px solid rgba(0, 240, 255, .5); color: #bdf; border-radius: 16px; padding: 4px 12px; font-size: 13px; }
+  #back { position: fixed; bottom: 14px; left: 14px; z-index: 12; color: #9cf; font-size: 13px; text-decoration: none; opacity: .7; }
+  body.playing #back { display: none; }
+  /* touch controls */
+  #touch { position: fixed; inset: 0; z-index: 4; display: none; }
+  body.touch #touch { display: block; }
+  #stick-base { position: fixed; width: 120px; height: 120px; border-radius: 50%; border: 2px solid rgba(0, 240, 255, .5);
+    background: rgba(0, 240, 255, .06); display: none; transform: translate(-50%, -50%); }
+  #stick-knob { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; border-radius: 50%; transform: translate(-50%, -50%);
+    background: rgba(0, 240, 255, .45); box-shadow: 0 0 14px #00f0ff; }
+  #boost-btn { position: fixed; right: 26px; bottom: 60px; width: 96px; height: 96px; border-radius: 50%; border: 2px solid #ff4fd8;
+    background: rgba(255, 79, 216, .15); color: #fff; font-weight: 900; letter-spacing: 1px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 18px rgba(255, 79, 216, .6); }
+  #boost-btn.held { background: rgba(255, 79, 216, .5); }
+  body.touch #boost-wrap { bottom: 170px; }
+  body.touch #drift { bottom: 210px; }
+  body.touch .keys.desk { display: none; }
+  body:not(.touch) .keys.mob { display: none; }
+
+  /* ---------- menu: glassy blue panels, coin and level pills, bottom bar with a big play button ---------- */
+  body.menu #hud-left, body.menu #hud-right, body.menu #boost-wrap { display: none; }
+  .glass { background: linear-gradient(180deg, rgba(56, 98, 236, .58), rgba(22, 34, 124, .66)); border: 1px solid rgba(150, 190, 255, .38);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -3px 0 rgba(0, 0, 50, .35), 0 10px 28px rgba(0, 0, 40, .55); border-radius: 18px;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; }
+  .coin { display: inline-block; width: .95em; height: .95em; border-radius: 50%; vertical-align: -0.12em;
+    background: radial-gradient(circle at 35% 30%, #fff7c2, #ffcc2e 45%, #d88a00); box-shadow: 0 0 6px rgba(255, 200, 40, .8), inset 0 -2px 0 rgba(130, 70, 0, .45); }
+  #topbar { position: fixed; top: 12px; left: 14px; right: 14px; z-index: 11; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+  body.playing #topbar { display: none; }
+  .pill { display: flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 16px; font-weight: 800; }
+  .pill.lvl { width: min(250px, 44vw); font-size: 13px; letter-spacing: 1px; }
+  .pill.lvl b { font-size: 22px; letter-spacing: 0; }
+  .pill.lvl .col { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+  .pill.lvl small { font-size: 11px; opacity: .8; text-align: right; font-variant-numeric: tabular-nums; }
+  .xpbar { height: 9px; border-radius: 5px; background: rgba(0, 0, 30, .55); overflow: hidden; }
+  #m-xp { height: 100%; width: 0; border-radius: 5px; background: repeating-linear-gradient(-45deg, #c07bff 0 7px, #9b4dff 7px 14px); box-shadow: 0 0 8px #a060ff; transition: width .6s; }
+  .pill.coins { background: linear-gradient(180deg, rgba(128, 66, 236, .75), rgba(62, 22, 146, .8)); font-size: 20px; color: #ffe27a; font-variant-numeric: tabular-nums; }
+  .pill.coins.bump { animation: bump .45s ease-out; }
+  @keyframes bump { 30% { transform: scale(1.18); filter: brightness(1.4); } }
+  #start { display: block; padding: 0; background: linear-gradient(180deg, rgba(4, 8, 40, .6), rgba(4, 8, 40, 0) 26%, rgba(4, 8, 40, 0) 58%, rgba(4, 8, 40, .75)); }
+  #start.hidden { display: none; }
+  #start .title { position: absolute; top: 66px; left: 50%; transform: translateX(-50%); font-size: clamp(30px, 6vw, 62px); white-space: nowrap; }
+  #side { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 14px; width: 280px; }
+  .card { pointer-events: auto; cursor: pointer; text-align: left; padding: 12px 14px; font: inherit; position: relative; transition: transform .12s, filter .12s; }
+  .card:hover { transform: translateY(-2px); filter: brightness(1.12); }
+  .card-h { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; }
+  .card-sub { font-size: 12px; opacity: .78; margin-top: 4px; line-height: 1.35; min-height: 16px; }
+  .tag { margin-left: auto; padding: 2px 10px; border-radius: 10px; font-size: 13px; font-weight: 900; white-space: nowrap; color: #fff;
+    background: linear-gradient(180deg, #62e46d, #21a63a); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 2px 6px rgba(0, 0, 0, .35); }
+  .tag.grey { background: rgba(255, 255, 255, .16); box-shadow: none; }
+  .bar { height: 8px; border-radius: 4px; background: rgba(0, 0, 30, .55); overflow: hidden; margin-top: 8px; }
+  .bar > div { height: 100%; width: 0; border-radius: 4px; background: repeating-linear-gradient(-45deg, #62e46d 0 6px, #3cc54f 6px 12px); transition: width .5s; }
+  .dot { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #ff3b5c; color: #fff;
+    font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 8px #ff3b5c; }
+  .dot:empty { display: none; }
+  #carbox { position: absolute; left: 50%; bottom: 158px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  #skinsel { display: flex; align-items: center; gap: 14px; }
+  #skinsel > div { text-align: center; text-shadow: 0 2px 6px rgba(0, 0, 0, .8); }
+  #skinsel button { pointer-events: auto; cursor: pointer; color: #fff; width: 42px; height: 42px; border-radius: 50%; font-size: 15px; }
+  #skinsel button:hover { filter: brightness(1.25); }
+  #skin-name { font-size: 22px; font-weight: 900; letter-spacing: 3px; min-width: 170px; font-style: italic; }
+  #skin-lock { font-size: 11px; font-weight: 800; letter-spacing: 2px; opacity: .8; min-height: 14px; }
+  #buy, .claim { pointer-events: auto; cursor: pointer; border: none; border-radius: 14px; padding: 8px 18px; font: inherit; font-weight: 900; color: #fff; white-space: nowrap;
+    background: linear-gradient(180deg, #62e46d, #21a63a); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 4px 12px rgba(0, 0, 0, .4); }
+  #buy:hover, .claim:hover { filter: brightness(1.12); }
+  #buy.no { background: linear-gradient(180deg, #6b7094, #43476b); cursor: default; filter: none; font-weight: 700; }
+  .claim { padding: 4px 12px; font-size: 13px; margin-left: auto; animation: pulse 1.6s ease-in-out infinite; }
+  #navbar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 22px; padding: 10px 26px 8px; border-radius: 24px; }
+  .nav { pointer-events: auto; cursor: pointer; background: none; border: none; color: #d4e2ff; font: inherit; font-size: 12px; font-weight: 700;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; width: 66px; }
+  .nav:hover { color: #fff; }
+  .nav .ico { font-size: 26px; line-height: 1; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .5)); }
+  .nav .dot { top: -4px; right: 6px; }
+  #play { width: 86px; height: 86px; margin-top: -44px; border-radius: 50%; border: 4px solid rgba(170, 205, 255, .6); color: #fff; font-size: 32px; padding-left: 6px;
+    background: radial-gradient(circle at 50% 28%, #5cb0ff, #1f55e6 58%, #1534aa); cursor: pointer; pointer-events: auto;
+    box-shadow: 0 0 0 6px rgba(30, 60, 190, .35), 0 0 30px rgba(60, 140, 255, .85); animation: playpulse 1.6s ease-in-out infinite; }
+  #play:hover { filter: brightness(1.15); }
+  @keyframes playpulse { 50% { box-shadow: 0 0 0 9px rgba(30, 60, 190, .28), 0 0 44px rgba(90, 170, 255, 1); } }
+  .navplay { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 900; letter-spacing: 1px; }
+  /* bottom-right corner, clear of the bottom bar (which is at most ~330px wide, centred) */
+  #menu-foot { position: absolute; right: 14px; bottom: 10px; width: min(320px, calc(50vw - 250px)); text-align: right; }
+  #menu-foot .keys { font-size: 11px; line-height: 1.4; margin-bottom: 4px; }
+  #menu-foot .credits { font-size: 10px; margin-left: auto; }
+  /* panels: quests and garage */
+  #panel { position: fixed; inset: 0; z-index: 13; display: flex; align-items: center; justify-content: center; background: rgba(2, 4, 24, .62); }
+  #panel.hidden { display: none; }
+  #panel > .glass { width: min(540px, 94vw); max-height: 84vh; overflow: auto; padding: 16px 18px 18px; position: relative; }
+  #panel-title { font-size: 22px; font-weight: 900; letter-spacing: 2px; margin-bottom: 12px; font-style: italic; }
+  #panel-close { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer; color: #fff; font-size: 18px; background: rgba(255, 255, 255, .14); }
+  .qrow { padding: 12px 14px; margin-bottom: 10px; border-radius: 14px; }
+  .qtop { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; }
+  .qprog { font-size: 11px; opacity: .7; margin-top: 4px; text-align: right; font-variant-numeric: tabular-nums; }
+  .note { font-size: 12px; opacity: .7; margin-top: 6px; text-align: center; }
+  .cargrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .carcard { cursor: pointer; font: inherit; padding: 12px; border-radius: 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; }
+  .carcard:hover { filter: brightness(1.15); }
+  .carcard.sel { outline: 2px solid #62e46d; }
+  .carcard b { font-size: 14px; letter-spacing: 1px; }
+  .carcard .tag { margin-left: 0; }
+  .swatch { width: 100%; height: 10px; border-radius: 5px; box-shadow: 0 0 10px rgba(255, 255, 255, .25); }
+  /* game over */
+  #rewards { display: flex; gap: 10px; padding: 10px 14px; }
+  .rw { display: flex; flex-direction: column; align-items: center; min-width: 110px; padding: 6px 10px; border-radius: 12px; background: rgba(0, 0, 40, .35); }
+  .rw > span { font-size: 11px; letter-spacing: 2px; opacity: .75; }
+  .rw b { font-size: 26px; font-variant-numeric: tabular-nums; }
+  .rw.c b { color: #ffe27a; }
+  .rw.x b { color: #d6a6ff; }
+  #unlocked { font-size: 14px; line-height: 1.6; letter-spacing: 1px; }
+  #unlocked:not(:empty) { background: rgba(4, 8, 40, .62); padding: 8px 16px; border-radius: 14px; text-shadow: 0 1px 3px #000; }
+  .row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .btn2 { pointer-events: auto; cursor: pointer; font: inherit; font-size: 18px; font-weight: 800; letter-spacing: 2px; padding: 12px 30px; border-radius: 40px; }
+  .btn2:hover { filter: brightness(1.15); }
+  @media (max-width: 720px) {
+    #start .title { top: 60px; font-size: 30px; }
+    #side { top: 104px; left: 10px; right: 10px; width: auto; transform: none; flex-direction: row; gap: 8px; }
+    .card { flex: 1; padding: 9px 10px; }
+    .card-h { font-size: 13px; }
+    .card-sub { font-size: 11px; }
+    #carbox { bottom: 150px; }
+    #skin-name { font-size: 18px; min-width: 130px; }
+    #navbar { bottom: 34px; gap: 12px; padding: 8px 16px 6px; }
+    #menu-foot { right: auto; left: 50%; transform: translateX(-50%); bottom: 3px; width: 94vw; text-align: center; }
+    #menu-foot .keys { display: none; }
+    #menu-foot .credits { margin: 0 auto; font-size: 9px; line-height: 1.3; }
+    .pill.coins { font-size: 17px; }
+  }
+  @media (max-height: 700px) {
+    #start .title { top: 58px; font-size: clamp(28px, 5vw, 48px); }
+  }
+  @media (max-width: 1100px) and (min-width: 721px) {
+    #menu-foot .keys { display: none; }
+  }
+  @media (max-height: 520px) {
+    #start .title { display: none; }
+    #side { top: 64px; transform: none; }
+    #carbox { bottom: 116px; }
+    #navbar { bottom: 10px; }
+    #play { width: 70px; height: 70px; margin-top: -32px; font-size: 26px; }
+    #menu-foot { display: none; }
+  }
+
+  /* ---------- campaign, garage upgrades, awards, settings, mission HUD ---------- */
+  .tright { display: flex; gap: 8px; align-items: center; }
+  .pill.stars { font-size: 16px; color: #ffe27a; background: linear-gradient(180deg, rgba(40, 80, 200, .7), rgba(20, 30, 120, .75)); }
+  #settings-btn { pointer-events: auto; cursor: pointer; width: 40px; height: 40px; border-radius: 14px; font-size: 20px; color: #fff; }
+  #settings-btn:hover { filter: brightness(1.2); }
+  .tag.gold { background: linear-gradient(180deg, #ffd84f, #e09a00); color: #3a2200; }
+  .carstats { display: flex; gap: 10px; padding: 4px 10px; border-radius: 12px; background: rgba(4, 8, 40, .45); }
+  .stat { display: flex; flex-direction: column; gap: 3px; font-size: 9px; font-weight: 800; letter-spacing: 1px; opacity: .9; width: 64px; }
+  .sbar { height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .15); overflow: hidden; }
+  .sbar > div { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #4fd2ff, #62e46d); }
+  .carstats.big { margin-bottom: 10px; justify-content: space-between; }
+  .carstats.big .stat { width: 22%; font-size: 10px; }
+  .mini { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; }
+  .mini .stat { width: calc(50% - 2px); font-size: 8px; }
+  #panel h3 { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; opacity: .85; margin: 14px 0 8px; }
+  #panel h3 small { text-transform: none; letter-spacing: 0; opacity: .7; font-weight: 600; }
+  .uprow { display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin-bottom: 8px; border-radius: 14px; }
+  .upn { flex: 1; display: flex; flex-direction: column; }
+  .upn small { font-size: 11px; opacity: .7; }
+  .pips { display: flex; gap: 4px; }
+  .pips i { width: 12px; height: 12px; border-radius: 3px; background: rgba(255, 255, 255, .15); }
+  .pips i.on { background: linear-gradient(180deg, #ffe27a, #f0a800); box-shadow: 0 0 6px rgba(255, 200, 40, .7); }
+  .upbtn { cursor: pointer; border: none; border-radius: 12px; padding: 6px 12px; font: inherit; font-size: 13px; font-weight: 900; color: #fff; white-space: nowrap;
+    background: linear-gradient(180deg, #62e46d, #21a63a); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 3px 8px rgba(0, 0, 0, .35); }
+  .upbtn.no { background: linear-gradient(180deg, #6b7094, #43476b); }
+  .paints { display: flex; gap: 8px; flex-wrap: wrap; }
+  .paint { width: 46px; height: 34px; border-radius: 10px; border: 2px solid rgba(255, 255, 255, .25); cursor: pointer; font-size: 13px; }
+  .paint.sel { border-color: #fff; box-shadow: 0 0 10px #fff; }
+  .paint.locked { filter: saturate(.5) brightness(.75); }
+  .ctabs { display: flex; gap: 6px; margin-bottom: 10px; }
+  .ctab { flex: 1; cursor: pointer; border: none; border-radius: 12px; padding: 8px 0; font: inherit; font-weight: 900; color: #fff; background: rgba(255, 255, 255, .1);
+    border-bottom: 3px solid var(--cc); }
+  .ctab.on { background: var(--cc); color: #08102a; }
+  .ctab.locked { opacity: .5; }
+  .chead { display: flex; justify-content: space-between; align-items: center; font-size: 17px; color: var(--cc); text-shadow: 0 0 10px var(--cc); }
+  .chead span { color: #ffe27a; text-shadow: none; font-weight: 900; }
+  .note.left { text-align: left; }
+  .mgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+  .mnode { cursor: pointer; font: inherit; padding: 8px 6px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 84px; }
+  .mnode b { font-size: 20px; }
+  .mnode .mt { font-size: 10px; line-height: 1.2; opacity: .85; text-align: center; min-height: 24px; }
+  .mnode.on { outline: 2px solid #ffe27a; filter: brightness(1.15); }
+  .mnode.locked { opacity: .45; }
+  .stars-s { color: #ffd84f; letter-spacing: 1px; font-size: 13px; text-shadow: 0 0 6px rgba(255, 200, 40, .6); }
+  .stars-s i { font-style: normal; color: rgba(255, 255, 255, .22); text-shadow: none; }
+  .mdetail { padding: 12px 14px; border-radius: 14px; text-align: left; }
+  .mdh { display: flex; justify-content: space-between; align-items: center; font-size: 16px; }
+  .mdetail p { margin: 6px 0; font-size: 14px; }
+  .mdetail ul { list-style: none; font-size: 13px; line-height: 1.7; opacity: .9; }
+  .mdetail li { color: rgba(255, 255, 255, .6); }
+  .mdetail li.got { color: #ffe27a; }
+  .claim.go { display: block; margin: 8px auto 0; font-size: 18px; padding: 10px 34px; }
+  .alist { display: flex; flex-direction: column; gap: 6px; }
+  .arow { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 12px; opacity: .7; }
+  .arow.got { opacity: 1; }
+  .arow > div { flex: 1; display: flex; flex-direction: column; }
+  .arow small { font-size: 11px; opacity: .75; }
+  .aico { font-size: 20px; }
+  .srow { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; margin-bottom: 8px; border-radius: 14px; font-weight: 800; }
+  .sw { cursor: pointer; border: none; border-radius: 12px; min-width: 72px; padding: 6px 12px; font: inherit; font-weight: 900; color: #fff; background: rgba(255, 255, 255, .15); }
+  .sw.on { background: linear-gradient(180deg, #62e46d, #21a63a); }
+  #toasts { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 15; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+  .toast { padding: 9px 16px; border-radius: 14px; font-size: 14px; animation: toast 3.6s ease-out forwards; white-space: nowrap; }
+  @keyframes toast { 0% { opacity: 0; transform: translateY(-14px) scale(.9); } 8% { opacity: 1; transform: none; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(-8px); } }
+  #mission { top: 46px; left: 50%; transform: translateX(-50%); text-align: center; display: none; padding: 6px 18px 8px; border-radius: 16px;
+    background: linear-gradient(180deg, rgba(40, 70, 200, .5), rgba(16, 24, 100, .55)); border: 1px solid rgba(150, 190, 255, .3); min-width: 260px; }
+  body.inmission #mission { display: block; }
+  #m-title { font-size: 11px; letter-spacing: 2px; opacity: .8; font-weight: 800; }
+  #m-goal { font-size: 16px; font-weight: 800; max-width: 70vw; }
+  #m-time { font-size: 26px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  #m-time.low { color: #ff4060; animation: tick 1s steps(2) infinite; }
+  @keyframes tick { 50% { opacity: .5; } }
+  body.inmission #boss { top: 128px; }
+  #guide { top: 172px; left: 50%; transform: translateX(-50%); text-align: center; display: none; }
+  #guide-arrow { font-size: 34px; color: #4fe8ff; text-shadow: 0 0 12px #00f0ff, 0 2px 4px #000; transition: transform .08s linear; }
+  #guide-dist { font-size: 12px; font-weight: 800; }
+  #stars { display: none; gap: 10px; font-size: 54px; }
+  #stars span { color: rgba(255, 255, 255, .18); }
+  #stars span.on { color: #ffd84f; text-shadow: 0 0 18px #ffb800; animation: star .5s ease-out backwards; }
+  @keyframes star { 0% { transform: scale(2.4) rotate(-30deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  .label.win { color: #6bff7e; opacity: 1; font-size: 16px; font-weight: 900; }
+  .label.lose { color: #ff6b8a; opacity: 1; font-size: 16px; font-weight: 900; }
+  .btn.go2 { border-color: #62e46d; background: rgba(98, 228, 109, .18); box-shadow: 0 0 18px rgba(98, 228, 109, .6); }
+  #paused { gap: 18px; }
+  @media (max-width: 720px) {
+    .nav { width: 50px; font-size: 10px; }
+    .nav .ico { font-size: 21px; }
+    #navbar { gap: 4px; padding: 8px 10px 6px; }
+    #play { width: 72px; height: 72px; margin-top: -34px; font-size: 26px; }
+    #side { flex-wrap: wrap; }
+    .card { flex: 1 1 30%; min-width: 0; }
+    .card-sub { display: none; }
+    .card-h { font-size: 11px; flex-wrap: wrap; gap: 4px; }
+    .card .tag { font-size: 11px; padding: 1px 6px; }
+    .pill.stars { display: none; }
+    .mgrid { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .mnode .mt { display: none; }
+    .mnode { min-height: 56px; }
+    .stat { width: 52px; }
+    #mission { top: 44px; min-width: 0; width: 76vw; }
+    #m-goal { font-size: 13px; }
+    #m-time { font-size: 20px; }
+  }
+  @media (max-height: 520px) {
+    #side .card:nth-child(n+2) { display: none; }
+    .carstats { display: none; }
+  }
+</style>
+<script src="/js/game-i18n.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<!-- seo:start -->
+<link rel="canonical" href="https://neonminigamehub.com/games/Neon%20Hover%20Drift/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neon Mini Game Hub">
+<meta property="og:title" content="Neon Hover Drift – Play Free Online | Neon Mini Game Hub">
+<meta property="og:description" content="3D hover car racer: drift through a neon city, boost into traffic, drones and robots, and beat bosses. A 48-mission campaign with 3 stars each, an endless mode, a Garage full of cars and upgrades, and a new Daily Challenge every day with its own leaderboard.">
+<meta property="og:url" content="https://neonminigamehub.com/games/Neon%20Hover%20Drift/index.html">
+<meta property="og:image" content="https://neonminigamehub.com/images/og/neon-hover-drift.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Neon Hover Drift – Play Free Online | Neon Mini Game Hub">
+<meta name="twitter:description" content="3D hover car racer: drift through a neon city, boost into traffic, drones and robots, and beat bosses. A 48-mission campaign with 3 stars each, an endless mode, a Garage full of cars and upgrades, and a new Daily Challenge every day with its own leaderboard.">
+<meta name="twitter:image" content="https://neonminigamehub.com/images/og/neon-hover-drift.jpg">
+<!-- seo:end -->
+<!-- about-css --><link rel="stylesheet" href="/css/game-about.css"><!-- /about-css -->
+</head>
+<body>
+<div id="game"></div>
+<canvas id="speedlines"></canvas>
+<canvas id="minimap" width="170" height="170"></canvas>
+
+<div id="hud-left" class="hud">
+  <div class="label">Score</div>
+  <div class="score" id="score">0</div>
+  <div id="mult">x1</div>
+  <div id="chainbar"><div id="chainfill"></div></div>
+</div>
+<div id="hud-right" class="hud">
+  <div class="label">Best</div>
+  <div class="score" id="best">0</div>
+  <div id="shields"></div>
+  <div id="power"></div>
+</div>
+<div id="boss" class="hud">
+  <div class="label" id="boss-name">⚠ TITAN</div>
+  <div id="boss-bar"><div id="boss-fill"></div></div>
+</div>
+<div id="drift" class="hud"></div>
+<div id="boost-wrap" class="hud">
+  <div class="label">Boost</div>
+  <div id="boost-bar"><div id="boost-fill"></div></div>
+</div>
+<div id="announce" class="hud"></div>
+
+<div id="touch">
+  <div id="stick-base"><div id="stick-knob"></div></div>
+  <div id="boost-btn">BOOST</div>
+</div>
+
+<div id="topbar">
+  <div class="pill lvl glass"><span>LVL <b id="m-lvl">1</b></span><div class="col"><div class="xpbar"><div id="m-xp"></div></div><small id="m-xptxt">0/450</small></div></div>
+  <div class="tright">
+    <div class="pill stars glass">★ <span id="m-stars">0/144</span></div>
+    <div class="pill coins glass"><span id="m-coins">0</span><span class="coin"></span></div>
+    <button id="settings-btn" class="glass" aria-label="Settings">⚙</button>
+  </div>
+</div>
+
+<div id="start" class="overlay">
+  <div class="title">NEON HOVER DRIFT</div>
+  <div id="side">
+    <button class="card glass" id="quest-card">
+      <div class="card-h">📋 Daily quests <span class="tag" id="q-count">0/3</span></div>
+      <div class="card-sub" id="q-sub"></div>
+      <div class="bar"><div id="q-bar"></div></div>
+      <span class="dot" id="q-dot"></span>
+    </button>
+    <button class="card glass" id="gift-card">
+      <div class="card-h">🎁 Daily gift <span class="tag" id="gift-tag">+50</span></div>
+      <div class="card-sub" id="gift-sub"></div>
+      <span class="dot" id="gift-dot"></span>
+    </button>
+    <button class="card glass" id="daily-card">
+      <div class="card-h">🏁 Daily challenge <span class="tag gold" id="dc-tag">x2 COINS</span></div>
+      <div class="card-sub" id="dc-sub"></div>
+      <span class="dot" id="dc-dot"></span>
+    </button>
+  </div>
+  <div id="carbox">
+    <div id="skinsel">
+      <button id="skin-prev" class="glass" aria-label="Previous car">◀</button>
+      <div><div id="skin-name">GOBLIN V12</div><div id="skin-lock"></div></div>
+      <button id="skin-next" class="glass" aria-label="Next car">▶</button>
+    </div>
+    <div id="carstats" class="carstats"></div>
+    <button id="buy"></button>
+  </div>
+  <nav id="navbar" class="glass">
+    <button class="nav" id="nav-campaign"><span class="ico">🗺</span>Campaign<span class="dot" id="nav-c-dot"></span></button>
+    <button class="nav" id="nav-quests"><span class="ico">📋</span>Quests<span class="dot" id="nav-q-dot"></span></button>
+    <div class="navplay"><button id="play" aria-label="Play">▶</button>PLAY</div>
+    <button class="nav" id="nav-garage"><span class="ico">🚗</span>Garage<span class="dot" id="nav-g-dot"></span></button>
+    <button class="nav" id="nav-awards"><span class="ico">🏆</span>Awards<span class="dot" id="nav-a-dot"></span></button>
+  </nav>
+  <div id="menu-foot">
+  <p class="keys desk">W / ↑ accelerate · S / ↓ brake · A D / ← → steer · Space or Shift boost · P pause · M sound</p>
+  <p class="credits">Drift, smash drones and traffic while boosting, fly off ramps and take down the Titan and the Mothership. 3D models: Kenney and Quaternius (CC0) · <a href="https://sketchfab.com/3d-models/fictional-supercar-v12-goblin-0a20e49ad5774d778567cb5c3f345786" target="_blank" rel="noopener">"Fictional supercar - V12 Goblin"</a> by ollitei (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, modified)</p>
+  </div>
+</div>
+
+<div id="panel" class="hidden">
+  <div class="glass">
+    <div id="panel-title"></div>
+    <button id="panel-close" aria-label="Close">✕</button>
+    <div id="panel-body"></div>
+  </div>
+</div>
+
+<div id="over" class="overlay hidden">
+  <div class="label" id="over-label">Game over</div>
+  <div id="stars"></div>
+  <div class="big" id="final">0</div>
+  <div id="newbest">NEW BEST!</div>
+  <div id="rewards" class="glass">
+    <div class="rw c"><span>COINS</span><b><span id="rw-coins">+0</span> <span class="coin"></span></b></div>
+    <div class="rw x"><span>XP</span><b id="rw-xp">+0</b></div>
+  </div>
+  <div id="unlocked"></div>
+  <p class="sub" id="stats"></p>
+  <div class="row"><button class="btn" id="again">PLAY AGAIN</button><button class="btn go2" id="next">NEXT ▶</button><button class="btn2 glass" id="lb" title="Leaderboard" style="display:none">🏆</button><button class="btn2 glass" id="to-menu">MENU</button></div>
+  <p class="keys">Space or Enter: play again · Esc: menu</p>
+</div>
+
+<div id="paused" class="overlay hidden">
+  <div class="title">PAUSED</div>
+  <button class="btn" id="resume">RESUME</button>
+  <button class="btn2 glass" id="quit">QUIT TO MENU</button>
+</div>
+
+<div id="mission" class="hud"><div id="m-title"></div><div id="m-goal"></div><div id="m-time">0:00</div></div>
+<div id="guide" class="hud"><div id="guide-arrow">▲</div><div id="guide-dist"></div></div>
+<div id="toasts"></div>
+
+<button id="mute">🔊 Sound</button>
+<a id="back" href="/">← More games</a>
+<div id="loading">Loading the city…</div>
+
+<!-- main.js is a classic script that loads Three.js with import(), so the page also runs when opened from disk -->
+<script src="missions.js"></script>
+<script src="main.js"></script>
+<!-- hub progress, leaderboards and ads (only on the site: absolute paths) -->
+<!-- about:start -->
+<section class="game-about game-about--below">
+  <h1 data-i18n="t_game_neon_hover_drift">Neon Hover Drift</h1>
+  <p data-i18n="about_neon_hover_drift_intro">Neon Hover Drift is a free 3D hover car racing game with a 48-mission campaign, an endless mode and a new Daily Challenge every day. Play it in your browser on a computer, phone or tablet.</p>
+  <h3 data-i18n="about_h_how">How to play</h3>
+  <p data-i18n="about_neon_hover_drift_how">Drift through a neon city, grab jewels to fill your boost and boost into traffic cars, drones, walkers and turrets to smash them. The campaign has 6 chapters with collect, checkpoint, escape, drift, air, survival and boss missions, and each mission gives up to 3 stars. Coins and XP from every run buy faster cars, upgrades and paint jobs in the Garage, and daily and weekly quests pay extra coins.</p>
+  <h3 data-i18n="about_h_controls">Controls</h3>
+  <p data-i18n="about_neon_hover_drift_controls">Drive with W or the up arrow, brake with S, steer with A and D or the left and right arrows, and hold Space or Shift to boost. Press P or Esc to pause. On a phone, drag on the left side of the screen to drive and hold the BOOST button.</p>
+  <h3 data-i18n="about_h_tips">Tips</h3>
+  <p data-i18n="about_neon_hover_drift_tips">Steer hard into corners to drift: long drifts score more points. Save your boost for takedowns and bosses, and upgrade armor first if you keep getting wrecked. Earn 12 stars in a chapter to unlock the next one.</p>
+</section>
+<!-- about:end -->
+<script src="/js/neon-progress.js"></script>
+<script src="/js/ads.js"></script>
+</body>
+</html>

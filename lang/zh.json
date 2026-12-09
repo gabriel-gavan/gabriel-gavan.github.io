@@ -5212,5 +5212,10 @@
   "about_game_hero_background_intro": "Chamber Breach 是一款免费的 3D 科幻第一人称射击游戏。潜入戒备森严的数据设施，杀穿一个个安保舱室，抵达撤离点。可在电脑、手机或平板的浏览器中游玩。",
   "about_game_hero_background_how": "在网络地图上选择一个设施，在军械库挑选装备，然后一间一间房间地战斗，直到第 50 号房间的泰坦安保单位。每两个房间之间，你可以为本局选择强化。收集废料和数据，在黑市交易，并借助终端、炮塔和无人机作战。获得的元信用点在每局结束后都会保留，可用来购买永久强化。",
   "about_game_hero_background_controls": "在电脑上，用 WASD 移动，鼠标瞄准，Shift 冲刺，R 换弹，1–4 或 Q 切换武器。E 互动，V 近战攻击，G 投掷手雷，F 投掷 EMP，C 使用技能。在手机上，使用屏幕上的操作按钮。",
-  "about_game_hero_background_tips": "先把元信用点花在每局都最能感受到效果的强化上。大战之前先建好炮塔，并为敌群和泰坦留一颗手雷或 EMP。"
+  "about_game_hero_background_tips": "先把元信用点花在每局都最能感受到效果的强化上。大战之前先建好炮塔，并为敌群和泰坦留一颗手雷或 EMP。",
+  "t_game_neon_hover_drift": "Neon Hover Drift",
+  "about_neon_hover_drift_intro": "Neon Hover Drift 是一款免费的3D悬浮车竞速游戏，包含48个任务的战役、无尽模式，以及每天更新的每日挑战。可在电脑、手机或平板的浏览器中游玩。",
+  "about_neon_hover_drift_how": "在霓虹城市中漂移飞驰，收集宝石填满加速槽，再用加速撞毁车辆、无人机、机甲和炮塔。战役共有6章，包含收集、检查点、逃脱、漂移、飞跃、生存和首领任务，每个任务最多可获得3颗星。每局获得的金币和经验可在车库购买更快的赛车、升级和涂装，每日和每周任务还能获得额外金币。",
+  "about_neon_hover_drift_controls": "用W或↑键前进，S刹车，A和D或←→键转向，按住空格或Shift加速。按P或Esc暂停。在手机上，拖动屏幕左侧驾驶，按住BOOST按钮加速。",
+  "about_neon_hover_drift_tips": "在弯道大幅转向即可漂移：漂移越长得分越高。把加速留给撞击和首领战；如果经常被撞毁，先升级装甲。在一章中获得12颗星即可解锁下一章。"
 }

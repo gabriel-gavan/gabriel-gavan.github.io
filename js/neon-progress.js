@@ -21,8 +21,9 @@
   var LB_GAMES = { "fusion-drop": "", "flipper-nova": "", "neon-putt": "", "neon-putt-18": "", "neon-deckrunner": "", "neon-heist": " ★", "neon-heist-daily": " 👣", "neondash": "", "fusion-drop-daily": "",
     "neon-runner-rush": "", "survivor-arena": "", "neon-beat-tap": "", "starfall-squadron": "", "neon-orbit-collector": "", "neon-arena": "",
     "neo-runner": "", "tetris": "", "pacman": "", "snake-classic": "", "snake": "", "typing-speed": " wpm", "reaction-test": " ms",
-    "whack-a-mole": "", "simon": "", "pattern-lock": "", "timer-bomb": " 💣", "higher-lower": "" }; // id -> unit
-  var LB_EXTRA = { "neon-heist-daily": 1, "fusion-drop-daily": 1, "neon-putt-18": 1 }; // boards that are not a game in games.json (a game reports to them with r.board)
+    "whack-a-mole": "", "simon": "", "pattern-lock": "", "timer-bomb": " 💣", "higher-lower": "",
+    "neon-hover-drift": "", "neon-hover-drift-daily": " 🏁" }; // id -> unit
+  var LB_EXTRA = { "neon-hover-drift-daily": 1, "neon-heist-daily": 1, "fusion-drop-daily": 1, "neon-putt-18": 1 }; // boards that are not a game in games.json (a game reports to them with r.board)
 
   // ---------- storage ----------
   function readJSON(key, fallback) {

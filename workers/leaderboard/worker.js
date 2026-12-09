@@ -18,6 +18,8 @@ const GAMES = {
   "neon-deckrunner": { min: 1, max: 100000,   lower: false }, // run score: floors, boss, HP left, speed, heat
   "neon-heist":      { min: 1, max: 90,       lower: false }, // stars, 30 levels x 3
   "neon-heist-daily": { min: 3, max: 400,     lower: true  }, // moves on today's Daily Heist
+  "neon-hover-drift": { min: 1, max: 10000000, lower: false }, // endless run score
+  "neon-hover-drift-daily": { min: 1, max: 10000000, lower: false }, // score on today's Daily Challenge (same mission for everyone)
   "neondash":        { min: 1, max: 10000000, lower: false }, // Neon Dash (Soldier Runner) score
   "neon-runner-rush": { min: 1, max: 10000000, lower: false },
   "survivor-arena":  { min: 1, max: 10000000, lower: false },

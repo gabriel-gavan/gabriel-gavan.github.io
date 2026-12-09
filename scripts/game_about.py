@@ -19,7 +19,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 BELOW = {"neonnebulastrike", "neon-obby-legend", "neon-castle-falls", "NeonRunnerVelocity", "bangbang",
          "NeonRacingCarGame", "NeonVelocityCyberRacers", "cybershard-neon-protocol", "HexGL", "nodulus",
          "neonminecraft", "restaurant", "neondash", "tetris", "pacman", "snake-classic", "bounce", "defender", "puzzle",
-         "fusion-drop", "flipper-nova", "neon-putt", "neon-heist", "beltopolis", "sketch-rush", "neon-trivia-blitz-3000", "game_hero_background"}
+         "fusion-drop", "flipper-nova", "neon-putt", "neon-heist", "beltopolis", "sketch-rush", "neon-trivia-blitz-3000", "game_hero_background",
+         "neon-hover-drift"}
 SECTION_RE = re.compile(r"(?:\r?\n)?[ \t]*<!-- about:start -->.*?<!-- about:end -->", re.S)
 CSS_RE = re.compile(r"(?:\r?\n)?[ \t]*<!-- about-css -->[^\n]*?<!-- /about-css -->", re.S)
 
@@ -75,9 +76,10 @@ def main():
         with open(path, encoding="utf-8", newline="") as f:
             orig = f.read()
         nl = "\r\n" if orig.count("\r\n") * 2 > orig.count("\n") else "\n"
-        s = CSS_RE.sub("", orig)
+        s = orig
         old = re.search(r"<!-- about:start -->.*?<!-- about:end -->", s, re.S)
-        m = re.search(r"</head>", s, re.I)
+        # the stylesheet link stays where it is on a re-run, so other scripts' blocks around it don't churn
+        m = None if CSS_RE.search(s) else re.search(r"</head>", s, re.I)
         if m:
             s = s[:m.start()] + '<!-- about-css --><link rel="stylesheet" href="/css/game-about.css"><!-- /about-css -->' + nl + s[m.start():]
             old = re.search(r"<!-- about:start -->.*?<!-- about:end -->", s, re.S)

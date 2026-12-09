@@ -10,8 +10,18 @@
       "category": "best"
     }
   ],
-  "trendingIds": ["word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
+  "trendingIds": ["neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
   "topPicks": [
+    {
+      "id": "neon-hover-drift",
+      "title": "t_game_neon_hover_drift",
+      "url": "games/Neon Hover Drift/index.html",
+      "added": "2026-12-08",
+      "thumb": "images/neon-hover-drift.webp",
+      "desc": "3D hover car racer: drift through a neon city, boost into traffic, drones and robots, and beat bosses. A 48-mission campaign with 3 stars each, an endless mode, a Garage full of cars and upgrades, and a new Daily Challenge every day with its own leaderboard.",
+      "tags": ["Racing", "arcade", "featured", "skill"],
+      "category": "top"
+    },
     {
       "id": "neondash",
       "title": "t_game_neondash",
