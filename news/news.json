@@ -1,165 +1,181 @@
 {
-  "updated": "2026-12-10T02:59:16.660Z",
+  "updated": "2026-12-10T22:39:46.693Z",
   "items": [
     {
-      "title": "Always the one reaching out? Good. Stay that way.",
-      "summary": "",
-      "url": "https://soonly.com/always-the-one-reaching-out/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-10T02:15:30.000Z"
-    },
-    {
-      "title": "Nothing plans to be more than a challenger in AI wearables, says Carl Pei",
-      "summary": "Pei said that Nothing is not an AI-native company yet in its processes and he wants it to move faster.",
-      "url": "https://techcrunch.com/2026/12/09/nothing-plans-to-be-more-than-a-challenger-in-ai-wearables-says-carl-pei/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-10T02:00:00.000Z"
-    },
-    {
-      "title": "The Game Awards premieres live on Thursday, here's exactly when and where to watch and what to expect",
-      "summary": "Trailers, more trailers, and some trophies too.",
-      "url": "https://www.pcgamer.com/gaming-industry/events-conferences/what-time-is-the-game-awards-2026/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-10T02:00:00.000Z"
-    },
-    {
-      "title": "Fortinet confirms FortiManager auth bypass exploited in the wild (CVSS 9.6)",
-      "summary": "",
-      "url": "https://www.fortiguard.com/psirt/FG-IR-26-290",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-10T01:10:32.000Z"
-    },
-    {
-      "title": "House House confirms it pulled Untitled Goose Game from Xbox",
-      "summary": "Untitled Goose Game developer House House has delisted the game from the Xbox Store in line with the Palestinian-led BDS (Boycott, Divestment, Sanctions) movement, it confirms to…",
-      "url": "https://www.theverge.com/games/1053497/untitled-goose-game-house-house-xbox-store-pulled-boycott",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-10T00:45:02.000Z"
-    },
-    {
-      "title": "How to pull off the perfect Cartel Heist in GTA 6",
-      "summary": "Steal more cash, keep the crew alive, and avoid long escape sequences.",
-      "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-perfect-cartel-heist/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-10T00:41:20.000Z"
-    },
-    {
-      "title": "Nvidia just issued a slew of new warnings about problems with its business",
-      "summary": "Nvidia's official 10-Q was overflowing with warnings and admissions of its business issues, ranging from export compliance to China sales to neocloud troubles.",
-      "url": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-10T00:38:14.000Z"
-    },
-    {
-      "title": "Missouri senator proposes a one-year moratorium on AI data center construction",
-      "summary": "It's the first Republican-led federal proposal to limit new data center builds.",
-      "url": "https://www.engadget.com/2341643/missouri-senator-proposes-a-one-year-moratorium-on-ai-data-center-construction/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-09T23:21:50.000Z"
-    },
-    {
-      "title": "OpenAI says ChatGPT has new interventions for conversations involving a ‘risk of violence’ to others",
-      "summary": "OpenAI detailed new safeguards in ChatGPT to intervene in conversations that \"show persistent and concerning interest in violence,\" including automated in-chat warnings, ending…",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-09T23:19:04.000Z"
-    },
-    {
-      "title": "HashiCorp confirms Terraform cloud breach, suspends services",
-      "summary": "IBM subsidiary HashiCorp has suspended its HCP Terraform cloud services after discovering that attackers gained unauthorized access to the environment, as the company continues to…",
-      "url": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/",
+      "title": "New Palo Alto Networks PAN-OS flaw actively targeted in attacks",
+      "summary": "Palo Alto Networks is warning that threat actors are trying to exploit a high-severity vulnerability in its PAN-OS software for firewall appliances. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/new-palo-alto-networks-pan-os-flaw-actively-targeted-in-attacks/",
       "source": "BleepingComputer",
       "topic": "security",
-      "date": "2026-12-09T23:05:10.000Z"
+      "date": "2026-12-10T22:37:40.000Z"
     },
     {
-      "title": "NASA's Mars Odyssey orbiter runs out of fuel after 25 years",
-      "summary": "\"There is a time for many words, and there is also a time for sleep.\"",
-      "url": "https://arstechnica.com/space/2026/12/nasas-mars-odyssey-orbiter-ends-record-setting-mission/",
+      "title": "NIH director says \"Havana syndrome\" research was manipulated, unethical",
+      "summary": "Jay Bhattacharya says another investigation will be conducted outside NIH.",
+      "url": "https://arstechnica.com/health/2026/12/nih-director-says-havana-syndrome-research-was-manipulated-unethical/",
       "source": "Ars Technica",
       "topic": "tech",
-      "date": "2026-12-09T23:04:03.000Z"
+      "date": "2026-12-10T22:31:22.000Z"
     },
     {
-      "title": "Nvidia Warns Investors of Potential Financial Fallout From Jensen Huang Scandal",
-      "summary": "In a delayed earnings filing, the company disclosed new details about government investigations and the White House’s role in reinstating Huang as CEO.",
-      "url": "https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal/",
-      "source": "Wired",
+      "title": "Runlayer nabs $90M from Iconiq, Satya Nadella, and Mustafa Suleyman",
+      "summary": "This was a preemptive round that came together in under a week, according to Runlayer. It's the startup's third round in a year, bringing its total funding to $132 million.",
+      "url": "https://techcrunch.com/2026/12/10/runlayer-nabs-90m-from-iconiq-satya-nadella-and-mustafa-suleyman/",
+      "source": "TechCrunch",
       "topic": "tech",
-      "date": "2026-12-09T22:45:59.000Z"
+      "date": "2026-12-10T22:26:15.000Z"
     },
     {
-      "title": "Apple takes its $2 billion EU fine to court",
-      "summary": "Apple's lawyer argued streaming services like Spotify are \"thriving\" under its rules.",
-      "url": "https://www.engadget.com/2341609/apple-takes-its-2-billion-eu-fine-to-court/",
+      "title": "The Odyssey 4K Blu-ray is supposed to look that way",
+      "summary": "Christopher Nolan isn't a stranger to criticism when it comes to the choices made for the disc releases of his films. Even some theatrical decisions have sent the internet into…",
+      "url": "https://www.theverge.com/tech/1053988/odyssey-4k-blu-ray-look-is-deliberate-choice",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-10T22:01:48.000Z"
+    },
+    {
+      "title": "The HomeView’s first big update lets you chat with AI assistants like ChatGPT and Claude",
+      "summary": "Apple now lets HomeView users talk with third-party AI chatbots like ChatGPT, Gemini, and Claude thanks to HomeView Software Version 27.3, which launched today as the first major…",
+      "url": "https://www.theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-10T21:59:56.000Z"
+    },
+    {
+      "title": "Rocket Money promised subscription savings. Now it’s paying $27.5M to settle FTC claims",
+      "summary": "The app that helps consumers cancel unwanted subscriptions allegedly required users to navigate as many as 15 screens to cancel its own.",
+      "url": "https://techcrunch.com/2026/12/10/rocket-money-promised-subscription-savings-now-its-paying-27-5m-to-settle-ftc-claims/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-10T21:58:08.000Z"
+    },
+    {
+      "title": "Jensen Huang tells lawmakers what NVIDIA plans to do about chips being diverted to China",
+      "summary": "The company plans to maintain ownership of its systems as well as more thoroughly tracking their whereabouts.",
+      "url": "https://www.engadget.com/2342845/jensen-huang-tells-lawmakers-what-nvidia-plans-to-do-about-chips-being-diverted-to-china/",
       "source": "Engadget",
       "topic": "tech",
-      "date": "2026-12-09T22:30:07.000Z"
+      "date": "2026-12-10T21:52:47.000Z"
     },
     {
-      "title": "Microsoft finally addresses years of complaints about Windows Search",
-      "summary": "Windows 11's taskbar Search mercifully ditches its WebView2 shell and preview pane.",
-      "url": "https://arstechnica.com/gadgets/2026/12/microsoft-finally-addresses-years-of-complaints-about-windows-search/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-09T22:18:23.000Z"
-    },
-    {
-      "title": "‘Dune: Part Three’ Review: This Movie Offers Plenty of Vibes—and Not Much Else",
-      "summary": "Denis Villeneuve’s final Dune movie is visually stunning, but both its characters and narrative lack the depth to make it truly epic.",
-      "url": "https://www.wired.com/story/dune-part-three-offers-plenty-of-vibes-and-not-much-else/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-09T22:00:00.000Z"
-    },
-    {
-      "title": "Substrata is a multiplayer shooter set in an asphyxiating blend of concrete and metal one nonillion years in the future",
-      "summary": "Edwin has forbidden me from using a word that rhymes with \"leg-a-juncture\" (turns out there aren't many words that rhyme with megastructure (shit)) because some of you think that…",
-      "url": "https://www.rockpapershotgun.com/substrata-is-a-multiplayer-shooter-set-in-an-asphyxiating-blend-of-concrete-and-metal-one-nonillion-years-in-the-future",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-09T21:00:00.000Z"
-    },
-    {
-      "title": "Bare metal host Latitude.sh breach led to customer server hacks",
-      "summary": "Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/",
+      "title": "New TurnTag ICS malware changed settings in attacks on water utilities",
+      "summary": "A new industrial control systems (ICS) malware called TurnTag has been used in attacks targeting the U.S. water sector, where it manipulates values in Rockwell Automation…",
+      "url": "https://www.bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities/",
       "source": "BleepingComputer",
       "topic": "security",
-      "date": "2026-12-09T20:57:15.000Z"
+      "date": "2026-12-10T21:38:10.000Z"
     },
     {
-      "title": "GTA 6 Online reportedly won't come until summer 2027 at the earliest, unlike GTA 5 and Red Dead Redemption 2's quick turnarounds",
-      "summary": "Don't expect GTA 6 Online to come out until next summer at the earliest, according to a new report. Read more",
-      "url": "https://www.eurogamer.net/gta-6-online-summer-2027",
-      "source": "Eurogamer",
+      "title": "WoW: Forever's new raid is demolishing players more than Blizzard intended: 'I think it's pretty safe to say the raids were a bit harder…",
+      "summary": "Nerfs are coming soon.",
+      "url": "https://www.pcgamer.com/games/world-of-warcraft/wow-forevers-new-raid-is-demolishing-players-more-than-blizzard-intended-i-think-its-pretty-safe-to-say-the-raids-were-a-bit-harder-than-we-expected/",
+      "source": "PC Gamer",
       "topic": "gaming",
-      "date": "2026-12-09T20:19:10.000Z"
+      "date": "2026-12-10T21:26:45.000Z"
     },
     {
-      "title": "Marvel Rivals fans are convinced the game's next hero Dracula is an elaborate ruse to hide Doctor Doom's arrival at The Game Awards",
-      "summary": "Marvel Rivals' next playable character is Dracula… or is he? A portion of the player base is convinced that Doctor Doom is actually next in line, waiting in the wings to claim his…",
-      "url": "https://www.eurogamer.net/marvel-rivals-dracula-doom-game-awards",
-      "source": "Eurogamer",
+      "title": "Get the world's first 'quadruple-A' game for free in the Epic Games Store's 2026 Holiday Sale",
+      "summary": "Epic's annual blowout is live now.",
+      "url": "https://www.pcgamer.com/games/get-the-worlds-first-quadruple-a-game-for-free-in-the-epic-games-stores-2026-holiday-sale/",
+      "source": "PC Gamer",
       "topic": "gaming",
-      "date": "2026-12-09T19:13:00.000Z"
+      "date": "2026-12-10T21:26:28.000Z"
     },
     {
-      "title": "The makers of Monument Valley announce Hoot, an \"owl taxi service\" game set in magnificent French countryside, also feat. rat-burning",
-      "summary": "It's a lovely day in the village, and you are a horrible owl. Although you don't mean to be horrible. You're just somewhat at the mercy of your own momentum, I think. Monument…",
-      "url": "https://www.rockpapershotgun.com/the-makers-of-monument-valley-announce-hoot-an-owl-taxi-service-game-set-in-magnificent-french-countryside-also-feat-rat-burning",
+      "title": "The Playdate crank is the absurd new way to scroll through your Bluesky and Mastodon feeds",
+      "summary": "A developer created a social media app for the teeny console.",
+      "url": "https://www.engadget.com/2342798/the-playdate-crank-is-the-absurd-new-way-to-scroll-through-your-bluesky-and-mastodon-feeds/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-10T21:23:25.000Z"
+    },
+    {
+      "title": "Critical Windows vulnerability is under mass exploitation by a hacker free-for-all",
+      "summary": "Thousands of organizations have already been hit by NemesIIS exploits. Many may not know it.",
+      "url": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-10T21:02:53.000Z"
+    },
+    {
+      "title": "The Nvidia Scandal Is Reshaping the Chipmaker’s Business Model",
+      "summary": "Jensen Huang told US lawmakers that Nvidia would stop selling advanced AI systems outright to certain customers, giving it unprecedented oversight of their operations.",
+      "url": "https://www.wired.com/story/the-nvidia-scandal-is-reshaping-the-chipmakers-business-model/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-10T20:31:32.000Z"
+    },
+    {
+      "title": "Visualizing Code Helps a Lot",
+      "summary": "",
+      "url": "https://www.robimoller.com/blog/article/2026/12/visualizing-code-helps-a-lot",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-10T20:24:57.000Z"
+    },
+    {
+      "title": "GitLab Pushes a Prompt Injection to Every Instance",
+      "summary": "",
+      "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-10T20:13:06.000Z"
+    },
+    {
+      "title": "Is Nvidia Too Big to Fail?",
+      "summary": "This week on “Uncanny Valley,” we discuss the fallout of Jensen Huang’s congressional hearings, the sudden focus on post-quantum encryption, and the new ban on hemp-derived THC…",
+      "url": "https://www.wired.com/story/uncanny-valley-podcast-is-nvidia-too-big-to-fail/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-10T19:58:19.000Z"
+    },
+    {
+      "title": "Rizz Dungeon: Skeleton Key to My Heart's name still makes my millenial heart cringe, but with its release date now in sight I'm still…",
+      "summary": "I still think Rizz Dungeon: Skeleton Key to My Heart is not a great name. I like the subtitle! That's cute. It's just, that \"Rizz\" part… do the kids even say that any more?…",
+      "url": "https://www.rockpapershotgun.com/rizz-dungeon-skeleton-key-to-my-hearts-name-still-makes-my-millenial-heart-cringe-but-with-its-release-date-now-in-sight-im-still-looking-forward-to-it",
       "source": "Rock Paper Shotgun",
       "topic": "gaming",
-      "date": "2026-12-09T19:00:00.000Z"
+      "date": "2026-12-10T18:08:40.000Z"
+    },
+    {
+      "title": "I'm enjoying my time as a Darktide Sister Novitiate, whose kit is ideal for smiting heretics and blinding teammates",
+      "summary": "The light of Holy Terra shall prevail. Specifically, it shall prevail directly into my squadmates' eyes, usually while they're fighting a company of maggot men. Take heart…",
+      "url": "https://www.rockpapershotgun.com/im-enjoying-my-time-as-a-darktide-sister-novitiate-whose-kit-is-ideal-for-smiting-heretics-and-blinding-teammates",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-10T17:38:20.000Z"
+    },
+    {
+      "title": "Control Resonant gets Steam demo alongside major update, adding a new difficulty, QSSR support on PS5, Photo Mode, and more",
+      "summary": "Remedy Entertainment has released a huge update for Control Resonant on PC, PS5 and Xbox Series X/S, adding QSSR upscaling on PS5, a new Story Mode difficulty, a Photo Mode, and…",
+      "url": "https://www.eurogamer.net/control-resonant-update-1-5-steam-demo-ps5-qssr",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-10T15:18:20.000Z"
+    },
+    {
+      "title": "CD Projekt Red reportedly developing \"AI-based tools\" to improve efficiency, but everything the player sees \"is created by people for…",
+      "summary": "CD Projekt Red, one of the world's largest and most successful game developers, is reportedly developing AI-based tools to improve its efficiency. However, the company insisted…",
+      "url": "https://www.eurogamer.net/cd-projekt-red-the-witcher-4-cyberpunk-2-gen-ai-made-by-people",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-10T13:53:10.000Z"
+    },
+    {
+      "title": "Astronomers discover the first known “disappearing planet”",
+      "summary": "Astronomers have discovered the first known “disappearing planet,” a giant, scorching world whose orbit is being dramatically tilted by the gravity of an unseen neighbor. The…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261209060225.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-10T12:52:44.000Z"
+    },
+    {
+      "title": "Our obsession with perfect sleep may be what’s keeping us awake",
+      "summary": "A fascinating exploration of 3,000 years of sleep history uncovers bizarre remedies, dangerous treatments, and surprising myths that challenge our assumptions about how humans…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261209235634.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-10T12:14:59.000Z"
     },
     {
       "title": "A landmark report forecast AI doom by 2030. We checked if it’s on track",
@@ -176,22 +192,6 @@
       "source": "MIT Technology Review",
       "topic": "ai",
       "date": "2026-12-09T14:22:13.000Z"
-    },
-    {
-      "title": "One earthquake can trigger another thousands of miles away. Now we may know why",
-      "summary": "Scientists have uncovered a potential explanation for how major earthquakes can trigger seismic activity thousands of miles away. Simulations suggest that passing seismic waves…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261208005146.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-09T12:31:22.000Z"
-    },
-    {
-      "title": "Meat-eating dinosaurs may have eaten very differently than we thought",
-      "summary": "Meat-eating dinosaurs may have used their razor-sharp teeth more like steak knives than daggers. Experiments revealed that pulling their curved, serrated teeth backward through…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261207182501.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-09T11:45:25.000Z"
     }
   ]
 }
