@@ -8,7 +8,7 @@ Source packs (downloaded to games/Assets for Games/, not committed; zips extract
   Quaternius: Sci-Fi Essentials Kit (free version), Ultimate Spaceships (quaternius.com, CC0)
   Sketchfab cars (CC BY, credited in CREDITS.txt and the game): see CC_BY below
 
-Usage: python scripts/pack_models.py [game ...]   (games: nhd = Neon Hover Drift, nbf = Neon Block Fit, nsol = Neon Solitaire; default all)
+Usage: python scripts/pack_models.py [game ...]   (games: nhd = Neon Hover Drift, nbf = Neon Block Fit, nsol = Neon Solitaire, nludo = Neon Ludo; default all)
 Writes each game's models folder: *.glb and kit-data.js (the same files as base64, used only when
 the page is opened from disk). Each bundle holds several models as named top-level nodes; textures are
 embedded once and shrunk to at most MAX_TEX pixels. Needs Pillow (pip install pillow).
@@ -38,6 +38,8 @@ KSP = "kenney-space/Models/GLTF format/"
 KB = "kenney-brick/Models/GLB format/"
 KF = "kenney-furniture/Models/GLTF format/"
 CRY = "crystals/glTF/"
+KBG = "kaykit-boardgame/KayKit_BoardGameBits_1.0_FREE/Assets/gltf/"
+OGL = "oga-ludo/"
 KCARDS = "kenney-playing-cards/PNG/Cards (large)/"
 
 
@@ -126,6 +128,98 @@ NSOL_BUNDLES = {
 }
 
 
+COLOURS = ("red", "green", "yellow", "blue")
+NLUDO_BUNDLES = {
+    "ludo": [OGL + "ludo_board.glb"]
+            + [KBG + f"{n}_{c}.gltf" for n in ("pawn_A", "pawn_B", "meeple", "building", "flag_A", "token") for c in COLOURS]
+            + [KBG + n + ".gltf" for n in ("D6_A", "D6_A_red", "D6_A_green", "D6_A_yellow", "D6_A_blue", "D6_C_red", "D6_C_blue")]
+            + [KP + n + ".glb" for n in ("chest", "star")] + [KF + n + ".glb" for n in ("table", "floorFull")],
+    # the scenes round the board, one per world of the tour (loaded after the game starts)
+    "props": [KP + n + ".glb" for n in ("tree", "tree-pine", "tree-snow", "tree-pine-snow", "hedge", "flowers", "flowers-tall", "mushrooms", "rocks",
+                                        "stones", "barrel", "crate", "coin-gold", "jewel", "key", "sign")]
+             + [KC + n + ".glb" for n in ("building-skyscraper-a", "building-skyscraper-c", "building-skyscraper-e", "building-c", "detail-parasol-a", "detail-parasol-b")]
+             + [KS + n + ".glb" for n in ("building-type-a", "building-type-c")] + [KCAR + "taxi.glb"]
+             + [KSP + n + ".glb" for n in ("astronautA", "alien", "craft_racer", "craft_speederA", "rover", "satelliteDish", "rock_crystals", "rock_crystalsLargeA", "meteor")]
+             + [KBG + n + ".gltf" for n in ("hourglass", "coin_gold", "D20_red", "D20_blue", "domino_tile_5-6", "domino_tile_2-3", "domino_tile_6-6")],
+}
+
+
+def nludo_badges(out_dir):
+    """The KayKit character portraits in one picture: columns knight, mage, rogue, barbarian; rows red, green, yellow, blue."""
+    cell = 128
+    sheet = Image.new("RGBA", (4 * cell, 4 * cell), (0, 0, 0, 0))
+    for y, c in enumerate(COLOURS):
+        for x, n in enumerate(("Knight", "Mage", "Rogue", "Barbarian")):
+            im = Image.open(os.path.join(SRC, KBG, f"{c.capitalize()}_{n}_Badge.png")).convert("RGBA")
+            im.thumbnail((cell, cell), Image.LANCZOS)
+            sheet.paste(im, (x * cell + (cell - im.size[0]) // 2, y * cell + (cell - im.size[1]) // 2))
+    path = os.path.join(out_dir, "badges.webp")
+    sheet.save(path, "WEBP", quality=86, method=6)
+    print(f"nludo/badges.webp  {os.path.getsize(path) / 1024:.0f} KB")
+    return open(path, "rb").read()
+
+
+# Neon Penalty: scripts/penalty_models.py (Blender) builds the players, goal, pitch and stadium; this adds the scenery and the animations
+KADV = "kaykit-adventurers/KayKit_Adventurers_2.0_FREE/"
+NPEN_BUNDLES = {
+    "props": [KP + f"{n}.glb" for n in ("tree", "tree-pine", "tree-snow", "tree-pine-snow", "hedge", "flowers", "star", "coin-gold")]
+    + [KC + f"{n}.glb" for n in ("building-skyscraper-a", "building-skyscraper-b", "building-skyscraper-c", "building-skyscraper-e", "building-c")]
+    + [KS + f"{n}.glb" for n in ("building-type-a", "building-type-c", "building-type-g", "building-type-n")],
+}
+NPEN_CLIPS = {"General": ("Idle_A", "Idle_B", "Hit_A", "Death_A", "PickUp"), "MovementBasic": ("Running_A", "Walking_A", "Jump_Full_Short", "Jump_Idle")}
+
+
+def npen_clips(part):
+    """an animation file without its mannequin: only the bones and the named clips"""
+    def build(out_dir):
+        raw = open(os.path.join(SRC, KADV, "Animations/gltf/Rig_Medium", f"Rig_Medium_{part}.glb"), "rb").read()
+        n = struct.unpack("<I", raw[12:16])[0]
+        g, data = json.loads(raw[20:20 + n]), raw[28 + n:]
+        out, views, accs, seen = bytearray(), [], [], {}
+
+        def keep(i):
+            if i not in seen:
+                a = dict(g["accessors"][i])
+                v = g["bufferViews"][a["bufferView"]]
+                at, size = v.get("byteOffset", 0), v["byteLength"]
+                while len(out) % 4: out.append(0)
+                views.append({"buffer": 0, "byteOffset": len(out), "byteLength": size})
+                out.extend(data[at:at + size])
+                a["bufferView"] = len(views) - 1
+                accs.append(a)
+                seen[i] = len(accs) - 1
+            return seen[i]
+        anims = []
+        for a in g["animations"]:
+            if a["name"] not in NPEN_CLIPS[part]: continue
+            used, samplers, channels = {}, [], []
+            for c in a["channels"]:
+                if c["target"]["path"] == "scale": continue
+                s = a["samplers"][c["sampler"]]
+                samplers.append({"input": keep(s["input"]), "output": keep(s["output"]), "interpolation": s.get("interpolation", "LINEAR")})
+                channels.append({"sampler": len(samplers) - 1, "target": c["target"]})
+            anims.append({"name": a["name"], "samplers": samplers, "channels": channels})
+        nodes = [{k: v for k, v in x.items() if k not in ("mesh", "skin")} for x in g["nodes"]]
+        j = {"asset": g["asset"], "scene": 0, "scenes": g["scenes"], "nodes": nodes, "animations": anims, "accessors": accs, "bufferViews": views, "buffers": [{"byteLength": len(out)}]}
+        while len(out) % 4: out.append(0)
+        text = json.dumps(j, separators=(",", ":")).encode()
+        text += b" " * (-len(text) % 4)
+        glb = struct.pack("<4sII", b"glTF", 2, 28 + len(text) + len(out)) + struct.pack("<I4s", len(text), b"JSON") + text + struct.pack("<I4s", len(out), b"BIN\0") + bytes(out)
+        return save_file(out_dir, f"clips-{part}.glb", glb)
+    return build
+
+
+def save_file(out_dir, name, data):
+    with open(os.path.join(out_dir, name), "wb") as f:
+        f.write(data)
+    print(f"  {name}  {len(data) / 1024:.0f} KB")
+    return data
+
+
+def built(name):
+    return lambda out_dir: save_file(out_dir, name + ".glb", open(os.path.join(SRC, "penalty-built", name + ".glb"), "rb").read())
+
+
 def nsol_back(im):
     """The card back made tintable: its pale blue fill becomes dark grey with a light pixel lattice (the game colours
     it with the chosen back's colour), its white frame stays white."""
@@ -171,6 +265,15 @@ def nsol_cards(out_dir):
 
 CREDIT_HEAD = "3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):\n"
 GAMES = {
+    "npen": {"out": os.path.join(ROOT, "games", "Neon Penalty", "models"), "var": "NPEN_KIT", "bundles": NPEN_BUNDLES, "cc_version": "3.0",
+             "cc_by": [("Football stadium by Poly by Google [CC-BY] via Poly Pizza", "https://poly.pizza/m/6TZCkGh76m5"),
+                       ("Soccer goal by Poly by Google [CC-BY] via Poly Pizza", "https://poly.pizza/m/7t4hmicGHV4"),
+                       ("Soccer ball by Poly by Google [CC-BY] via Poly Pizza", "https://poly.pizza/m/fnDmeCySRhV")],
+             "images": {**{n: built(n) for n in ("players", "fan", "goal", "pitch", "stadium", "ball")}, **{"clips-" + p: npen_clips(p) for p in NPEN_CLIPS}},
+             "cc0": "- Players, heads and animations: Adventurers by Kay Lousberg (www.kaylousberg.com)\n"
+                    "- Pitch and bleachers: Soccer Field by tiko479 (opengameart.org/content/soccer-field)\n"
+                    "- Platformer Kit, City Kit Commercial, City Kit Suburban by Kenney (www.kenney.nl)\n"
+                    "- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py\n"},
     "nhd": {"out": os.path.join(ROOT, "games", "Neon Hover Drift", "models", "kit"), "var": "NHD_KIT", "bundles": NHD_BUNDLES, "cc_by": CC_BY,
             "cc0": "- City Kit Commercial, City Kit Roads, City Kit Suburban, Car Kit, Platformer Kit, Space Kit by Kenney (www.kenney.nl)\n"
                    "- Sci-Fi Essentials Kit and Ultimate Spaceships by Quaternius (quaternius.com)\n"},
@@ -183,6 +286,12 @@ GAMES = {
              "cc0": "- Furniture Kit, Platformer Kit, City Kit Commercial, City Kit Suburban, Car Kit by Kenney (www.kenney.nl)\n"
                     "- cards.png: Playing Cards Pack by Kenney (www.kenney.nl), arranged into one texture\n"
                     "- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py\n"},
+    "nludo": {"out": os.path.join(ROOT, "games", "Neon Ludo", "models"), "var": "NLUDO_KIT", "bundles": NLUDO_BUNDLES, "cc_by": [],
+              "images": {"badges.webp": nludo_badges},
+              "cc0": "- ludo_board: Ludo model from opengameart.org/content/ludo-0\n"
+                     "- Pawns, dice, tokens, dominoes and character portraits: Board Game Bits by Kay Lousberg (www.kaylousberg.com)\n"
+                     "- Furniture Kit, Platformer Kit, City Kit Commercial, City Kit Suburban, Car Kit, Space Kit by Kenney (www.kenney.nl)\n"
+                     "- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py\n"},
 }
 
 
@@ -629,7 +738,8 @@ def pack(game):
         f.write(f"window.{cfg['var']} = " + json.dumps(embedded) + ";\n")
     text = CREDIT_HEAD + cfg["cc0"] + "Bundled and resized by scripts/pack_models.py.\n"
     if cfg["cc_by"]:
-        text += ("\nThese models are CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed for the game "
+        v = cfg.get("cc_version", "4.0")
+        text += (f"\nThese models are CC BY {v} (https://creativecommons.org/licenses/by/{v}/), changed for the game "
                  "(rebuilt, resized, materials converted, textures compressed):\n"
                  + "".join(f"- {t}\n  {u}\n" for t, u in cfg["cc_by"]))
     with open(os.path.join(out_dir, "CREDITS.txt"), "w", encoding="utf-8", newline="\n") as f:

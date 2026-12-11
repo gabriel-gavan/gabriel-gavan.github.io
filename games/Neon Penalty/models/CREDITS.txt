@@ -1,0 +1,14 @@
+3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):
+- Players, heads and animations: Adventurers by Kay Lousberg (www.kaylousberg.com)
+- Pitch and bleachers: Soccer Field by tiko479 (opengameart.org/content/soccer-field)
+- Platformer Kit, City Kit Commercial, City Kit Suburban by Kenney (www.kenney.nl)
+- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py
+Bundled and resized by scripts/pack_models.py.
+
+These models are CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), changed for the game (rebuilt, resized, materials converted, textures compressed):
+- Football stadium by Poly by Google [CC-BY] via Poly Pizza
+  https://poly.pizza/m/6TZCkGh76m5
+- Soccer goal by Poly by Google [CC-BY] via Poly Pizza
+  https://poly.pizza/m/7t4hmicGHV4
+- Soccer ball by Poly by Google [CC-BY] via Poly Pizza
+  https://poly.pizza/m/fnDmeCySRhV
