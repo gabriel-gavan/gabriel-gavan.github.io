@@ -20,6 +20,10 @@ const GAMES = {
   "neon-heist-daily": { min: 3, max: 400,     lower: true  }, // moves on today's Daily Heist
   "neon-hover-drift": { min: 1, max: 10000000, lower: false }, // endless run score
   "neon-hover-drift-daily": { min: 1, max: 10000000, lower: false }, // score on today's Daily Challenge (same mission for everyone)
+  "neon-block-fit": { min: 1, max: 10000000, lower: false }, // endless score
+  "neon-block-fit-daily": { min: 1, max: 10000000, lower: false }, // score on today's Daily Board (same pieces for everyone)
+  "neon-solitaire": { min: 1, max: 1000000, lower: false }, // total games won
+  "neon-solitaire-daily": { min: 52, max: 5000, lower: true }, // fewest moves to win today's Daily Deal (same deal for everyone)
   "neondash":        { min: 1, max: 10000000, lower: false }, // Neon Dash (Soldier Runner) score
   "neon-runner-rush": { min: 1, max: 10000000, lower: false },
   "survivor-arena":  { min: 1, max: 10000000, lower: false },

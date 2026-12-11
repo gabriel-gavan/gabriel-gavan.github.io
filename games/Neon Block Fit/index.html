@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Neon Block Fit - Free 3D Block Puzzle with 100 Levels</title>
+<meta name="description" content="Free 3D block puzzle: drag toy bricks onto an 8x8 board, clear rows and columns, break crystals, open locks, defuse bombs and collect jewels. 100 levels, endless mode and a Daily Board.">
+<meta name="theme-color" content="#0b0620">
+<style>
+  :root { --cyan: #22e6ff; --pink: #ff4fd8; --gold: #ffd34d; --green: #6bff9e; --panel: rgba(14, 10, 40, .88); --line: rgba(120, 200, 255, .28); }
+  * { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #0b0620; color: #eef6ff;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  #game { position: fixed; inset: 0; touch-action: none; }
+  #game canvas { display: block; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+  .hidden { display: none !important; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--panel);
+    border: 1px solid var(--line); font-weight: 800; font-size: 15px; box-shadow: 0 4px 16px rgba(0, 0, 0, .35); }
+  .coin { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff6b0, #ffc21a 55%, #c98400);
+    box-shadow: 0 0 8px rgba(255, 200, 40, .7); vertical-align: -2px; }
+  .btn { padding: 13px 26px; border-radius: 16px; font-weight: 900; font-size: 18px; letter-spacing: .5px; color: #08122a;
+    background: linear-gradient(180deg, #7ff6ff, #19c6ff); box-shadow: 0 5px 0 #0a7fb0, 0 8px 22px rgba(25, 200, 255, .45); transition: transform .08s; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #0a7fb0; }
+  .btn.pink { background: linear-gradient(180deg, #ff9cec, #ff4fd8); box-shadow: 0 5px 0 #a51f8a, 0 8px 22px rgba(255, 80, 216, .4); }
+  .btn.gold { background: linear-gradient(180deg, #ffe89a, #ffc21a); box-shadow: 0 5px 0 #b07a00, 0 8px 22px rgba(255, 200, 40, .4); }
+  .btn.ghost { color: #eef6ff; background: rgba(255, 255, 255, .08); border: 1px solid var(--line); box-shadow: none; }
+  .btn:disabled { filter: grayscale(.8) brightness(.7); cursor: default; }
+
+  /* HUD while playing */
+  #hud { position: fixed; top: 10px; left: 10px; right: 10px; z-index: 5; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; gap: 8px; }
+  #hud .pill, #hud button { pointer-events: auto; }
+  #goalbox { display: flex; flex-direction: column; gap: 4px; }
+  #goal { font-size: 16px; }
+  #goal img, .gicon { font-size: 18px; }
+  #lvl-name { font-size: 12px; opacity: .75; font-weight: 700; padding: 3px 10px; }
+  #scorebox { text-align: center; padding: 6px 22px 7px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0, 0, 0, .35); min-width: 120px; }
+  #score { font-size: 34px; font-weight: 900; text-shadow: 0 0 14px rgba(34, 230, 255, .8), 0 2px 4px rgba(0, 0, 0, .6); line-height: 1; }
+  #best { font-size: 12px; opacity: .8; font-weight: 700; margin-top: 3px; }
+  #rightbox { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  #moves.low { color: #ff7a8a; border-color: rgba(255, 90, 110, .6); animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { transform: scale(1.07); } }
+  #home-btn, #pause-btn { width: 40px; height: 40px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); font-size: 18px; }
+  #boosters { position: fixed; left: 10px; bottom: 12px; z-index: 5; display: flex; gap: 8px; }
+  .boost { position: relative; width: 56px; height: 56px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); font-size: 26px; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }
+  .boost.active { border-color: var(--gold); box-shadow: 0 0 18px rgba(255, 211, 77, .7); }
+  .boost .n { position: absolute; right: -6px; top: -6px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; font-size: 12px; font-weight: 900;
+    background: var(--pink); display: flex; align-items: center; justify-content: center; }
+  .boost .n.cost { background: #2a2350; color: var(--gold); font-size: 11px; }
+  #combo { position: fixed; left: 50%; top: 22%; transform: translate(-50%, -50%); z-index: 6; pointer-events: none; text-align: center;
+    font-weight: 900; font-size: 46px; letter-spacing: 1px; opacity: 0; text-shadow: 0 0 22px currentColor, 0 3px 6px rgba(0, 0, 0, .6); }
+  #combo.show { animation: combo 1.1s ease-out; }
+  @keyframes combo { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.5); } 15% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+    30% { transform: translate(-50%, -50%) scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -70%) scale(1); } }
+  .pop { position: fixed; z-index: 6; pointer-events: none; font-weight: 900; font-size: 22px; transform: translate(-50%, -50%);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, .7); animation: pop 0.9s ease-out forwards; }
+  @keyframes pop { to { opacity: 0; transform: translate(-50%, -160%); } }
+  #hint { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 6; width: max-content; max-width: min(92vw, 640px); text-align: center; pointer-events: none;
+    padding: 10px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--gold); font-weight: 800; font-size: 16px; box-shadow: 0 0 20px rgba(255, 211, 77, .35); }
+
+  /* overlays */
+  .overlay { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #menu { justify-content: space-between; padding: 14px; pointer-events: none; }
+  #menu > * { pointer-events: auto; }
+  #topbar { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  #topbar .group { display: flex; gap: 8px; align-items: center; }
+  #lvlpill { min-width: 128px; flex-direction: column; align-items: stretch; gap: 3px; }
+  .xpbar { height: 7px; border-radius: 4px; background: rgba(0, 0, 30, .6); overflow: hidden; }
+  .xpbar i { display: block; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--pink)); }
+  a.iconbtn { display: flex; align-items: center; justify-content: center; text-decoration: none; flex: none; }
+  .iconbtn { width: 42px; height: 42px; border-radius: 13px; background: var(--panel); border: 1px solid var(--line); font-size: 19px; }
+  #title { text-align: center; margin-top: 2vh; }
+  #title h1 { margin: 0; font-size: clamp(38px, 7vw, 74px); font-weight: 900; letter-spacing: 2px; line-height: .95;
+    background: linear-gradient(180deg, #fff, #9ff3ff 45%, #ff7be4); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 18px rgba(34, 230, 255, .55)) drop-shadow(0 4px 2px rgba(0, 0, 0, .5)); }
+  #title p { margin: 6px 0 0; font-weight: 700; opacity: .8; }
+  #side { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; width: 230px; }
+  .card { text-align: left; padding: 11px 13px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(0, 0, 0, .35); position: relative; }
+  .card b { display: block; font-size: 15px; }
+  .card small { display: block; opacity: .75; font-size: 12px; margin-top: 2px; }
+  .card .tag { display: inline-block; margin-top: 5px; font-size: 12px; font-weight: 900; padding: 2px 8px; border-radius: 8px; background: var(--green); color: #052; }
+  .card .dot { position: absolute; right: -4px; top: -4px; width: 14px; height: 14px; border-radius: 50%; background: #ff3d6e; box-shadow: 0 0 8px #ff3d6e; }
+  #bottom { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+  #playbtn { font-size: 24px; padding: 16px 46px; min-width: 260px; }
+  #playbtn small { display: block; font-size: 13px; font-weight: 800; opacity: .75; }
+  #modes { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  #navbar { display: flex; gap: 6px; padding: 6px; border-radius: 20px; background: var(--panel); border: 1px solid var(--line); }
+  #navbar button { min-width: 74px; padding: 7px 8px; border-radius: 14px; font-size: 12px; font-weight: 800; position: relative; }
+  #navbar button span { display: block; font-size: 22px; }
+  #navbar button:hover { background: rgba(255, 255, 255, .08); }
+  #navbar .dot { position: absolute; right: 8px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: #ff3d6e; }
+  #credits { position: absolute; right: 12px; bottom: 8px; font-size: 10px; opacity: .55; max-width: 300px; text-align: right; }
+  #credits a { color: #9cf; }
+
+  #panel { z-index: 13; background: rgba(4, 2, 18, .66); }
+  .box { width: min(560px, 94vw); max-height: 88vh; overflow: auto; padding: 18px; border-radius: 22px; background: linear-gradient(180deg, rgba(30, 20, 74, .97), rgba(12, 8, 38, .97));
+    border: 1px solid var(--line); box-shadow: 0 0 40px rgba(34, 230, 255, .22); position: relative; }
+  .box h2 { margin: 0 0 12px; font-size: 22px; text-align: center; }
+  .box .x { position: absolute; right: 12px; top: 10px; width: 36px; height: 36px; border-radius: 12px; font-size: 22px; background: rgba(255, 255, 255, .08); }
+  .row { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, .05); margin-bottom: 8px; }
+  .row .grow { flex: 1; }
+  .row small { display: block; opacity: .7; font-size: 12px; }
+  .bar { height: 7px; border-radius: 4px; background: rgba(0, 0, 0, .4); overflow: hidden; margin-top: 5px; }
+  .bar i { display: block; height: 100%; background: var(--green); }
+  .mini { padding: 7px 12px; border-radius: 11px; font-weight: 900; font-size: 13px; background: var(--cyan); color: #061428; }
+  .mini.done { background: rgba(255, 255, 255, .12); color: #9fb; }
+  .mini.gold { background: var(--gold); }
+  .tabs { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .tabs button { padding: 7px 14px; border-radius: 12px; background: rgba(255, 255, 255, .07); font-weight: 800; font-size: 14px; }
+  .tabs button.on { background: var(--cyan); color: #061428; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+  .item { padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 2px solid transparent; text-align: center; font-size: 13px; font-weight: 800; }
+  .item.on { border-color: var(--green); }
+  .item .sw { height: 46px; border-radius: 10px; margin-bottom: 6px; display: flex; gap: 3px; padding: 5px; justify-content: center; align-items: center; background: rgba(0, 0, 0, .3); }
+  .item .sw i { flex: 1; height: 100%; border-radius: 5px; }
+  .item .em { font-size: 30px; display: block; margin-bottom: 4px; }
+  .levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .lv { aspect-ratio: 1; border-radius: 14px; background: rgba(255, 255, 255, .08); font-weight: 900; font-size: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .lv small { font-size: 11px; color: var(--gold); letter-spacing: 1px; }
+  .lv.next { background: linear-gradient(180deg, #7ff6ff, #19c6ff); color: #061428; box-shadow: 0 0 16px rgba(34, 230, 255, .6); }
+  .lv.locked { opacity: .35; }
+  .chap { display: flex; gap: 8px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .chap button { padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, .07); font-weight: 800; font-size: 13px; }
+  .chap button.on { background: var(--pink); }
+  .chap button.locked { opacity: .4; }
+  .set { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, .05); margin-bottom: 8px; font-weight: 800; }
+  .toggle { min-width: 70px; padding: 7px 12px; border-radius: 11px; font-weight: 900; background: rgba(255, 255, 255, .12); }
+  .toggle.on { background: var(--green); color: #052; }
+
+  #result { z-index: 12; background: radial-gradient(circle at 50% 40%, rgba(30, 10, 70, .55), rgba(4, 2, 18, .85)); text-align: center; }
+  #result .label { font-size: clamp(30px, 6vw, 52px); font-weight: 900; letter-spacing: 1px; margin: 0; }
+  #result .label.win { color: var(--green); text-shadow: 0 0 24px rgba(107, 255, 158, .6); }
+  #result .label.lose { color: #ff7a8a; text-shadow: 0 0 24px rgba(255, 90, 110, .6); }
+  #stars { display: flex; gap: 8px; justify-content: center; margin: 8px 0; font-size: 56px; }
+  #stars span { color: rgba(255, 255, 255, .15); transform: scale(.4); opacity: 0; animation: star .5s ease-out forwards; }
+  #stars span.on { color: var(--gold); text-shadow: 0 0 22px rgba(255, 211, 77, .9); }
+  @keyframes star { to { transform: scale(1); opacity: 1; } }
+  #r-score { font-size: 46px; font-weight: 900; text-shadow: 0 0 16px rgba(34, 230, 255, .7); }
+  #r-best { font-weight: 800; color: var(--gold); min-height: 22px; }
+  #rewards { display: flex; gap: 14px; justify-content: center; margin: 10px 0; }
+  #rewards .rw { padding: 8px 16px; border-radius: 14px; background: rgba(255, 255, 255, .08); font-weight: 900; font-size: 20px; display: flex; gap: 8px; align-items: center; }
+  #r-lines { font-size: 14px; line-height: 1.6; max-width: 92vw; margin: 4px auto 12px; }
+  #r-lines:not(:empty) { padding: 8px 14px; border-radius: 12px; background: rgba(0, 0, 0, .35); display: inline-block; }
+  #result .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  /* the hub's "Play next" card sits at the bottom of the screen: keep the buttons above it */
+  #result { padding-bottom: min(150px, 24vh); overflow-y: auto; justify-content: safe center; }
+  #pause, #rescue { z-index: 12; background: rgba(4, 2, 18, .7); gap: 12px; }
+  #pause h2, #rescue h2 { font-size: 36px; margin: 0 0 6px; }
+  #toasts { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 15; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+  .toast { padding: 10px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--gold); font-weight: 800; font-size: 14px; animation: toast 3.2s forwards; }
+  @keyframes toast { 0% { opacity: 0; transform: translateY(-10px); } 10%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  #loading { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; background: #0b0620; font-weight: 800; }
+  #loading .spin { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg, var(--cyan), var(--pink)); animation: spin 1s infinite ease-in-out; }
+  @keyframes spin { 50% { transform: rotate(180deg) scale(.7); border-radius: 50%; } 100% { transform: rotate(360deg); } }
+
+  /* The hub banner from /js/ads.js is added at the end of <body>. Nothing else on this full-screen page is in the page flow, so it would land
+     on top of the game. Put it below the screen, with the about text after it. */
+  #game-ad { position: absolute !important; left: 0; right: 0; top: 100vh; margin: 24px auto !important; }
+  body .game-about--below { top: calc(100vh + 160px); }
+
+  @media (max-width: 760px) {
+    #menu { justify-content: flex-start; gap: 8px; }
+    #bottom { margin-top: auto; }
+    #side { position: static; transform: none; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    #side #c-daily { display: none; } /* the DAILY BOARD button below does the same */
+    #side .card { min-width: 0; padding: 7px 10px; }
+    #side .card b { font-size: 13px; }
+    #side .card small { font-size: 11px; }
+    #side .card .tag { margin-top: 4px; font-size: 11px; }
+    #title { margin-top: 0; }
+    #navbar button { min-width: 58px; font-size: 11px; padding: 6px 4px; }
+    #credits { display: none; }
+    #score { font-size: 28px; }
+    .pill { font-size: 13px; padding: 5px 10px; }
+    #m-xp { display: none; } /* room for the home button */
+  }
+  @media (max-height: 560px) {
+    #side { display: none; }
+    #title h1 { font-size: 36px; }
+    #title p { display: none; }
+  }
+</style>
+<script src="/js/game-i18n.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<!-- about-css --><link rel="stylesheet" href="/css/game-about.css"><!-- /about-css -->
+<!-- seo:start -->
+<link rel="canonical" href="https://neonminigamehub.com/games/Neon%20Block%20Fit/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neon Mini Game Hub">
+<meta property="og:title" content="Neon Block Fit – Play Free Online | Neon Mini Game Hub">
+<meta property="og:description" content="3D block puzzle: drag bricks onto an 8x8 board and fill rows and columns to clear them. A 100-level campaign with crystals, locks, bombs and jewels, 3 stars per level, an endless mode, a shop full of brick styles and a new Daily Board every day with its own leaderboard.">
+<meta property="og:url" content="https://neonminigamehub.com/games/Neon%20Block%20Fit/index.html">
+<meta property="og:image" content="https://neonminigamehub.com/images/og/neon-block-fit.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Neon Block Fit – Play Free Online | Neon Mini Game Hub">
+<meta name="twitter:description" content="3D block puzzle: drag bricks onto an 8x8 board and fill rows and columns to clear them. A 100-level campaign with crystals, locks, bombs and jewels, 3 stars per level, an endless mode, a shop full of brick styles and a new Daily Board every day with its own leaderboard.">
+<meta name="twitter:image" content="https://neonminigamehub.com/images/og/neon-block-fit.jpg">
+<!-- seo:end -->
+</head>
+<body>
+<div id="game"></div>
+
+<div id="hud" class="hidden">
+  <div id="goalbox">
+    <div class="pill" id="goal"></div>
+    <div class="pill" id="lvl-name"></div>
+  </div>
+  <div id="scorebox"><div id="score">0</div><div id="best"></div></div>
+  <div id="rightbox">
+    <div class="group" style="display:flex;gap:6px"><button id="home-btn" aria-label="Main menu">🏠</button><button id="pause-btn" aria-label="Pause">❚❚</button></div>
+    <div class="pill" id="moves"></div>
+    <div class="pill"><span class="coin"></span><span id="hud-coins">0</span></div>
+  </div>
+</div>
+<div id="boosters" class="hidden">
+  <button class="boost" id="b-shuffle" aria-label="Shuffle">🔄<span class="n"></span></button>
+  <button class="boost" id="b-hammer" aria-label="Hammer">🔨<span class="n"></span></button>
+</div>
+<div id="combo"></div>
+<div id="hint" class="hidden"></div>
+
+<div id="menu" class="overlay hidden">
+  <div id="topbar">
+    <div class="group">
+      <a class="iconbtn" id="hub-btn" href="/" aria-label="All games">🏠</a>
+      <div class="pill" id="lvlpill"><div><span id="m-level"></span> <small id="m-xp" style="opacity:.7;font-size:11px"></small></div><div class="xpbar"><i id="m-xpbar"></i></div></div>
+      <div class="pill">⭐ <span id="m-stars">0</span></div>
+    </div>
+    <div class="group">
+      <div class="pill"><span class="coin"></span><span id="m-coins">0</span></div>
+      <button class="iconbtn" id="settings-btn" aria-label="Settings">⚙</button>
+    </div>
+  </div>
+  <div id="title"><h1>NEON<br>BLOCK FIT</h1><p id="m-tagline"></p></div>
+  <div id="side">
+    <button class="card" id="c-quests"><b id="c-quests-t"></b><small id="c-quests-s"></small><span class="tag" id="c-quests-n"></span></button>
+    <button class="card" id="c-gift"><b id="c-gift-t"></b><small id="c-gift-s"></small></button>
+    <button class="card" id="c-daily"><b id="c-daily-t"></b><small id="c-daily-s"></small></button>
+  </div>
+  <div id="bottom">
+    <button class="btn" id="playbtn"><span id="play-t"></span><small id="play-s"></small></button>
+    <div id="modes">
+      <button class="btn pink" id="endless-btn"></button>
+      <button class="btn gold" id="daily-btn"></button>
+    </div>
+    <div id="navbar">
+      <button id="nav-levels"><span>🗺️</span><b id="nav-levels-t"></b></button>
+      <button id="nav-quests"><span>📋</span><b id="nav-quests-t"></b></button>
+      <button id="nav-shop"><span>🛍️</span><b id="nav-shop-t"></b></button>
+      <button id="nav-awards"><span>🏆</span><b id="nav-awards-t"></b></button>
+      <button id="nav-board"><span>📊</span><b id="nav-board-t"></b></button>
+    </div>
+  </div>
+  <div id="credits"></div>
+</div>
+
+<div id="panel" class="overlay hidden"><div class="box"><button class="x" id="panel-x" aria-label="Close">×</button><div id="panel-body"></div></div></div>
+
+<div id="result" class="overlay hidden">
+  <p class="label" id="r-label"></p>
+  <div id="stars"></div>
+  <div id="r-score">0</div>
+  <div id="r-best"></div>
+  <div id="rewards"><div class="rw"><span class="coin"></span><span id="r-coins">+0</span></div><div class="rw">XP <span id="r-xp">+0</span></div></div>
+  <div><div id="r-lines"></div></div>
+  <div class="btns">
+    <button class="btn" id="r-next"></button>
+    <button class="btn pink" id="r-again"></button>
+    <button class="btn ghost" id="r-board" title="Leaderboard">🏆</button>
+    <button class="btn ghost" id="r-menu"></button>
+  </div>
+</div>
+
+<div id="pause" class="overlay hidden">
+  <h2 id="p-title"></h2>
+  <button class="btn" id="p-resume"></button>
+  <button class="btn pink" id="p-restart"></button>
+  <button class="btn ghost" id="p-quit"></button>
+</div>
+
+<div id="rescue" class="overlay hidden">
+  <h2 id="rs-title"></h2>
+  <button class="btn gold" id="rs-yes"></button>
+  <button class="btn ghost" id="rs-no"></button>
+</div>
+
+<div id="toasts"></div>
+<div id="loading"><div class="spin"></div><div id="loading-t">Loading…</div></div>
+
+<!-- main.js is a classic script that loads Three.js with import(), so the page also runs when opened from disk -->
+<script src="strings.js"></script>
+<script src="levels.js"></script>
+<script src="main.js"></script>
+<!-- hub progress, leaderboards and ads (only on the site: absolute paths) -->
+<!-- about:start -->
+<section class="game-about game-about--below">
+  <h2 data-i18n="t_game_neon_block_fit">Neon Block Fit</h2>
+  <p data-i18n="about_neon_block_fit_intro">Neon Block Fit is a free 3D block puzzle game with a 100-level campaign, an endless mode and a new Daily Board every day. Play it in your browser on a computer, phone or tablet.</p>
+  <h3 data-i18n="about_h_how">How to play</h3>
+  <p data-i18n="about_neon_block_fit_how">Drag the three pieces onto the 8x8 board and fill whole rows or columns to clear them. Clearing lines one after another builds combos, and a full line of one colour scores double. The campaign has 5 chapters with line and score goals, crystals to break, locks to open, bombs to defuse and jewels to collect, and each level gives up to 3 stars. Coins buy new brick colours, brick styles, boards and boosters in the Shop, and daily and weekly quests pay extra coins.</p>
+  <h3 data-i18n="about_h_controls">Controls</h3>
+  <p data-i18n="about_neon_block_fit_controls">Drag a piece with the mouse or your finger and let go over the board. The Shuffle booster gives you three new pieces and the Hammer smashes one block. Press P or Esc to pause.</p>
+  <h3 data-i18n="about_h_tips">Tips</h3>
+  <p data-i18n="about_neon_block_fit_tips">Keep the middle of the board open for the big 3x3 square and the long bars. Clear two lines with one piece to keep your combo going. Earn 30 stars in a chapter and finish its last level to unlock the next one.</p>
+</section>
+<!-- about:end -->
+<script src="/js/neon-progress.js"></script>
+<script src="/js/ads.js"></script>
+</body>
+</html>

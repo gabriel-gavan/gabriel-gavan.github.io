@@ -1,12 +1,15 @@
 """Bundle the free CC0 models the games use into small, self-contained .glb files.
 
 Source packs (downloaded to games/Assets for Games/, not committed; zips extracted to its extracted/ folder):
-  Kenney: City Kit Commercial, City Kit Roads, City Kit Suburban, Car Kit, Platformer Kit, Space Kit (kenney.nl, CC0)
+  Kenney: City Kit Commercial, City Kit Roads, City Kit Suburban, Car Kit, Platformer Kit, Space Kit,
+          Brick Kit, Furniture Kit (kenney.nl, CC0)
+  Kenney: Playing Cards Pack (2D card faces, made into a texture atlas for the 3D cards of Neon Solitaire)
+  iPoly3D: LowPoly Crystals Pack (opengameart.org/content/lowpoly-crystals-pack, CC0)
   Quaternius: Sci-Fi Essentials Kit (free version), Ultimate Spaceships (quaternius.com, CC0)
   Sketchfab cars (CC BY, credited in CREDITS.txt and the game): see CC_BY below
 
-Usage: python scripts/pack_models.py
-Writes games/Neon Hover Drift/models/kit/*.glb and kit-data.js (the same files as base64, used only when
+Usage: python scripts/pack_models.py [game ...]   (games: nhd = Neon Hover Drift, nbf = Neon Block Fit, nsol = Neon Solitaire; default all)
+Writes each game's models folder: *.glb and kit-data.js (the same files as base64, used only when
 the page is opened from disk). Each bundle holds several models as named top-level nodes; textures are
 embedded once and shrunk to at most MAX_TEX pixels. Needs Pillow (pip install pillow).
 """
@@ -22,7 +25,6 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "games", "Assets for Games", "extracted")
-OUT = os.path.join(ROOT, "games", "Neon Hover Drift", "models", "kit")
 MAX_TEX = 1024
 
 KC = "kenney-city-commercial/Models/GLB format/"
@@ -33,6 +35,10 @@ KP = "kenney-platformer/Models/GLB format/"
 QS = "quaternius-scifi-essentials/glTF/"
 QSHIP = "quaternius-spaceships/Ultimate Spaceships - May 2021/"
 KSP = "kenney-space/Models/GLTF format/"
+KB = "kenney-brick/Models/GLB format/"
+KF = "kenney-furniture/Models/GLTF format/"
+CRY = "crystals/glTF/"
+KCARDS = "kenney-playing-cards/PNG/Cards (large)/"
 
 
 class Car:
@@ -52,7 +58,7 @@ def ship(name, colour):
     """A Quaternius ship with one of its colour textures swapped in."""
     return (QSHIP + f"{name}/glTF/{name}.gltf", QSHIP + f"{name}/Textures/{name}_{colour}.png")
 
-BUNDLES = {
+NHD_BUNDLES = {
     "city": [KC + f"building-{c}.glb" for c in "abcdefghijklmn"]
     + [KC + f"building-skyscraper-{c}.glb" for c in "abcde"]
     + [KC + f"low-detail-building-{c}.glb" for c in "abcdefghijklmn"]
@@ -86,6 +92,97 @@ BUNDLES = {
     # the monorail that loops over the streets
     "rail": [KSP + n + ".glb" for n in ("monorail_trackStraight", "monorail_trackSupport", "monorail_trainFront",
                                          "monorail_trainPassenger", "monorail_trainEnd")],
+}
+
+
+# Neon Block Fit: toy bricks on a baseplate, crystal/lock/bomb/jewel cells, and a desk in a room around the board
+NBF_BUNDLES = {
+    "bricks": [KB + f"{style}-hq-brick-1x1.glb" for style in ("bevel", "round", "square", "none")]
+    + [KB + f"{style}-hq-plate-1x1.glb" for style in ("bevel", "round", "square", "none")]
+    + [KB + f"{style}-hq-brick-1x1-round.glb" for style in ("bevel", "none")]
+    + [KB + "bevel-hq-plate-4x8.glb", KB + "bevel-hq-plate-1x8.glb", KB + "bevel-hq-plate-2x2.glb"],
+    "cells": [CRY + "cristals.glb"] + [KP + n + ".glb" for n in ("bomb", "lock", "key", "jewel", "star", "coin-gold", "heart", "chest")],
+    "room": [KF + n + ".glb" for n in ("table", "desk", "lampSquareTable", "lampRoundTable", "lampRoundFloor", "lampWall", "books",
+                                       "plantSmall1", "plantSmall2", "pottedPlant", "computerScreen", "computerKeyboard", "computerMouse",
+                                       "laptop", "speaker", "speakerSmall", "radio", "bookcaseOpen", "bookcaseOpenLow", "wall", "wallWindow",
+                                       "floorFull", "rugRound", "rugRectangle", "chairDesk", "loungeSofa", "sideTable", "cardboardBoxOpen",
+                                       "televisionModern", "bear", "pillow", "kitchenCoffeeMachine", "tableCoffee")],
+}
+
+# Neon Solitaire: a card lounge (the felt is the Furniture Kit's rectangle rug) and coins/stars for rewards
+NSOL_BUNDLES = {
+    "room": [KF + n + ".glb" for n in ("table", "rugRectangle", "rugRound", "rugRounded", "floorFull", "wall", "wallWindow",
+                                       "loungeSofa", "loungeChair", "loungeDesignSofa", "loungeChairRelax", "sideTable", "tableCoffee",
+                                       "lampRoundFloor", "lampSquareFloor", "lampSquareTable", "lampRoundTable", "plantSmall1", "plantSmall2",
+                                       "plantSmall3", "pottedPlant", "bookcaseOpen", "books", "kitchenBar", "stoolBar", "speaker", "radio",
+                                       "televisionVintage", "coatRackStanding", "kitchenCoffeeMachine", "ceilingFan", "pillow", "bear")],
+    "pickups": [KP + n + ".glb" for n in ("coin-gold", "star", "jewel", "heart", "chest")],
+    # the small scenes on the table, one per city
+    "props": [KC + n + ".glb" for n in ("building-skyscraper-a", "building-skyscraper-b", "building-skyscraper-c",
+                                        "building-skyscraper-e", "building-c", "detail-parasol-a", "detail-parasol-b")]
+             + [KS + n + ".glb" for n in ("building-type-a", "building-type-c", "building-type-g", "building-type-n", "tree-large", "tree-small")]
+             + [KCAR + n + ".glb" for n in ("taxi",)]
+             + [KP + n + ".glb" for n in ("barrel", "crate", "flag", "flowers", "flowers-tall", "rocks", "stones", "tree-pine", "mushrooms", "key")],
+}
+
+
+def nsol_back(im):
+    """The card back made tintable: its pale blue fill becomes dark grey with a light pixel lattice (the game colours
+    it with the chosen back's colour), its white frame stays white."""
+    px = im.load()
+    for y in range(im.size[1]):
+        for x in range(im.size[0]):
+            r, g, b, a = px[x, y]
+            if a and b > 200 and r < 225 and b - r > 15:   # the pale blue fill
+                lat = (x + y) % 6 == 0 or (x - y) % 6 == 0
+                px[x, y] = (150, 150, 160, a) if lat else (70, 70, 80, a)
+    return im
+
+
+def nsol_cards(out_dir):
+    """The 52 Kenney card faces, the back and the empty slot in one atlas: 13 columns x 5 rows (clubs, diamonds, hearts,
+    spades by rank A..K, then back, empty, black joker, red joker). The pixel art is cropped to the card, scaled up 4x
+    with nearest neighbour (so it stays crisp) and padded with its own edge pixels (so mipmaps don't bleed)."""
+    scale, pad = 4, 4
+    box = (11, 2, 53, 62)  # the card inside each 64x64 picture
+    cw, ch = (box[2] - box[0]) * scale, (box[3] - box[1]) * scale
+    sw, shh = cw + 2 * pad, ch + 2 * pad
+    atlas = Image.new("RGBA", (13 * sw, 5 * shh), (0, 0, 0, 0))
+    ranks = ["A", "02", "03", "04", "05", "06", "07", "08", "09", "10", "J", "Q", "K"]
+    names = [[f"card_{s}_{r}" for r in ranks] for s in ("clubs", "diamonds", "hearts", "spades")]
+    names.append(["card_back", "card_empty", "card_joker_black", "card_joker_red"])
+    for row, line in enumerate(names):
+        for col, n in enumerate(line):
+            im = Image.open(os.path.join(SRC, KCARDS + n + ".png")).convert("RGBA").crop(box)
+            if n == "card_back":
+                im = nsol_back(im)
+            im = im.resize((cw, ch), Image.NEAREST)
+            x, y = col * sw + pad, row * shh + pad
+            atlas.paste(im.resize((cw + 2 * pad, ch + 2 * pad), Image.NEAREST), (x - pad, y - pad))
+            atlas.paste(im, (x, y))
+    buf = io.BytesIO()
+    atlas.save(buf, "PNG", optimize=True)
+    data = buf.getvalue()
+    with open(os.path.join(out_dir, "cards.png"), "wb") as f:
+        f.write(data)
+    print(f"nsol/cards.png  {atlas.size[0]}x{atlas.size[1]}  {len(data) / 1024:.0f} KB  (cell {sw}x{shh}, card {cw}x{ch}, pad {pad})")
+    return data
+
+
+CREDIT_HEAD = "3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):\n"
+GAMES = {
+    "nhd": {"out": os.path.join(ROOT, "games", "Neon Hover Drift", "models", "kit"), "var": "NHD_KIT", "bundles": NHD_BUNDLES, "cc_by": CC_BY,
+            "cc0": "- City Kit Commercial, City Kit Roads, City Kit Suburban, Car Kit, Platformer Kit, Space Kit by Kenney (www.kenney.nl)\n"
+                   "- Sci-Fi Essentials Kit and Ultimate Spaceships by Quaternius (quaternius.com)\n"},
+    "nbf": {"out": os.path.join(ROOT, "games", "Neon Block Fit", "models"), "var": "NBF_KIT", "bundles": NBF_BUNDLES, "cc_by": [],
+            "cc0": "- Brick Kit, Furniture Kit, Platformer Kit by Kenney (www.kenney.nl)\n"
+                   "- LowPoly Crystals Pack by iPoly3D (ipoly3d.com, opengameart.org/content/lowpoly-crystals-pack)\n"
+                   "- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py\n"},
+    "nsol": {"out": os.path.join(ROOT, "games", "Neon Solitaire", "models"), "var": "NSOL_KIT", "bundles": NSOL_BUNDLES, "cc_by": [],
+             "images": {"cards.png": nsol_cards},
+             "cc0": "- Furniture Kit, Platformer Kit, City Kit Commercial, City Kit Suburban, Car Kit by Kenney (www.kenney.nl)\n"
+                    "- cards.png: Playing Cards Pack by Kenney (www.kenney.nl), arranged into one texture\n"
+                    "- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py\n"},
 }
 
 
@@ -386,7 +483,7 @@ def remap_textures(obj, tex_map):
             remap_textures(v, tex_map)
 
 
-def bundle(name, sources):
+def bundle(name, sources, out_dir):
     out = {"asset": {"version": "2.0", "generator": "MiniGameHub pack_models.py"}, "scene": 0, "scenes": [{"nodes": []}],
            "nodes": [], "meshes": [], "materials": [], "accessors": [], "bufferViews": [], "textures": [], "images": [],
            "samplers": [], "skins": [], "animations": []}
@@ -511,29 +608,38 @@ def bundle(name, sources):
     blob.extend(b"\0" * (-len(blob) % 4))
     glb = struct.pack("<III", 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(blob))
     glb += struct.pack("<II", len(js), 0x4E4F534A) + js + struct.pack("<II", len(blob), 0x004E4942) + bytes(blob)
-    with open(os.path.join(OUT, name + ".glb"), "wb") as f:
+    with open(os.path.join(out_dir, name + ".glb"), "wb") as f:
         f.write(glb)
     return glb
 
 
-def main():
-    os.makedirs(OUT, exist_ok=True)
+def pack(game):
+    cfg = GAMES[game]
+    out_dir = cfg["out"]
+    os.makedirs(out_dir, exist_ok=True)
     embedded = {}
-    for name, sources in BUNDLES.items():
-        data = bundle(name, sources)
+    for name, sources in cfg["bundles"].items():
+        data = bundle(name, sources, out_dir)
         embedded[name] = base64.b64encode(data).decode("ascii")
-        print(f"{name}.glb  {len(sources)} models  {len(data) / 1024:.0f} KB")
-    with open(os.path.join(OUT, "kit-data.js"), "w", encoding="utf-8", newline="\n") as f:
+        print(f"{game}/{name}.glb  {len(sources)} models  {len(data) / 1024:.0f} KB")
+    for name, build in cfg.get("images", {}).items():
+        embedded[name] = base64.b64encode(build(out_dir)).decode("ascii")
+    with open(os.path.join(out_dir, "kit-data.js"), "w", encoding="utf-8", newline="\n") as f:
         f.write("// Generated by scripts/pack_models.py: the kit .glb files as base64, for pages opened from disk.\n")
-        f.write("window.NHD_KIT = " + json.dumps(embedded) + ";\n")
-    with open(os.path.join(OUT, "CREDITS.txt"), "w", encoding="utf-8", newline="\n") as f:
-        f.write("3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):\n"
-                "- City Kit Commercial, City Kit Roads, City Kit Suburban, Car Kit, Platformer Kit, Space Kit by Kenney (www.kenney.nl)\n"
-                "- Sci-Fi Essentials Kit and Ultimate Spaceships by Quaternius (quaternius.com)\n"
-                "Bundled and resized by scripts/pack_models.py.\n\n"
-                "These models are CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed for the game "
-                "(rebuilt, resized, materials converted, textures compressed):\n"
-                + "".join(f"- {t}\n  {u}\n" for t, u in CC_BY))
+        f.write(f"window.{cfg['var']} = " + json.dumps(embedded) + ";\n")
+    text = CREDIT_HEAD + cfg["cc0"] + "Bundled and resized by scripts/pack_models.py.\n"
+    if cfg["cc_by"]:
+        text += ("\nThese models are CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed for the game "
+                 "(rebuilt, resized, materials converted, textures compressed):\n"
+                 + "".join(f"- {t}\n  {u}\n" for t, u in cfg["cc_by"]))
+    with open(os.path.join(out_dir, "CREDITS.txt"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
+def main():
+    import sys
+    for game in (sys.argv[1:] or list(GAMES)):
+        pack(game)
 
 
 if __name__ == "__main__":
