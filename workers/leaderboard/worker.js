@@ -24,6 +24,10 @@ const GAMES = {
   "neon-block-fit-daily": { min: 1, max: 10000000, lower: false }, // score on today's Daily Board (same pieces for everyone)
   "neon-solitaire": { min: 1, max: 1000000, lower: false }, // total games won
   "neon-solitaire-daily": { min: 52, max: 5000, lower: true }, // fewest moves to win today's Daily Deal (same deal for everyone)
+  "neon-ludo":       { min: 1, max: 1000000, lower: false }, // total games won
+  "neon-ludo-daily": { min: 28, max: 2000, lower: true }, // fewest rolls to win today's Daily Match (same dice for everyone)
+  "neon-penalty":    { min: 1, max: 100000, lower: false }, // goals in one Sudden Death game
+  "neon-penalty-daily": { min: 1, max: 3000, lower: false }, // points in today's Daily Cup (same ten kicks for everyone)
   "neondash":        { min: 1, max: 10000000, lower: false }, // Neon Dash (Soldier Runner) score
   "neon-runner-rush": { min: 1, max: 10000000, lower: false },
   "survivor-arena":  { min: 1, max: 10000000, lower: false },

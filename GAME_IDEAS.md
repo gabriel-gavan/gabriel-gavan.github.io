@@ -9,7 +9,7 @@ Every name here is a working title: each game is an original take on a common ge
 - **Then:** the rest in number order.
 - **Each game is finished before the next one starts:** models, campaign and the full hub package.
 
-**Status:** #1 Neon Block Fit and #13 Neon Solitaire are done. Next: #21 Neon Ludo.
+**Status:** #1 Neon Block Fit, #13 Neon Solitaire, #21 Neon Ludo and #35 Neon Penalty are done. Next: #32 Neon Bubble Pop.
 
 **Build log** (what is done and which models were chosen, so nothing is researched twice):
 - **#1 Neon Block Fit: DONE (2026-12-09).** Folder `games/Neon Block Fit`, boards `neon-block-fit` and `neon-block-fit-daily`.
@@ -17,10 +17,14 @@ Every name here is a working title: each game is an original take on a common ge
 - **#13 Neon Solitaire: DONE (2026-12-11).** Folder `games/Neon Solitaire`, boards `neon-solitaire` and `neon-solitaire-daily`. Every deal is proven winnable by `scripts/solitaire_deals.js`.
   - Cards: Kenney Playing Cards Pack (CC0) faces on 3D cards. Room: Kenney Furniture Kit (CC0). City scenes on the table: Kenney City Kit Commercial, City Kit Suburban, Car Kit and Platformer Kit (CC0). Light: Poly Haven "Metro Noord" (CC0).
   - Rejected: the CGTrader "Playing Cards - Deck of 52 cards" (free, but CGTrader Royalty Free terms, not CC0/CC-BY). Do not suggest it again.
-- **#21 Neon Ludo: waiting for the model downloads** (licences checked on 2026-12-11).
-  - Pawns and dice: [KayKit Board Game Bits](https://kaylousberg.itch.io/board-game-bits) (CC0, glTF), the FREE version (75+ models). The EXTRA version ($4.99+) adds chess, checkers and cards for later games; Ludo does not need it.
-  - Board: [Ludo model on OpenGameArt](https://opengameart.org/content/ludo-0) (CC0, `ludo_gltf_file.zip`). Backup: [3D Ludo Adventure by ahmadtaj](https://sketchfab.com/3d-models/3d-ludo-adventure-roll-into-a-vibrant-world-8809eed450174fa5a391028521cdba34) (CC-BY).
-  - Room and city scenes: reuse the Kenney kits from #13.
+- **#21 Neon Ludo: DONE (2026-12-11).** Folder `games/Neon Ludo`, boards `neon-ludo` (wins) and `neon-ludo-daily` (fewest rolls). Rules and bots in `ludo.js`; the goals of the 30 matches come from `scripts/ludo_sim.js`.
+  - Board: [Ludo model on OpenGameArt](https://opengameart.org/content/ludo-0) (CC0). Pawns, dice, tokens and portraits: [KayKit Board Game Bits](https://kaylousberg.itch.io/board-game-bits), FREE version (CC0). The EXTRA version ($4.99+) adds chess, checkers and cards for later games.
+  - Table and worlds: Kenney Furniture Kit, Platformer Kit, City Kit Commercial, City Kit Suburban, Car Kit and Space Kit (CC0). Light: Poly Haven "Metro Noord" (CC0).
+- **#35 Neon Penalty: DONE (2026-12-11).** Folder `games/Neon Penalty`, boards `neon-penalty` (goals in Sudden Death) and `neon-penalty-daily` (Daily Cup points). Ball flight, keepers and bot kickers in `penalty.js`; the star limits of the 48 matches come from `scripts/penalty_sim.js` and `scripts/penalty_need.js`.
+  - Players and keepers: [KayKit Adventurers](https://kaylousberg.itch.io/kaykit-adventurers) FREE (CC0), dressed in football kits by `scripts/penalty_models.py` (Blender). The kick and the dives are posed in code, so the KayKit Character Animations pack was not needed.
+  - Pitch and bleachers: [Soccer Field by tiko479](https://opengameart.org/content/soccer-field) (CC0).
+  - CC-BY 3.0, credited in the menu, the settings and `models/CREDITS.txt`: [Football stadium](https://poly.pizza/m/6TZCkGh76m5), [Soccer goal](https://poly.pizza/m/7t4hmicGHV4) and [Soccer ball](https://poly.pizza/m/fnDmeCySRhV), all by Poly by Google via Poly Pizza.
+  - Trees, buildings and the target star: Kenney City Kit Commercial, City Kit Suburban and Platformer Kit (CC0). Light: Poly Haven "Metro Noord" (CC0).
 
 ---
 
@@ -102,7 +106,7 @@ Shared setup for this section: an AI ladder of opponents with personalities, plu
 |---|---|---|---|---|---|---|---|
 | 19 | [ ] | Neon Chess | **Ladder: 6 opponents × 5 games,** plus **puzzle chapters** (mate in 1, 2 and 3; 100 puzzles). Stars for the result and hints used. Use an MIT-licensed engine. | Chess set and board, a room per opponent | `chess-daily` (puzzle time), `chess` (ladder wins) | ★★★ | L |
 | 20 | [ ] | Checkers | **Ladder: 5 opponents × 5 games** and 40 "win in N" puzzles. | Checkers board and pieces | `checkers` (wins) | ★★ | M |
-| 21 | [ ] | **Neon Ludo**: 2–4 players, bots or pass-and-play | **World Tour: 6 boards × 5 matches;** new per chapter: safe stars, forced captures, 2 dice, team play. Stars for finishing place. Huge in India (the site already has Hindi) and in the Middle East. | Ludo board, pawns, dice, table scene | `ludo` (wins) | ★★★ | L |
+| 21 | [x] | **Neon Ludo**: 2–4 players, bots or pass-and-play | **World Tour: 6 boards × 5 matches;** new per chapter: safe stars, forced captures, 2 dice, team play. Stars for finishing place. Huge in India (the site already has Hindi) and in the Middle East. | Ludo board, pawns, dice, table scene | `neon-ludo` (wins), `neon-ludo-daily` (rolls) | ★★★ | L |
 | 22 | [ ] | Neon Four in a Row | **Ladder: 5 opponents × 5 games** and 40 "win in N" puzzles. | Four-in-a-row frame and discs | `four-in-a-row` (wins) | ★★ | M |
 | 23 | [ ] | Reversi | **Ladder: 5 opponents × 5 games** and 30 puzzles. | Board and two-colour discs | `reversi` (wins) | ★★ | M |
 | 24 | [ ] | Backgammon | **Ladder: 5 opponents × 5 matches;** doubling cube from chapter 3. | Backgammon board, checkers, dice, doubling cube | `backgammon` (wins) | ★★ | L |
@@ -133,7 +137,7 @@ Word lists are needed per language. Start with English and add the other 11 lang
 
 | # | Pick | Game | Campaign and levels | 3D models needed | Leaderboards | Popular | Effort |
 |---|---|---|---|---|---|---|---|
-| 35 | [ ] | **Penalty Shootout 3D**: swipe to shoot and curl, dive as keeper | **6 tournaments × 8 matches** (league to world final). Keeper mode from the 2nd tournament; wind, walls and free kicks later. Stars for goals. Endless sudden death. | Animated players and keeper, ball, goal, stadium | `penalty` (sudden-death goals), `-daily` | ★★★ | L |
+| 35 | [x] | **Neon Penalty** (Penalty Shootout 3D): swipe to shoot and curl, dive as keeper | **6 tournaments × 8 matches** (league to world final). Keeper mode from the 2nd tournament; wind, walls and free kicks later. Stars for goals. Endless sudden death. | Animated players and keeper, ball, goal, stadium | `penalty` (sudden-death goals), `-daily` | ★★★ | L |
 | 36 | [ ] | Neon Hoops: arcade basketball | **5 courts × 10 challenges:** moving hoop, time attack, distance, swish-only. Stars for points. | Ball, hoop, court/arena | `neon-hoops` (60 s score) | ★★★ | M |
 | 37 | [ ] | Neon Bowling 3D | **6 alleys × 10 challenges:** spare setups, splits, targets. Spin control. Stars for pins. | Pins, ball, alley, bowling hall | `bowling` (game score, max 300) | ★★ | L |
 | 38 | [ ] | Neon Billiards: 8-ball vs AI | **Ladder: 6 opponents × 3 frames** plus **50 trick-shot levels.** Stars for shots. | Pool table, balls, cue, bar room | `pool-tricks` (stars) | ★★★ | XL |

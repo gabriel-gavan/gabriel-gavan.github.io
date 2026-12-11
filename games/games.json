@@ -10,7 +10,7 @@
       "category": "best"
     }
   ],
-  "trendingIds": ["neon-solitaire", "neon-block-fit", "neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
+  "trendingIds": ["neon-penalty", "neon-ludo", "neon-solitaire", "neon-block-fit", "neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
   "topPicks": [
     {
       "id": "neon-hover-drift",
@@ -407,6 +407,26 @@
     "thumb": "images/fusion-drop.webp",
     "desc": "Drop neon orbs into the tank. Two identical orbs fuse into a bigger one — chain fusions all the way to the Nova before the tank overflows.",
     "tags": ["puzzle", "arcade", "casual"],
+    "category": "classic"
+  },
+    {
+    "id": "neon-penalty",
+    "title": "t_game_neon_penalty",
+    "url": "games/Neon Penalty/index.html",
+    "added": "2026-12-11",
+    "thumb": "images/neon-penalty.webp",
+    "desc": "3D penalty shootout: swipe to shoot, bend free kicks around the wall, and dive to save as the goalkeeper. A 48-match career through 6 cups with shootouts, wind and snow, Sudden Death for the longest run of goals, kits, balls and players to unlock, and a Daily Cup with the same ten kicks for everyone.",
+    "tags": ["sports", "skill", "arcade", "featured"],
+    "category": "skill"
+  },
+    {
+    "id": "neon-ludo",
+    "title": "t_game_neon_ludo",
+    "url": "games/Neon Ludo/index.html",
+    "added": "2026-12-11",
+    "thumb": "images/neon-ludo.webp",
+    "desc": "3D Ludo for one to four players, against bots or with friends on one device. A 30-match World Tour through 6 worlds with a new rule in each: safe stars, compulsory captures, two dice, chests and teams. Pawns, dice and boards to unlock, and a Daily Match with the same dice for everyone.",
+    "tags": ["board", "multiplayer", "casual", "featured"],
     "category": "classic"
   },
     {
