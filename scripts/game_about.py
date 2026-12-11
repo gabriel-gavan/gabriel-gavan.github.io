@@ -20,7 +20,7 @@ BELOW = {"neonnebulastrike", "neon-obby-legend", "neon-castle-falls", "NeonRunne
          "NeonRacingCarGame", "NeonVelocityCyberRacers", "cybershard-neon-protocol", "HexGL", "nodulus",
          "neonminecraft", "restaurant", "neondash", "tetris", "pacman", "snake-classic", "bounce", "defender", "puzzle",
          "fusion-drop", "flipper-nova", "neon-putt", "neon-heist", "beltopolis", "sketch-rush", "neon-trivia-blitz-3000", "game_hero_background",
-         "neon-hover-drift"}
+         "neon-hover-drift", "neon-block-fit", "neon-solitaire"}
 SECTION_RE = re.compile(r"(?:\r?\n)?[ \t]*<!-- about:start -->.*?<!-- about:end -->", re.S)
 CSS_RE = re.compile(r"(?:\r?\n)?[ \t]*<!-- about-css -->[^\n]*?<!-- /about-css -->", re.S)
 
@@ -79,7 +79,8 @@ def main():
         s = orig
         old = re.search(r"<!-- about:start -->.*?<!-- about:end -->", s, re.S)
         # the stylesheet link stays where it is on a re-run, so other scripts' blocks around it don't churn
-        m = None if CSS_RE.search(s) else re.search(r"</head>", s, re.I)
+        # a new link goes above seo_meta.py's block, which that script always puts last in <head>
+        m = None if CSS_RE.search(s) else (re.search(r"<!-- seo:start -->", s) or re.search(r"</head>", s, re.I))
         if m:
             s = s[:m.start()] + '<!-- about-css --><link rel="stylesheet" href="/css/game-about.css"><!-- /about-css -->' + nl + s[m.start():]
             old = re.search(r"<!-- about:start -->.*?<!-- about:end -->", s, re.S)

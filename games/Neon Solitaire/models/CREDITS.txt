@@ -1,0 +1,5 @@
+3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):
+- Furniture Kit, Platformer Kit, City Kit Commercial, City Kit Suburban, Car Kit by Kenney (www.kenney.nl)
+- cards.png: Playing Cards Pack by Kenney (www.kenney.nl), arranged into one texture
+- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py
+Bundled and resized by scripts/pack_models.py.

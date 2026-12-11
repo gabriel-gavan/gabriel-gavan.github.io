@@ -10,7 +10,7 @@
       "category": "best"
     }
   ],
-  "trendingIds": ["neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
+  "trendingIds": ["neon-solitaire", "neon-block-fit", "neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
   "topPicks": [
     {
       "id": "neon-hover-drift",
@@ -407,6 +407,26 @@
     "thumb": "images/fusion-drop.webp",
     "desc": "Drop neon orbs into the tank. Two identical orbs fuse into a bigger one — chain fusions all the way to the Nova before the tank overflows.",
     "tags": ["puzzle", "arcade", "casual"],
+    "category": "classic"
+  },
+    {
+    "id": "neon-solitaire",
+    "title": "t_game_neon_solitaire",
+    "url": "games/Neon Solitaire/index.html",
+    "added": "2026-12-10",
+    "thumb": "images/neon-solitaire.webp",
+    "desc": "3D Klondike solitaire on a neon card table: Draw 1 or Draw 3, undo, hints and auto-finish. A 90-deal World Tour through 6 city lounges with 3 stars per deal, Classic games, a shop of card backs and felts, and a Daily Deal with its own fewest-moves leaderboard. Every deal can be won.",
+    "tags": ["cards", "puzzle", "casual", "featured"],
+    "category": "classic"
+  },
+    {
+    "id": "neon-block-fit",
+    "title": "t_game_neon_block_fit",
+    "url": "games/Neon Block Fit/index.html",
+    "added": "2026-12-09",
+    "thumb": "images/neon-block-fit.webp",
+    "desc": "3D block puzzle: drag bricks onto an 8x8 board and fill rows and columns to clear them. A 100-level campaign with crystals, locks, bombs and jewels, 3 stars per level, an endless mode, a shop full of brick styles and a new Daily Board every day with its own leaderboard.",
+    "tags": ["puzzle", "casual", "featured"],
     "category": "classic"
   },
     {

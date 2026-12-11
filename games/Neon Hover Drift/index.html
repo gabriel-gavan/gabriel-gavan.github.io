@@ -71,8 +71,6 @@
      on top of the game, under the menu, where its buttons can't be clicked. Put it below the screen, with the about text after it. */
   #game-ad { position: absolute !important; left: 0; right: 0; top: 100vh; margin: 24px auto !important; }
   body .game-about--below { top: calc(100vh + 160px); }
-  #back { position: fixed; bottom: 14px; left: 14px; z-index: 12; color: #9cf; font-size: 13px; text-decoration: none; opacity: .7; }
-  body.playing #back { display: none; }
   /* touch controls */
   #touch { position: fixed; inset: 0; z-index: 4; display: none; }
   body.touch #touch { display: block; }
@@ -214,6 +212,12 @@
   .tright { display: flex; gap: 8px; align-items: center; }
   .pill.stars { font-size: 16px; color: #ffe27a; background: linear-gradient(180deg, rgba(40, 80, 200, .7), rgba(20, 30, 120, .75)); }
   #settings-btn { pointer-events: auto; cursor: pointer; width: 40px; height: 40px; border-radius: 14px; font-size: 20px; color: #fff; }
+  #hub-btn, #pause-btn { pointer-events: auto; width: 40px; height: 40px; border-radius: 14px; font-size: 19px; display: flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; flex: none; padding: 0; color: #fff; }
+  /* during play: the Sound and pause buttons side by side at the top */
+  #pause-btn { position: fixed; top: 10px; left: calc(50% + 46px); transform: translateX(-50%); width: 34px; height: 32px; border-radius: 11px; font-size: 13px; z-index: 12; display: none; }
+  body.playing #mute { left: calc(50% - 20px); }
+  @media (max-width: 720px) { body:not(.playing) #mute { display: none; } } /* it covered the coins; the settings have it too */
+  body.playing #pause-btn { display: flex; }
   #settings-btn:hover { filter: brightness(1.2); }
   .tag.gold { background: linear-gradient(180deg, #ffd84f, #e09a00); color: #3a2200; }
   .carstats { display: flex; gap: 10px; padding: 4px 10px; border-radius: 12px; background: rgba(4, 8, 40, .45); }
@@ -325,6 +329,7 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
 } }
 </script>
+<!-- about-css --><link rel="stylesheet" href="/css/game-about.css"><!-- /about-css -->
 <!-- seo:start -->
 <link rel="canonical" href="https://neonminigamehub.com/games/Neon%20Hover%20Drift/index.html">
 <meta property="og:type" content="website">
@@ -340,7 +345,6 @@
 <meta name="twitter:description" content="3D hover car racer: drift through a neon city, boost into traffic, drones and robots, and beat bosses. A 48-mission campaign with 3 stars each, an endless mode, a Garage full of cars and upgrades, and a new Daily Challenge every day with its own leaderboard.">
 <meta name="twitter:image" content="https://neonminigamehub.com/images/og/neon-hover-drift.jpg">
 <!-- seo:end -->
-<!-- about-css --><link rel="stylesheet" href="/css/game-about.css"><!-- /about-css -->
 </head>
 <body>
 <div id="game"></div>
@@ -375,12 +379,14 @@
   <div id="boost-btn">BOOST</div>
 </div>
 
+<button id="pause-btn" class="glass" aria-label="Pause">❚❚</button>
 <div id="topbar">
   <div class="pill lvl glass"><span>LVL <b id="m-lvl">1</b></span><div class="col"><div class="xpbar"><div id="m-xp"></div></div><small id="m-xptxt">0/450</small></div></div>
   <div class="tright">
     <div class="pill stars glass">★ <span id="m-stars">0/144</span></div>
     <div class="pill coins glass"><span id="m-coins">0</span><span class="coin"></span></div>
     <button id="settings-btn" class="glass" aria-label="Settings">⚙</button>
+    <a id="hub-btn" class="glass" href="/" title="All games" aria-label="All games" data-i18n-title="np_all_games" data-i18n-aria="np_all_games">🏠</a>
   </div>
 </div>
 
@@ -460,7 +466,6 @@
 <div id="toasts"></div>
 
 <button id="mute">🔊 Sound</button>
-<a id="back" href="/">← More games</a>
 <div id="loading">Loading the city…</div>
 
 <!-- main.js is a classic script that loads Three.js with import(), so the page also runs when opened from disk -->

@@ -2800,6 +2800,7 @@
   document.body.classList.add('menu');
   renderMenu();
   $('resume').addEventListener('click', togglePause);
+  $('pause-btn').addEventListener('click', (e) => { e.currentTarget.blur(); togglePause(); }); // phones have no P key
 
   // the car is wrecked (no shields left)
   function gameOver() {

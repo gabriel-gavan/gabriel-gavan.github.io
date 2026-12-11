@@ -1,0 +1,5 @@
+3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):
+- Brick Kit, Furniture Kit, Platformer Kit by Kenney (www.kenney.nl)
+- LowPoly Crystals Pack by iPoly3D (ipoly3d.com, opengameart.org/content/lowpoly-crystals-pack)
+- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py
+Bundled and resized by scripts/pack_models.py.
