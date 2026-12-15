@@ -28,6 +28,12 @@ const GAMES = {
   "neon-ludo-daily": { min: 28, max: 2000, lower: true }, // fewest rolls to win today's Daily Match (same dice for everyone)
   "neon-penalty":    { min: 1, max: 100000, lower: false }, // goals in one Sudden Death game
   "neon-penalty-daily": { min: 1, max: 3000, lower: false }, // points in today's Daily Cup (same ten kicks for everyone)
+  "neon-bubble-pop": { min: 1, max: 2000000, lower: false }, // points in one Endless game
+  "neon-bubble-pop-daily": { min: 1, max: 100000, lower: false }, // points in today's Daily Puzzle (same board for everyone)
+  "neon-hex-block-fit": { min: 1, max: 10000000, lower: false }, // endless score
+  "neon-hex-block-fit-daily": { min: 1, max: 10000000, lower: false }, // score on today's Daily Board (same pieces for everyone)
+  "neon-2048": { min: 1, max: 10000000, lower: false }, // endless score
+  "neon-2048-daily": { min: 1, max: 10000000, lower: false }, // score on today's Daily Board (same board for everyone)
   "neondash":        { min: 1, max: 10000000, lower: false }, // Neon Dash (Soldier Runner) score
   "neon-runner-rush": { min: 1, max: 10000000, lower: false },
   "survivor-arena":  { min: 1, max: 10000000, lower: false },

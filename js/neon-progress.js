@@ -26,8 +26,11 @@
     "neon-block-fit": "", "neon-block-fit-daily": "",
     "neon-solitaire": " 🏆", "neon-solitaire-daily": " 🃏",
     "neon-ludo": " 🏆", "neon-ludo-daily": " 🎲",
-    "neon-penalty": " ⚽", "neon-penalty-daily": "" }; // id -> unit
-  var LB_EXTRA = { "neon-penalty-daily": 1, "neon-ludo-daily": 1, "neon-solitaire-daily": 1, "neon-block-fit-daily": 1, "neon-hover-drift-daily": 1, "neon-heist-daily": 1, "fusion-drop-daily": 1, "neon-putt-18": 1 }; // boards that are not a game in games.json (a game reports to them with r.board)
+    "neon-penalty": " ⚽", "neon-penalty-daily": "",
+    "neon-bubble-pop": "", "neon-bubble-pop-daily": "",
+    "neon-hex-block-fit": "", "neon-hex-block-fit-daily": "",
+    "neon-2048": "", "neon-2048-daily": "" }; // id -> unit
+  var LB_EXTRA = { "neon-2048-daily": 1, "neon-hex-block-fit-daily": 1, "neon-bubble-pop-daily": 1, "neon-penalty-daily": 1, "neon-ludo-daily": 1, "neon-solitaire-daily": 1, "neon-block-fit-daily": 1, "neon-hover-drift-daily": 1, "neon-heist-daily": 1, "fusion-drop-daily": 1, "neon-putt-18": 1 }; // boards that are not a game in games.json (a game reports to them with r.board)
 
   // ---------- storage ----------
   function readJSON(key, fallback) {

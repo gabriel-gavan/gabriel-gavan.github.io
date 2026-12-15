@@ -20,7 +20,7 @@ BELOW = {"neonnebulastrike", "neon-obby-legend", "neon-castle-falls", "NeonRunne
          "NeonRacingCarGame", "NeonVelocityCyberRacers", "cybershard-neon-protocol", "HexGL", "nodulus",
          "neonminecraft", "restaurant", "neondash", "tetris", "pacman", "snake-classic", "bounce", "defender", "puzzle",
          "fusion-drop", "flipper-nova", "neon-putt", "neon-heist", "beltopolis", "sketch-rush", "neon-trivia-blitz-3000", "game_hero_background",
-         "neon-hover-drift", "neon-block-fit", "neon-solitaire", "neon-ludo", "neon-penalty"}
+         "neon-hover-drift", "neon-block-fit", "neon-solitaire", "neon-ludo", "neon-penalty", "neon-bubble-pop", "neon-hex-block-fit", "neon-2048"}
 SECTION_RE = re.compile(r"(?:\r?\n)?[ \t]*<!-- about:start -->.*?<!-- about:end -->", re.S)
 CSS_RE = re.compile(r"(?:\r?\n)?[ \t]*<!-- about-css -->[^\n]*?<!-- /about-css -->", re.S)
 

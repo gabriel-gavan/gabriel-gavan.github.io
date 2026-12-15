@@ -3,12 +3,14 @@
 Source packs (downloaded to games/Assets for Games/, not committed; zips extracted to its extracted/ folder):
   Kenney: City Kit Commercial, City Kit Roads, City Kit Suburban, Car Kit, Platformer Kit, Space Kit,
           Brick Kit, Furniture Kit (kenney.nl, CC0)
+  Kenney: Pirate Kit, Tower Defense Kit, Hexagon Kit, Mini Arcade, Toy Car Kit (kenney.nl, CC0)
+  KayKit: Block Bits, Prototype Bits (FREE versions, kaylousberg.itch.io, CC0)
   Kenney: Playing Cards Pack (2D card faces, made into a texture atlas for the 3D cards of Neon Solitaire)
   iPoly3D: LowPoly Crystals Pack (opengameart.org/content/lowpoly-crystals-pack, CC0)
   Quaternius: Sci-Fi Essentials Kit (free version), Ultimate Spaceships (quaternius.com, CC0)
   Sketchfab cars (CC BY, credited in CREDITS.txt and the game): see CC_BY below
 
-Usage: python scripts/pack_models.py [game ...]   (games: nhd = Neon Hover Drift, nbf = Neon Block Fit, nsol = Neon Solitaire, nludo = Neon Ludo; default all)
+Usage: python scripts/pack_models.py [game ...]   (games: nhd = Neon Hover Drift, nbf = Neon Block Fit, nsol = Neon Solitaire, nludo = Neon Ludo, npen = Neon Penalty, nbub = Neon Bubble Pop, nhex = Neon Hex Block Fit, n2k = Neon 2048; default all)
 Writes each game's models folder: *.glb and kit-data.js (the same files as base64, used only when
 the page is opened from disk). Each bundle holds several models as named top-level nodes; textures are
 embedded once and shrunk to at most MAX_TEX pixels. Needs Pillow (pip install pillow).
@@ -41,6 +43,13 @@ CRY = "crystals/glTF/"
 KBG = "kaykit-boardgame/KayKit_BoardGameBits_1.0_FREE/Assets/gltf/"
 OGL = "oga-ludo/"
 KCARDS = "kenney-playing-cards/PNG/Cards (large)/"
+KPIR = "kenney-pirate/Models/GLB format/"
+KTD = "kenney-tower-defense/Models/GLB format/"
+KHEX = "kenney-hexagon/Models/GLB format/"
+KBB = "kaykit-blockbits/KayKit_BlockBits_1.0_FREE/Assets/gltf/"
+KPB = "kaykit-prototype/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/"
+KARC = "kenney-mini-arcade/Models/GLB format/"
+KTOY = "kenney-toy-car/Models/GLB format/"
 
 
 class Car:
@@ -263,8 +272,72 @@ def nsol_cards(out_dir):
     return data
 
 
+# Neon Bubble Pop: crystal gems inside the bubbles, bombs, rainbow jewels, stones and the critters to rescue,
+# launchers for the shop, UFO bosses, and the scenery of the 8 worlds (loaded after the game starts)
+NBUB_BUNDLES = {
+    "orbs": [CRY + "cristals.glb"] + [KP + n + ".glb" for n in ("bomb", "jewel", "star", "coin-gold", "heart", "chest", "key", "lock", "block-moving-blue", "block-moving-large")]
+            + [KP + f"character-{n}.glb" for n in ("oobi", "oodi", "ooli", "oopi", "oozi")] + [KTD + "detail-rocks.glb", KPIR + "cannon-ball.glb"],
+    "launchers": [KPIR + n + ".glb" for n in ("cannon", "cannon-mobile")] + [KTD + n + ".glb" for n in ("weapon-cannon", "weapon-turret", "weapon-ballista", "weapon-catapult")]
+                 + [KSP + n + ".glb" for n in ("turret_single", "turret_double")],
+    "bosses": [KTD + f"enemy-ufo-{n}.glb" for n in ("a", "b", "c", "d")] + [KTD + "enemy-ufo-beam.glb"],
+    "props": [KTD + n + ".glb" for n in ("tile", "tile-tree", "tile-tree-quad", "tile-rock", "tile-crystal", "detail-tree", "detail-tree-large", "detail-rocks-large",
+                                         "detail-crystal-large", "snow-tile", "snow-tile-tree-quad", "snow-detail-tree-large", "snow-detail-rocks-large",
+                                         "snow-detail-crystal-large", "snow-wood-structure-high", "tower-round-crystals", "wood-structure-high")]
+             + [KPIR + n + ".glb" for n in ("ship-pirate-large", "ship-pirate-medium", "ship-wreck", "palm-detailed-bend", "palm-straight", "patch-sand",
+                                            "rocks-sand-a", "barrel", "chest", "flag-pirate-high", "structure-platform-dock", "tower-complete-large",
+                                            "tower-complete-small", "tower-watch", "castle-wall", "castle-gate", "castle-window", "flag-high-pennant")]
+             + [KP + n + ".glb" for n in ("tree", "tree-pine", "tree-pine-snow", "tree-snow", "flowers", "flowers-tall", "mushrooms", "fence-straight", "crate", "rocks")]
+             + [KC + n + ".glb" for n in ("building-skyscraper-a", "building-skyscraper-b", "building-skyscraper-c", "building-skyscraper-e", "building-c")]
+             + [KS + n + ".glb" for n in ("building-type-a", "building-type-c")] + [KCAR + "taxi.glb"]
+             + [KSP + n + ".glb" for n in ("alien", "astronautA", "craft_racer", "craft_speederA", "rover", "satelliteDish_large", "rock_crystals",
+                                           "rock_crystalsLargeA", "rock_largeA", "meteor_detailed", "hangar_roundGlass", "rocket_baseA", "rocket_fuelA", "rocket_topA")],
+}
+
+# Neon Hex Block Fit: hexagon tiles for the pieces and the board (tinted in the game), ice crystals, jewels and portal gates,
+# and the island around the board: terrain tiles, buildings and units of the Hexagon Kit, plus snowy tiles for the frozen lake
+NHEX_BUNDLES = {
+    "tiles": [KHEX + n + ".glb" for n in ("grass", "grass-hill", "stone-rocks", "grass-forest", "sand", "stone", "water")],
+    "cells": [CRY + "cristals.glb"] + [KP + n + ".glb" for n in ("jewel", "star", "coin-gold", "heart", "chest", "flowers")]
+             + [KSP + n + ".glb" for n in ("gate_simple", "gate_complex")],
+    "world": [KHEX + n + ".glb" for n in ("grass", "grass-forest", "grass-hill", "dirt", "dirt-lumber", "sand", "sand-desert", "sand-rocks", "stone",
+                                         "stone-hill", "stone-mountain", "stone-rocks", "water", "water-island", "water-rocks", "river-straight",
+                                         "river-corner", "bridge", "path-straight", "path-corner",
+                                         "building-archery", "building-cabin", "building-castle", "building-dock", "building-farm", "building-house",
+                                         "building-market", "building-mill", "building-mine", "building-port", "building-sheep", "building-smelter",
+                                         "building-tower", "building-village", "building-wall", "building-walls", "building-watermill",
+                                         "building-wizard-tower", "unit-house", "unit-mansion", "unit-mill", "unit-ship", "unit-ship-large",
+                                         "unit-tower", "unit-tree", "unit-wall-tower")]
+             + [KP + n + ".glb" for n in ("block-snow-hexagon", "block-snow-low-hexagon", "tree-snow", "tree-pine-snow")],
+}
+
+# Neon 2048: Block Bits cubes for the number tiles (tinted in the game), stones and x2 tiles; Prototype Bits table, crates
+# and coins; a Mini Arcade room around the board; toy cars and a track for the last chapter
+N2K_BUNDLES = {
+    "tiles": [KBB + n + ".gltf" for n in ("colored_block_blue", "striped_block_blue", "decorative_block_blue", "glass", "prototype", "stone",
+                                         "stone_dark", "metal", "stone_with_gold", "lava", "bricks_A")],
+    "room": [KARC + n + ".glb" for n in ("floor", "wall", "wall-window", "wall-corner", "wall-door-rotate", "column", "arcade-machine", "air-hockey",
+                                         "basketball-game", "claw-machine", "dance-machine", "gambling-machine", "pinball", "prize-wheel", "prizes",
+                                         "ticket-machine", "vending-machine", "cash-register", "character-employee", "character-gamer")]
+            + [KPB + n + ".gltf" for n in ("table_medium_long", "table_medium", "Box_A", "Box_B", "Barrel_A", "Coin_A", "Pallet_Large")]
+            + [KTOY + n + ".glb" for n in ("vehicle-racer", "vehicle-speedster", "vehicle-monster-truck", "track-wide-straight", "track-wide-corner-large",
+                                           "item-box", "item-coin-gold", "gate-finish", "tree")],
+}
+
+
 CREDIT_HEAD = "3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):\n"
 GAMES = {
+    "n2k": {"out": os.path.join(ROOT, "games", "Neon 2048", "models"), "var": "N2K_KIT", "bundles": N2K_BUNDLES, "cc_by": [],
+            "cc0": "- Block Bits and Prototype Bits by Kay Lousberg (www.kaylousberg.com)\n"
+                   "- Mini Arcade and Toy Car Kit by Kenney (www.kenney.nl)\n"
+                   "- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py\n"},
+    "nhex": {"out": os.path.join(ROOT, "games", "Neon Hex Block Fit", "models"), "var": "NHEX_KIT", "bundles": NHEX_BUNDLES, "cc_by": [],
+             "cc0": "- Hexagon Kit, Platformer Kit, Space Kit by Kenney (www.kenney.nl)\n"
+                    "- LowPoly Crystals Pack by iPoly3D (ipoly3d.com, opengameart.org/content/lowpoly-crystals-pack)\n"
+                    "- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py\n"},
+    "nbub": {"out": os.path.join(ROOT, "games", "Neon Bubble Pop", "models"), "var": "NBUB_KIT", "bundles": NBUB_BUNDLES, "cc_by": [],
+             "cc0": "- Pirate Kit, Tower Defense Kit, Platformer Kit, Space Kit, City Kit Commercial, City Kit Suburban, Car Kit by Kenney (www.kenney.nl)\n"
+                    "- LowPoly Crystals Pack by iPoly3D (ipoly3d.com, opengameart.org/content/lowpoly-crystals-pack)\n"
+                    "- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py\n"},
     "npen": {"out": os.path.join(ROOT, "games", "Neon Penalty", "models"), "var": "NPEN_KIT", "bundles": NPEN_BUNDLES, "cc_version": "3.0",
              "cc_by": [("Football stadium by Poly by Google [CC-BY] via Poly Pizza", "https://poly.pizza/m/6TZCkGh76m5"),
                        ("Soccer goal by Poly by Google [CC-BY] via Poly Pizza", "https://poly.pizza/m/7t4hmicGHV4"),
