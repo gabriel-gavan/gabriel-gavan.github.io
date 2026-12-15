@@ -10,7 +10,7 @@
       "category": "best"
     }
   ],
-  "trendingIds": ["neon-penalty", "neon-ludo", "neon-solitaire", "neon-block-fit", "neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
+  "trendingIds": ["neon-2048", "neon-hex-block-fit", "neon-bubble-pop", "neon-penalty", "neon-ludo", "neon-solitaire", "neon-block-fit", "neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
   "topPicks": [
     {
       "id": "neon-hover-drift",
@@ -408,6 +408,36 @@
     "desc": "Drop neon orbs into the tank. Two identical orbs fuse into a bigger one — chain fusions all the way to the Nova before the tank overflows.",
     "tags": ["puzzle", "arcade", "casual"],
     "category": "classic"
+  },
+    {
+    "id": "neon-2048",
+    "title": "t_game_neon_2048",
+    "url": "games/Neon 2048/index.html",
+    "added": "2026-12-14",
+    "thumb": "images/neon-2048.webp",
+    "desc": "3D number tile puzzle on an arcade table: swipe all tiles at once, merge equal numbers and reach the goal tile. A 60-level campaign through 5 chapters with stones, ×2 tiles, move limits and big 6×6 boards, 3 stars per level, undo and hammer boosters, an endless mode, a shop of colours, tiles and boards, and a Daily Board with the same tiles for everyone.",
+    "tags": ["puzzle", "casual", "featured"],
+    "category": "puzzle"
+  },
+    {
+    "id": "neon-hex-block-fit",
+    "title": "t_game_neon_hex_block_fit",
+    "url": "games/Neon Hex Block Fit/index.html",
+    "added": "2026-12-14",
+    "thumb": "images/neon-hex-block-fit.webp",
+    "desc": "3D hexagon block puzzle: drag pieces onto a hex board in the middle of a little island and fill lines in three directions to clear them. An 80-level campaign through 4 chapters with stones, sticky honey, ice and portals that copy your hexes, 3 stars per level, an endless mode, a shop of colours, tiles and boards, and a Daily Board with the same pieces for everyone.",
+    "tags": ["puzzle", "casual", "featured"],
+    "category": "puzzle"
+  },
+    {
+    "id": "neon-bubble-pop",
+    "title": "t_game_neon_bubble_pop",
+    "url": "games/Neon Bubble Pop/index.html",
+    "added": "2026-12-14",
+    "thumb": "images/neon-bubble-pop.webp",
+    "desc": "3D bubble shooter: aim, bounce off the walls and pop groups of three glass bubbles, then watch everything below them fall. 160 levels in 8 worlds with bombs, rainbow bubbles, moving blocks, critters to free and UFO bosses, an Endless mode, launchers and boosters to unlock, and a Daily Puzzle with the same board for everyone.",
+    "tags": ["puzzle", "arcade", "casual", "featured"],
+    "category": "puzzle"
   },
     {
     "id": "neon-penalty",

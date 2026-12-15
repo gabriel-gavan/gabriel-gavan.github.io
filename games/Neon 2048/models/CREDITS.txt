@@ -1,0 +1,5 @@
+3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):
+- Block Bits and Prototype Bits by Kay Lousberg (www.kaylousberg.com)
+- Mini Arcade and Toy Car Kit by Kenney (www.kenney.nl)
+- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py
+Bundled and resized by scripts/pack_models.py.
