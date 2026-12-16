@@ -10,7 +10,7 @@ Source packs (downloaded to games/Assets for Games/, not committed; zips extract
   Quaternius: Sci-Fi Essentials Kit (free version), Ultimate Spaceships (quaternius.com, CC0)
   Sketchfab cars (CC BY, credited in CREDITS.txt and the game): see CC_BY below
 
-Usage: python scripts/pack_models.py [game ...]   (games: nhd = Neon Hover Drift, nbf = Neon Block Fit, nsol = Neon Solitaire, nludo = Neon Ludo, npen = Neon Penalty, nbub = Neon Bubble Pop, nhex = Neon Hex Block Fit, n2k = Neon 2048; default all)
+Usage: python scripts/pack_models.py [game ...]   (games: nhd = Neon Hover Drift, nbf = Neon Block Fit, nsol = Neon Solitaire, nludo = Neon Ludo, npen = Neon Penalty, nbub = Neon Bubble Pop, nhex = Neon Hex Block Fit, n2k = Neon 2048, nmd = Neon Merge Drop, ndt = Neon Downtown; default all)
 Writes each game's models folder: *.glb and kit-data.js (the same files as base64, used only when
 the page is opened from disk). Each bundle holds several models as named top-level nodes; textures are
 embedded once and shrunk to at most MAX_TEX pixels. Needs Pillow (pip install pillow).
@@ -50,6 +50,7 @@ KBB = "kaykit-blockbits/KayKit_BlockBits_1.0_FREE/Assets/gltf/"
 KPB = "kaykit-prototype/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/"
 KARC = "kenney-mini-arcade/Models/GLB format/"
 KTOY = "kenney-toy-car/Models/GLB format/"
+KFAC = "kenney-factory/Models/GLB format/"
 
 
 class Car:
@@ -323,9 +324,268 @@ N2K_BUNDLES = {
                                            "item-box", "item-coin-gold", "gate-finish", "tree")],
 }
 
+NMD_BUNDLES = {
+    "tiles": [KBB + n + ".gltf" for n in ("colored_block_blue", "striped_block_blue", "decorative_block_blue", "glass", "prototype", "metal",
+                                         "bricks_A", "stone_dark")],
+    "factory": [KFAC + n + ".glb" for n in ("box-small", "box-large", "box-long", "box-wide", "hopper-square", "hopper-high-square", "hopper-round",
+                                            "structure-wall", "structure-tall", "structure-high", "structure-medium", "structure-short",
+                                            "structure-yellow-tall", "structure-yellow-high", "structure-yellow-medium", "structure-window",
+                                            "structure-window-wide", "structure-doorway-wide", "structure-corner-outer", "top", "top-large",
+                                            "top-large-checkerboard", "floor", "floor-large", "machine", "machine-fortified", "machine-window",
+                                            "machine-window-bar", "machine-bed", "conveyor-long-stripe-sides", "conveyor-stripe-sides",
+                                            "conveyor-long-sides", "conveyor-bars-stripe-high", "robot-arm-a", "robot-arm-b", "crane", "crane-magnet",
+                                            "crane-lift", "pipe-large", "pipe-large-long", "pipe-large-bend", "pipe-large-curve", "pipe-glass-large-long",
+                                            "pipe-glass-large-curve", "cog-a", "cog-b", "cog-c", "screen-wide", "screen-hanging-wide", "screen-panel-wide",
+                                            "scanner-high", "piston-round", "piston-square", "warning-orange", "warning-traffic", "lever-double",
+                                            "arrow", "arrow-basic", "indicator-special-arrow", "indicator-special-lines", "catwalk-straight",
+                                            "catwalk-stairs", "door-wide-closed", "cone", "button-floor-round", "oopi")],
+}
+
+
+# Neon Downtown: an open city of Kenney City Kits, Car Kit vehicles, Kenney Animated Characters people and Quaternius guns
+KCH = "kenney-chars-protagonists/"
+QGUN = "quaternius-guns/OBJ/"
+NDT_GUNS = ("Pistol_1", "Revolver_1", "SubmachineGun_1", "Shotgun_1", "AssaultRifle2_1", "SniperRifle_1")
+NDT_CLIPS = ("idle", "walk", "run", "jump", "shoot", "punch", "kick", "death", "crouch", "attack")
+
+
+def obj_glb(name):
+    """A Quaternius OBJ (flat colours from its .mtl) converted to a .glb in extracted/quaternius-guns/glb/; returns its path under SRC."""
+    rel = f"quaternius-guns/glb/{name}.glb"
+    dst = os.path.join(SRC, rel)
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    mats, cur = {}, None
+    for line in open(os.path.join(SRC, QGUN, name + ".mtl"), encoding="utf-8"):
+        p = line.split()
+        if not p: continue
+        if p[0] == "newmtl": cur = p[1]; mats[cur] = [0.5, 0.5, 0.5]
+        elif p[0] == "Kd" and cur: mats[cur] = [float(x) for x in p[1:4]]
+    vs, ns, groups, mat = [], [], {}, None
+    for line in open(os.path.join(SRC, QGUN, name + ".obj"), encoding="utf-8"):
+        p = line.split()
+        if not p: continue
+        if p[0] == "v": vs.append([float(x) for x in p[1:4]])
+        elif p[0] == "vn": ns.append([float(x) for x in p[1:4]])
+        elif p[0] == "usemtl": mat = p[1]; groups.setdefault(mat, [])
+        elif p[0] == "f":
+            idx = [(int(c.split("/")[0]) - 1, int(c.split("/")[2]) - 1) for c in p[1:]]
+            for k in range(1, len(idx) - 1):  # a fan of triangles
+                groups.setdefault(mat, []).extend([idx[0], idx[k], idx[k + 1]])
+    blob, views, accs, prims, materials = bytearray(), [], [], [], []
+
+    def add(data, target, comp, count, typ, mn=None, mx=None):
+        while len(blob) % 4: blob.append(0)
+        views.append({"buffer": 0, "byteOffset": len(blob), "byteLength": len(data), "target": target})
+        blob.extend(data)
+        a = {"bufferView": len(views) - 1, "componentType": comp, "count": count, "type": typ}
+        if mn is not None: a["min"], a["max"] = mn, mx
+        accs.append(a)
+        return len(accs) - 1
+    for m, tris in groups.items():
+        if not tris: continue
+        keys, remap, index = [], {}, []
+        for t in tris:
+            if t not in remap: remap[t] = len(keys); keys.append(t)
+            index.append(remap[t])
+        pos = [vs[v] for v, _ in keys]
+        nor = [ns[n] for _, n in keys]
+        mn = [min(p[i] for p in pos) for i in range(3)]
+        mx = [max(p[i] for p in pos) for i in range(3)]
+        pa = add(b"".join(struct.pack("<3f", *p) for p in pos), 34962, 5126, len(pos), "VEC3", mn, mx)
+        na = add(b"".join(struct.pack("<3f", *n) for n in nor), 34962, 5126, len(nor), "VEC3")
+        ia = add(b"".join(struct.pack("<I", i) for i in index), 34963, 5125, len(index), "SCALAR")
+        metal = "metal" in m.lower()
+        materials.append({"name": m, "pbrMetallicRoughness": {"baseColorFactor": mats.get(m, [0.5, 0.5, 0.5]) + [1],
+                          "metallicFactor": 0.6 if metal else 0.1, "roughnessFactor": 0.45 if metal else 0.7}})
+        prims.append({"attributes": {"POSITION": pa, "NORMAL": na}, "indices": ia, "material": len(materials) - 1})
+    g = {"asset": {"version": "2.0"}, "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"name": name, "mesh": 0}],
+         "meshes": [{"primitives": prims}], "materials": materials, "accessors": accs, "bufferViews": views, "buffers": [{"byteLength": len(blob)}]}
+    while len(blob) % 4: blob.append(0)
+    js = json.dumps(g, separators=(",", ":")).encode()
+    js += b" " * (-len(js) % 4)
+    open(dst, "wb").write(struct.pack("<4sII", b"glTF", 2, 28 + len(js) + len(blob)) + struct.pack("<I4s", len(js), b"JSON") + js
+                          + struct.pack("<I4s", len(blob), b"BIN\0") + bytes(blob))
+    return rel
+
+
+def ndt_clips(out_dir):
+    """All the Animated Characters clips in one file: the bones (no mesh) and one named clip per animation file."""
+    out, views, accs, anims, nodes = bytearray(), [], [], [], None
+    for clip in NDT_CLIPS:
+        raw = open(os.path.join(SRC, KCH, "Animations/GLB format", clip + ".glb"), "rb").read()
+        n = struct.unpack("<I", raw[12:16])[0]
+        g, data = json.loads(raw[20:20 + n]), raw[28 + n:]
+        if nodes is None:
+            nodes = [{k: v for k, v in x.items() if k not in ("mesh", "skin")} for x in g["nodes"]]
+            scenes = g["scenes"]
+        seen = {}
+
+        def keep(i):
+            if i not in seen:
+                a = dict(g["accessors"][i])
+                v = g["bufferViews"][a["bufferView"]]
+                at, size = v.get("byteOffset", 0), v["byteLength"]
+                while len(out) % 4: out.append(0)
+                views.append({"buffer": 0, "byteOffset": len(out), "byteLength": size})
+                out.extend(data[at:at + size])
+                a["bufferView"] = len(views) - 1
+                accs.append(a)
+                seen[i] = len(accs) - 1
+            return seen[i]
+        for a in g["animations"]:
+            if a["name"].startswith("0."): continue  # the T-pose
+            samplers, channels = [], []
+            for c in a["channels"]:
+                if c["target"]["path"] == "scale": continue
+                s = a["samplers"][c["sampler"]]
+                samplers.append({"input": keep(s["input"]), "output": keep(s["output"]), "interpolation": s.get("interpolation", "LINEAR")})
+                channels.append({"sampler": len(samplers) - 1, "target": c["target"]})
+            anims.append({"name": clip, "samplers": samplers, "channels": channels})
+    j = {"asset": {"version": "2.0"}, "scene": 0, "scenes": scenes, "nodes": nodes, "animations": anims, "accessors": accs,
+         "bufferViews": views, "buffers": [{"byteLength": len(out)}]}
+    while len(out) % 4: out.append(0)
+    text = json.dumps(j, separators=(",", ":")).encode()
+    text += b" " * (-len(text) % 4)
+    glb = struct.pack("<4sII", b"glTF", 2, 28 + len(text) + len(out)) + struct.pack("<I4s", len(text), b"JSON") + text + struct.pack("<I4s", len(out), b"BIN\0") + bytes(out)
+    return save_file(out_dir, "clips.glb", glb)
+
+
+# people's outfits: the pack's skins, plus copies with recoloured clothes (the head block of the texture, skin and dark lines stay)
+NDT_SKIN_SRC = {
+    "adventurer": "kenney-chars-protagonists/Skins/adventurer.png", "criminal": "kenney-chars-protagonists/Skins/criminal-masculine.png",
+    "cyborg": "kenney-chars-protagonists/Skins/cyborg-feminine.png", "skaterF": "kenney-chars-protagonists/Skins/skater-feminine.png",
+    "skaterM": "kenney-chars-protagonists/Skins/skater-masculine.png", "humanF": "kenney-chars-retro/Skins/humanFemaleA.png",
+    "humanM": "kenney-chars-retro/Skins/humanMaleA.png", "survivor": "kenney-chars-survivors/Skins/survivorMaleB.png",
+}
+# id: (source, clothes colour or hue turn, skin tone factor)
+NDT_SKINS = {
+    "adventurer": ("adventurer", None, 1), "criminal": ("criminal", None, 1), "cyborg": ("cyborg", None, 1),
+    "skaterF": ("skaterF", None, 1), "skaterM": ("skaterM", None, 1), "humanF": ("humanF", None, 1), "humanM": ("humanM", None, 1),
+    "police": ("criminal", "#22336b", 1), "police2": ("humanM", "#22336b", 0.62), "swat": ("criminal", "#2a2e36", 0.8),
+    "gangRed": ("skaterM", "#b0242c", 0.62), "gangPurple": ("criminal", "#5d2a96", 1), "gangGreen": ("survivor", "#2f7a3a", 0.75),
+    "civ1": ("humanM", 0.33, 0.62), "civ2": ("humanM", 0.62, 1), "civ3": ("humanF", 0.45, 0.62), "civ4": ("humanF", 0.8, 1),
+    "civ5": ("skaterF", 0.5, 0.7), "civ6": ("skaterM", 0.25, 1), "civ7": ("adventurer", 0.55, 0.65), "civ8": ("cyborg", 0.3, 1),
+}
+
+
+def ndt_skin(sid):
+    import colorsys
+    src, clothes, tone = NDT_SKINS[sid]
+
+    def build(out_dir):
+        im = Image.open(os.path.join(SRC, NDT_SKIN_SRC[src])).convert("RGB").resize((256, 256), Image.LANCZOS)
+        if clothes is not None or tone != 1:
+            px = im.load()
+            target = None
+            if isinstance(clothes, str):
+                c = clothes.lstrip("#")
+                target = colorsys.rgb_to_hsv(*(int(c[i:i + 2], 16) / 255 for i in (0, 2, 4)))
+            for y in range(256):
+                for x in range(256):
+                    r, g, b = (v / 255 for v in px[x, y])
+                    h, s, v = colorsys.rgb_to_hsv(r, g, b)
+                    skin = (h < 0.11 or h > 0.97) and 0.2 < s < 0.75 and v > 0.45
+                    head = x < 0.62 * 256 and y < 0.47 * 256
+                    if skin:
+                        if tone != 1: r, g, b = colorsys.hsv_to_rgb(h, min(1, s * 1.08), v * tone)
+                    elif not head and v > 0.12 and clothes is not None:
+                        if target: r, g, b = colorsys.hsv_to_rgb(target[0], target[1] * (0.5 + 0.5 * s), min(1, target[2] * (0.45 + 0.9 * v)))
+                        else: r, g, b = colorsys.hsv_to_rgb((h + clothes) % 1, max(s, 0.35), v)
+                    px[x, y] = (round(r * 255), round(g * 255), round(b * 255))
+        buf = io.BytesIO()
+        im.save(buf, "PNG", optimize=True)
+        return save_file(out_dir, f"skin-{sid}.png", buf.getvalue())
+    return build
+
+
+# vehicles: GLBs made from two Sketchfab packs by scripts/ndt_cars_blender.py (run it with Blender first)
+NDT_VEHICLES = tuple(f"t{i:02d}" for i in range(11)) + ("police-sedan", "taxi", "ambulance", "fire-truck", "garbage-truck", "postvan",
+                                                        "rdservtruck", "towtruck", "citybus", "school-bus")
+NDT_PEOPLE = ("adventurer", "criminal", "cyborg", "skaterF", "skaterM", "humanF", "humanM", "police", "police2", "swat", "gangRed",
+              "gangPurple", "gangGreen", "civ1", "civ2", "civ3", "civ4", "civ5", "civ6", "civ7", "civ8")
+ROCKETBOX_MIT = """
+People: Microsoft Rocketbox avatar library (https://github.com/microsoft/Microsoft-Rocketbox), MIT License,
+cut down, re-textured and re-rigged for the game by scripts/ndt_people_blender.py:
+
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+"""
+NDT_BUNDLES = {
+    "city": [KC + f"building-{c}.glb" for c in "abcdefghijklmn"]
+    + [KC + f"building-skyscraper-{c}.glb" for c in "abcde"]
+    + [KC + n + ".glb" for n in ("detail-awning", "detail-awning-wide", "detail-parasol-a", "detail-parasol-b")]
+    + [KS + f"building-type-{c}.glb" for c in "abcdefghijklmnopqrstu"]
+    + [KS + n + ".glb" for n in ("fence-1x3", "fence-2x2", "fence-low", "tree-large", "tree-small", "planter", "driveway-short", "path-short")]
+    + [KR + n + ".glb" for n in ("road-straight", "road-crossroad", "road-crossroad-path", "road-intersection", "road-intersection-path", "road-bend",
+                                 "road-crossing", "road-end", "road-side", "tile-low", "tile-high", "tile-slant", "tile-slantHigh",
+                                 "light-square", "light-square-double", "light-curved", "light-curved-double", "traffic-light",
+                                 "road-sign-stop", "road-sign-street", "road-sign-warning", "construction-cone", "construction-barrier",
+                                 "construction-fence", "construction-light", "dumpster", "electricity-pole", "bridge-pillar")],
+    "cars": ["ndt-cars/glb/" + n + ".glb" for n in NDT_VEHICLES],
+    # people: Rocketbox avatars made by scripts/ndt_people_blender.py (run it with Blender first); one file per skin id
+    "people": ["ndt-people/" + n + ".glb" for n in NDT_PEOPLE],
+    "clips": ["ndt-people/clips-m.glb", "ndt-people/clips-f.glb"],
+    "guns": lambda: [obj_glb(n) for n in NDT_GUNS],  # converted from OBJ when packing
+}
+# the other cities' buildings and props: GLBs made by scripts/ndt_cities_blender.py (run it with Blender first); one bundle per city,
+# loaded only when that city is played; their file:// copies go to models/kit-bld-<city>.js
+NDT_CITIES = ("brick", "sunny", "retro", "harbor", "sprawl", "ruins", "west", "old", "frost")
+for _c in NDT_CITIES:
+    NDT_BUNDLES["bld-" + _c] = (lambda c=_c: sorted("ndt-cities/" + c + "/" + f for f in os.listdir(os.path.join(SRC, "ndt-cities", c)) if f.endswith(".glb")))
+
+
+def ndt_city_fp(out_dir):
+    """footprints (width, depth, height in metres) of every city model, for city.js: games/Neon Downtown/city-fp.js"""
+    fp = {c: json.load(open(os.path.join(SRC, "ndt-cities", c, "fp.json"))) for c in NDT_CITIES}
+    with open(os.path.join(os.path.dirname(out_dir), "city-fp.js"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("// Generated by scripts/pack_models.py from scripts/ndt_cities_blender.py: size of each city model in metres [width, depth, height].\n")
+        f.write("window.NDT_FP = " + json.dumps(fp, separators=(",", ":")) + ";\n")
+
 
 CREDIT_HEAD = "3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):\n"
 GAMES = {
+    "ndt": {"out": os.path.join(ROOT, "games", "Neon Downtown", "models"), "var": "NDT_KIT", "bundles": NDT_BUNDLES,
+            "cc_by": [("Traffic Car Pack by MaG80 [CC-BY 4.0] via Sketchfab, converted by scripts/ndt_cars_blender.py",
+                       "https://sketchfab.com/3d-models/traffic-car-pack-5e795b0adcda455d9f64cb02b83f8f90"),
+                      ("Generic civil service vehicles pack by Comrade1280 [CC-BY 4.0] via Sketchfab, converted by scripts/ndt_cars_blender.py",
+                       "https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465"),
+                      ("Cyber City by papptimus [CC-BY 4.0] via itch.io, sections stacked into towers by scripts/ndt_cities_blender.py",
+                       "https://papptimus.itch.io/cyber-city")],
+            "extra_credits": ROCKETBOX_MIT,
+            "split": "bld-", "post": ndt_city_fp,
+            "cc0": "- City Kit Commercial, City Kit Suburban, City Kit Roads, Retro Urban Kit, Holiday Kit by Kenney (www.kenney.nl)\n"
+                   "- Downtown City MegaKit, Medieval Village MegaKit, Ultimate Textured Building Pack by Quaternius (quaternius.com),\n"
+                   "  the modular pieces put together into buildings by scripts/ndt_cities_blender.py\n"
+                   "- City Builder Bits by Kay Lousberg (www.kaylousberg.com)\n"
+                   "- LowPoly Apocalyptic Buildings by Majadroid (majadroid.itch.io)\n"
+                   "- Low Poly Wild West by lowpolyassets (lowpolyassets.itch.io)\n"
+                   "- Horse: Ultimate Animated Animals by Quaternius (quaternius.com), clips renamed by scripts/ndt_horse_glb.py\n"
+                   "- Animations: Universal Animation Library by Quaternius (quaternius.com), retargeted by scripts/ndt_people_blender.py\n"
+                   "- Guns: Ultimate Gun Pack by Quaternius (quaternius.com), converted from OBJ by this script\n"
+                   "- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py\n"},
+    "nmd": {"out": os.path.join(ROOT, "games", "Neon Merge Drop", "models"), "var": "NMD_KIT", "bundles": NMD_BUNDLES, "cc_by": [],
+            "cc0": "- Factory Kit by Kenney (www.kenney.nl)\n"
+                   "- Block Bits by Kay Lousberg (www.kaylousberg.com)\n"
+                   "- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py\n"},
     "n2k": {"out": os.path.join(ROOT, "games", "Neon 2048", "models"), "var": "N2K_KIT", "bundles": N2K_BUNDLES, "cc_by": [],
             "cc0": "- Block Bits and Prototype Bits by Kay Lousberg (www.kaylousberg.com)\n"
                    "- Mini Arcade and Toy Car Kit by Kenney (www.kenney.nl)\n"
@@ -670,7 +930,7 @@ def bundle(name, sources, out_dir):
            "nodes": [], "meshes": [], "materials": [], "accessors": [], "bufferViews": [], "textures": [], "images": [],
            "samplers": [], "skins": [], "animations": []}
     blob = bytearray()
-    used_ext = set()
+    used_ext, req_ext = set(), set()
     seen_images = {}
 
     def add_view(data, extra=None):
@@ -691,6 +951,7 @@ def bundle(name, sources, out_dir):
             g, bins, base = load(os.path.join(SRC, path))
             model = os.path.splitext(os.path.basename(path))[0]
         used_ext.update(g.get("extensionsUsed", []))
+        req_ext.update(g.get("extensionsRequired", []))
 
         bv_map = {}
         image_views = {im["bufferView"] for im in g.get("images", []) if "bufferView" in im}
@@ -744,6 +1005,9 @@ def bundle(name, sources, out_dir):
                     p["indices"] = acc_map[p["indices"]]
                 if "material" in p:
                     p["material"] = mat_map[p["material"]]
+                draco = p.get("extensions", {}).get("KHR_draco_mesh_compression")
+                if draco:  # Draco-compressed mesh: its data sits in one buffer view
+                    draco["bufferView"] = bv_map[draco["bufferView"]]
                 if "targets" in p:
                     p["targets"] = [{k: acc_map[v] for k, v in t.items()} for t in p["targets"]]
             out["meshes"].append(me)
@@ -784,6 +1048,8 @@ def bundle(name, sources, out_dir):
             del out[k]
     if used_ext:
         out["extensionsUsed"] = sorted(used_ext)
+    if req_ext:
+        out["extensionsRequired"] = sorted(req_ext)
     out["buffers"] = [{"byteLength": len(blob)}]
     js = json.dumps(out, separators=(",", ":")).encode("utf-8")
     js += b" " * (-len(js) % 4)
@@ -801,20 +1067,32 @@ def pack(game):
     os.makedirs(out_dir, exist_ok=True)
     embedded = {}
     for name, sources in cfg["bundles"].items():
+        if callable(sources):
+            sources = sources()
         data = bundle(name, sources, out_dir)
-        embedded[name] = base64.b64encode(data).decode("ascii")
+        b64 = base64.b64encode(data).decode("ascii")
         print(f"{game}/{name}.glb  {len(sources)} models  {len(data) / 1024:.0f} KB")
+        if cfg.get("split") and name.startswith(cfg["split"]):
+            # its own file:// copy, loaded only when needed
+            with open(os.path.join(out_dir, "kit-" + name + ".js"), "w", encoding="utf-8", newline="\n") as f:
+                f.write("// Generated by scripts/pack_models.py: " + name + ".glb as base64, for pages opened from disk.\n")
+                f.write(f"(window.{cfg['var']}_X = window.{cfg['var']}_X || {{}})[" + json.dumps(name) + "] = " + json.dumps(b64) + ";\n")
+            continue
+        embedded[name] = b64
     for name, build in cfg.get("images", {}).items():
         embedded[name] = base64.b64encode(build(out_dir)).decode("ascii")
     with open(os.path.join(out_dir, "kit-data.js"), "w", encoding="utf-8", newline="\n") as f:
         f.write("// Generated by scripts/pack_models.py: the kit .glb files as base64, for pages opened from disk.\n")
         f.write(f"window.{cfg['var']} = " + json.dumps(embedded) + ";\n")
+    if cfg.get("post"):
+        cfg["post"](out_dir)
     text = CREDIT_HEAD + cfg["cc0"] + "Bundled and resized by scripts/pack_models.py.\n"
     if cfg["cc_by"]:
         v = cfg.get("cc_version", "4.0")
         text += (f"\nThese models are CC BY {v} (https://creativecommons.org/licenses/by/{v}/), changed for the game "
                  "(rebuilt, resized, materials converted, textures compressed):\n"
                  + "".join(f"- {t}\n  {u}\n" for t, u in cfg["cc_by"]))
+    text += cfg.get("extra_credits", "")
     with open(os.path.join(out_dir, "CREDITS.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
 

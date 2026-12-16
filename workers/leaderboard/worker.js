@@ -34,6 +34,10 @@ const GAMES = {
   "neon-hex-block-fit-daily": { min: 1, max: 10000000, lower: false }, // score on today's Daily Board (same pieces for everyone)
   "neon-2048": { min: 1, max: 10000000, lower: false }, // endless score
   "neon-2048-daily": { min: 1, max: 10000000, lower: false }, // score on today's Daily Board (same board for everyone)
+  "neon-merge-drop": { min: 1, max: 100000000, lower: false }, // endless score
+  "neon-merge-drop-daily": { min: 1, max: 100000000, lower: false }, // score on today's Daily Machine (same blocks for everyone)
+  "neon-downtown": { min: 1, max: 100000000, lower: false }, // Street Hustle score (8-minute free roam)
+  "neon-downtown-daily": { min: 1, max: 100000, lower: false }, // score on today's Daily Sprint (same checkpoints for everyone)
   "neondash":        { min: 1, max: 10000000, lower: false }, // Neon Dash (Soldier Runner) score
   "neon-runner-rush": { min: 1, max: 10000000, lower: false },
   "survivor-arena":  { min: 1, max: 10000000, lower: false },
