@@ -1,0 +1,45 @@
+3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):
+- City Kit Commercial, City Kit Suburban, City Kit Roads, Retro Urban Kit, Holiday Kit by Kenney (www.kenney.nl)
+- Downtown City MegaKit, Medieval Village MegaKit, Ultimate Textured Building Pack by Quaternius (quaternius.com),
+  the modular pieces put together into buildings by scripts/ndt_cities_blender.py
+- City Builder Bits by Kay Lousberg (www.kaylousberg.com)
+- LowPoly Apocalyptic Buildings by Majadroid (majadroid.itch.io)
+- Low Poly Wild West by lowpolyassets (lowpolyassets.itch.io)
+- Horse: Ultimate Animated Animals by Quaternius (quaternius.com), clips renamed by scripts/ndt_horse_glb.py
+- Animations: Universal Animation Library by Quaternius (quaternius.com), retargeted by scripts/ndt_people_blender.py
+- Guns: Ultimate Gun Pack by Quaternius (quaternius.com), converted from OBJ by this script
+- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py
+Bundled and resized by scripts/pack_models.py.
+
+These models are CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed for the game (rebuilt, resized, materials converted, textures compressed):
+- Traffic Car Pack by MaG80 [CC-BY 4.0] via Sketchfab, converted by scripts/ndt_cars_blender.py
+  https://sketchfab.com/3d-models/traffic-car-pack-5e795b0adcda455d9f64cb02b83f8f90
+- Generic civil service vehicles pack by Comrade1280 [CC-BY 4.0] via Sketchfab, converted by scripts/ndt_cars_blender.py
+  https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465
+- Cyber City by papptimus [CC-BY 4.0] via itch.io, sections stacked into towers by scripts/ndt_cities_blender.py
+  https://papptimus.itch.io/cyber-city
+
+People: Microsoft Rocketbox avatar library (https://github.com/microsoft/Microsoft-Rocketbox), MIT License,
+cut down, re-textured and re-rigged for the game by scripts/ndt_people_blender.py:
+
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
