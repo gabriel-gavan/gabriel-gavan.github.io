@@ -1,197 +1,197 @@
 {
-  "updated": "2026-12-16T08:32:26.031Z",
+  "updated": "2026-12-16T21:03:20.196Z",
   "items": [
     {
-      "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
-      "summary": "Ransomware gangs are now actively exploiting a VMware Tools authentication bypass flaw, the US Cybersecurity and Infrastructure Security Agency (CISA) warned on Tuesday. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-16T08:29:14.000Z"
-    },
-    {
-      "title": "Insurance giant MetLife discloses breach of groups benefits portals",
-      "summary": "MetLife, one of the world's largest financial services companies, confirmed Tuesday that it was forced to take some of its systems offline after a breach of its US group benefits…",
-      "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-16T07:19:18.000Z"
-    },
-    {
-      "title": "Vanta lays off 16% of staff, CEO says company got more sluggish as it grew",
-      "summary": "Vanta said that as the company doubled headcount, it didn't see the revenue growth it expected.",
-      "url": "https://techcrunch.com/2026/12/15/vanta-lays-off-%16-of-staff-ceo-says-company-got-more-sluggish-as-it-grew/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-16T06:45:18.000Z"
-    },
-    {
-      "title": "Panel Cutout Dimensions for USB, RJ45, M12, DB9 and XLR Connectors",
-      "summary": "",
-      "url": "https://mm7382.github.io/pec-ai-agent-training/connector-panel-cutouts.html",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-16T06:03:57.000Z"
-    },
-    {
-      "title": "I don't want to brag but I solved cell phones in the classroom",
-      "summary": "",
-      "url": "https://jaywamsted.substack.com/p/i-dont-want-to-brag-but-i-solved",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-16T04:54:00.000Z"
-    },
-    {
-      "title": "NASA probe reveals a heliosphere structure we've never seen before",
-      "summary": "NASA's Interstellar Mapping and Acceleration Probe (IMAP) has already made new discoveries about the heliosphere, six months after starting its mission.",
-      "url": "https://www.engadget.com/2347525/nasa-imap-reveals-heliosphere-filament/",
+      "title": "The risks of giving ChatGPT access to your computer",
+      "summary": "Thinking about letting ChatGPT run your computer? OpenAI's Skydive is fast and impressive but it comes with security and privacy concerns worth knowing first.",
+      "url": "https://www.engadget.com/2348384/risks-giving-chatgpt-computer-access/",
       "source": "Engadget",
       "topic": "tech",
-      "date": "2026-12-16T04:43:02.000Z"
+      "date": "2026-12-16T21:00:00.000Z"
     },
     {
-      "title": "Meta brings Muse to India after forcing Instinct off WhatsApp",
-      "summary": "Muse app will be available only on iOS in India at launch",
-      "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
+      "title": "OpenCode – Degraded Performance",
+      "summary": "",
+      "url": "https://opencode.ai/status/",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-16T20:58:30.000Z"
+    },
+    {
+      "title": "State AGs say they don’t need new laws to rein in frontier AI",
+      "summary": "Four state attorneys general are invoking longstanding negligence, public nuisance, and other laws to halt potentially dangerous frontier AI development, rather than waiting for…",
+      "url": "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/",
       "source": "TechCrunch",
       "topic": "tech",
-      "date": "2026-12-16T03:42:00.000Z"
+      "date": "2026-12-16T20:48:54.000Z"
     },
     {
-      "title": "Google makes Gemini's ability to do 'repetitive tasks' on Mac available to free users",
-      "summary": "Google Gemini's 'Computer Use' feature on Mac doesn't require a paid subscription anymore.",
-      "url": "https://www.engadget.com/2347493/google-gemini-computer-use-mac-app-free-users/",
+      "title": "Muse is starting to roll out to Meta's smart glasses but it can't do everything Meta AI can",
+      "summary": "You'll have to choose between Meta's two AI assistants on the company's smartglasses.",
+      "url": "https://www.engadget.com/2348587/muse-is-starting-to-roll-out-to-meta-smart-glasses/",
       "source": "Engadget",
       "topic": "tech",
-      "date": "2026-12-16T03:15:56.000Z"
+      "date": "2026-12-16T20:46:19.000Z"
     },
     {
-      "title": "Scientists discover the brain’s secret weapon against cancer",
-      "summary": "Scientists have discovered that the brain may possess a natural defense against aggressive brain tumors. While previous research has shown that certain types of brain activity can…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261211205622.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-16T03:15:28.000Z"
+      "title": "Resy dining reservation service taken offline after security incident",
+      "summary": "Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-16T20:46:03.000Z"
     },
     {
-      "title": "Sky blue is the future of LG’s RGB LED TVs",
-      "summary": "LG will show the next evolution of its RGB LED TVs at CES 2027, and it's sky blue. The 116-inch Quad Color Micro RGB AI MRGB99 TV (that's a mouthful) will include a cyan light…",
-      "url": "https://www.theverge.com/tech/1057184/lg-quad-color-announcement-ces-2027",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-16T01:00:00.000Z"
-    },
-    {
-      "title": "NASA’s Roman Space Telescope “turns off” a star in stunning technological breakthrough",
-      "summary": "NASA’s Roman Space Telescope has demonstrated an extraordinary ability to block more than 99.9999% of a star’s light, potentially revealing distant planets previously impossible…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261212012812.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-16T00:19:24.000Z"
-    },
-    {
-      "title": "FDA approves unproven blood test for multiple cancers; experts wary",
-      "summary": "The $800 test raises concerns about scary false positives and dangerous false negatives.",
-      "url": "https://arstechnica.com/health/2026/12/fda-approves-unproven-blood-test-for-multiple-cancers-experts-wary/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-15T23:33:33.000Z"
-    },
-    {
-      "title": "Steam Replay returns to shame us with the number of hours we spent in idle and incremental games",
-      "summary": "Look, having Spirit City: Lofi Sessions on in the background all day makes me more productive, I swear.",
-      "url": "https://www.pcgamer.com/software/platforms/steam-replay-returns-to-shame-us-with-the-number-of-hours-we-spent-in-idle-and-incremental-games/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-15T23:32:02.000Z"
-    },
-    {
-      "title": "Craft the visage of your victim's friend by stealing bits of bystanders' faces in SKINFACE, a horror-thriller hitman game that's due out…",
-      "summary": "Imagine you have no face. This may honestly be a fairly simple task if you've never once looked in a mirror or had a photo taken of yourself, but imagine it all the same. Now…",
-      "url": "https://www.rockpapershotgun.com/craft-the-visage-of-your-victims-friend-by-stealing-bits-of-bystanders-faces-in-skinface-a-horror-thriller-hitman-game-thats-due-out-next-month",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-15T22:53:50.000Z"
-    },
-    {
-      "title": "'We seriously considered shutting the company down': 1047 Games founders lay out what went wrong with Splitgate 2, that 'Make FPS Great…",
-      "summary": "Matchmaking is coming back to Splitgate, Arena Reloaded, and Empulse, new projects \"across multiple genres\" are being prototyped, and some lessons have been learned.",
-      "url": "https://www.pcgamer.com/games/fps/we-seriously-considered-shutting-the-company-down-1047-games-founders-lay-out-what-went-wrong-with-splitgate-2-that-make-fps-great-again-hat-and-where-they-go-from-here/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-15T22:25:04.000Z"
-    },
-    {
-      "title": "Half Grip is a roguelike racer shooter hybrid that only lets you use one hand to drive, shoot and flip off your competitors",
-      "summary": "The problem with racing games, be they sims, arcade or otherwise, is that it can be pretty hard to innovate on. A lot of them just kind of default to \"hold down a button to go…",
-      "url": "https://www.rockpapershotgun.com/half-grip-is-a-roguelike-racer-shooter-hybrid-that-only-lets-you-use-one-hand-to-drive-shoot-and-flip-off-your-competitors",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-15T21:47:30.000Z"
-    },
-    {
-      "title": "Gemini’s computer use is now free on Mac",
-      "summary": "Google says you can have Gemini handle tedious or repetitive tasks on your desktop now that computer use is available for free in the macOS Gemini app. It works in a background…",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-15T21:45:14.000Z"
-    },
-    {
-      "title": "Border Patrol Agent Charged With Murder in Alex Pretti’s Killing",
-      "summary": "The Hennepin County Attorney’s Office in Minnesota announced charges on Tuesday against Jesus Ochoa, nearly a year after the shooting death of the 37-year-old nurse in Minneapolis.",
-      "url": "https://www.wired.com/story/border-patrol-agent-charged-with-murder-in-alex-prettis-killing/",
+      "title": "My AI Agents Are Starting to Anticipate My Needs And I’m Scared",
+      "summary": "AI agents are becoming scary-smart, extremely capable, and proactive. The race is on to take control of them.",
+      "url": "https://www.wired.com/story/my-ai-agents-are-anticipating-my-needs-help/",
       "source": "Wired",
       "topic": "tech",
-      "date": "2026-12-15T20:01:22.000Z"
+      "date": "2026-12-16T20:45:00.000Z"
     },
     {
-      "title": "Texas lawmakers beg Trump for \"Operation Warp Speed approach\" to screwworm surge",
-      "summary": "Cases of the parasitic flies have tripled since the start of November.",
-      "url": "https://arstechnica.com/health/2026/12/texas-lawmakers-beg-trump-for-operation-warp-speed-approach-to-screwworm-surge/",
+      "title": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
+      "summary": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to…",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-16T20:42:34.000Z"
+    },
+    {
+      "title": "UC Berkeley professor launches platform to help academics protect and publish their work in the AI age",
+      "summary": "Astronomy professor Josh Bloom has built an AI-friendly platform that allows academics to publish more papers faster -- without worrying that AI labs will snoop on their work.",
+      "url": "https://techcrunch.com/2026/12/16/uc-berkeley-professor-launches-platform-to-help-academics-protect-and-publish-their-work-in-the-ai-age/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-16T20:40:08.000Z"
+    },
+    {
+      "title": "Muse Ember 1.1",
+      "summary": "",
+      "url": "https://dev.meta.ai/models/muse-ember",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-16T20:31:53.000Z"
+    },
+    {
+      "title": "This compact 45W power bank with two built-in cables is down to $30",
+      "summary": "Whether you’re looking to travel light over the holidays or just slim down your everyday carry, a portable charger with built-in cables is a very useful accessory to have. Now…",
+      "url": "https://www.theverge.com/gadgets/1057643/baseus-picogo-ar11-power-bank-two-usb-c-cablesdeal-sale",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-16T20:30:00.000Z"
+    },
+    {
+      "title": "Marathon is getting a free 'Starter Edition' in early 2027",
+      "summary": "The Marathon Starter Edition is slated to go live in March alongside the big Evolved update.",
+      "url": "https://www.pcgamer.com/games/fps/marathon-is-getting-a-free-starter-edition-in-early-2027/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-16T20:25:45.000Z"
+    },
+    {
+      "title": "Apple Vision Pro availability has reportedly dried up at most of Apple’s stores",
+      "summary": "The Vision Pro is no longer available for pickup at nearly all of Apple's US stores, Bloomberg reports, signaling Apple may be \"scaling back\" and turning its attention to smart…",
+      "url": "https://www.theverge.com/tech/1057759/apple-vision-pro-low-supply",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-16T20:21:56.000Z"
+    },
+    {
+      "title": "LG TV firmware suggests performance tuned for reviews site, not real-life content",
+      "summary": "LG explains why its TV firmware mentions reviews-site \"RTINGS.\"",
+      "url": "https://arstechnica.com/gadgets/2026/12/lg-tv-firmware-suggests-performance-tuned-for-reviews-site-not-real-life-content/",
       "source": "Ars Technica",
       "topic": "tech",
-      "date": "2026-12-15T19:44:38.000Z"
+      "date": "2026-12-16T19:46:55.000Z"
     },
     {
-      "title": "Tesla Driver Assistance Gets the Green Light in Europe—With a More Honest Name",
-      "summary": "The automaker’s “Full Self-Driving (Supervised)” feature can’t drive itself. So it’s now called “Assisted Driving” in Europe.",
-      "url": "https://www.wired.com/story/tesla-driver-assistance-gets-the-green-light-in-europe-with-a-more-honest-name/",
+      "title": "Google reverses decision to disable search in schools that reject its AI tools after FTC hits it with a $1 billion fine",
+      "summary": "Google reverses decision to disable search for schools that reject its AI tools after FTC hits it with a $1 billion fine.",
+      "url": "https://www.pcgamer.com/software/ai/google-reverses-decision-to-disable-search-in-schools-that-reject-its-ai-tools-after-ftc-hits-it-with-a-usd1-billion-fine/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-16T19:40:48.000Z"
+    },
+    {
+      "title": "The Playdate is being restocked, relaunched and, unlike most hardware, reducing its price, while getting eight new games in 'Season Zero'",
+      "summary": "I can't believe that I just wrote that the price of a piece of tech has lowered, but it's the truth. Crank-featuring handheld console Playdate creators Panic have announced…",
+      "url": "https://www.rockpapershotgun.com/the-playdate-is-being-restocked-relaunched-and-unlike-most-hardware-reducing-its-price-while-getting-eight-new-games-in-season-zero",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-16T19:00:00.000Z"
+    },
+    {
+      "title": "Marathon's Free Starter Edition launches next year and gives players an \"easy entry point,\" Bungie reveals",
+      "summary": "Bungie has just announced Marathon's Free Starter Edition, which is an easy way for newcomers to dip their toes into the game. As Bungie tries to give its struggling extraction…",
+      "url": "https://www.eurogamer.net/marathon-free-starter-edition-reveal",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-16T18:56:30.000Z"
+    },
+    {
+      "title": "Russia lured foreigners to fight in Ukraine using Silicon Valley's AI tools",
+      "summary": "US tech firms found Russian recruiters using their AI and social media tools.",
+      "url": "https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-16T18:47:34.000Z"
+    },
+    {
+      "title": "Pragmata has sold over 3 million copies so far, continuing Capcom's generational hot streak",
+      "summary": "Capcom's generational hot streak reached a boiling point this year. Case in point, the publisher today announced that its action-adventure game Pragmata has sold over 3m copies…",
+      "url": "https://www.eurogamer.net/pragmata-sold-over-3-million-capcom",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-16T18:27:00.000Z"
+    },
+    {
+      "title": "Star Wars: Knights of the Old Republic remake devs Saber were reportedly asked to pay to keep their trailer in the Game Awards after it…",
+      "summary": "Prior to least week's Geoff Awards, a trailer and other material about Saber Interactive's Star Wars: Knights of the Old Republic Remake leaked prematurely via a Microsoft Store…",
+      "url": "https://www.rockpapershotgun.com/star-wars-knights-of-the-old-republic-remake-devs-saber-were-reportedly-asked-to-pay-to-keep-their-trailer-in-the-game-awards-after-it-leaked",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-16T18:00:00.000Z"
+    },
+    {
+      "title": "Bots have taken over the internet. The data confirms it",
+      "summary": "The internet has never been busier, but at the same time it feels awfully lonely out there. That might be because bots now outnumber humans for the first time. That’s the headline…",
+      "url": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/",
+      "source": "MIT Technology Review",
+      "topic": "ai",
+      "date": "2026-12-16T14:00:00.000Z"
+    },
+    {
+      "title": "Parents Fighting for Coverage of Mysterious Conditions Have Found an Ally in MAHA",
+      "summary": "Families pushing for insurance coverage for hard-to-diagnose or obscure illnesses are gaining traction in statehouses and in the Trump administration. But the help only goes so…",
+      "url": "https://www.wired.com/story/parents-fighting-for-coverage-of-mysterious-conditions-have-found-an-ally-in-maha/",
       "source": "Wired",
       "topic": "tech",
-      "date": "2026-12-15T19:03:50.000Z"
+      "date": "2026-12-16T13:57:42.000Z"
     },
     {
-      "title": "The Rockstar employment tribunal: when might we hear a verdict, what happens next, and what could its outcomes mean?",
-      "summary": "A year ago, 34 people were suddenly fired from Grand Theft Auto 6 maker Rockstar . They were marched from the office - 31 from Rockstar North in Scotland - without much…",
-      "url": "https://www.eurogamer.net/rockstar-tribunal-fired-gta-6-employees-iwgb-verdict-possible-outcomes",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-15T15:43:10.000Z"
-    },
-    {
-      "title": "World of Warcraft just got a new executive producer, and his first major change is to kill the disastrous eight week patch cadence",
-      "summary": "World of Warcraft's new executive producer Ion Hazzikostas has announced an end to the 8-week update cadence that has been in place for Blizzard's popular MMO. This comes…",
-      "url": "https://www.eurogamer.net/world-of-warcraft-executive-producer-kills-8-week-patch-cadence",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-15T12:51:30.000Z"
-    },
-    {
-      "title": "AI taught robots to think. Now they need to learn to move.",
-      "summary": "Today’s robots are great at planning, but they fail to execute these plans reliably or fast enough. No amount of semantic understanding, internet data, or videos of people doing…",
-      "url": "https://www.technologyreview.com/2026/12/15/1152972/robots-learn-to-move/",
+      "title": "Modernizing enterprise infrastructure for AI",
+      "summary": "For 15 years, cloud-first was the prevailing approach for enterprise IT. The presumption was that new workloads belonged in the cloud, unless there was a compelling exception. But…",
+      "url": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/",
       "source": "MIT Technology Review",
       "topic": "ai",
-      "date": "2026-12-15T08:24:23.000Z"
+      "date": "2026-12-16T13:30:00.000Z"
     },
     {
-      "title": "We might be easier to clone than we think",
-      "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. In October, I had a lovely yet unsettling…",
-      "url": "https://www.technologyreview.com/2026/12/14/1152838/the-ai-clone-economy/",
-      "source": "MIT Technology Review",
-      "topic": "ai",
-      "date": "2026-12-14T18:07:49.000Z"
+      "title": "146,000-year-old discovery reveals the hidden genius of ancient humans",
+      "summary": "Scientists have discovered that sophisticated stone tools in central China date back 146,000 years, revealing unexpectedly advanced technological abilities among ancient humans…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261216061748.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-16T12:38:32.000Z"
+    },
+    {
+      "title": "Ancient Roman scrolls buried by Mount Vesuvius may finally reveal their secrets",
+      "summary": "Ancient Roman scrolls buried nearly 2,000 years ago by the eruption of Mount Vesuvius may finally reveal their long-lost secrets thanks to a combination of X-ray technology…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261214013834.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-16T12:15:43.000Z"
     }
   ]
 }
