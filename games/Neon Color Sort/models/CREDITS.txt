@@ -1,0 +1,40 @@
+3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):
+- Potion Bottles and Cauldron by Quaternius (poly.pizza/m/WJxYta4Z96, poly.pizza/m/7qbuf1TS8C, poly.pizza/m/QaWJOPa6Gt)
+- Jars by Kay Lousberg (poly.pizza/m/ubNPKDn2yH), Block Bits by Kay Lousberg (www.kaylousberg.com)
+- Food Kit, Furniture Kit, Space Kit, Pirate Kit, Holiday Kit, Platformer Kit by Kenney (www.kenney.nl)
+- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py
+Bundled and resized by scripts/pack_models.py.
+
+These models are CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), changed for the game (rebuilt, resized, materials converted, textures compressed):
+- Test tube by Jakob Hippe [CC-BY] via Poly Pizza
+  https://poly.pizza/m/1F33UFXOEau
+- Potion Holder by CreativeTechLab [CC-BY] via Poly Pizza
+  https://poly.pizza/m/ofsMZsx7Lj
+- Lab Table by Ali12 [CC-BY] via Poly Pizza
+  https://poly.pizza/m/NyeiCAto3N
+- Lab Desk by Colonel Cthulu [CC-BY] via Poly Pizza
+  https://poly.pizza/m/6KxaD6I6I48
+- Microscope by Username12 [CC-BY] via Poly Pizza
+  https://poly.pizza/m/q9zNs4U5NG
+- Blocks Lab Equipment by Don Carson [CC-BY] via Poly Pizza
+  https://poly.pizza/m/atB26Z6BPd0
+- Lab Equipment by matt bower [CC-BY] via Poly Pizza
+  https://poly.pizza/m/fSWYfMERNak
+- Erlenmeyer flask by Poly by Google [CC-BY] via Poly Pizza
+  https://poly.pizza/m/eqIGxcsBe1V
+- Erlenmeyer flask by Poly by Google [CC-BY] via Poly Pizza
+  https://poly.pizza/m/advGpqPqy0P
+- Beaker by Poly by Google [CC-BY] via Poly Pizza
+  https://poly.pizza/m/a6fAmpBmWHM
+- Science Tubes by Ryan Donaldson [CC-BY] via Poly Pizza
+  https://poly.pizza/m/6TUXVb_x88c
+- Vial by Zsky [CC-BY] via Poly Pizza
+  https://poly.pizza/m/k30J7p2H1i
+- Potion Green by CreativeTechLab [CC-BY] via Poly Pizza
+  https://poly.pizza/m/Rf3yt7NqwC
+- Jar Shelf by Don Carson [CC-BY] via Poly Pizza
+  https://poly.pizza/m/1-U0qgqSDp_
+- wizard table by mario tofani [CC-BY] via Poly Pizza
+  https://poly.pizza/m/fpd7imG8Vxa
+- Magic Potions by MiniPoly [CC-BY] via Poly Pizza
+  https://poly.pizza/m/hTi0qwDwEF

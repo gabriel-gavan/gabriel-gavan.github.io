@@ -38,6 +38,14 @@ const GAMES = {
   "neon-merge-drop-daily": { min: 1, max: 100000000, lower: false }, // score on today's Daily Machine (same blocks for everyone)
   "neon-downtown": { min: 1, max: 100000000, lower: false }, // Street Hustle score (8-minute free roam)
   "neon-downtown-daily": { min: 1, max: 100000, lower: false }, // score on today's Daily Sprint (same checkpoints for everyone)
+  "neon-trio-match": { min: 1, max: 10000000, lower: false }, // Rush score
+  "neon-trio-match-daily": { min: 10, max: 3600, lower: true }, // seconds to clear today's Daily Pile (same pile for everyone)
+  "neon-mahjong": { min: 1, max: 10000000, lower: false }, // Rush score
+  "neon-mahjong-daily": { min: 5, max: 3600, lower: true }, // seconds to clear today's Daily Deal (same layout for everyone)
+  "neon-color-sort": { min: 1, max: 10000000, lower: false }, // Rush score
+  "neon-color-sort-daily": { min: 5, max: 999, lower: true }, // pours to sort today's Daily Mix (same tubes for everyone)
+  "neon-bolts-nuts": { min: 1, max: 10000000, lower: false }, // Rush score
+  "neon-bolts-nuts-daily": { min: 5, max: 999, lower: true }, // moves to sort today's Daily Bolt-Up (same bolts for everyone)
   "neondash":        { min: 1, max: 10000000, lower: false }, // Neon Dash (Soldier Runner) score
   "neon-runner-rush": { min: 1, max: 10000000, lower: false },
   "survivor-arena":  { min: 1, max: 10000000, lower: false },

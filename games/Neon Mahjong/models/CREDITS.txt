@@ -1,0 +1,16 @@
+3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):
+- Lantern and Hanging Lantern by Kay Lousberg (poly.pizza/m/CtHBJ1ufeW, poly.pizza/m/3jzk3YShv1), Block Bits by Kay Lousberg (www.kaylousberg.com)
+- Furniture Kit, Platformer Kit, Survival Kit, Holiday Kit by Kenney (www.kenney.nl)
+- faces.png: riichi-mahjong-tiles by FluffyStuff (github.com/FluffyStuff/riichi-mahjong-tiles, public domain / CC0)
+- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py
+Bundled and resized by scripts/pack_models.py.
+
+These models are CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), changed for the game (rebuilt, resized, materials converted, textures compressed):
+- Pagoda by Poly by Google [CC-BY] via Poly Pizza
+  https://poly.pizza/m/1zS7ucaAd4J
+- Bamboo by Poly by Google [CC-BY] via Poly Pizza
+  https://poly.pizza/m/auVD_m-ugF0
+- Japanese Torii by Jacques Fourie [CC-BY] via Poly Pizza
+  https://poly.pizza/m/cXyQGUwmlA5
+- red lantern by Sophie Kim [CC-BY] via Poly Pizza
+  https://poly.pizza/m/7PZhxLFiGc2
