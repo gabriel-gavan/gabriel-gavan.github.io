@@ -1,133 +1,181 @@
 {
-  "updated": "2026-12-17T13:00:27.472Z",
+  "updated": "2026-12-17T22:04:11.586Z",
   "items": [
     {
-      "title": "Marathon's getting a free starter edition next year, as Bungie continue trying to make it easier to get your mates into running",
-      "summary": "Marathon will be getting a trimmed back free version in March 2027, as Bungie carry on trying to juice up its player numbers by making the shooter a more attractive proposition…",
-      "url": "https://www.rockpapershotgun.com/marathons-getting-a-free-starter-edition-next-year-as-bungie-continue-trying-to-make-it-easier-to-get-your-mates-into-running",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-17T12:49:50.000Z"
-    },
-    {
-      "title": "TikTok fined $2 billion by the EU over its 'addictive design'",
-      "summary": "The EU has fined TikTok $2 billion for its addictive design.",
-      "url": "https://www.engadget.com/2349011/tiktok-fined-2-billion-by-the-eu-for-its-addictive-design/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-17T12:45:19.000Z"
-    },
-    {
-      "title": "It’s not just you, some Windows updates are getting to 99% and failing this month",
-      "summary": "There is a workaround, though.",
-      "url": "https://www.pcgamer.com/software/windows/its-not-just-you-some-windows-updates-are-getting-to-99-percent-and-failing-this-month/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-17T12:43:33.000Z"
-    },
-    {
-      "title": "Hinterland just released the first gameplay footage of The Long Dark 2, and building a fire looks so complicated that I'm definitely going…",
-      "summary": "It's a bit chilly outside in Hinterland's survival sequel.",
-      "url": "https://www.pcgamer.com/games/survival-crafting/hinterland-just-released-the-first-gameplay-footage-of-the-long-dark-2-and-building-a-fire-looks-so-complicated-that-im-definitely-going-to-freeze-to-death/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-17T12:41:30.000Z"
-    },
-    {
-      "title": "After being snubbed in The Witcher 3, CD Projekt Red is doing Iorveth justice and making him a key character in The Witcher 4",
-      "summary": "Aside from Lady Gaga's reveal as Orellia , arguably the biggest The Witcher 4 news from The Game Awards 2026 was the return of Iorveth (Iorweth), the Elven rebel who played a…",
-      "url": "https://www.eurogamer.net/the-witcher-4-iorveth-returns-cd-projekt-red",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-17T12:39:30.000Z"
-    },
-    {
-      "title": "VPN provider Windscribe is moving out of Canada after surveillance law passes",
-      "summary": "Windscribe, a no-logs VPN provider, is not willing to risk the Canadian government forcing it to collect user metadata.",
-      "url": "https://www.engadget.com/2349007/vpn-provider-windscribe-is-moving-out-of-canada-after-surveillance-law-passes/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-17T12:34:21.000Z"
-    },
-    {
-      "title": "The Long Dark 2's new fire system is a cut above most survival games, and I already adore it even though it's going to get me killed",
-      "summary": "The Long Dark developers Hinterland have released the first chunky in-game footage of their survival sim sequel, Blackfrost: The Long Dark 2. Echoing the original game's…",
-      "url": "https://www.rockpapershotgun.com/the-long-dark-2s-new-fire-system-is-a-cut-above-most-survival-games-and-i-already-adore-it-even-though-its-going-to-get-me-killed",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-17T12:30:00.000Z"
-    },
-    {
-      "title": "Microsoft: Users may need to reinstall Windows to fix update failures",
-      "summary": "Microsoft says users may need to reinstall Windows to resolve a known issue that causes failures when installing the December 2026 security update. [...]",
-      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-update-failures-may-require-a-windows-reinstall/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-17T12:21:42.000Z"
-    },
-    {
-      "title": "ESA member states approve 1% of funding required for human spaceflight program",
-      "summary": "The real decision on whether Europe will pursue its own human spaceflight program will come in 2028.",
-      "url": "https://arstechnica.com/space/2026/12/esa-member-states-approve-1-of-funding-required-for-human-spaceflight-program/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-17T12:15:24.000Z"
-    },
-    {
-      "title": "Open models had a moment this year: Here's what you need to know about them.",
-      "summary": "Experts explain why open models don’t work quite like open source software.",
-      "url": "https://arstechnica.com/ai/2026/12/open-models-had-a-moment-this-year-heres-what-you-need-to-know-about-them/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-17T12:00:05.000Z"
-    },
-    {
-      "title": "Tesla spent 2026 quietly quitting the car business",
-      "summary": "When Elon Musk took the stage at Tesla's annual shareholder meeting in Austin, Texas, earlier this month, he was flanked by two of the newest members of the family: the revamped…",
-      "url": "https://www.theverge.com/transportation/1056399/tesla-2026-quitting-car-business-elon-musk-robots-cybercab",
+      "title": "Googlebooks are getting a new Apps Lab for running Linux apps",
+      "summary": "Googlebooks just got an early preview of a new Apps Lab feature that lets you run Linux apps in their own windows alongside native Android apps, rather than going through the…",
+      "url": "https://www.theverge.com/tech/1058677/googlebooks-linux-apps-lab",
       "source": "The Verge",
       "topic": "tech",
-      "date": "2026-12-17T12:00:00.000Z"
+      "date": "2026-12-17T22:00:03.000Z"
     },
     {
-      "title": "A Zero-Click Spyware Attack Could Use Friend Requests to Hack Your WeChat",
-      "summary": "Now-patched vulnerabilities potentially exposed WeChat’s 1.4 billion users to a remote attack that new research ties to the spyware firm Candiru.",
-      "url": "https://www.wired.com/story/a-malicious-friend-request-could-hack-wechat-accounts-with-zero-clicks/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-17T12:00:00.000Z"
-    },
-    {
-      "title": "Meet the Nigerian Creators Posting Fake Celebrity AI Gossip for Rage Clicks",
-      "summary": "Slop-driven accounts are trying to monetize viral lies about famous people. One creator tells WIRED he feels bad about it—the other says it’s not his problem that people don’t…",
-      "url": "https://www.wired.com/story/meet-the-nigerian-creators-posting-fake-celebrity-ai-gossip-for-rage-clicks/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-17T11:45:00.000Z"
-    },
-    {
-      "title": "Google is limiting Search results for users who aren’t signed in",
-      "summary": "Google is limiting access to Search for people who aren't signed into a Google account. As reported by Search Engine Roundtable, and confirmed by our own testing, Google Search…",
-      "url": "https://www.theverge.com/tech/1057988/google-is-limiting-search-results-for-users-who-arent-signed-in",
+      "title": "Congress found a guy they’re madder at than Jensen Huang",
+      "summary": "Commerce Secretary Howard Lutnick confronted a skeptical - and often openly contemptuous - bipartisan panel of senators with \"LFG\" energy. But over three hours, his attempt to…",
+      "url": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing",
       "source": "The Verge",
       "topic": "tech",
-      "date": "2026-12-17T11:26:21.000Z"
+      "date": "2026-12-17T21:56:23.000Z"
     },
     {
-      "title": "Microsoft: Windows IIS2Bleed flaw now exploited in attacks",
-      "summary": "Microsoft warned customers on Wednesday that attackers are now exploiting a high-severity flaw recently patched in the Windows HTTP.sys kernel driver. [...]",
-      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/",
+      "title": "OpenAI reportedly delays smart speaker as it mulls potential business use",
+      "summary": "OpenAI canceled plans to unveil the gadget this year.",
+      "url": "https://arstechnica.com/gadgets/2026/12/openai-reportedly-delays-smart-speaker-as-it-mulls-potential-business-use/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-17T21:45:45.000Z"
+    },
+    {
+      "title": "AI companies said the quiet part out loud",
+      "summary": "",
+      "url": "https://coryalthoff.com/essays/ai-companies-finally-said-the-quiet-part-out-loud",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-17T21:33:07.000Z"
+    },
+    {
+      "title": "Why Do Feds Care About AI Researchers’ Sex Lives?",
+      "summary": "This week on “Uncanny Valley,” we unpack unexpected hurdles to security clearances, AI anxiety at the G20 Summit, and Howard Lutnick’s Senate hearing—and answer listeners’…",
+      "url": "https://www.wired.com/story/uncanny-valley-podcast-why-do-feds-care-about-ai-researchers-sex-lives/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-17T21:19:42.000Z"
+    },
+    {
+      "title": "Paradox employees told to embrace AI or else: 'Be ready to show where AI is part of your work and to explain where it is not'",
+      "summary": "Strategy publisher doubles down on AI use following recent controversy, mandating it company-wide.",
+      "url": "https://www.pcgamer.com/software/ai/paradox-employees-told-to-embrace-ai-or-else-be-ready-to-show-where-ai-is-part-of-your-work-and-to-explain-where-it-is-not/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-17T21:04:26.000Z"
+    },
+    {
+      "title": "VW spinoff Scout Motors will build an off-road Audi for the US market",
+      "summary": "The announcement Thursday marks a new role for Scout Motors as a contract manufacturer.",
+      "url": "https://techcrunch.com/2026/12/17/vw-spinoff-scout-motors-will-build-an-off-road-audi-for-the-us-market/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-17T21:03:48.000Z"
+    },
+    {
+      "title": "'This is going to be a bloodbath': WoW: Forever's upcoming permadeath mode has players worried Blizzard is dropping it too early",
+      "summary": "The hardcore ruleset is available for testing right now before it launches next year.",
+      "url": "https://www.pcgamer.com/games/world-of-warcraft/this-is-going-to-be-a-bloodbath-wow-forevers-upcoming-permadeath-mode-has-players-worried-blizzard-is-dropping-it-too-early/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-17T21:02:52.000Z"
+    },
+    {
+      "title": "Here are Apple's 2026 top free iPhone apps in the US",
+      "summary": "Another year, another list from Apple covering the US' top free iPhone apps. This year, it's a mix of familiar names and some surprising new entries.",
+      "url": "https://www.engadget.com/2348907/apple-top-free-iphone-apps-2026/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-17T21:00:00.000Z"
+    },
+    {
+      "title": "Mercor acknowledges customers paused projects after security incident",
+      "summary": "The Mercor CEO addressed allegations over the startup's China business after an anonymous account claiming to work for a competitor retracted its claims.",
+      "url": "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-17T20:58:38.000Z"
+    },
+    {
+      "title": "Celebrate the holidays with this nanoscale Christmas tree",
+      "summary": "The microstructure consists of 39 carbon atoms arranged in a Christmas tree shape.",
+      "url": "https://arstechnica.com/science/2026/12/celebrate-the-holidays-with-this-nanoscale-christmas-tree/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-17T20:51:14.000Z"
+    },
+    {
+      "title": "What we learned from Howard Lutnick's Senate testimony on NVIDIA",
+      "summary": "During a combative hearing, the Commerce Secretary repeatedly blamed others in the Trump Administration.",
+      "url": "https://www.engadget.com/2349877/what-we-learned-from-howard-lutnicks-senate-testimony-on-nvidia/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-17T20:49:56.000Z"
+    },
+    {
+      "title": "An American Accused of Hacking Motorola Vanished in a Plane. We Found It—and Him",
+      "summary": "Andrew Mahn disappeared earlier this week in a small plane that took off in New Hampshire. WIRED was able to track down the plane—and spoke to Mahn, who claims to be in Russia.",
+      "url": "https://www.wired.com/story/an-american-accused-of-hacking-motorola-vanished-in-a-plane-we-found-it-and-him/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-17T20:47:10.000Z"
+    },
+    {
+      "title": "9.6 CVE in RedHat's Keycloak actively being exploited",
+      "summary": "",
+      "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-17T20:44:55.000Z"
+    },
+    {
+      "title": "Booking.com warns of third-party breach exposing ID verification data",
+      "summary": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including…",
+      "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
       "source": "BleepingComputer",
       "topic": "security",
-      "date": "2026-12-17T11:19:46.000Z"
+      "date": "2026-12-17T20:19:23.000Z"
     },
     {
-      "title": "World of Warcraft: Forever's raids have been made significantly easier after the vast majority of players couldn't handle them",
-      "summary": "World of Warcraft: Forever's developers have introduced widespread nerfs across its new raids: the Barrow Deeps and Hyjal Summit. All bosses have had their health and damage…",
-      "url": "https://www.eurogamer.net/world-of-warcraft-forever-raids-nerfed",
+      "title": "Redis suffers security breach exposing customer database backups",
+      "summary": "Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-17T19:24:00.000Z"
+    },
+    {
+      "title": "Sword Hero is a grim open world RPG inspired by Gothic that's much more intriguing than its tepid title suggests",
+      "summary": "Sword Hero is an open world fantasy RPG inspired by the crusty Gothic series, in which you explore a weather-beaten island contested by three factions. You'll visit hardscrabble…",
+      "url": "https://www.rockpapershotgun.com/sword-hero-is-a-grim-open-world-rpg-inspired-by-gothic-thats-much-more-intriguing-than-its-tepid-title-suggests",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-17T17:45:00.000Z"
+    },
+    {
+      "title": "Following the reveal of Injustice 3, fighting game players are reminiscing about the series' best - and wackiest - moments",
+      "summary": "One of the biggest reveals during The Game Awards 2026 was, of course, Injustice 3 , with NetherRealm chief creative officer Ed Boon walking on stage and giving the world the…",
+      "url": "https://www.eurogamer.net/injustice-3-fighting-game-players-look-back-at-series",
       "source": "Eurogamer",
       "topic": "gaming",
-      "date": "2026-12-17T10:38:40.000Z"
+      "date": "2026-12-17T17:27:30.000Z"
+    },
+    {
+      "title": "Stranger Than Heaven unusually leaves would-be PC players in purgatory for a little bit longer, as its demo won't hit our game boxes until…",
+      "summary": "Stranger Than Heaven , that game which has Tupac Shakur's face in it for reasons and is also the Like A Dragon/Yakuza devs doing a jazz-heavy hop through different decades of 20th…",
+      "url": "https://www.rockpapershotgun.com/stranger-than-heaven-unusually-leaves-would-be-pc-players-in-purgatory-for-a-little-bit-longer-as-its-demo-wont-hit-our-game-boxes-until-launch",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-17T17:09:10.000Z"
+    },
+    {
+      "title": "Clutch is a triple-threat: three racing games in one eccentric, story-led, open-world racing game - but is that enough to stand out from…",
+      "summary": "Clutch is bringing story to racing games. I'd say it's bringing story back to racing games but I'm scratching my head to remember any racing games with stories in. The Need for…",
+      "url": "https://www.eurogamer.net/clutch-forza-horizon-devs-preview",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-17T17:00:00.000Z"
+    },
+    {
+      "title": "Scientists discover a strange Arctic microbe that eats like an animal and captures carbon like a plant",
+      "summary": "A newly identified Arctic bacterium appears to have an extraordinary survival strategy that combines characteristics of both plants and animals. Genetic evidence suggests it uses…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261216074049.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-17T12:15:25.000Z"
+    },
+    {
+      "title": "Ancient “penis worms” hold genetic secrets from the dawn of animal life",
+      "summary": "Ancient marine worms with remarkably well-preserved genomes are helping scientists uncover the secrets of animal evolution stretching back 540 million years. A surprising…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261217005629.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-17T11:43:09.000Z"
     },
     {
       "title": "These 10 charts show what changed in AI in 2026",
@@ -138,60 +186,12 @@
       "date": "2026-12-17T09:40:09.000Z"
     },
     {
-      "title": "The case of the bug that caused network cards to catch fire",
-      "summary": "",
-      "url": "https://devblogs.microsoft.com/oldnewthing/20261215-00/?p=112952/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-17T08:25:49.000Z"
-    },
-    {
-      "title": "How Higgsfield built a fast-growing business around AI video",
-      "summary": "Higgsfield’s co-founder explains what’s fueling the AI video startup’s rapid growth and how it aims to stay ahead of competitors.",
-      "url": "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-17T04:53:24.000Z"
-    },
-    {
-      "title": "A woman buried in France 23k years ago carried Siberian DNA",
-      "summary": "",
-      "url": "https://theconversation.com/a-woman-buried-in-france-23-000-years-ago-carried-siberian-dna-revealing-long-distance-contacts-during-the-ice-age-298635",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-17T01:49:38.000Z"
-    },
-    {
-      "title": "Apple’s Vision Pro “feels like a dead product” to its own retail staff",
-      "summary": "Only 3 of Apple's 269 stores still bother stocking the Vision Pro.",
-      "url": "https://techcrunch.com/2026/12/16/apples-vision-pro-feels-like-a-dead-product-to-its-own-retail-staff/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-17T01:25:21.000Z"
-    },
-    {
       "title": "Bots have taken over the internet. The data confirms it",
       "summary": "The internet has never been busier, but at the same time it feels awfully lonely out there. That might be because bots now outnumber humans for the first time. That’s the headline…",
       "url": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/",
       "source": "MIT Technology Review",
       "topic": "ai",
       "date": "2026-12-16T14:00:00.000Z"
-    },
-    {
-      "title": "146,000-year-old discovery reveals the hidden genius of ancient humans",
-      "summary": "Scientists have discovered that sophisticated stone tools in central China date back 146,000 years, revealing unexpectedly advanced technological abilities among ancient humans…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261216061748.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-16T12:38:32.000Z"
-    },
-    {
-      "title": "Ancient Roman scrolls buried by Mount Vesuvius may finally reveal their secrets",
-      "summary": "Ancient Roman scrolls buried nearly 2,000 years ago by the eruption of Mount Vesuvius may finally reveal their long-lost secrets thanks to a combination of X-ray technology…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261214013834.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-16T12:15:43.000Z"
     }
   ]
 }
