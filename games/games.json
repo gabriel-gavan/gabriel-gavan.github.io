@@ -10,7 +10,7 @@
       "category": "best"
     }
   ],
-  "trendingIds": ["neon-mahjong", "neon-trio-match", "neon-downtown", "neon-merge-drop", "neon-2048", "neon-hex-block-fit", "neon-bubble-pop", "neon-penalty", "neon-ludo", "neon-solitaire", "neon-block-fit", "neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
+  "trendingIds": ["neon-bolts-nuts", "neon-color-sort", "neon-mahjong", "neon-trio-match", "neon-downtown", "neon-merge-drop", "neon-2048", "neon-hex-block-fit", "neon-bubble-pop", "neon-penalty", "neon-ludo", "neon-solitaire", "neon-block-fit", "neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
   "topPicks": [
     {
       "id": "neon-downtown",
@@ -418,6 +418,26 @@
     "desc": "Drop neon orbs into the tank. Two identical orbs fuse into a bigger one — chain fusions all the way to the Nova before the tank overflows.",
     "tags": ["puzzle", "arcade", "casual"],
     "category": "classic"
+  },
+    {
+    "id": "neon-bolts-nuts",
+    "title": "t_game_neon_bolts_nuts",
+    "url": "games/Neon Bolts and Nuts/index.html",
+    "added": "2026-12-17",
+    "thumb": "images/neon-bolts-nuts.webp",
+    "desc": "3D nut sort puzzle: spin coloured nuts from bolt to bolt until every bolt holds one colour. A 125-level campaign through 5 workshops (garage, assembly line, shipyard, space dock and toy workshop) with steel plates, padlocks, short screws, rusty nuts and move limits, 3 stars per level, hint, undo and extra bolt boosters, a Rush mode, a shop of nut finishes and base plates, and a Daily Bolt-Up with the same bolts for everyone.",
+    "tags": ["puzzle", "casual", "featured"],
+    "category": "puzzle"
+  },
+    {
+    "id": "neon-color-sort",
+    "title": "t_game_neon_color_sort",
+    "url": "games/Neon Color Sort/index.html",
+    "added": "2026-12-17",
+    "thumb": "images/neon-color-sort.webp",
+    "desc": "3D water sort puzzle: pour coloured liquid between glass test tubes until every tube holds one colour. A 180-level campaign through 6 places (science lab, juice bar, alchemist tower, space station, pirate cove and winter workshop) with hidden colours, locked tubes, small tubes and move limits, 3 stars per level, hint, undo and extra tube boosters, a Rush mode, a shop of colour sets and racks, and a Daily Mix with the same tubes for everyone.",
+    "tags": ["puzzle", "casual", "featured"],
+    "category": "puzzle"
   },
     {
     "id": "neon-mahjong",

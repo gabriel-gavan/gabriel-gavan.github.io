@@ -10,7 +10,7 @@ Source packs (downloaded to games/Assets for Games/, not committed; zips extract
   Quaternius: Sci-Fi Essentials Kit (free version), Ultimate Spaceships (quaternius.com, CC0)
   Sketchfab cars (CC BY, credited in CREDITS.txt and the game): see CC_BY below
 
-Usage: python scripts/pack_models.py [game ...]   (games: nhd = Neon Hover Drift, nbf = Neon Block Fit, nsol = Neon Solitaire, nludo = Neon Ludo, npen = Neon Penalty, nbub = Neon Bubble Pop, nhex = Neon Hex Block Fit, n2k = Neon 2048, nmd = Neon Merge Drop, ntm = Neon Trio Match, nmj = Neon Mahjong Solitaire, ndt = Neon Downtown; default all)
+Usage: python scripts/pack_models.py [game ...]   (games: nhd = Neon Hover Drift, nbf = Neon Block Fit, nsol = Neon Solitaire, nludo = Neon Ludo, npen = Neon Penalty, nbub = Neon Bubble Pop, nhex = Neon Hex Block Fit, n2k = Neon 2048, nmd = Neon Merge Drop, ntm = Neon Trio Match, nmj = Neon Mahjong Solitaire, ncs = Neon Color Sort, ndt = Neon Downtown; default all)
 Writes each game's models folder: *.glb and kit-data.js (the same files as base64, used only when
 the page is opened from disk). Each bundle holds several models as named top-level nodes; textures are
 embedded once and shrunk to at most MAX_TEX pixels. Needs Pillow (pip install pillow).
@@ -421,6 +421,35 @@ NMJ_BUNDLES = {
 }
 
 
+# Neon Color Sort: the glass test tube and its rack, and one scene per chapter (lab, juice bar, alchemist, space, pirate, winter)
+PPC = "polypizza-colorsort/"
+NCS_BUNDLES = {
+    "common": [PPC + n + ".glb" for n in ("TestTubeBlue_JakobHippe", "PotionHolder_CreativeTechLab")]
+    + _ntm(KP, ("star", "coin-gold", "lock", "key")) + [KBB + "colored_block_blue.gltf"],
+    "lab": [PPC + n + ".glb" for n in ("LabTable_Ali12", "LabDesk_ColonelCthulu", "Microscope_Username12", "BlocksLabEquipment_DonCarson",
+                                        "LabEquipment_MattBower", "ErlenmeyerFlask2_PolyByGoogle", "ErlenmeyerFlask_PolyByGoogle", "Beaker_PolyByGoogle",
+                                        "ScienceTubes_RyanDonaldson", "Vial_Zsky", "PotionGreen_CreativeTechLab")]
+    + _ntm(KF, ("floorFull", "wall", "wallWindow", "bookcaseClosed", "books", "pottedPlant", "chairDesk")),
+    "juice": _ntm(KFOOD, ("apple", "banana", "lemon", "orange", "strawberry", "pineapple", "watermelon", "coconut", "grapes", "cherries", "cocktail",
+                          "glass", "frappe", "cup", "mug", "cutting-board"))
+    + _ntm(KF, ("floorFull", "wall", "wallWindow", "kitchenBar", "kitchenBarEnd", "kitchenBlender", "kitchenFridgeLarge", "kitchenCabinet",
+                "kitchenCabinetUpper", "stoolBar", "pottedPlant", "plantSmall1", "lampRoundTable")),
+    "alchemy": [PPC + n + ".glb" for n in ("PotionBottle_Quaternius", "PotionBottle2_Quaternius", "Cauldron_Quaternius", "Jars_KayLousberg",
+                                            "JarShelf_DonCarson", "WizardTable_MarioTofani", "MagicPotions_MiniPoly")]
+    + _ntm(KF, ("floorFull", "wall", "wallWindow", "bookcaseOpen", "books", "rugRound", "chair"))
+    + _ntm(KHOL, ("lantern", "hanukkah-menorah-candles")),
+    "space": _ntm(KSP, ("corridor", "corridor_window", "corridor_wall", "desk_computer", "desk_computerScreen", "desk_chair", "machine_generator",
+                        "machine_wireless", "machine_barrel", "astronautA", "astronautB", "alien", "barrels", "pipe_straight", "pipe_ring", "rover",
+                        "rock_crystals", "platform_large", "structure_detailed")),
+    "pirate": _ntm(KPIR, ("barrel", "chest", "crate", "crate-bottles", "bottle", "bottle-large", "palm-detailed-bend", "palm-straight", "ship-pirate-medium",
+                          "cannon", "rocks-sand-a", "rocks-sand-b", "patch-sand", "patch-sand-foliage", "platform-planks", "structure-platform-dock", "flag-pirate",
+                          "tower-complete-small")),
+    "winter": _ntm(KHOL, ("floor-wood-snow", "snow-flat-large", "tree-decorated-snow", "tree-snow-a", "tree-snow-b", "snowman-hat", "present-a-cube",
+                          "present-b-round", "present-a-rectangle", "lantern", "lights-colored", "cabin-wall", "cabin-window-large", "cabin-wall-wreath",
+                          "candy-cane-red", "gingerbread-man", "sled-long", "rocks-medium", "wreath-decorated", "bench")),
+}
+
+
 def nmj_faces(out_dir):
     """The 37 faces in one atlas, 8 columns x 5 rows of 192 x 256: each symbol drawn on the ivory of the tile top."""
     cw, ch, cols = 192, 256, 8
@@ -661,7 +690,39 @@ def ndt_city_fp(out_dir):
 
 
 CREDIT_HEAD = "3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):\n"
+# Neon Bolts & Nuts: the nut and bolt, plates, padlocks, and one scene per chapter (garage, factory, shipyard, space dock, toy workshop)
+NBN_NUT = [KCAR + "debris-nut.glb", KCAR + "debris-bolt.glb"]
+NBN_BUNDLES = {
+    "common": NBN_NUT + _ntm(KSURV, ("metal-panel-screws",)) + _ntm(KP, ("star", "coin-gold", "lock", "key")) + [KBB + "colored_block_blue.gltf"],
+    "garage": _ntm(KSURV, ("workbench", "workbench-anvil", "workbench-grind", "tool-hammer", "tool-axe", "tool-shovel", "tool-pickaxe", "barrel",
+                           "box-large", "box", "metal-panel", "metal-panel-screws-narrow", "structure-metal-wall", "bucket"))
+    + _ntm(KCAR, ("sedan", "hatchback-sports", "wheel-default", "debris-tire", "cone", "box"))
+    + _ntm(KFAC, ("floor-large", "lever-single", "door-wide-closed")) + _ntm(KF, ("wall", "wallWindow", "bookcaseClosed")),
+    "factory": _ntm(KFAC, ("floor-large", "conveyor-long", "conveyor-long-stripe-sides", "machine", "machine-fortified", "robot-arm-a", "robot-arm-b",
+                           "crane", "hopper-high-round", "pipe-large-long", "pipe-large-bend", "cog-a", "cog-b", "cog-c", "structure-yellow-tall",
+                           "structure-wall", "structure-window", "scanner-high", "box-large", "box-small", "screen-hanging-wide", "warning-orange"))
+    + _ntm(KF, ("wall", "wallWindow")),
+    "shipyard": _ntm(KPIR, ("ship-pirate-medium", "ship-small", "barrel", "crate", "crate-bottles", "structure-platform-dock", "platform-planks",
+                            "rocks-sand-a", "patch-sand", "flag")) + _ntm(KFAC, ("crane", "crane-magnet", "box-large", "box-long"))
+    + _ntm(KSURV, ("resource-planks", "barrel", "bucket")),
+    "space": _ntm(KSP, ("corridor_window", "desk_computer", "desk_computerScreen", "desk_chair", "machine_generator", "machine_wireless",
+                        "astronautA", "astronautB", "alien", "barrels", "rover", "rock_crystals", "platform_large", "rocket_baseA", "rocket_fuelA",
+                        "rocket_sidesA", "rocket_topA", "satelliteDish")),
+    "toys": _ntm(KTOY, ("vehicle-racer", "vehicle-monster-truck", "vehicle-truck", "vehicle-vintage-racer", "track-road-wide-straight",
+                        "track-road-wide-curve", "item-box", "gate"))
+    + _ntm(KHOL, ("train-locomotive", "train-wagon", "trainset-rail-straight", "nutcracker", "present-a-cube", "present-b-round", "tree-decorated-snow",
+                  "lights-colored"))
+    + _ntm(KF, ("floorFull", "wall", "wallWindow", "bear", "rugRound", "bookcaseOpen", "books", "lampRoundFloor"))
+    + [KBG + n + ".gltf" for n in ("D20_red", "D6_A_blue", "meeple_yellow")],
+}
+
+
 GAMES = {
+    "nbn": {"out": os.path.join(ROOT, "games", "Neon Bolts and Nuts", "models"), "var": "NBN_KIT", "bundles": NBN_BUNDLES, "cc_by": [],
+            "cc0": "- Car Kit (nut and bolt), Survival Kit, Factory Kit, Pirate Kit, Space Kit, Toy Car Kit, Holiday Kit, Furniture Kit, Platformer Kit\n"
+                   "  by Kenney (www.kenney.nl)\n"
+                   "- Board Game Bits and Block Bits by Kay Lousberg (www.kaylousberg.com)\n"
+                   "- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py\n"},
     "ndt": {"out": os.path.join(ROOT, "games", "Neon Downtown", "models"), "var": "NDT_KIT", "bundles": NDT_BUNDLES,
             "cc_by": [("Traffic Car Pack by MaG80 [CC-BY 4.0] via Sketchfab, converted by scripts/ndt_cars_blender.py",
                        "https://sketchfab.com/3d-models/traffic-car-pack-5e795b0adcda455d9f64cb02b83f8f90"),
@@ -694,6 +755,27 @@ GAMES = {
             "cc0": "- Lantern and Hanging Lantern by Kay Lousberg (poly.pizza/m/CtHBJ1ufeW, poly.pizza/m/3jzk3YShv1), Block Bits by Kay Lousberg (www.kaylousberg.com)\n"
                    "- Furniture Kit, Platformer Kit, Survival Kit, Holiday Kit by Kenney (www.kenney.nl)\n"
                    "- faces.png: riichi-mahjong-tiles by FluffyStuff (github.com/FluffyStuff/riichi-mahjong-tiles, public domain / CC0)\n"
+                   "- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py\n"},
+    "ncs": {"out": os.path.join(ROOT, "games", "Neon Color Sort", "models"), "var": "NCS_KIT", "bundles": NCS_BUNDLES, "cc_version": "3.0",
+            "cc_by": [("Test tube by Jakob Hippe [CC-BY] via Poly Pizza", "https://poly.pizza/m/1F33UFXOEau"),
+                      ("Potion Holder by CreativeTechLab [CC-BY] via Poly Pizza", "https://poly.pizza/m/ofsMZsx7Lj"),
+                      ("Lab Table by Ali12 [CC-BY] via Poly Pizza", "https://poly.pizza/m/NyeiCAto3N"),
+                      ("Lab Desk by Colonel Cthulu [CC-BY] via Poly Pizza", "https://poly.pizza/m/6KxaD6I6I48"),
+                      ("Microscope by Username12 [CC-BY] via Poly Pizza", "https://poly.pizza/m/q9zNs4U5NG"),
+                      ("Blocks Lab Equipment by Don Carson [CC-BY] via Poly Pizza", "https://poly.pizza/m/atB26Z6BPd0"),
+                      ("Lab Equipment by matt bower [CC-BY] via Poly Pizza", "https://poly.pizza/m/fSWYfMERNak"),
+                      ("Erlenmeyer flask by Poly by Google [CC-BY] via Poly Pizza", "https://poly.pizza/m/eqIGxcsBe1V"),
+                      ("Erlenmeyer flask by Poly by Google [CC-BY] via Poly Pizza", "https://poly.pizza/m/advGpqPqy0P"),
+                      ("Beaker by Poly by Google [CC-BY] via Poly Pizza", "https://poly.pizza/m/a6fAmpBmWHM"),
+                      ("Science Tubes by Ryan Donaldson [CC-BY] via Poly Pizza", "https://poly.pizza/m/6TUXVb_x88c"),
+                      ("Vial by Zsky [CC-BY] via Poly Pizza", "https://poly.pizza/m/k30J7p2H1i"),
+                      ("Potion Green by CreativeTechLab [CC-BY] via Poly Pizza", "https://poly.pizza/m/Rf3yt7NqwC"),
+                      ("Jar Shelf by Don Carson [CC-BY] via Poly Pizza", "https://poly.pizza/m/1-U0qgqSDp_"),
+                      ("wizard table by mario tofani [CC-BY] via Poly Pizza", "https://poly.pizza/m/fpd7imG8Vxa"),
+                      ("Magic Potions by MiniPoly [CC-BY] via Poly Pizza", "https://poly.pizza/m/hTi0qwDwEF")],
+            "cc0": "- Potion Bottles and Cauldron by Quaternius (poly.pizza/m/WJxYta4Z96, poly.pizza/m/7qbuf1TS8C, poly.pizza/m/QaWJOPa6Gt)\n"
+                   "- Jars by Kay Lousberg (poly.pizza/m/ubNPKDn2yH), Block Bits by Kay Lousberg (www.kaylousberg.com)\n"
+                   "- Food Kit, Furniture Kit, Space Kit, Pirate Kit, Holiday Kit, Platformer Kit by Kenney (www.kenney.nl)\n"
                    "- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py\n"},
     "ntm": {"out": os.path.join(ROOT, "games", "Neon Trio Match", "models"), "var": "NTM_KIT", "bundles": NTM_BUNDLES, "cc_by": [],
             "cc0": "- Food Kit, Survival Kit, Furniture Kit, Toy Car Kit, Mini Arcade, Space Kit, Holiday Kit, Platformer Kit by Kenney (www.kenney.nl)\n"
