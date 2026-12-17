@@ -1,0 +1,10 @@
+3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):
+- Food Kit, Car Kit, Pirate Kit, Holiday Kit, Space Kit, Survival Kit, Furniture Kit, City Kit Roads by Kenney (www.kenney.nl)
+- Ultimate Animated Animals and Ultimate Spaceships by Quaternius (quaternius.com), the animals posed by scripts/ntm_animals_blender.py
+- Block Bits by Kay Lousberg (www.kaylousberg.com)
+- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py
+Bundled and resized by scripts/pack_models.py.
+
+These models are CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed for the game (rebuilt, resized, materials converted, textures compressed):
+- Generic civil service vehicles pack by Comrade1280 [CC-BY 4.0] via Sketchfab, converted by scripts/ndt_cars_blender.py
+  https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465

@@ -691,7 +691,8 @@ def ndt_city_fp(out_dir):
 
 CREDIT_HEAD = "3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):\n"
 # Neon Bolts & Nuts: the nut and bolt, plates, padlocks, and one scene per chapter (garage, factory, shipyard, space dock, toy workshop)
-NBN_NUT = [KCAR + "debris-nut.glb", KCAR + "debris-bolt.glb"]
+# "Nuts And Bolts" by Ryan King Art (CC-BY 4.0): one hex nut and one hex bolt, split out of its scene.gltf as Nut.glb and Bolt.glb
+NBN_NUT = ["ryanking-nuts-bolts/Nut.glb", "ryanking-nuts-bolts/Bolt.glb"]
 NBN_BUNDLES = {
     "common": NBN_NUT + _ntm(KSURV, ("metal-panel-screws",)) + _ntm(KP, ("star", "coin-gold", "lock", "key")) + [KBB + "colored_block_blue.gltf"],
     "garage": _ntm(KSURV, ("workbench", "workbench-anvil", "workbench-grind", "tool-hammer", "tool-axe", "tool-shovel", "tool-pickaxe", "barrel",
@@ -717,9 +718,91 @@ NBN_BUNDLES = {
 }
 
 
+# Neon Car Escape: the Traffic Car Pack cars and the civil service trucks (as converted for Neon Downtown), Kenney's road tiles, and a scene per chapter
+NCE_CARS = ["t%02d" % i for i in range(11)] + ["taxi", "police-sedan", "postvan", "rdservtruck"]
+NCE_TRUCKS = ["ambulance", "fire-truck", "garbage-truck", "school-bus", "towtruck", "citybus"]
+_sunny = lambda *n: ["ndt-cities/sunny/" + x + ".glb" for x in n]
+_retro = lambda *n: ["ndt-cities/retro/" + x + ".glb" for x in n]
+_harbor = lambda *n: ["ndt-cities/harbor/" + x + ".glb" for x in n]
+NCE_BUNDLES = {
+    "common": ["ndt-cars/glb/" + n + ".glb" for n in NCE_CARS]
+    + _ntm(KR, ("road-straight", "road-crossroad", "road-square", "tile-low", "construction-cone", "construction-barrier", "construction-fence", "light-square"))
+    + [KBB + "colored_block_blue.gltf"],
+    "trucks": ["ndt-cars/glb/" + n + ".glb" for n in NCE_TRUCKS],
+    "mall": _ntm(KC, ("building-a", "building-b", "building-c", "building-d", "building-e", "building-f", "building-g", "building-h", "detail-parasol-a",
+                      "detail-parasol-b")) + _ntm(KS, ("tree-large", "tree-small", "planter")) + _sunny("bench", "bush", "streetlight", "trash-a"),
+    "depot": _ntm(KFAC, ("crane", "hopper-high-round", "machine", "box-large", "box-long", "structure-yellow-tall", "structure-tall", "structure-wall"))
+    + _ntm(KC, ("low-detail-building-wide-a", "low-detail-building-wide-b", "low-detail-building-c")) + _ntm(KR, ("electricity-pole",))
+    + _sunny("dumpster", "watertower", "streetlight"),
+    "site": _ntm(KR, ("construction-light", "electricity-pole")) + _ntm(KFAC, ("crane", "box-large", "box-long"))
+    + _retro("scaffolding-structure", "pallet", "detail-barrier-type-a") + _ntm(KC, ("building-skyscraper-a", "building-c", "building-e", "low-detail-building-d"))
+    + _sunny("dumpster", "streetlight"),
+    "downtown": _ntm(KC, ("building-skyscraper-a", "building-skyscraper-b", "building-skyscraper-c", "building-skyscraper-d", "building-skyscraper-e",
+                          "building-i", "building-j", "building-k", "building-l", "building-m", "building-n"))
+    + _ntm(KR, ("traffic-light", "light-square-double")) + _sunny("bench", "firehydrant", "trash-a"),
+    "night": _ntm(KS, ("building-type-a", "building-type-b", "building-type-c", "building-type-d", "building-type-e", "building-type-f", "building-type-g",
+                       "building-type-h", "tree-large", "tree-small", "fence-1x3", "planter")) + _sunny("streetlight", "firehydrant", "bush"),
+    "harbor": _harbor("2story-balcony", "2story-wide", "3story-slim", "4story", "1story-sign", "2story-gableroof")
+    + _ntm(KPIR, ("ship-small", "ship-medium", "boat-row-large", "crate", "barrel", "structure-platform-dock", "flag-high"))
+    + _ntm(KFAC, ("crane",)) + _sunny("streetlight", "bench"),
+}
+
+
+# Neon Nonogram: every puzzle's picture is the silhouette of one model, which appears when the puzzle is solved (15 per chapter),
+# plus the table, the cell block and a few props around the table per chapter
+NNG_MODELS = {
+    "meadow": [NTMA + n + ".glb" for n in ("Fox", "Cow", "Horse", "Wolf", "Deer", "Alpaca", "Bull", "Donkey", "Husky", "ShibaInu", "Stag")]
+    + [KSURV + "fish-large.glb", KSURV + "tree-autumn.glb", KF + "bear.glb", KHOL + "reindeer.glb"],
+    "snack": _ntm(KFOOD, ("apple", "cherries", "banana", "carrot", "donut-sprinkles", "cupcake", "ice-cream", "burger", "pineapple", "watermelon",
+                          "cake-birthday", "croissant", "hot-dog", "fries", "sundae")),
+    "road": _ntm(KCAR, ("sedan", "taxi", "police", "ambulance", "firetruck", "garbage-truck", "tractor", "truck", "van", "race", "suv", "delivery"))
+    + ["ndt-cars/glb/" + n + ".glb" for n in ("school-bus", "citybus", "towtruck")],
+    "pirate": _ntm(KPIR, ("ship-pirate-large", "ship-ghost", "ship-wreck", "boat-row-large", "cannon", "chest", "barrel", "palm-detailed-bend",
+                          "tower-complete-large", "flag-pirate-high", "bottle-large", "castle-gate", "crate-bottles", "tower-watch", "cannon-mobile")),
+    "holiday": _ntm(KHOL, ("snowman", "tree-decorated", "present-a-round", "nutcracker", "gingerbread-man", "candy-cane-red", "sled",
+                           "train-locomotive", "lantern", "wreath-decorated", "sock-red-cane", "hanukkah-dreidel", "snowflake-a",
+                           "hanukkah-menorah-candles", "snowman-hat")),
+    "space": [ship("Bob", "Blue"), ship("Challenger", "Red"), ship("Dispatcher", "Purple"), ship("Executioner", "Red"), ship("Imperial", "Purple"),
+              ship("Insurgent", "Orange"), ship("Omen", "Green"), ship("Pancake", "Blue"), ship("Spitfire", "Red"), ship("Striker", "Orange"),
+              ship("Zenith", "Orange")] + _ntm(KSP, ("astronautA", "alien", "rover", "satelliteDish")),
+}
+NNG_PROPS = {
+    "meadow": _ntm(KSURV, ("tree", "tree-tall", "rock-a", "rock-b", "grass-large", "fence", "tent", "campfire-pit", "resource-wood")),
+    "snack": _ntm(KF, ("kitchenCabinet", "kitchenFridge", "kitchenStove", "kitchenCoffeeMachine", "stoolBar", "kitchenBar"))
+    + _ntm(KFOOD, ("plate", "cup-coffee", "cutting-board", "pot-stew", "mug", "bottle-ketchup")),
+    "road": _ntm(KR, ("road-straight", "construction-cone", "construction-barrier", "light-square")) + _ntm(KCAR, ("cone", "box", "debris-tire")),
+    "pirate": _ntm(KPIR, ("barrel", "crate", "palm-straight", "rocks-sand-a", "rocks-sand-b", "structure-platform-dock", "patch-sand", "cannon-ball")),
+    "holiday": _ntm(KHOL, ("tree-snow-a", "tree-snow-b", "tree-snow-c", "snow-pile", "rocks-small", "present-b-cube", "lantern-hanging", "bench")),
+    "space": _ntm(KSP, ("rock_largeA", "rock_largeB", "crater", "rocks_smallA", "barrels", "machine_generator", "platform_large", "rock_crystals")),
+}
+NNG_BUNDLES = {
+    "common": _ntm(KF, ("table", "lampRoundTable", "books", "plantSmall1", "rugRound")) + [KBB + "colored_block_blue.gltf"],
+    **{ch: NNG_MODELS[ch] + NNG_PROPS[ch] for ch in NNG_MODELS},
+}
+
+
 GAMES = {
-    "nbn": {"out": os.path.join(ROOT, "games", "Neon Bolts and Nuts", "models"), "var": "NBN_KIT", "bundles": NBN_BUNDLES, "cc_by": [],
-            "cc0": "- Car Kit (nut and bolt), Survival Kit, Factory Kit, Pirate Kit, Space Kit, Toy Car Kit, Holiday Kit, Furniture Kit, Platformer Kit\n"
+    "nng": {"out": os.path.join(ROOT, "games", "Neon Nonogram", "models"), "var": "NNG_KIT", "bundles": NNG_BUNDLES, "cc_version": "4.0",
+            "cc_by": [("Generic civil service vehicles pack by Comrade1280 [CC-BY 4.0] via Sketchfab, converted by scripts/ndt_cars_blender.py",
+                       "https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465")],
+            "cc0": "- Food Kit, Car Kit, Pirate Kit, Holiday Kit, Space Kit, Survival Kit, Furniture Kit, City Kit Roads by Kenney (www.kenney.nl)\n"
+                   "- Ultimate Animated Animals and Ultimate Spaceships by Quaternius (quaternius.com), the animals posed by scripts/ntm_animals_blender.py\n"
+                   "- Block Bits by Kay Lousberg (www.kaylousberg.com)\n"
+                   "- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py\n"},
+    "nce": {"out": os.path.join(ROOT, "games", "Neon Car Escape", "models"), "var": "NCE_KIT", "bundles": NCE_BUNDLES, "cc_version": "4.0",
+            "cc_by": [("Traffic Car Pack by MaG80 [CC-BY 4.0] via Sketchfab, converted by scripts/ndt_cars_blender.py",
+                       "https://sketchfab.com/3d-models/traffic-car-pack-5e795b0adcda455d9f64cb02b83f8f90"),
+                      ("Generic civil service vehicles pack by Comrade1280 [CC-BY 4.0] via Sketchfab, converted by scripts/ndt_cars_blender.py",
+                       "https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465")],
+            "cc0": "- City Kit Roads, City Kit Commercial, City Kit Suburban, Factory Kit, Pirate Kit by Kenney (www.kenney.nl)\n"
+                   "- Ultimate Textured Building Pack by Quaternius (quaternius.com), recoloured by scripts/ndt_cities_blender.py\n"
+                   "- Retro Urban Kit by Kenney (www.kenney.nl), put together by scripts/ndt_cities_blender.py\n"
+                   "- City Builder Bits and Block Bits by Kay Lousberg (www.kaylousberg.com)\n"
+                   "- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py\n"},
+    "nbn": {"out": os.path.join(ROOT, "games", "Neon Bolts and Nuts", "models"), "var": "NBN_KIT", "bundles": NBN_BUNDLES, "cc_version": "4.0",
+            "cc_by": [("Nuts And Bolts by Ryan King Art [CC-BY 4.0] via Sketchfab (the nut and the bolt)",
+                       "https://sketchfab.com/3d-models/nuts-and-bolts-12be63d7149444a69ccc6ab81f52439d")],
+            "cc0": "- Survival Kit, Car Kit, Factory Kit, Pirate Kit, Space Kit, Toy Car Kit, Holiday Kit, Furniture Kit, Platformer Kit\n"
                    "  by Kenney (www.kenney.nl)\n"
                    "- Board Game Bits and Block Bits by Kay Lousberg (www.kaylousberg.com)\n"
                    "- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py\n"},
