@@ -386,7 +386,7 @@
     const pos = [], nor = [];
     for (const { g } of parts) {
       const gi = g.index ? g.toNonIndexed() : g;
-      gi.computeVertexNormals();
+      if (!gi.attributes.normal) gi.computeVertexNormals(); // keep the model's own smooth normals
       pos.push(...gi.attributes.position.array);
       nor.push(...gi.attributes.normal.array);
     }
@@ -445,7 +445,6 @@
     const want = NUT_Y0 + cap * NUT_H + 0.35; // the shaft stands a little above the top nut
     const k = (want - ht) / Math.max(0.01, boltSrc.H - ht);
     for (let i = 0; i < p.count; i++) { const y = p.getY(i); if (y > ht) p.setY(i, ht + (y - ht) * k); }
-    g.computeVertexNormals();
     g.computeBoundingBox();
     boltGeoCache.set(cap, g);
     return g;

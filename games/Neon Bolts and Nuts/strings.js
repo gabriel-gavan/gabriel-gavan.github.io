@@ -59,7 +59,7 @@ window.NBN_EN = {
   nbn_chapter_locked: 'Finish the chapter before and collect {n} stars in it',
   nbn_claim: 'Claim',
   nbn_claimed: 'Claimed',
-  nbn_credits: '3D models: Kenney and Kay Lousberg (CC0)',
+  nbn_credits: '3D models: Ryan King Art (CC BY) · Kenney, Kay Lousberg (CC0)',
   nbn_daily: 'DAILY BOLT-UP',
   nbn_daily_best: 'Today\'s best: {n} moves',
   nbn_daily_bonus: 'Daily Bolt-Up bonus: +{c} coins',

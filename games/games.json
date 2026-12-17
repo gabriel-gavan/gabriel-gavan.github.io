@@ -10,7 +10,7 @@
       "category": "best"
     }
   ],
-  "trendingIds": ["neon-bolts-nuts", "neon-color-sort", "neon-mahjong", "neon-trio-match", "neon-downtown", "neon-merge-drop", "neon-2048", "neon-hex-block-fit", "neon-bubble-pop", "neon-penalty", "neon-ludo", "neon-solitaire", "neon-block-fit", "neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
+  "trendingIds": ["neon-nonogram", "neon-car-escape", "neon-bolts-nuts", "neon-color-sort", "neon-mahjong", "neon-trio-match", "neon-downtown", "neon-merge-drop", "neon-2048", "neon-hex-block-fit", "neon-bubble-pop", "neon-penalty", "neon-ludo", "neon-solitaire", "neon-block-fit", "neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
   "topPicks": [
     {
       "id": "neon-downtown",
@@ -418,6 +418,26 @@
     "desc": "Drop neon orbs into the tank. Two identical orbs fuse into a bigger one — chain fusions all the way to the Nova before the tank overflows.",
     "tags": ["puzzle", "arcade", "casual"],
     "category": "classic"
+  },
+    {
+    "id": "neon-nonogram",
+    "title": "t_game_neon_nonogram",
+    "url": "games/Neon Nonogram/index.html",
+    "added": "2026-12-17",
+    "thumb": "images/neon-nonogram.webp",
+    "desc": "3D nonogram (picross) puzzle: fill the cells from the number clues and every solved picture rises from the board as a 3D model. A 90-puzzle campaign through 6 chapters (snack bar, winter holiday, meadow, pirate cove, road and space port) from 5x5 to 15x15, hearts for mistakes, 3 stars for a clean solve, hint, ruler and extra heart boosters, a Rush mode, a shop of cell colours and board papers, and a Daily Puzzle that is the same for everyone.",
+    "tags": ["puzzle", "casual", "featured"],
+    "category": "puzzle"
+  },
+    {
+    "id": "neon-car-escape",
+    "title": "t_game_neon_car_escape",
+    "url": "games/Neon Car Escape/index.html",
+    "added": "2026-12-17",
+    "thumb": "images/neon-car-escape.webp",
+    "desc": "3D parking jam puzzle: tap the cars to drive them out of a packed lot, each one the way its arrow points. A 120-level campaign through 6 chapters (shopping mall, truck depot, construction site, rush hour, night shift and ferry port) with long trucks and buses, cones, fences, clocks and sleeping drivers, 3 stars per level, hint, crane and more-time boosters, a Rush mode, a shop of car paints and lot surfaces, and a Daily Lot with the same cars for everyone.",
+    "tags": ["puzzle", "casual", "featured"],
+    "category": "puzzle"
   },
     {
     "id": "neon-bolts-nuts",

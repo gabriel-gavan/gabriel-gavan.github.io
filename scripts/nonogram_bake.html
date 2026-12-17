@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neon Nonogram: bake the puzzle pictures</title>
+<!-- A dev tool, not part of the site. Open it through a local server at the repo root (python -m http.server), then call
+     window.sheet('meadow') to compare the views of a chapter's models, or window.bake(list) to turn models into puzzle pictures.
+     scripts/nonogram_levels.js runs it headless and writes games/Neon Nonogram/puzzles.js. -->
+<style>body { margin: 0; background: #222; color: #eee; font: 12px sans-serif; } canvas { display: block; }</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script src="../games/Neon Nonogram/ng.js"></script>
+</head>
+<body>
+<div id="out"></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+const G = window.NNG_CORE;
+const R = 12; // pixels per cell when rendering
+const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight('#ffffff', '#8890a0', 2.2));
+const key = new THREE.DirectionalLight('#ffffff', 1.6);
+scene.add(key, key.target);
+const loader = new GLTFLoader();
+loader.setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/'));
+const bundles = {};
+async function bundle(name) {
+  if (!bundles[name]) bundles[name] = await new Promise((res, rej) => loader.load(`../games/Neon Nonogram/models/${name}.glb`, (g) => {
+    const k = {};
+    for (const c of g.scene.children) k[c.name.replace(/_\d+$/, '')] = c;
+    res(k);
+  }, undefined, rej));
+  return bundles[name];
+}
+// where the camera looks from, and which way is up on the screen
+const VIEWS = {
+  front: [[0, 0, 1], [0, 1, 0]], back: [[0, 0, -1], [0, 1, 0]], side: [[1, 0, 0], [0, 1, 0]], sideL: [[-1, 0, 0], [0, 1, 0]],
+  top: [[0, 1, 0], [0, 0, -1]], topN: [[0, 1, 0], [0, 0, 1]], iso: [[1, 0.7, 1], [0, 1, 0]], isoL: [[-1, 0.7, 1], [0, 1, 0]],
+};
+// one model seen from a view, fitted into a W x H grid (N is the longer side); coverage and colour per cell
+function render(src, view, N) {
+  const obj = src.clone(true);
+  obj.position.set(0, 0, 0);
+  obj.rotation.set(0, 0, 0);
+  obj.scale.set(1, 1, 1);
+  const holder = new THREE.Group();
+  holder.add(obj);
+  scene.add(holder);
+  const [d, up] = VIEWS[view];
+  const box = new THREE.Box3().setFromObject(holder);
+  const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3()).length();
+  const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, size * 6);
+  const dir = new THREE.Vector3(...d).normalize();
+  cam.position.copy(c).addScaledVector(dir, size * 2);
+  cam.up.set(...up);
+  cam.lookAt(c);
+  cam.updateMatrixWorld(true);
+  key.position.copy(cam.position).add(new THREE.Vector3(size, size * 1.5, size * 0.5));
+  key.target.position.copy(c);
+  // the model's outline in camera space, from its vertices
+  const inv = cam.matrixWorldInverse, v = new THREE.Vector3();
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  holder.updateMatrixWorld(true);
+  holder.traverse((m) => {
+    if (!m.isMesh) return;
+    const p = m.geometry.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld).applyMatrix4(inv);
+      x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y);
+    }
+  });
+  const bw = x1 - x0, bh = y1 - y0, a = bw / bh;
+  const minD = Math.min(N, Math.max(5, Math.round(N * 0.6)));
+  const W = a >= 1 ? N : Math.max(minD, Math.round(N * a)), H = a >= 1 ? Math.max(minD, Math.round(N / a)) : N;
+  const s = Math.max(bw / W, bh / H), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  Object.assign(cam, { left: cx - W * s / 2, right: cx + W * s / 2, top: cy + H * s / 2, bottom: cy - H * s / 2 });
+  cam.updateProjectionMatrix();
+  const rt = new THREE.WebGLRenderTarget(W * R, H * R);
+  rt.texture.colorSpace = THREE.SRGBColorSpace;
+  renderer.setRenderTarget(rt);
+  renderer.setClearColor(0x000000, 0);
+  renderer.clear();
+  renderer.render(scene, cam);
+  const buf = new Uint8Array(W * R * H * R * 4);
+  renderer.readRenderTargetPixels(rt, 0, 0, W * R, H * R, buf);
+  renderer.setRenderTarget(null);
+  rt.dispose();
+  scene.remove(holder);
+  const cov = new Float32Array(W * H), col = [];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    let n = 0, r = 0, g = 0, b = 0;
+    for (let py = 0; py < R; py++) for (let px = 0; px < R; px++) {
+      const yy = (H - 1 - y) * R + py, xx = x * R + px; // the pixels come bottom row first
+      const o = (yy * W * R + xx) * 4;
+      if (buf[o + 3] > 20) { n++; r += buf[o]; g += buf[o + 1]; b += buf[o + 2]; }
+    }
+    cov[y * W + x] = n / (R * R);
+    col.push(n ? [r / n, g / n, b / n] : null);
+  }
+  return { W, H, cov, col };
+}
+const hex = (c) => '#' + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+// at most 7 colours per picture: merge the closest pairs
+function palette(cols) {
+  let pal = cols.map((c) => ({ c: c.slice(), n: 1 }));
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  for (;;) {
+    let bi = -1, bj = -1, bd = 1e9;
+    for (let i = 0; i < pal.length; i++) for (let j = i + 1; j < pal.length; j++) { const dd = dist(pal[i].c, pal[j].c); if (dd < bd) { bd = dd; bi = i; bj = j; } }
+    if (bi < 0 || (pal.length <= 7 && bd > 28)) break;
+    const A = pal[bi], B = pal[bj], n = A.n + B.n;
+    A.c = A.c.map((v, k) => (v * A.n + B.c[k] * B.n) / n);
+    A.n = n;
+    pal.splice(bj, 1);
+  }
+  pal = pal.map((p) => p.c);
+  const pick = (c) => { let b = 0, bd = 1e9; pal.forEach((p, i) => { const dd = dist(p, c); if (dd < bd) { bd = dd; b = i; } }); return b; };
+  return { pal: pal.map(hex), pick };
+}
+// a puzzle picture: filled where the model covers enough of a cell
+function picture(src, view, N, T = 0.42) {
+  const r = render(src, view, N);
+  const fill = Array.from(r.cov, (c) => (c >= T ? 1 : 0));
+  const { pal, pick } = palette(r.col.filter((c, i) => fill[i]));
+  const rows = [];
+  for (let y = 0; y < r.H; y++) {
+    let s = '';
+    for (let x = 0; x < r.W; x++) { const i = y * r.W + x; s += fill[i] ? String.fromCharCode(97 + pick(r.col[i])) : '.'; }
+    rows.push(s);
+  }
+  return { W: r.W, H: r.H, px: rows.join('/'), pal };
+}
+function draw(ctx, pic, ox, oy, cs) {
+  const rows = pic.px.split('/');
+  rows.forEach((row, y) => [...row].forEach((ch, x) => {
+    ctx.fillStyle = ch === '.' ? '#fff' : pic.pal[ch.charCodeAt(0) - 97];
+    ctx.fillRect(ox + x * cs, oy + y * cs, cs - 1, cs - 1);
+  }));
+}
+// every model of a chapter from every view, as 12-cell pictures
+window.sheet = async (b, names, N = 12, views = Object.keys(VIEWS)) => {
+  const k = await bundle(b);
+  const cs = 7, cw = N * cs + 14;
+  const cv = document.createElement('canvas');
+  cv.width = 110 + views.length * cw; cv.height = 20 + names.length * (cw + 4);
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#333'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif';
+  views.forEach((v, j) => ctx.fillText(v, 110 + j * cw, 14));
+  names.forEach((m, i) => {
+    ctx.fillStyle = '#fff';
+    ctx.fillText(m, 4, 30 + i * (cw + 4) + cw / 2);
+    if (!k[m]) return;
+    views.forEach((v, j) => draw(ctx, picture(k[m], v, N), 110 + j * cw, 20 + i * (cw + 4), cs));
+  });
+  document.getElementById('out').replaceChildren(cv);
+  return 'ok';
+};
+// the puzzles: [{ b, m, v, N, t }] -> [{ b, m, v, W, H, px, pal, giv }]
+window.bake = async (list) => {
+  const out = [];
+  for (const it of list) {
+    const k = await bundle(it.b);
+    if (!k[it.m]) { out.push({ ...it, err: 'missing' }); continue; }
+    const pic = picture(k[it.m], it.v, it.N, it.t || 0.42);
+    const d = G.decode(pic.px);
+    const p = G.make(d.W, d.H, d.sol);
+    const giv = G.givens(p, it.N * 977 + it.m.length);
+    out.push({ b: it.b, m: it.m, v: it.v, ...pic, giv });
+  }
+  return out;
+};
+window.preview = (list, cs = 8) => {
+  const cv = document.createElement('canvas');
+  const per = 8, cw = 15 * cs + 12;
+  cv.width = per * cw; cv.height = Math.ceil(list.length / per) * (cw + 14);
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#333'; ctx.fillRect(0, 0, cv.width, cv.height);
+  list.forEach((p, i) => {
+    const ox = (i % per) * cw, oy = Math.floor(i / per) * (cw + 14);
+    draw(ctx, p, ox + 4, oy + 14, cs);
+    ctx.fillStyle = '#fff'; ctx.fillText(`${i + 1} ${p.m} ${p.W}x${p.H} g${p.giv ? p.giv.length : 0}`, ox + 4, oy + 11);
+  });
+  document.getElementById('out').replaceChildren(cv);
+  return 'ok';
+};
+window.BAKE_READY = true;
+</script>
+</body>
+</html>

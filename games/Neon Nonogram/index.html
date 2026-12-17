@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Neon Nonogram - Free 3D Picture Cross Puzzle with 90 Levels</title>
+<meta name="description" content="Free 3D nonogram (picross) puzzle: fill the cells from the number clues and the finished picture turns into a 3D model. 90 puzzles in 6 chapters from 5x5 to 15x15, plus a Rush mode and a Daily Puzzle.">
+<meta name="theme-color" content="#0b1220">
+<style>
+  :root { --cyan: #22e6ff; --pink: #ff4fd8; --gold: #ffd34d; --green: #6bff9e; --panel: rgba(14, 10, 40, .88); --line: rgba(120, 200, 255, .28); }
+  * { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #0b1220; color: #eef6ff;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  #game { position: fixed; inset: 0; touch-action: none; }
+  #game canvas { display: block; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+  .hidden { display: none !important; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--panel);
+    border: 1px solid var(--line); font-weight: 800; font-size: 15px; box-shadow: 0 4px 16px rgba(0, 0, 0, .35); }
+  .coin { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff6b0, #ffc21a 55%, #c98400);
+    box-shadow: 0 0 8px rgba(255, 200, 40, .7); vertical-align: -2px; }
+  .btn { padding: 13px 26px; border-radius: 16px; font-weight: 900; font-size: 18px; letter-spacing: .5px; color: #08122a;
+    background: linear-gradient(180deg, #7ff6ff, #19c6ff); box-shadow: 0 5px 0 #0a7fb0, 0 8px 22px rgba(25, 200, 255, .45); transition: transform .08s; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #0a7fb0; }
+  .btn.pink { background: linear-gradient(180deg, #ff9cec, #ff4fd8); box-shadow: 0 5px 0 #a51f8a, 0 8px 22px rgba(255, 80, 216, .4); }
+  .btn.gold { background: linear-gradient(180deg, #ffe89a, #ffc21a); box-shadow: 0 5px 0 #b07a00, 0 8px 22px rgba(255, 200, 40, .4); }
+  .btn.ghost { color: #eef6ff; background: rgba(255, 255, 255, .08); border: 1px solid var(--line); box-shadow: none; }
+  .btn:disabled { filter: grayscale(.8) brightness(.7); cursor: default; }
+
+  /* HUD while playing */
+  #hud { position: fixed; top: 10px; left: 10px; right: 10px; z-index: 5; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; gap: 8px; }
+  #hud .pill, #hud button { pointer-events: auto; }
+  #goalbox { display: flex; flex-direction: column; gap: 4px; }
+  #goal { font-size: 16px; }
+  #goal img, .gicon { font-size: 18px; }
+  #lvl-name { font-size: 12px; opacity: .75; font-weight: 700; padding: 3px 10px; }
+  #scorebox { text-align: center; padding: 6px 22px 7px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0, 0, 0, .35); min-width: 120px; }
+  #clock { font-size: 30px; font-weight: 900; text-shadow: 0 0 14px rgba(34, 230, 255, .8), 0 2px 4px rgba(0, 0, 0, .6); line-height: 1; font-variant-numeric: tabular-nums; }
+  #clock.low { color: #ff7a8a; animation: pulse 1s infinite; }
+  #score { font-size: 18px; font-weight: 900; color: var(--gold); margin-top: 3px; }
+  #best { font-size: 12px; opacity: .8; font-weight: 700; margin-top: 3px; }
+  #rightbox { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  @keyframes pulse { 50% { transform: scale(1.07); } }
+  #home-btn, #pause-btn { width: 40px; height: 40px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); font-size: 18px; }
+  #boosters { position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 5; display: flex; gap: 12px; }
+  .boost { position: relative; width: 56px; height: 56px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); font-size: 26px; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }
+  .boost.active { border-color: var(--gold); box-shadow: 0 0 18px rgba(255, 211, 77, .7); }
+  .boost .n { position: absolute; right: -6px; top: -6px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; font-size: 12px; font-weight: 900;
+    background: var(--pink); display: flex; align-items: center; justify-content: center; }
+  .boost.used { opacity: .45; }
+  .boost .n.cost { background: #2a2350; color: var(--gold); font-size: 11px; }
+  #combo { position: fixed; left: 50%; top: 22%; transform: translate(-50%, -50%); z-index: 6; pointer-events: none; text-align: center;
+    font-weight: 900; font-size: 46px; letter-spacing: 1px; opacity: 0; text-shadow: 0 0 22px currentColor, 0 3px 6px rgba(0, 0, 0, .6); }
+  #combo.show { animation: combo 1.1s ease-out; }
+  @keyframes combo { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.5); } 15% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+    30% { transform: translate(-50%, -50%) scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -70%) scale(1); } }
+  .pop { position: fixed; z-index: 6; pointer-events: none; font-weight: 900; font-size: 22px; transform: translate(-50%, -50%);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, .7); animation: pop 0.9s ease-out forwards; }
+  @keyframes pop { to { opacity: 0; transform: translate(-50%, -160%); } }
+  #hint { position: fixed; left: 50%; top: 108px; transform: translateX(-50%); z-index: 6; width: max-content; max-width: min(92vw, 640px); text-align: center; pointer-events: none;
+    padding: 10px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--gold); font-weight: 800; font-size: 16px; box-shadow: 0 0 20px rgba(255, 211, 77, .35); }
+
+  /* overlays */
+  .overlay { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #menu { justify-content: space-between; padding: 14px; pointer-events: none; }
+  #menu > * { pointer-events: auto; }
+  #topbar { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  #topbar .group { display: flex; gap: 8px; align-items: center; }
+  #lvlpill { min-width: 128px; flex-direction: column; align-items: stretch; gap: 3px; }
+  .xpbar { height: 7px; border-radius: 4px; background: rgba(0, 0, 30, .6); overflow: hidden; }
+  .xpbar i { display: block; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--pink)); }
+  a.iconbtn { display: flex; align-items: center; justify-content: center; text-decoration: none; flex: none; }
+  .iconbtn { width: 42px; height: 42px; border-radius: 13px; background: var(--panel); border: 1px solid var(--line); font-size: 19px; }
+  #title { text-align: center; margin-top: 2vh; }
+  #title h1 { margin: 0; font-size: clamp(38px, 7vw, 74px); font-weight: 900; letter-spacing: 2px; line-height: .95;
+    background: linear-gradient(180deg, #fff, #9ff3ff 45%, #ff7be4); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 18px rgba(34, 230, 255, .55)) drop-shadow(0 4px 2px rgba(0, 0, 0, .5)); }
+  #title p { display: inline-block; margin: 8px 0 0; padding: 4px 14px; border-radius: 999px; background: rgba(11, 6, 32, .72); font-weight: 700; }
+  #side { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; width: 230px; }
+  .card { text-align: left; padding: 11px 13px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(0, 0, 0, .35); position: relative; }
+  .card b { display: block; font-size: 15px; }
+  .card small { display: block; opacity: .75; font-size: 12px; margin-top: 2px; }
+  .card .tag { display: inline-block; margin-top: 5px; font-size: 12px; font-weight: 900; padding: 2px 8px; border-radius: 8px; background: var(--green); color: #052; }
+  .card .dot { position: absolute; right: -4px; top: -4px; width: 14px; height: 14px; border-radius: 50%; background: #ff3d6e; box-shadow: 0 0 8px #ff3d6e; }
+  #bottom { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+  #playbtn { font-size: 24px; padding: 16px 46px; min-width: 260px; }
+  #playbtn small { display: block; font-size: 13px; font-weight: 800; opacity: .75; }
+  #modes { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  #navbar { display: flex; gap: 6px; padding: 6px; border-radius: 20px; background: var(--panel); border: 1px solid var(--line); }
+  #navbar button { min-width: 74px; padding: 7px 8px; border-radius: 14px; font-size: 12px; font-weight: 800; position: relative; }
+  #navbar button span { display: block; font-size: 22px; }
+  #navbar button:hover { background: rgba(255, 255, 255, .08); }
+  #navbar .dot { position: absolute; right: 8px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: #ff3d6e; }
+  #credits { position: absolute; right: 12px; bottom: 8px; font-size: 10px; opacity: .55; max-width: 300px; text-align: right; }
+  #credits a { color: #9cf; }
+
+  #panel { z-index: 13; background: rgba(4, 2, 18, .66); }
+  .box { width: min(560px, 94vw); max-height: 88vh; overflow: auto; padding: 18px; border-radius: 22px; background: linear-gradient(180deg, rgba(30, 20, 74, .97), rgba(12, 8, 38, .97));
+    border: 1px solid var(--line); box-shadow: 0 0 40px rgba(34, 230, 255, .22); position: relative; }
+  .box h2 { margin: 0 0 12px; font-size: 22px; text-align: center; }
+  .box .x { position: absolute; right: 12px; top: 10px; width: 36px; height: 36px; border-radius: 12px; font-size: 22px; background: rgba(255, 255, 255, .08); }
+  .row { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, .05); margin-bottom: 8px; }
+  .row .grow { flex: 1; }
+  .row small { display: block; opacity: .7; font-size: 12px; }
+  .bar { height: 7px; border-radius: 4px; background: rgba(0, 0, 0, .4); overflow: hidden; margin-top: 5px; }
+  .bar i { display: block; height: 100%; background: var(--green); }
+  .mini { padding: 7px 12px; border-radius: 11px; font-weight: 900; font-size: 13px; background: var(--cyan); color: #061428; }
+  .mini.done { background: rgba(255, 255, 255, .12); color: #9fb; }
+  .mini.gold { background: var(--gold); }
+  .tabs { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .tabs button { padding: 7px 14px; border-radius: 12px; background: rgba(255, 255, 255, .07); font-weight: 800; font-size: 14px; }
+  .tabs button.on { background: var(--cyan); color: #061428; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+  .item { padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 2px solid transparent; text-align: center; font-size: 13px; font-weight: 800; }
+  .item.on { border-color: var(--green); }
+  .item .sw { height: 46px; border-radius: 10px; margin-bottom: 6px; display: flex; gap: 3px; padding: 5px; justify-content: center; align-items: center; background: rgba(0, 0, 0, .3); }
+  .item .sw i { flex: 1; height: 100%; border-radius: 5px; }
+  .item .sw .tile { width: 24px; height: 34px; border-radius: 5px; background: linear-gradient(180deg, #fbf7ee 0 62%, var(--back) 62%); box-shadow: 0 2px 4px rgba(0,0,0,.5); }
+  .item .em { font-size: 30px; display: block; margin-bottom: 4px; }
+  .levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .lv { aspect-ratio: 1; border-radius: 14px; background: rgba(255, 255, 255, .08); font-weight: 900; font-size: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .lv small { font-size: 11px; color: var(--gold); letter-spacing: 1px; }
+  .lv.next { background: linear-gradient(180deg, #7ff6ff, #19c6ff); color: #061428; box-shadow: 0 0 16px rgba(34, 230, 255, .6); }
+  .lv.locked { opacity: .35; }
+  .lv { position: relative; }
+  .lv .tg { position: absolute; right: 3px; top: 2px; font-style: normal; font-size: 12px; }
+  .chap { display: flex; gap: 8px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .chap button { padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, .07); font-weight: 800; font-size: 13px; }
+  .chap button.on { background: var(--pink); }
+  .chap button.locked { opacity: .4; }
+  .set { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, .05); margin-bottom: 8px; font-weight: 800; }
+  .toggle { min-width: 70px; padding: 7px 12px; border-radius: 11px; font-weight: 900; background: rgba(255, 255, 255, .12); }
+  .toggle.on { background: var(--green); color: #052; }
+
+  #result { z-index: 12; background: radial-gradient(circle at 50% 40%, rgba(30, 10, 70, .55), rgba(4, 2, 18, .85)); text-align: center; }
+  #result .label { font-size: clamp(30px, 6vw, 52px); font-weight: 900; letter-spacing: 1px; margin: 0; }
+  #result .label.win { color: var(--green); text-shadow: 0 0 24px rgba(107, 255, 158, .6); }
+  #result .label.lose { color: #ff7a8a; text-shadow: 0 0 24px rgba(255, 90, 110, .6); }
+  #stars { display: flex; gap: 8px; justify-content: center; margin: 8px 0; font-size: 56px; }
+  #stars span { color: rgba(255, 255, 255, .15); transform: scale(.4); opacity: 0; animation: star .5s ease-out forwards; }
+  #stars span.on { color: var(--gold); text-shadow: 0 0 22px rgba(255, 211, 77, .9); }
+  @keyframes star { to { transform: scale(1); opacity: 1; } }
+  #r-score { font-size: 46px; font-weight: 900; text-shadow: 0 0 16px rgba(34, 230, 255, .7); }
+  #r-best { font-weight: 800; color: var(--gold); min-height: 22px; }
+  #rewards { display: flex; gap: 14px; justify-content: center; margin: 10px 0; }
+  #rewards .rw { padding: 8px 16px; border-radius: 14px; background: rgba(255, 255, 255, .08); font-weight: 900; font-size: 20px; display: flex; gap: 8px; align-items: center; }
+  #r-lines { font-size: 14px; line-height: 1.6; max-width: 92vw; margin: 4px auto 12px; }
+  #r-lines:not(:empty) { padding: 8px 14px; border-radius: 12px; background: rgba(0, 0, 0, .35); display: inline-block; }
+  #result .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  /* the hub's "Play next" card sits at the bottom of the screen: keep the buttons above it */
+  #result { padding-bottom: min(150px, 24vh); overflow-y: auto; justify-content: safe center; }
+  #pause, #rescue { z-index: 12; background: rgba(4, 2, 18, .7); gap: 12px; }
+  #pause h2, #rescue h2 { font-size: 36px; margin: 0 0 6px; }
+  #toasts { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 15; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+  .toast { padding: 10px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--gold); font-weight: 800; font-size: 14px; animation: toast 3.2s forwards; }
+  @keyframes toast { 0% { opacity: 0; transform: translateY(-10px); } 10%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  #loading { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; background: #0b1220; font-weight: 800; }
+  #loading .spin { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg, var(--cyan), var(--pink)); animation: spin 1s infinite ease-in-out; }
+  @keyframes spin { 50% { transform: rotate(180deg) scale(.7); border-radius: 50%; } 100% { transform: rotate(360deg); } }
+
+  /* The hub banner from /js/ads.js is added at the end of <body>. Nothing else on this full-screen page is in the page flow, so it would land
+     on top of the game. Put it below the screen, with the about text after it. */
+  #game-ad { position: absolute !important; left: 0; right: 0; top: 100vh; margin: 24px auto !important; }
+  body .game-about--below { top: calc(100vh + 160px); }
+
+  @media (max-width: 760px) {
+    #menu { justify-content: flex-start; gap: 8px; }
+    #bottom { margin-top: auto; }
+    #side { position: static; transform: none; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    #side #c-daily { display: none; } /* the DAILY DEAL button below does the same */
+    #side .card { min-width: 0; padding: 7px 10px; }
+    #side .card b { font-size: 13px; }
+    #side .card small { font-size: 11px; }
+    #side .card .tag { margin-top: 4px; font-size: 11px; }
+    #title { margin-top: 0; }
+    #navbar button { min-width: 58px; font-size: 11px; padding: 6px 4px; }
+    #credits { display: none; }
+    #score { font-size: 28px; }
+    .pill { font-size: 13px; padding: 5px 10px; }
+    #m-xp { display: none; } /* room for the home button */
+    #topbar, #topbar .group { gap: 5px; }
+    #lvlpill .xpbar { width: 60px; }
+    #lvlpill { min-width: 0; padding: 5px 9px; }
+    body #menu { padding-left: 8px; padding-right: 8px; }
+    #hud { gap: 5px; }
+    #goal { font-size: 13px; white-space: nowrap; }
+    #lvl-name { font-size: 10.5px; white-space: nowrap; max-width: 34vw; overflow: hidden; text-overflow: ellipsis; }
+    #scorebox { padding: 5px 12px 6px; min-width: 0; }
+    #best { font-size: 10.5px; white-space: nowrap; }
+  }
+  @media (max-height: 560px) {
+    #side { display: none; }
+    #title h1 { font-size: 36px; }
+    #title p { display: none; }
+  }
+
+
+  /* ---------- the puzzle notebook menu: graph paper, the title in nonogram cells, index tabs and a sticky note (this game only) ---------- */
+  #menu { display: block; padding: 14px; }
+  #menu #topbar { position: relative; z-index: 2; }
+  #book { position: absolute; left: 18px; top: 74px; width: 440px; padding: 20px 22px 22px 48px; border-radius: 6px 14px 14px 6px; color: #23243a;
+    background-color: #fbfbf4; background-image: linear-gradient(rgba(70, 130, 210, .16) 1px, transparent 1px), linear-gradient(90deg, rgba(70, 130, 210, .16) 1px, transparent 1px);
+    background-size: 22px 22px; background-position: -1px -1px; box-shadow: 0 16px 34px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(0, 0, 0, .06); }
+  /* the spiral binding */
+  #book::before { content: ''; position: absolute; left: 12px; top: 14px; bottom: 14px; width: 22px;
+    background: radial-gradient(circle at 11px 11px, #3a3d4a 0 5px, transparent 5.5px) 0 0 / 22px 26px repeat-y; }
+  #book::after { content: ''; position: absolute; left: 38px; top: 0; bottom: 0; border-left: 2px solid rgba(255, 90, 120, .45); }
+  /* the title: NONOGRAM spelled in cells, with clue numbers over it */
+  #title { margin: 0 0 14px; text-align: left; }
+  #title .neon { display: inline-block; font: 900 15px/1 "Segoe UI", system-ui, sans-serif; letter-spacing: 8px; color: #ff4fd8; text-shadow: 0 0 10px rgba(255, 79, 216, .5); margin-bottom: 4px; }
+  #title .clues, #title h1 { display: flex; gap: 3px; margin: 0; }
+  #title .clues span { width: 40px; text-align: center; font: 800 11px/1 "Courier New", monospace; color: #5a6078; padding-bottom: 3px; }
+  #title h1 span { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: #1f2238; color: #7ff6ff;
+    font: 900 26px/1 "Arial Black", Impact, "Segoe UI", sans-serif; text-shadow: 0 0 10px rgba(34, 230, 255, .8); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .35); }
+  #title h1 span:nth-child(3n+2) { background: #2a1f45; color: #ff9cec; text-shadow: 0 0 10px rgba(255, 79, 216, .8); }
+  #title p { display: block; margin: 8px 0 0; padding: 0; background: none; font: 700 13px/1.3 "Segoe UI", system-ui, sans-serif; color: #3d4258; }
+  /* PLAY is a big filled cell; RUSH and DAILY are outlined cells */
+  #cells { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cellbtn { position: relative; text-align: left; padding: 12px 12px 12px 14px; border-radius: 10px; border: 3px solid #1f2238; background: #fff; color: #1f2238;
+    box-shadow: 0 5px 0 #1f2238; transition: transform .08s; }
+  .cellbtn:active { transform: translateY(3px); box-shadow: 0 2px 0 #1f2238; }
+  .cellbtn b { display: block; font: 900 17px/1.1 "Segoe UI", system-ui, sans-serif; }
+  .cellbtn small { display: block; font-size: 11.5px; font-weight: 700; opacity: .75; margin-top: 3px; }
+  .cellbtn .em { position: absolute; right: 10px; top: 8px; font-size: 20px; }
+  .cellbtn::after { content: ''; position: absolute; right: 6px; bottom: 6px; width: 14px; height: 14px;
+    background: linear-gradient(45deg, transparent 43%, currentColor 43% 57%, transparent 57%), linear-gradient(-45deg, transparent 43%, currentColor 43% 57%, transparent 57%); opacity: .25; }
+  #playbtn { grid-column: 1 / -1; background: linear-gradient(180deg, #2a2e4c, #1a1c30); color: #fff; padding: 14px 18px; border-color: #1a1c30; box-shadow: 0 6px 0 #0c0d18, 0 10px 26px rgba(34, 230, 255, .35); }
+  #playbtn::after { display: none; }
+  #playbtn b { font-size: 34px; letter-spacing: 2px; color: #7ff6ff; text-shadow: 0 0 16px rgba(34, 230, 255, .9); }
+  #playbtn small { color: #dfe6ff; font-size: 13px; opacity: .9; }
+  #playbtn .clue { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font: 900 22px/1 "Courier New", monospace; color: #ffe066; text-shadow: 0 0 10px rgba(255, 224, 102, .6); }
+  #endless-btn { color: #c2185b; border-color: #c2185b; box-shadow: 0 5px 0 #c2185b; }
+  #daily-btn { color: #1565c0; border-color: #1565c0; box-shadow: 0 5px 0 #1565c0; }
+  #endless-btn b, #daily-btn b { color: inherit; }
+  #endless-btn small, #daily-btn small { color: #3d4258; }
+  /* the index tabs stick out of the notebook's edge */
+  #tabs { position: absolute; left: 100%; top: 26px; display: flex; flex-direction: column; gap: 6px; }
+  .tab { position: relative; width: 118px; padding: 9px 10px 9px 12px; border-radius: 0 12px 12px 0; text-align: left; background: var(--c); color: #1c1d2c;
+    font: 900 13px/1.1 "Segoe UI", system-ui, sans-serif; box-shadow: 4px 4px 10px rgba(0, 0, 0, .3); transform: translateX(-6px); transition: transform .12s; }
+  .tab:hover { transform: translateX(0); }
+  .tab .em { margin-right: 6px; font-size: 15px; }
+  .tab .dot { position: absolute; right: -5px; top: -5px; width: 13px; height: 13px; border-radius: 50%; background: #ff3d6e; box-shadow: 0 0 8px #ff3d6e; }
+  /* the quests on a sticky note */
+  #note { position: absolute; right: 22px; top: 84px; width: 250px; padding: 18px 14px 14px; color: #3a3320; background: linear-gradient(180deg, #fff59a, #ffe95e);
+    box-shadow: 0 14px 26px rgba(0, 0, 0, .35); transform: rotate(-2deg); border-radius: 2px 2px 18px 2px; }
+  #note::before { content: ''; position: absolute; left: 50%; top: -10px; width: 90px; height: 22px; margin-left: -45px; background: rgba(255, 255, 255, .55);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .15); transform: rotate(3deg); }
+  #note h4 { margin: 0 0 4px; font: 900 16px/1 "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; text-align: center; text-decoration: underline wavy rgba(200, 60, 120, .5); }
+  #menu #side { position: static; transform: none; width: auto; display: flex; flex-direction: column; gap: 2px; }
+  #menu .card { background: transparent; border: 0; border-radius: 0; box-shadow: none; color: #3a3320; padding: 6px 2px 7px; border-bottom: 1px dashed rgba(90, 70, 20, .3); }
+  #menu .card:last-child { border-bottom: 0; }
+  #menu .card b { font-size: 14px; }
+  #menu .card small { opacity: .8; }
+  #menu .card .tag { background: #2e9a52; color: #fff; }
+  /* the name under the model on the table */
+  #mystery { position: absolute; left: 60%; bottom: 46px; transform: translateX(-50%); padding: 7px 16px; border-radius: 999px; background: rgba(14, 10, 40, .78);
+    border: 1px solid var(--line); font-weight: 900; font-size: 15px; color: #ffe066; white-space: nowrap; pointer-events: none; }
+  #credits { right: 14px; bottom: 8px; color: #fff; text-shadow: 0 1px 2px #000; opacity: .75; }
+  /* while playing: the hearts, the fill / mark switch, the picture thumbnails */
+  .hearts { letter-spacing: 1px; font-size: 17px; }
+  #mode-btn { white-space: nowrap; width: auto; min-width: 104px; padding: 0 14px; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 900; }
+  #mode-btn .sq { width: 24px; height: 24px; border-radius: 5px; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); flex: none; }
+  #mode-btn.x .sq { background: none; box-shadow: none; position: relative; }
+  #mode-btn.x .sq::before, #mode-btn.x .sq::after { content: ''; position: absolute; left: 50%; top: 0; width: 4px; height: 24px; margin-left: -2px; border-radius: 2px; background: #ff8fb0; }
+  #mode-btn.x .sq::before { transform: rotate(45deg); } #mode-btn.x .sq::after { transform: rotate(-45deg); }
+  #mode-btn.x { border-color: #ff8fb0; box-shadow: 0 0 16px rgba(255, 143, 176, .5); }
+  .lv img { width: 70%; height: 62%; object-fit: contain; image-rendering: pixelated; }
+  .lv.solved { background: rgba(255, 255, 255, .14); }
+  .lv .sz { font-style: normal; font-size: 10px; opacity: .7; }
+  .lv b { font-size: 18px; }
+  /* after a solved puzzle the model stays in view: the panel sits low, over a lighter shade */
+  #result.reveal { background: linear-gradient(180deg, rgba(4, 2, 18, .15) 0%, rgba(4, 2, 18, .1) 35%, rgba(4, 2, 18, .82) 62%); justify-content: flex-end; padding-bottom: 24px; }
+  #result.reveal #r-label { position: absolute; top: 70px; left: 0; right: 0; }
+  #result.reveal #stars { position: absolute; top: 140px; left: 0; right: 0; }
+  @media (max-width: 760px), (max-aspect-ratio: 1/1) {
+    #book { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; padding: 12px 12px 12px 34px; }
+    #book::before { left: 6px; width: 18px; background-size: 18px 22px; }
+    #book::after { left: 28px; }
+    #title { position: fixed; left: 50%; top: 60px; transform: translateX(-50%); margin: 0; text-align: center; padding: 8px 12px; border-radius: 12px;
+      background: rgba(251, 251, 244, .94); box-shadow: 0 8px 20px rgba(0, 0, 0, .35); }
+    #title .clues { display: none; }
+    #title h1 span { width: 30px; height: 30px; font-size: 19px; }
+    #title .neon { font-size: 12px; letter-spacing: 6px; }
+    #title p { font-size: 10.5px; margin-top: 5px; }
+    #cells { grid-template-columns: 1fr 1fr; gap: 8px; }
+    #playbtn { padding: 9px 14px; }
+    #playbtn b { font-size: 24px; }
+    #playbtn small { font-size: 11px; }
+    .cellbtn { padding: 8px 10px; }
+    .cellbtn b { font-size: 14px; }
+    .cellbtn small { font-size: 10px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .cellbtn .em { font-size: 16px; right: 7px; top: 6px; }
+    #tabs { position: static; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+    .tab { width: auto; border-radius: 10px; transform: none; padding: 7px 6px; text-align: center; font-size: 11.5px; box-shadow: 0 3px 0 rgba(0, 0, 0, .25); }
+    .tab:hover { transform: none; }
+    .tab .em { display: block; margin: 0 0 2px; }
+    #note { left: 10px; right: 10px; top: auto; bottom: 316px; width: auto; transform: none; padding: 8px 10px 6px; border-radius: 4px; }
+    #note::before, #note h4 { display: none; }
+    #menu #side { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    #menu #side #c-daily { display: none; }
+    #menu .card { border-bottom: 0; padding: 2px; }
+    #menu .card b { font-size: 12.5px; }
+    #menu .card small { font-size: 10.5px; }
+    #mystery { left: 50%; bottom: 400px; font-size: 13px; padding: 5px 12px; }
+    #mode-btn { min-width: 0; padding: 0 10px; font-size: 13px; }
+    #score { white-space: nowrap; font-size: 15px; }
+  }
+  @media (max-height: 560px) {
+    #note { display: none; }
+    #title .clues, #title p { display: none; }
+    #book { top: 64px; padding-top: 12px; padding-bottom: 12px; }
+    #title h1 span { width: 32px; height: 32px; font-size: 20px; }
+    #playbtn b { font-size: 26px; }
+    #tabs { top: 0; gap: 4px; } .tab { padding: 6px 10px; }
+  }
+</style>
+<script src="/js/game-i18n.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<!-- about-css --><link rel="stylesheet" href="/css/game-about.css"><!-- /about-css -->
+<!-- seo:start -->
+<link rel="canonical" href="https://neonminigamehub.com/games/Neon%20Nonogram/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neon Mini Game Hub">
+<meta property="og:title" content="Neon Nonogram – Play Free Online | Neon Mini Game Hub">
+<meta property="og:description" content="3D nonogram (picross) puzzle: fill the cells from the number clues and every solved picture rises from the board as a 3D model. A 90-puzzle campaign through 6 chapters (snack bar, winter holiday, meadow, pirate cove, road and space port) from 5x5 to 15x15, hearts for mistakes, 3 stars for a clean solve, hint, ruler and extra heart boosters, a Rush mode, a shop of cell colours and board papers, and a Daily Puzzle that is the same for everyone.">
+<meta property="og:url" content="https://neonminigamehub.com/games/Neon%20Nonogram/index.html">
+<meta property="og:image" content="https://neonminigamehub.com/images/og/neon-nonogram.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Neon Nonogram – Play Free Online | Neon Mini Game Hub">
+<meta name="twitter:description" content="3D nonogram (picross) puzzle: fill the cells from the number clues and every solved picture rises from the board as a 3D model. A 90-puzzle campaign through 6 chapters (snack bar, winter holiday, meadow, pirate cove, road and space port) from 5x5 to 15x15, hearts for mistakes, 3 stars for a clean solve, hint, ruler and extra heart boosters, a Rush mode, a shop of cell colours and board papers, and a Daily Puzzle that is the same for everyone.">
+<meta name="twitter:image" content="https://neonminigamehub.com/images/og/neon-nonogram.jpg">
+<!-- seo:end -->
+</head>
+<body>
+<div id="game"></div>
+
+<div id="hud" class="hidden">
+  <div id="goalbox">
+    <div class="pill" id="goal"></div>
+    <div class="pill" id="lvl-name"></div>
+  </div>
+  <div id="scorebox"><div id="clock">0:00</div><div id="score">0</div><div id="best"></div></div>
+  <div id="rightbox">
+    <div class="group" style="display:flex;gap:6px"><button id="home-btn" aria-label="Main menu">🏠</button><button id="pause-btn" aria-label="Pause">❚❚</button></div>
+    <div class="pill"><span class="coin"></span><span id="hud-coins">0</span></div>
+  </div>
+</div>
+<div id="boosters" class="hidden">
+  <button class="boost" id="mode-btn" aria-pressed="false"><span class="sq"></span><span id="mode-t"></span></button>
+  <button class="boost" id="b-hint" aria-label="Hint">💡<span class="n"></span></button>
+  <button class="boost" id="b-line" aria-label="Ruler">📏<span class="n"></span></button>
+  <button class="boost" id="b-heart" aria-label="Extra heart">❤️<span class="n"></span></button>
+</div>
+<div id="combo"></div>
+<div id="hint" class="hidden"></div>
+
+<div id="menu" class="overlay hidden">
+  <div id="topbar">
+    <div class="group">
+      <a class="iconbtn" id="hub-btn" href="/" aria-label="All games">🏠</a>
+      <div class="pill" id="lvlpill"><div><span id="m-level"></span> <small id="m-xp" style="opacity:.7;font-size:11px"></small></div><div class="xpbar"><i id="m-xpbar"></i></div></div>
+      <div class="pill">⭐ <span id="m-stars">0</span></div>
+    </div>
+    <div class="group">
+      <div class="pill"><span class="coin"></span><span id="m-coins">0</span></div>
+      <button class="iconbtn" id="settings-btn" aria-label="Settings">⚙</button>
+    </div>
+  </div>
+  <!-- the puzzle notebook: the title in nonogram cells, PLAY, RUSH and DAILY as cells, index tabs; quests on a sticky note; a mystery model on the table -->
+  <div id="book">
+    <div id="title"><span class="neon">NEON</span><div class="clues"><span>1 1</span><span>4</span><span>2 1</span><span>3</span><span>1 2</span><span>5</span><span>2</span><span>1 3</span></div>
+      <h1 aria-label="Neon Nonogram"><span>N</span><span>O</span><span>N</span><span>O</span><span>G</span><span>R</span><span>A</span><span>M</span></h1><p id="m-tagline"></p></div>
+    <div id="cells">
+      <button class="cellbtn" id="playbtn"><b id="play-t"></b><small id="play-s"></small><span class="clue" id="play-clue"></span></button>
+      <button class="cellbtn" id="endless-btn"><span class="em">⚡</span><b id="endless-t"></b><small id="endless-s"></small></button>
+      <button class="cellbtn" id="daily-btn"><span class="em">📅</span><b id="daily-t"></b><small id="daily-s"></small></button>
+    </div>
+    <div id="tabs">
+      <button class="tab" id="nav-levels" style="--c:#7fd3ff"><span class="em">🗺️</span><span id="nav-levels-t"></span></button>
+      <button class="tab" id="nav-quests" style="--c:#c9a6ff"><span class="em">📋</span><span id="nav-quests-t"></span></button>
+      <button class="tab" id="nav-shop" style="--c:#8ef0b0"><span class="em">🛒</span><span id="nav-shop-t"></span></button>
+      <button class="tab" id="nav-awards" style="--c:#ffd76a"><span class="em">🏆</span><span id="nav-awards-t"></span></button>
+      <button class="tab" id="nav-board" style="--c:#6fe6dc"><span class="em">📊</span><span id="nav-board-t"></span></button>
+      <button class="tab" id="settings-tag" style="--c:#d6dbe3"><span class="em">⚙</span><span id="settings-t"></span></button>
+    </div>
+  </div>
+  <div id="note">
+    <h4 id="note-t"></h4>
+    <div id="side">
+      <button class="card" id="c-quests"><b id="c-quests-t"></b><small id="c-quests-s"></small><span class="tag" id="c-quests-n"></span></button>
+      <button class="card" id="c-gift"><b id="c-gift-t"></b><small id="c-gift-s"></small></button>
+      <button class="card" id="c-daily"><b id="c-daily-t"></b><small id="c-daily-s"></small></button>
+    </div>
+  </div>
+  <div id="mystery"></div>
+  <div id="credits"></div>
+</div>
+
+<div id="panel" class="overlay hidden"><div class="box"><button class="x" id="panel-x" aria-label="Close">×</button><div id="panel-body"></div></div></div>
+
+<div id="result" class="overlay hidden">
+  <p class="label" id="r-label"></p>
+  <div id="stars"></div>
+  <div id="r-score">0</div>
+  <div id="r-best"></div>
+  <div id="rewards"><div class="rw"><span class="coin"></span><span id="r-coins">+0</span></div><div class="rw">XP <span id="r-xp">+0</span></div></div>
+  <div><div id="r-lines"></div></div>
+  <div class="btns">
+    <button class="btn" id="r-next"></button>
+    <button class="btn pink" id="r-again"></button>
+    <button class="btn ghost" id="r-board" title="Leaderboard">🏆</button>
+    <button class="btn ghost" id="r-menu"></button>
+  </div>
+</div>
+
+<div id="pause" class="overlay hidden">
+  <h2 id="p-title"></h2>
+  <button class="btn" id="p-resume"></button>
+  <button class="btn pink" id="p-restart"></button>
+  <button class="btn ghost" id="p-quit"></button>
+</div>
+
+<div id="rescue" class="overlay hidden">
+  <h2 id="rs-title"></h2>
+  <p id="rs-text" style="max-width:420px;text-align:center;margin:0 16px 6px;font-weight:700"></p>
+  <button class="btn gold" id="rs-yes"></button>
+  <button class="btn ghost" id="rs-no"></button>
+</div>
+
+<div id="toasts"></div>
+<div id="loading"><div class="spin"></div><div id="loading-t">Loading…</div></div>
+
+<!-- main.js is a classic script that loads Three.js with import(), so the page also runs when opened from disk -->
+<script src="strings.js"></script>
+<script src="ng.js"></script>
+<script src="levels.js"></script>
+<script src="puzzles.js"></script>
+<script src="main.js"></script>
+<!-- hub progress, leaderboards and ads (only on the site: absolute paths) -->
+<!-- about:start -->
+<section class="game-about game-about--below">
+  <h2 data-i18n="t_game_neon_nonogram">Neon Nonogram</h2>
+  <p data-i18n="about_neon_nonogram_intro">Neon Nonogram is a free 3D picture cross puzzle with 90 puzzles in 6 chapters, a Rush mode and a new Daily Puzzle every day. Every solved picture turns into a 3D model. Play it in your browser on a computer, phone or tablet.</p>
+  <h3 data-i18n="about_h_how">How to play</h3>
+  <p data-i18n="about_neon_nonogram_how">Each row and column has numbers that tell how many filled cells follow each other in that line, in order, with at least one empty cell between two runs. Work out which cells must be filled and which must stay empty, line by line, until the hidden picture appears; then it rises from the board as a 3D model. A wrong cell costs one of your 3 hearts, and a puzzle solved with no mistakes gives 3 stars. The campaign goes from 5×5 snacks through holiday pictures, meadow animals, pirate treasure and cars to 15×15 spaceships. Rush gives you 90 seconds to solve as many small pictures as you can, and the Daily Puzzle is the same for everyone, ranked by time.</p>
+  <h3 data-i18n="about_h_controls">Controls</h3>
+  <p data-i18n="about_neon_nonogram_controls">Click or tap a cell to fill it, or drag along a row or column to fill several. Right-click, or switch the button from Fill to Mark ✕, to mark cells you know are empty. The Hint booster fills a few cells you could work out next, the Ruler solves the most open line, and Extra heart gives back a lost heart. On a keyboard, X or Space switches between filling and marking, H gives a hint, R uses the ruler, E adds a heart and P or Esc pauses. When you run out of hearts you can take one more for free once per puzzle.</p>
+  <h3 data-i18n="about_h_tips">Tips</h3>
+  <p data-i18n="about_neon_nonogram_tips">Start with the biggest numbers: in a line of 10, a clue of 7 always fills the middle 4 cells. Lines whose numbers and gaps add up to the whole line can be filled at once. Mark empty cells with ✕ as soon as you are sure, because they tell the other direction where runs cannot go. The thick lines split the board into blocks of 5, which makes counting quicker.</p>
+</section>
+<!-- about:end -->
+<script src="/js/neon-progress.js"></script>
+<script src="/js/ads.js"></script>
+</body>
+</html>

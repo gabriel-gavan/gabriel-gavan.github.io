@@ -46,6 +46,10 @@ const GAMES = {
   "neon-color-sort-daily": { min: 5, max: 999, lower: true }, // pours to sort today's Daily Mix (same tubes for everyone)
   "neon-bolts-nuts": { min: 1, max: 10000000, lower: false }, // Rush score
   "neon-bolts-nuts-daily": { min: 5, max: 999, lower: true }, // moves to sort today's Daily Bolt-Up (same bolts for everyone)
+  "neon-car-escape": { min: 1, max: 10000000, lower: false }, // Rush score
+  "neon-car-escape-daily": { min: 5, max: 999, lower: true }, // moves to clear today's Daily Lot (same cars for everyone)
+  "neon-nonogram": { min: 1, max: 10000000, lower: false }, // Rush score
+  "neon-nonogram-daily": { min: 10, max: 7200, lower: true }, // seconds to solve today's Daily Puzzle (+15 s per mistake)
   "neondash":        { min: 1, max: 10000000, lower: false }, // Neon Dash (Soldier Runner) score
   "neon-runner-rush": { min: 1, max: 10000000, lower: false },
   "survivor-arena":  { min: 1, max: 10000000, lower: false },

@@ -1,6 +1,10 @@
 3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):
-- Car Kit (nut and bolt), Survival Kit, Factory Kit, Pirate Kit, Space Kit, Toy Car Kit, Holiday Kit, Furniture Kit, Platformer Kit
+- Survival Kit, Car Kit, Factory Kit, Pirate Kit, Space Kit, Toy Car Kit, Holiday Kit, Furniture Kit, Platformer Kit
   by Kenney (www.kenney.nl)
 - Board Game Bits and Block Bits by Kay Lousberg (www.kaylousberg.com)
 - room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py
 Bundled and resized by scripts/pack_models.py.
+
+These models are CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed for the game (rebuilt, resized, materials converted, textures compressed):
+- Nuts And Bolts by Ryan King Art [CC-BY 4.0] via Sketchfab (the nut and the bolt)
+  https://sketchfab.com/3d-models/nuts-and-bolts-12be63d7149444a69ccc6ab81f52439d

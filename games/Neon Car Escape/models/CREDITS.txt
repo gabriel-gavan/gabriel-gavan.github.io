@@ -1,0 +1,13 @@
+3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):
+- City Kit Roads, City Kit Commercial, City Kit Suburban, Factory Kit, Pirate Kit by Kenney (www.kenney.nl)
+- Ultimate Textured Building Pack by Quaternius (quaternius.com), recoloured by scripts/ndt_cities_blender.py
+- Retro Urban Kit by Kenney (www.kenney.nl), put together by scripts/ndt_cities_blender.py
+- City Builder Bits and Block Bits by Kay Lousberg (www.kaylousberg.com)
+- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py
+Bundled and resized by scripts/pack_models.py.
+
+These models are CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed for the game (rebuilt, resized, materials converted, textures compressed):
+- Traffic Car Pack by MaG80 [CC-BY 4.0] via Sketchfab, converted by scripts/ndt_cars_blender.py
+  https://sketchfab.com/3d-models/traffic-car-pack-5e795b0adcda455d9f64cb02b83f8f90
+- Generic civil service vehicles pack by Comrade1280 [CC-BY 4.0] via Sketchfab, converted by scripts/ndt_cars_blender.py
+  https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465
