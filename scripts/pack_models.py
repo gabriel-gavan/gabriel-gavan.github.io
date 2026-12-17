@@ -10,7 +10,7 @@ Source packs (downloaded to games/Assets for Games/, not committed; zips extract
   Quaternius: Sci-Fi Essentials Kit (free version), Ultimate Spaceships (quaternius.com, CC0)
   Sketchfab cars (CC BY, credited in CREDITS.txt and the game): see CC_BY below
 
-Usage: python scripts/pack_models.py [game ...]   (games: nhd = Neon Hover Drift, nbf = Neon Block Fit, nsol = Neon Solitaire, nludo = Neon Ludo, npen = Neon Penalty, nbub = Neon Bubble Pop, nhex = Neon Hex Block Fit, n2k = Neon 2048, nmd = Neon Merge Drop, ndt = Neon Downtown; default all)
+Usage: python scripts/pack_models.py [game ...]   (games: nhd = Neon Hover Drift, nbf = Neon Block Fit, nsol = Neon Solitaire, nludo = Neon Ludo, npen = Neon Penalty, nbub = Neon Bubble Pop, nhex = Neon Hex Block Fit, n2k = Neon 2048, nmd = Neon Merge Drop, ntm = Neon Trio Match, nmj = Neon Mahjong Solitaire, ndt = Neon Downtown; default all)
 Writes each game's models folder: *.glb and kit-data.js (the same files as base64, used only when
 the page is opened from disk). Each bundle holds several models as named top-level nodes; textures are
 embedded once and shrunk to at most MAX_TEX pixels. Needs Pillow (pip install pillow).
@@ -342,11 +342,110 @@ NMD_BUNDLES = {
 }
 
 
+# Neon Trio Match: 6 themed sets of items (15 each) plus a scene per chapter
+KFOOD = "kenney-food/Models/GLB format/"
+KSURV = "kenney-survival/Models/GLB format/"
+KHOL = "cities/holiday/Models/GLB format/"
+NTMA = "ntm-animals/"  # made by scripts/ntm_animals_blender.py
+
+
+def _ntm(prefix, names, ext=".glb"):
+    return [prefix + n + ext for n in names]
+
+
+NTM_BUNDLES = {
+    "common": [KBB + n + ".gltf" for n in ("colored_block_blue", "glass", "metal")]
+    + _ntm(KP, ("lock", "bomb", "star", "coin-gold", "key"))
+    + _ntm(KSURV, ("box", "box-open")),
+    "food": _ntm(KFOOD, ("apple", "banana", "burger", "pizza", "hot-dog", "fries", "taco", "sandwich", "carrot", "tomato", "cheese",
+                         "watermelon", "strawberry", "pineapple", "croissant",
+                         "plate-dinner", "cutting-board", "pot-stew", "bowl", "loaf-baguette", "pan", "cup-coffee"))
+    + _ntm(KF, ("floorFull", "kitchenCabinet", "kitchenCabinetUpper", "kitchenFridgeLarge", "kitchenStove", "kitchenSink",
+                "kitchenCoffeeMachine", "toaster", "kitchenBlender", "chair", "pottedPlant", "wall", "wallWindow", "kitchenBar")),
+    "toys": _ntm(KTOY, ("vehicle-racer", "vehicle-monster-truck", "vehicle-suv", "vehicle-truck", "vehicle-vintage-racer",
+                        "track-road-wide-curve", "track-road-wide-straight", "track-road-wide-straight-hill-complete"))
+    + [KF + "bear.glb"] + [KBG + n + ".gltf" for n in ("D20_red", "D6_A_blue", "meeple_yellow", "pawn_A_green", "hourglass")]
+    + _ntm(KHOL, ("train-locomotive", "nutcracker", "sled", "train-wagon", "trainset-rail-straight"))
+    + _ntm(KP, ("character-oobi",))
+    + _ntm(KF, ("floorFull", "rugRound", "bedSingle", "bookcaseOpen", "books", "pillowBlue", "lampRoundFloor", "wall", "wallWindow",
+                "tableCoffee", "cardboardBoxOpen"))
+    + _ntm(KARC, ("claw-machine",)),
+    "tools": _ntm(KSURV, ("tool-axe", "tool-hammer", "tool-hoe", "tool-pickaxe", "tool-shovel", "bucket", "chest", "barrel"))
+    + _ntm(KFOOD, ("frying-pan", "whisk", "rollingPin", "cooking-spatula", "pepper-mill"))
+    + _ntm(KHOL, ("lantern",)) + _ntm(KP, ("key",))
+    + _ntm(KSURV, ("grass-large", "patch-grass-large", "tree", "tree-tall", "tree-autumn", "tent", "campfire-pit", "workbench", "workbench-anvil",
+                   "workbench-grind", "fence", "rock-a", "rock-b", "resource-wood", "resource-planks", "box-large", "signpost", "tree-log")),
+    "space": _ntm(KSP, ("astronautA", "astronautB", "alien", "rover", "craft_speederA", "craft_speederD", "craft_cargoA", "craft_miner",
+                        "craft_racer", "satelliteDish", "meteor_detailed", "rock_crystals", "machine_generator"))
+    + [QSHIP + "Bob/glTF/Bob.gltf", QSHIP + "Spitfire/glTF/Spitfire.gltf"]
+    + _ntm(KSP, ("terrain", "craterLarge", "crater", "hangar_largeA", "hangar_roundGlass", "rocket_baseA", "rocket_fuelA", "rocket_sidesA",
+                 "rocket_topA", "satelliteDish_large", "rock_largeA", "rock_largeB", "rocks_smallA", "machine_wireless", "structure_detailed",
+                 "rock_crystalsLargeA")),
+    "animals": [NTMA + n + ".glb" for n in ("Alpaca", "Bull", "Cow", "Deer", "Donkey", "Fox", "Horse", "Husky", "ShibaInu", "Wolf", "Stag")]
+    + _ntm(KSURV, ("fish-large",))
+    + _ntm(KSURV, ("grass-large", "patch-grass-large", "tree", "tree-autumn", "tree-tall", "fence", "fence-doorway", "rock-flat-grass", "barrel",
+                   "resource-wood", "bucket"))
+    + _ntm(KP, ("flowers", "flowers-tall", "hedge", "mushrooms")),
+    "sweets": _ntm(KFOOD, ("cake-birthday", "cupcake", "donut-sprinkles", "donut-chocolate", "ice-cream-cne", "popsicle", "lollypop",
+                           "candy-bar", "cookie-chocolate", "muffin", "sundae", "waffle", "pudding"))
+    + _ntm(KHOL, ("candy-cane-red", "gingerbread-man",
+                  "floor-wood-snow", "snow-flat-large", "tree-decorated-snow", "tree-snow-a", "tree-snow-b", "snowman-hat", "present-a-cube",
+                  "present-b-round", "present-a-rectangle", "lantern", "lights-colored", "sled-long", "cabin-wall", "cabin-window-large",
+                  "cabin-wall-wreath", "candy-cane-green", "gingerbread-woman", "rocks-medium")),
+}
+
+
 # Neon Downtown: an open city of Kenney City Kits, Car Kit vehicles, Kenney Animated Characters people and Quaternius guns
 KCH = "kenney-chars-protagonists/"
 QGUN = "quaternius-guns/OBJ/"
 NDT_GUNS = ("Pistol_1", "Revolver_1", "SubmachineGun_1", "Shotgun_1", "AssaultRifle2_1", "SniperRifle_1")
 NDT_CLIPS = ("idle", "walk", "run", "jump", "shoot", "punch", "kick", "death", "crouch", "attack")
+
+
+# Neon Mahjong Solitaire: the tile body (a KayKit block), lanterns, a tea room and the outdoor scenes of chapters 2-5,
+# plus the 37 tile faces (riichi-mahjong-tiles by FluffyStuff, CC0) as one atlas
+PPM = "polypizza-mahjong/"
+RIICHI = "riichi/riichi-mahjong-tiles-master/Export/Regular/"
+NMJ_FACE_NAMES = ([f"Man{i}" for i in range(1, 10)] + [f"Pin{i}" for i in range(1, 10)] + [f"Sou{i}" for i in range(1, 10)]
+                  + ["Ton", "Nan", "Shaa", "Pei", "Haku", "Hatsu", "Chun", "Man5-Dora", "Pin5-Dora", "Sou5-Dora"])
+NMJ_BUNDLES = {
+    "common": [KBB + "colored_block_blue.gltf", PPM + "Lantern_KayLousberg.glb", PPM + "HangingLantern_KayLousberg.glb", PPM + "RedLantern_SophieKim.glb"]
+    + _ntm(KP, ("star", "coin-gold")),
+    "room": _ntm(KF, ("floorFull", "wall", "wallWindow", "wallDoorway", "rugRectangle", "rugRound", "pottedPlant", "plantSmall1", "plantSmall2", "bookcaseOpenLow",
+                      "books", "lampRoundFloor", "benchCushionLow", "tableCoffee", "pillow", "pillowLong", "sideTable", "lampSquareTable"))
+    + [PPM + "Bamboo_PolyByGoogle.glb"],
+    "outdoor": [PPM + n + ".glb" for n in ("Pagoda_PolyByGoogle", "JapaneseTorii_JacquesFourie", "Bamboo_PolyByGoogle")]
+    + _ntm(KP, ("flowers", "flowers-tall", "hedge", "tree", "tree-pine", "rocks", "stones", "grass", "plant", "fence-straight"))
+    + _ntm(KSURV, ("rock-a", "rock-b", "rock-c", "rock-flat-grass", "tree-tall", "tree-autumn", "patch-grass-large"))
+    + _ntm(KHOL, ("rocks-large", "rocks-medium", "lights-red", "lights-colored", "lantern-hanging", "bench", "floor-stone")),
+}
+
+
+def nmj_faces(out_dir):
+    """The 37 faces in one atlas, 8 columns x 5 rows of 192 x 256: each symbol drawn on the ivory of the tile top."""
+    cw, ch, cols = 192, 256, 8
+    atlas = Image.new("RGB", (cols * cw, 5 * ch), (244, 239, 230))
+    for i, n in enumerate(NMJ_FACE_NAMES):
+        im = Image.open(os.path.join(SRC, RIICHI + n + ".png")).convert("RGBA")
+        # the whole 600 x 800 picture, with a margin of ivory round it
+        m = 14
+        im = im.resize((cw - 2 * m, ch - 2 * m), Image.LANCZOS)
+        cell = Image.new("RGBA", (cw, ch), (244, 239, 230, 255))
+        cell.alpha_composite(im, (m, m))
+        if n == "Haku":
+            # the white dragon is blank in this set: give it the usual blue frame
+            from PIL import ImageDraw
+            d = ImageDraw.Draw(cell)
+            d.rounded_rectangle((40, 52, cw - 40, ch - 52), radius=10, outline=(40, 70, 170, 255), width=12)
+            d.rounded_rectangle((62, 74, cw - 62, ch - 74), radius=6, outline=(40, 70, 170, 255), width=5)
+        atlas.paste(cell.convert("RGB"), ((i % cols) * cw, (i // cols) * ch))
+    buf = io.BytesIO()
+    atlas.save(buf, "PNG", optimize=True)
+    data = buf.getvalue()
+    with open(os.path.join(out_dir, "faces.png"), "wb") as f:
+        f.write(data)
+    print(f"nmj/faces.png  {atlas.size[0]}x{atlas.size[1]}  {len(data) / 1024:.0f} KB")
+    return data
 
 
 def obj_glb(name):
@@ -585,6 +684,21 @@ GAMES = {
     "nmd": {"out": os.path.join(ROOT, "games", "Neon Merge Drop", "models"), "var": "NMD_KIT", "bundles": NMD_BUNDLES, "cc_by": [],
             "cc0": "- Factory Kit by Kenney (www.kenney.nl)\n"
                    "- Block Bits by Kay Lousberg (www.kaylousberg.com)\n"
+                   "- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py\n"},
+    "nmj": {"out": os.path.join(ROOT, "games", "Neon Mahjong", "models"), "var": "NMJ_KIT", "bundles": NMJ_BUNDLES, "cc_version": "3.0",
+            "cc_by": [("Pagoda by Poly by Google [CC-BY] via Poly Pizza", "https://poly.pizza/m/1zS7ucaAd4J"),
+                      ("Bamboo by Poly by Google [CC-BY] via Poly Pizza", "https://poly.pizza/m/auVD_m-ugF0"),
+                      ("Japanese Torii by Jacques Fourie [CC-BY] via Poly Pizza", "https://poly.pizza/m/cXyQGUwmlA5"),
+                      ("red lantern by Sophie Kim [CC-BY] via Poly Pizza", "https://poly.pizza/m/7PZhxLFiGc2")],
+            "images": {"faces.png": nmj_faces},
+            "cc0": "- Lantern and Hanging Lantern by Kay Lousberg (poly.pizza/m/CtHBJ1ufeW, poly.pizza/m/3jzk3YShv1), Block Bits by Kay Lousberg (www.kaylousberg.com)\n"
+                   "- Furniture Kit, Platformer Kit, Survival Kit, Holiday Kit by Kenney (www.kenney.nl)\n"
+                   "- faces.png: riichi-mahjong-tiles by FluffyStuff (github.com/FluffyStuff/riichi-mahjong-tiles, public domain / CC0)\n"
+                   "- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py\n"},
+    "ntm": {"out": os.path.join(ROOT, "games", "Neon Trio Match", "models"), "var": "NTM_KIT", "bundles": NTM_BUNDLES, "cc_by": [],
+            "cc0": "- Food Kit, Survival Kit, Furniture Kit, Toy Car Kit, Mini Arcade, Space Kit, Holiday Kit, Platformer Kit by Kenney (www.kenney.nl)\n"
+                   "- Ultimate Animated Animals and Ultimate Spaceships by Quaternius (quaternius.com), animals posed and made static by scripts/ntm_animals_blender.py\n"
+                   "- Board Game Bits and Block Bits by Kay Lousberg (www.kaylousberg.com)\n"
                    "- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py\n"},
     "n2k": {"out": os.path.join(ROOT, "games", "Neon 2048", "models"), "var": "N2K_KIT", "bundles": N2K_BUNDLES, "cc_by": [],
             "cc0": "- Block Bits and Prototype Bits by Kay Lousberg (www.kaylousberg.com)\n"

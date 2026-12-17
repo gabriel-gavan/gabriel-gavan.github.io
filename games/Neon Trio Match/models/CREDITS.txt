@@ -1,0 +1,6 @@
+3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):
+- Food Kit, Survival Kit, Furniture Kit, Toy Car Kit, Mini Arcade, Space Kit, Holiday Kit, Platformer Kit by Kenney (www.kenney.nl)
+- Ultimate Animated Animals and Ultimate Spaceships by Quaternius (quaternius.com), animals posed and made static by scripts/ntm_animals_blender.py
+- Board Game Bits and Block Bits by Kay Lousberg (www.kaylousberg.com)
+- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py
+Bundled and resized by scripts/pack_models.py.

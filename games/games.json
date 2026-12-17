@@ -10,7 +10,7 @@
       "category": "best"
     }
   ],
-  "trendingIds": ["neon-downtown", "neon-merge-drop", "neon-2048", "neon-hex-block-fit", "neon-bubble-pop", "neon-penalty", "neon-ludo", "neon-solitaire", "neon-block-fit", "neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
+  "trendingIds": ["neon-mahjong", "neon-trio-match", "neon-downtown", "neon-merge-drop", "neon-2048", "neon-hex-block-fit", "neon-bubble-pop", "neon-penalty", "neon-ludo", "neon-solitaire", "neon-block-fit", "neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
   "topPicks": [
     {
       "id": "neon-downtown",
@@ -418,6 +418,26 @@
     "desc": "Drop neon orbs into the tank. Two identical orbs fuse into a bigger one — chain fusions all the way to the Nova before the tank overflows.",
     "tags": ["puzzle", "arcade", "casual"],
     "category": "classic"
+  },
+    {
+    "id": "neon-mahjong",
+    "title": "t_game_neon_mahjong",
+    "url": "games/Neon Mahjong/index.html",
+    "added": "2026-12-17",
+    "thumb": "images/neon-mahjong.webp",
+    "desc": "3D mahjong solitaire: match pairs of free tiles to clear layouts of real mahjong tiles. A 100-level campaign through 5 places (tea house, turtle garden, pagoda court, lantern night and dragon temple) with lucky red fives, shuffle storms and time limits, 3 stars per level, hint, undo and shuffle boosters, a Rush mode, a shop of tile backs and tables, and a Daily Deal with the same layout for everyone.",
+    "tags": ["puzzle", "casual", "featured"],
+    "category": "puzzle"
+  },
+    {
+    "id": "neon-trio-match",
+    "title": "t_game_neon_trio_match",
+    "url": "games/Neon Trio Match/index.html",
+    "added": "2026-12-16",
+    "thumb": "images/neon-trio-match.webp",
+    "desc": "3D triple match puzzle: tap items from a pile of tiles into a 7-slot tray, three of a kind clear, and clear the whole pile before the tray fills. A 150-level campaign through 6 themed worlds (kitchen, toy box, tool shed, space station, farm and candy shop) with cages, timers, bombs and hidden boxes, 3 stars per level, undo, magnet and shuffle boosters, a Rush mode, a shop of tiles and trays, and a Daily Pile with the same pile for everyone.",
+    "tags": ["puzzle", "casual", "featured"],
+    "category": "puzzle"
   },
     {
     "id": "neon-merge-drop",
