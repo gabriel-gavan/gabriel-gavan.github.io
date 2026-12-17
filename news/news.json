@@ -1,77 +1,77 @@
 {
-  "updated": "2026-12-16T21:03:20.196Z",
+  "updated": "2026-12-17T05:50:44.191Z",
   "items": [
     {
-      "title": "The risks of giving ChatGPT access to your computer",
-      "summary": "Thinking about letting ChatGPT run your computer? OpenAI's Skydive is fast and impressive but it comes with security and privacy concerns worth knowing first.",
-      "url": "https://www.engadget.com/2348384/risks-giving-chatgpt-computer-access/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-16T21:00:00.000Z"
-    },
-    {
-      "title": "OpenCode – Degraded Performance",
-      "summary": "",
-      "url": "https://opencode.ai/status/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-16T20:58:30.000Z"
-    },
-    {
-      "title": "State AGs say they don’t need new laws to rein in frontier AI",
-      "summary": "Four state attorneys general are invoking longstanding negligence, public nuisance, and other laws to halt potentially dangerous frontier AI development, rather than waiting for…",
-      "url": "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/",
+      "title": "How Higgsfield built a fast-growing business around AI video",
+      "summary": "Higgsfield’s co-founder explains what’s fueling the AI video startup’s rapid growth and how it aims to stay ahead of competitors.",
+      "url": "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
       "source": "TechCrunch",
       "topic": "tech",
-      "date": "2026-12-16T20:48:54.000Z"
+      "date": "2026-12-17T04:53:24.000Z"
     },
     {
-      "title": "Muse is starting to roll out to Meta's smart glasses but it can't do everything Meta AI can",
-      "summary": "You'll have to choose between Meta's two AI assistants on the company's smartglasses.",
-      "url": "https://www.engadget.com/2348587/muse-is-starting-to-roll-out-to-meta-smart-glasses/",
+      "title": "US Senate approves ban on cars made by Chinese automakers",
+      "summary": "The Senate has approved the Connected Vehicle Security Act of 2026, less than a week after the House had voted to pass its version.",
+      "url": "https://www.engadget.com/2348861/senate-approves-ban-on-cars-made-by-chinese-automakers/",
       "source": "Engadget",
       "topic": "tech",
-      "date": "2026-12-16T20:46:19.000Z"
+      "date": "2026-12-17T03:41:54.000Z"
     },
     {
-      "title": "Resy dining reservation service taken offline after security incident",
-      "summary": "Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/",
+      "title": "Everything we know about Exodus, the space RPG from former Mass Effect devs",
+      "summary": "Space drama, Matthew McConaughey, and close encounters of the romantic kind.",
+      "url": "https://www.pcgamer.com/games/rpg/exodus-guide/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-17T01:59:34.000Z"
+    },
+    {
+      "title": "The Justice Department was targeted in an AI-powered cyberattack",
+      "summary": "The Department of Justice has confirmed that it suffered a breach affecting a 'legacy system that was being decommissioned.'",
+      "url": "https://www.engadget.com/2348824/justice-department-targeted-ai-powered-cyberattack/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-17T01:39:32.000Z"
+    },
+    {
+      "title": "Apple’s Vision Pro “feels like a dead product” to its own retail staff",
+      "summary": "Only 3 of Apple's 269 stores still bother stocking the Vision Pro.",
+      "url": "https://techcrunch.com/2026/12/16/apples-vision-pro-feels-like-a-dead-product-to-its-own-retail-staff/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-17T01:25:21.000Z"
+    },
+    {
+      "title": "WoW: Forever sleuth discovers 'Dwarf lips' hidden in elf hair texture, horrifying everyone",
+      "summary": "Dwarf WHAT?",
+      "url": "https://www.pcgamer.com/games/world-of-warcraft/wow-forever-sleuth-discovers-dwarf-lips-hidden-in-elf-hair-texture-horrifying-everyone/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-16T22:36:48.000Z"
+    },
+    {
+      "title": "Luxury watchmaker OMEGA discloses data breach impacting customers",
+      "summary": "Luxury Swiss watchmaker OMEGA disclosed that hackers exploited a vulnerability in a third-party component to access customers' personal data. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
       "source": "BleepingComputer",
       "topic": "security",
-      "date": "2026-12-16T20:46:03.000Z"
+      "date": "2026-12-16T22:32:21.000Z"
     },
     {
-      "title": "My AI Agents Are Starting to Anticipate My Needs And I’m Scared",
+      "title": "Hostelworld data breach exposes guest bookings, contact details",
+      "summary": "Online booking platform Hostelworld is notifying customers about a data breach in which attackers exploited a vulnerability in its IT systems to access guest booking information…",
+      "url": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-16T21:37:40.000Z"
+    },
+    {
+      "title": "My AI Agents Are Starting to Anticipate My Needs, and I’m Scared",
       "summary": "AI agents are becoming scary-smart, extremely capable, and proactive. The race is on to take control of them.",
       "url": "https://www.wired.com/story/my-ai-agents-are-anticipating-my-needs-help/",
       "source": "Wired",
       "topic": "tech",
       "date": "2026-12-16T20:45:00.000Z"
-    },
-    {
-      "title": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
-      "summary": "Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to…",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-16T20:42:34.000Z"
-    },
-    {
-      "title": "UC Berkeley professor launches platform to help academics protect and publish their work in the AI age",
-      "summary": "Astronomy professor Josh Bloom has built an AI-friendly platform that allows academics to publish more papers faster -- without worrying that AI labs will snoop on their work.",
-      "url": "https://techcrunch.com/2026/12/16/uc-berkeley-professor-launches-platform-to-help-academics-protect-and-publish-their-work-in-the-ai-age/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-16T20:40:08.000Z"
-    },
-    {
-      "title": "Muse Ember 1.1",
-      "summary": "",
-      "url": "https://dev.meta.ai/models/muse-ember",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-16T20:31:53.000Z"
     },
     {
       "title": "This compact 45W power bank with two built-in cables is down to $30",
@@ -80,14 +80,6 @@
       "source": "The Verge",
       "topic": "tech",
       "date": "2026-12-16T20:30:00.000Z"
-    },
-    {
-      "title": "Marathon is getting a free 'Starter Edition' in early 2027",
-      "summary": "The Marathon Starter Edition is slated to go live in March alongside the big Evolved update.",
-      "url": "https://www.pcgamer.com/games/fps/marathon-is-getting-a-free-starter-edition-in-early-2027/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-16T20:25:45.000Z"
     },
     {
       "title": "Apple Vision Pro availability has reportedly dried up at most of Apple’s stores",
@@ -104,14 +96,6 @@
       "source": "Ars Technica",
       "topic": "tech",
       "date": "2026-12-16T19:46:55.000Z"
-    },
-    {
-      "title": "Google reverses decision to disable search in schools that reject its AI tools after FTC hits it with a $1 billion fine",
-      "summary": "Google reverses decision to disable search for schools that reject its AI tools after FTC hits it with a $1 billion fine.",
-      "url": "https://www.pcgamer.com/software/ai/google-reverses-decision-to-disable-search-in-schools-that-reject-its-ai-tools-after-ftc-hits-it-with-a-usd1-billion-fine/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-16T19:40:48.000Z"
     },
     {
       "title": "The Playdate is being restocked, relaunched and, unlike most hardware, reducing its price, while getting eight new games in 'Season Zero'",
