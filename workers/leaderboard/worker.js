@@ -50,6 +50,10 @@ const GAMES = {
   "neon-car-escape-daily": { min: 5, max: 999, lower: true }, // moves to clear today's Daily Lot (same cars for everyone)
   "neon-nonogram": { min: 1, max: 10000000, lower: false }, // Rush score
   "neon-nonogram-daily": { min: 10, max: 7200, lower: true }, // seconds to solve today's Daily Puzzle (+15 s per mistake)
+  "neon-jigsaw": { min: 1, max: 10000000, lower: false }, // Rush score
+  "neon-jigsaw-daily": { min: 10, max: 7200, lower: true }, // seconds to finish today's Daily Jigsaw (+20 s per hint)
+  "neon-voxel-paint": { min: 1, max: 10000000, lower: false }, // Rush score
+  "neon-voxel-paint-daily": { min: 10, max: 7200, lower: true }, // seconds to paint today's Daily Paint (+10 s per miss, +20 s per booster)
   "neondash":        { min: 1, max: 10000000, lower: false }, // Neon Dash (Soldier Runner) score
   "neon-runner-rush": { min: 1, max: 10000000, lower: false },
   "survivor-arena":  { min: 1, max: 10000000, lower: false },

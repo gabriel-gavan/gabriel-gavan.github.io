@@ -781,7 +781,66 @@ NNG_BUNDLES = {
 }
 
 
+# Neon Jigsaw: every picture is a render of a small 3D diorama, built from these models when the puzzle starts (one bundle per chapter)
+KN = "kenney-nature/Models/GLTF format/"
+QNM = "quaternius-nature-mega/glTF/"
+KHX = "kaykit-hexagon/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/"
+KDG = "kaykit-dungeon/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/"
+NJG_BUNDLES = {
+    "common": _ntm(KF, ("table", "lampRoundTable", "books", "plantSmall1", "rugRound"))
+    + _ntm(KN, ("platform_grass", "platform_beach", "platform_stone", "ground_grass", "ground_pathStraight", "ground_pathBend", "ground_pathCross",
+                "ground_pathEnd", "ground_riverStraight", "ground_riverBend", "ground_riverTile", "ground_riverEnd", "cliff_block_rock")),
+    "forest": _ntm(QNM, ["CommonTree_1", "CommonTree_2", "CommonTree_3", "Pine_1", "Pine_2", "Pine_4", "TwistedTree_1"]  # the trees are dense meshes: only 8 of them
+                   + ["DeadTree_1", "Bush_Common", "Bush_Common_Flowers", "Fern_1", "Flower_3_Group", "Flower_4_Group",
+                      "Grass_Common_Tall", "Grass_Wispy_Tall", "Mushroom_Common", "Mushroom_Laetiporus", "Rock_Medium_1", "Rock_Medium_2",
+                      "Rock_Medium_3", "Pebble_Round_1", "Pebble_Round_2", "Plant_1_Big", "Plant_7_Big", "Clover_1", "RockPath_Round_Wide",
+                      "RockPath_Round_Small_1"], ".gltf")
+    + [NTMA + n + ".glb" for n in ("Fox", "Deer", "Stag", "Wolf")]
+    + _ntm(KN, ("log", "stump_old", "mushroom_redGroup", "bridge_wood", "lily_large")),
+    "country": _ntm(KN, ("tent_detailedOpen", "tent_smallClosed", "campfire_logs", "canoe", "log_stack", "bridge_wood", "fence_simple", "fence_gate",
+                         "crops_cornStageD", "crops_wheatStageB", "crop_pumpkin", "crop_melon", "crops_dirtRow", "tree_oak", "tree_default", "tree_fat",
+                         "tree_pineTallA_detailed", "tree_pineRoundC", "tree_oak_fall", "tree_default_fall", "plant_bushLarge", "plant_bush",
+                         "flower_redA", "flower_yellowB", "flower_purpleC", "grass_large", "rock_largeA", "rock_tallB", "stone_tallC", "lily_large",
+                         "statue_obelisk", "statue_column", "sign", "pot_large", "mushroom_redTall", "cliff_waterfall_rock", "log"))
+    + [NTMA + n + ".glb" for n in ("Cow", "Horse", "Donkey", "Bull", "Alpaca")],
+    "village": _ntm(KHX + "tiles/base/", ("hex_grass", "hex_water"), ".gltf")
+    + _ntm(KHX + "tiles/roads/", ("hex_road_A",), ".gltf")
+    + _ntm(KHX + "buildings/blue/", [f"building_{n}_blue" for n in ("castle", "church", "home_A", "home_B", "tavern", "windmill", "watermill",
+                                                                    "well", "market", "blacksmith", "lumbermill", "tower_A", "archeryrange",
+                                                                    "barracks", "mine")], ".gltf")
+    + _ntm(KHX + "buildings/red/", ("building_home_A_red", "building_home_B_red", "building_tavern_red", "building_windmill_red"), ".gltf")
+    + _ntm(KHX + "buildings/neutral/", ("building_bridge_A", "building_stage_A", "fence_wood_straight", "wall_straight", "building_grain"), ".gltf")
+    + _ntm(KHX + "decoration/nature/", ("trees_A_large", "trees_A_medium", "trees_B_large", "tree_single_A", "tree_single_B", "hills_A_trees",
+                                        "mountain_A_grass_trees", "mountain_B", "rock_single_A", "cloud_big", "cloud_small", "waterlily_A"), ".gltf")
+    + _ntm(KHX + "decoration/props/", ("barrel", "crate_A_big", "sack", "tent", "flag_red", "wheelbarrow", "resource_lumber"), ".gltf"),
+    "dungeon": _ntm(KDG, ("floor_tile_large", "floor_tile_large_rocks", "floor_dirt_large", "wall", "wall_arched", "wall_window_open", "wall_corner",
+                          "wall_doorway", "wall_broken", "pillar", "pillar_decorated", "column", "stairs", "torch_mounted", "torch_lit",
+                          "candle_triple", "chest", "chest_gold", "coin_stack_large", "barrel_large", "barrel_small_stack", "box_stacked",
+                          "crates_stacked", "table_long_decorated_A", "table_medium_tablecloth_decorated_B", "chair", "stool", "shelves",
+                          "shelf_small_candles", "bed_decorated", "banner_patternA_red", "banner_shield_blue", "keg_decorated", "sword_shield",
+                          "sword_shield_gold", "rubble_large", "trunk_large_A", "keyring_hanging", "plate_food_A", "bottle_A_green"), ".gltf"),
+    "pirate": _ntm(KPIR, ("ship-pirate-large", "ship-pirate-medium", "ship-pirate-small", "ship-ghost", "ship-wreck", "ship-medium", "boat-row-large",
+                          "boat-row-small", "palm-bend", "palm-detailed-bend", "palm-detailed-straight", "palm-straight", "patch-sand",
+                          "patch-sand-foliage", "patch-grass-foliage", "rocks-a", "rocks-b", "rocks-sand-a", "rocks-sand-b", "rocks-sand-c", "chest",
+                          "barrel", "crate", "crate-bottles", "cannon", "cannon-mobile", "cannon-ball", "flag-pirate-high", "structure-platform-dock",
+                          "structure-platform-dock-small", "structure", "structure-roof", "tower-complete-large", "tower-complete-small", "tower-watch",
+                          "castle-gate", "castle-wall", "castle-window", "bottle-large", "grass-plant", "hole", "tool-shovel")),
+    "space": _ntm(KSP, ("terrain", "terrain_ramp", "terrain_side", "terrain_sideCorner", "terrain_roadStraight", "craft_cargoA", "craft_racer",
+                        "craft_speederA", "craft_miner", "hangar_largeA", "hangar_roundGlass", "hangar_smallA", "rocket_baseA", "rocket_fuelA",
+                        "rocket_sidesA", "rocket_finsA", "rocket_topA", "satelliteDish_large", "machine_generatorLarge", "machine_wireless",
+                        "turret_double", "rover", "astronautA", "astronautB", "alien", "rock_crystalsLargeA", "rock_largeA", "rock_largeB",
+                        "rocks_smallA", "crater", "craterLarge", "meteor_detailed", "structure_detailed", "monorail_trackStraight",
+                        "monorail_trainFront", "monorail_trainPassenger", "platform_large", "pipe_straight", "barrels", "gate_complex"))
+    + [ship("Bob", "Blue"), ship("Striker", "Orange"), ship("Zenith", "Orange"), ship("Spitfire", "Red")],
+}
+
+
 GAMES = {
+    "njg": {"out": os.path.join(ROOT, "games", "Neon Jigsaw", "models"), "var": "NJG_KIT", "bundles": NJG_BUNDLES, "max_tex": 512, "cc_by": [],
+            "cc0": "- Nature Kit, Pirate Kit, Space Kit, Furniture Kit by Kenney (www.kenney.nl)\n"
+                   "- Stylized Nature MegaKit, Ultimate Animated Animals and Ultimate Spaceships by Quaternius (quaternius.com), the animals posed by scripts/ntm_animals_blender.py\n"
+                   "- Medieval Hexagon Pack and Dungeon Pack (Remastered) by Kay Lousberg (www.kaylousberg.com)\n"
+                   "- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py\n"},
     "nng": {"out": os.path.join(ROOT, "games", "Neon Nonogram", "models"), "var": "NNG_KIT", "bundles": NNG_BUNDLES, "cc_version": "4.0",
             "cc_by": [("Generic civil service vehicles pack by Comrade1280 [CC-BY 4.0] via Sketchfab, converted by scripts/ndt_cars_blender.py",
                        "https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465")],
@@ -1341,7 +1400,9 @@ def bundle(name, sources, out_dir):
 
 
 def pack(game):
+    global MAX_TEX
     cfg = GAMES[game]
+    MAX_TEX = cfg.get("max_tex", 1024)
     out_dir = cfg["out"]
     os.makedirs(out_dir, exist_ok=True)
     embedded = {}
