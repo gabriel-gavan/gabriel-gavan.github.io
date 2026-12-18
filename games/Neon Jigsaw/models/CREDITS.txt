@@ -1,0 +1,6 @@
+3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):
+- Nature Kit, Pirate Kit, Space Kit, Furniture Kit by Kenney (www.kenney.nl)
+- Stylized Nature MegaKit, Ultimate Animated Animals and Ultimate Spaceships by Quaternius (quaternius.com), the animals posed by scripts/ntm_animals_blender.py
+- Medieval Hexagon Pack and Dungeon Pack (Remastered) by Kay Lousberg (www.kaylousberg.com)
+- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py
+Bundled and resized by scripts/pack_models.py.

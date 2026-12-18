@@ -1,0 +1,16 @@
+Neon Voxel Paint - model credits
+
+All puzzle and scenery models are voxel models baked into models.js by scripts/voxel_bake.py
+(resampled, hollowed, colours reduced; nothing else added).
+
+- Mini Mike's Metro Minis by Mike Judge (mikelovesrobots)
+  https://github.com/mikelovesrobots/mmmm
+  License: Creative Commons Attribution 4.0 (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+  Used: pets, street props, townsfolk, vehicles, park props, aliens and robots, scenery.
+
+- 55 Voxel Creatures - OpenGameArt.org, CC0 1.0 (public domain)
+  https://opengameart.org/content/55-voxel-creatures
+- Voxel Creature Pack 1 - OpenGameArt.org, CC0 1.0 (public domain)
+  https://opengameart.org/content/voxel-creature-pack1
+- Voxel Buildings - OpenGameArt.org, CC0 1.0 (public domain)
+  https://opengameart.org/content/voxel-buildings
