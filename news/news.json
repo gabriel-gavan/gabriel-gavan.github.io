@@ -1,16 +1,136 @@
 {
-  "updated": "2026-12-18T05:20:32.340Z",
+  "updated": "2026-12-18T12:42:41.898Z",
   "items": [
     {
-      "title": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
-      "summary": "To power Meta's planned data center in rural Louisiana, local utility Entergy wants to build seven new gas-fired power plants. It's an egregious example of how energy-hungry AI…",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-18T02:01:55.000Z"
+      "title": "Paradox reportedly tell staff genAI use is a \"company direction\" rather than a \"personal choice\" in what sounds like the most boneheaded…",
+      "summary": "Well, that's bound to have done it. The 'Oh for Pete's sake Paradox'ometer, strained at various points over the years by underdelivering expansions and crappy management-level…",
+      "url": "https://www.rockpapershotgun.com/paradox-reportedly-tell-staff-genai-use-is-a-company-direction-rather-than-a-personal-choice-in-what-sounds-like-the-most-boneheaded-presentation-ever-given",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-18T12:15:00.000Z"
     },
     {
-      "title": "Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it",
+      "title": "Star Wars: Galactic Racer let me finally live my dream of driving intergalactic junk heaps",
+      "summary": "A long time ago in a galaxy far, far away, some absolute crocks are smashing into each other for their pilots' respective space clout. It's Star Wars: Galactic Racer ! Read more",
+      "url": "https://www.rockpapershotgun.com/star-wars-galactic-racer-let-me-finally-live-my-dream-of-driving-intergalactic-junk-heaps",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-18T12:00:20.000Z"
+    },
+    {
+      "title": "Rocket Report: Europe reuse plans keep flailing, Can we fix the launch crisis?",
+      "summary": "\"Could there be a spot that could do that without putting the population at risk?\"",
+      "url": "https://arstechnica.com/space/2026/12/rocket-report-europe-reuse-plans-keep-flailing-can-we-fix-the-launch-crisis/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-18T12:00:01.000Z"
+    },
+    {
+      "title": "In 2026, we asked what TVs were really doing with our data",
+      "summary": "The past few months have seen the biggest conversation around TV privacy in a decade - at least since Vizio settled claims it was spying on TV viewing in 2017. That settlement was…",
+      "url": "https://www.theverge.com/tech/1057095/tv-privacy-2026-acr-spying",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-18T12:00:00.000Z"
+    },
+    {
+      "title": "Rivian thinks it can shrink Tesla’s self-driving lead — here’s how",
+      "summary": "Can Rivian catch up to Tesla? It's a question I pondered during Rivian's AI and Autonomy event last week in Palo Alto, California, at which the automaker made a series of bold…",
+      "url": "https://www.theverge.com/transportation/1057518/rivian-tesla-autonomous-driving-lidar-uber-d2-robotaxi-ai-day",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-18T12:00:00.000Z"
+    },
+    {
+      "title": "Duolingo Went ‘AI First.’ Some Power Users Are Rage-Quitting",
+      "summary": "The language-learning app went hard on AI and added more mandatory games, causing some devotees to complain of errors and time-wasting sidequests, even as its daily user base…",
+      "url": "https://www.wired.com/story/duolingo-went-ai-first-some-power-users-are-rage-quitting/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-18T12:00:00.000Z"
+    },
+    {
+      "title": "Holy crap, that Intel chip is mostly cache now. I guess someone finally told them we like AMD's X3D processors",
+      "summary": "Chip render 'die shot' shows a Nova Lake-S BFC chip with an absolutely monstrous amount of L3 cache in the compute tile.",
+      "url": "https://www.pcgamer.com/hardware/processors/holy-crap-that-intel-chip-is-mostly-cache-now-i-guess-someone-finally-told-them-we-like-amds-x3d-processors/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-18T11:45:34.000Z"
+    },
+    {
+      "title": "Rand Miller, creator of Myst, is retiring from Cyan Worlds",
+      "summary": "Co-studio head Hannah Gamiel to become new CEO.",
+      "url": "https://www.pcgamer.com/gaming-industry/rand-miller-creator-of-myst-is-retiring-from-cyan-worlds/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-18T11:33:20.000Z"
+    },
+    {
+      "title": "IP address retention by ISPs approved in Germany",
+      "summary": "",
+      "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-18T11:30:32.000Z"
+    },
+    {
+      "title": "The Best Internet and Cell Phone Bundles (2026)",
+      "summary": "I dug through the fine print to find out what major carriers’ bundles actually cost, who qualifies, and what happens when the discounts end.",
+      "url": "https://www.wired.com/story/best-internet-and-cell-phone-bundles/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-18T11:30:00.000Z"
+    },
+    {
+      "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
+      "summary": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-18T11:24:48.000Z"
+    },
+    {
+      "title": "Anthropic puts up $100 million for scientists to test possible AI biology discoveries",
+      "summary": "Molecular biologists and Claude agents unearthed tens of thousands of possible discoveries from publicly available genomics data, Anthropic said.",
+      "url": "https://www.engadget.com/2350237/anthropic-puts-up-100-million-for-scientists-to-test-possible-ai-biology-discoveries/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-18T11:19:43.000Z"
+    },
+    {
+      "title": "Deloitte data breach exposed info of nearly 390,000 employees",
+      "summary": "Deloitte, one of the world's largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a September hack. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-18T10:20:40.000Z"
+    },
+    {
+      "title": "Where to stream every first-round game of the 2026 College Football Playoff",
+      "summary": "You can stream all the games for the first round of College Football Playoff. Here's how.",
+      "url": "https://www.engadget.com/2350220/where-to-stream-2026-college-football-playoff-game-first-round/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-18T10:00:00.000Z"
+    },
+    {
+      "title": "Guild Wars 3's fourth and final playable species has been revealed, and it's an entirely new addition to the series",
+      "summary": "The fourth and final playable species coming to Guild Wars 3 at launch has been revealed, as the build up to the upcoming MMO has started to pick up steam. Read more",
+      "url": "https://www.eurogamer.net/guild-wars-3-fourth-species-revealed-vahti",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-18T09:17:10.000Z"
+    },
+    {
+      "title": "Lies, Damned Lies, and AI Benchmarks",
+      "summary": "",
+      "url": "https://hamel.dev/blog/posts/benchmarks/",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-18T08:44:07.000Z"
+    },
+    {
+      "title": "Thinking Machines launches its real-time AI model in limited preview",
       "summary": "After a bumpy year, Murati's Thinking Machines delivered a small but real win -- the real-time AI model it said was coming.",
       "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
       "source": "TechCrunch",
@@ -26,62 +146,6 @@
       "date": "2026-12-18T01:02:00.000Z"
     },
     {
-      "title": "Mathocalypse Tracker",
-      "summary": "",
-      "url": "https://defensesindepth.bio/mathocalypse-tracker/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-18T00:33:39.000Z"
-    },
-    {
-      "title": "Π1: Expanding the Horizon of Physical Autonomy",
-      "summary": "",
-      "url": "https://www.pi.website/blog/pi1",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-18T00:32:18.000Z"
-    },
-    {
-      "title": "6 underappreciated games to buy in the Steam Winter Sale",
-      "summary": "It's that time of year again! Here are some of our less obvious suggestions for your Steam Sale shopping cart.",
-      "url": "https://www.pcgamer.com/games/6-underappreciated-games-to-buy-in-the-steam-winter-sale/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-18T00:27:20.000Z"
-    },
-    {
-      "title": "Google knew schools and parents wouldn't like Gemini being forced on kids, report says",
-      "summary": "Parents told the company in 2023 they were worried about the effect AI could have on their kids.",
-      "url": "https://www.engadget.com/2350084/google-knew-schools-and-parents-wouldnt-like-gemini-being-forced-on-kids-report-says/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-18T00:09:49.000Z"
-    },
-    {
-      "title": "NYC passes Delivery Protection Act that would limit Amazon’s third-party deliveries",
-      "summary": "The New York City Council approved the Delivery Protection Act on Thursday, which the New York Times says makes it the first city in the US to regulate \"last mile deliveries\" by…",
-      "url": "https://www.theverge.com/policy/1058863/new-york-city-delivery-protection-act-passed-amazon",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-17T23:52:44.000Z"
-    },
-    {
-      "title": "Scout Motors will manufacture an Audi vehicle in the US",
-      "summary": "The vehicle will be the first US-made Audi (whenever it actually goes to production).",
-      "url": "https://www.engadget.com/2350061/scout-motors-will-manufacture-an-audi-vehicle-in-the-us/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-17T23:25:27.000Z"
-    },
-    {
-      "title": "The Gear That’s Helping Me Become a Minimalist Traveler",
-      "summary": "I haven’t quite mastered the art of one-bag travel, but these eight accessories and a surprisingly roomy backpack are helping me get there.",
-      "url": "https://www.wired.com/story/the-gear-thats-helping-me-become-a-minimalist-traveler/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-17T23:18:08.000Z"
-    },
-    {
       "title": "OpenAI reportedly delays smart speaker as it mulls potential business use",
       "summary": "OpenAI canceled plans to unveil the gadget this year.",
       "url": "https://arstechnica.com/gadgets/2026/12/openai-reportedly-delays-smart-speaker-as-it-mulls-potential-business-use/",
@@ -90,76 +154,12 @@
       "date": "2026-12-17T21:45:45.000Z"
     },
     {
-      "title": "Why Do Feds Care About AI Researchers’ Sex Lives?",
-      "summary": "This week on “Uncanny Valley,” we unpack unexpected hurdles to security clearances, AI anxiety at the G20 Summit, and Howard Lutnick’s Senate hearing—and answer listeners’…",
-      "url": "https://www.wired.com/story/uncanny-valley-podcast-why-do-feds-care-about-ai-researchers-sex-lives/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-17T21:19:42.000Z"
-    },
-    {
-      "title": "Paradox employees told to embrace AI or else: 'Be ready to show where AI is part of your work and to explain where it is not'",
-      "summary": "Strategy publisher doubles down on AI use following recent controversy, mandating it company-wide.",
-      "url": "https://www.pcgamer.com/software/ai/paradox-employees-told-to-embrace-ai-or-else-be-ready-to-show-where-ai-is-part-of-your-work-and-to-explain-where-it-is-not/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-17T21:04:26.000Z"
-    },
-    {
-      "title": "Celebrate the holidays with this nanoscale Christmas tree",
-      "summary": "The microstructure consists of 39 carbon atoms arranged in a Christmas tree shape.",
-      "url": "https://arstechnica.com/science/2026/12/celebrate-the-holidays-with-this-nanoscale-christmas-tree/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-17T20:51:14.000Z"
-    },
-    {
-      "title": "Booking.com warns of third-party breach exposing ID verification data",
-      "summary": "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including…",
-      "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-17T20:19:23.000Z"
-    },
-    {
-      "title": "Redis suffers security breach exposing customer database backups",
-      "summary": "Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-17T19:24:00.000Z"
-    },
-    {
-      "title": "Sword Hero is a grim open world RPG inspired by Gothic that's much more intriguing than its tepid title suggests",
-      "summary": "Sword Hero is an open world fantasy RPG inspired by the crusty Gothic series, in which you explore a weather-beaten island contested by three factions. You'll visit hardscrabble…",
-      "url": "https://www.rockpapershotgun.com/sword-hero-is-a-grim-open-world-rpg-inspired-by-gothic-thats-much-more-intriguing-than-its-tepid-title-suggests",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-17T17:45:00.000Z"
-    },
-    {
       "title": "Following the reveal of Injustice 3, fighting game players are reminiscing about the series' best - and wackiest - moments",
       "summary": "One of the biggest reveals during The Game Awards 2026 was, of course, Injustice 3 , with NetherRealm chief creative officer Ed Boon walking on stage and giving the world the…",
       "url": "https://www.eurogamer.net/injustice-3-fighting-game-players-look-back-at-series",
       "source": "Eurogamer",
       "topic": "gaming",
       "date": "2026-12-17T17:27:30.000Z"
-    },
-    {
-      "title": "Stranger Than Heaven unusually leaves would-be PC players in purgatory for a little bit longer, as its demo won't hit our game boxes until…",
-      "summary": "Stranger Than Heaven , that game which has Tupac Shakur's face in it for reasons and is also the Like A Dragon/Yakuza devs doing a jazz-heavy hop through different decades of 20th…",
-      "url": "https://www.rockpapershotgun.com/stranger-than-heaven-unusually-leaves-would-be-pc-players-in-purgatory-for-a-little-bit-longer-as-its-demo-wont-hit-our-game-boxes-until-launch",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-17T17:09:10.000Z"
-    },
-    {
-      "title": "Clutch is a triple-threat: three racing games in one eccentric, story-led, open-world racing game - but is that enough to stand out from…",
-      "summary": "Clutch is bringing story to racing games. I'd say it's bringing story back to racing games but I'm scratching my head to remember any racing games with stories in. The Need for…",
-      "url": "https://www.eurogamer.net/clutch-forza-horizon-devs-preview",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-17T17:00:00.000Z"
     },
     {
       "title": "Scientists discover a strange Arctic microbe that eats like an animal and captures carbon like a plant",
