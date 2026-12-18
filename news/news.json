@@ -1,45 +1,173 @@
 {
-  "updated": "2026-12-18T12:42:41.898Z",
+  "updated": "2026-12-18T21:58:39.361Z",
   "items": [
     {
-      "title": "Paradox reportedly tell staff genAI use is a \"company direction\" rather than a \"personal choice\" in what sounds like the most boneheaded…",
-      "summary": "Well, that's bound to have done it. The 'Oh for Pete's sake Paradox'ometer, strained at various points over the years by underdelivering expansions and crappy management-level…",
-      "url": "https://www.rockpapershotgun.com/paradox-reportedly-tell-staff-genai-use-is-a-company-direction-rather-than-a-personal-choice-in-what-sounds-like-the-most-boneheaded-presentation-ever-given",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-18T12:15:00.000Z"
+      "title": "The Issue with Nvidia No One Is Talking About",
+      "summary": "",
+      "url": "https://www.meidasplus.com/p/the-issue-with-nvidia-no-one-is-talking",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-18T21:36:10.000Z"
     },
     {
-      "title": "Star Wars: Galactic Racer let me finally live my dream of driving intergalactic junk heaps",
-      "summary": "A long time ago in a galaxy far, far away, some absolute crocks are smashing into each other for their pilots' respective space clout. It's Star Wars: Galactic Racer ! Read more",
-      "url": "https://www.rockpapershotgun.com/star-wars-galactic-racer-let-me-finally-live-my-dream-of-driving-intergalactic-junk-heaps",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-18T12:00:20.000Z"
+      "title": "Luigi Mangione sentenced to 35 years in prison for killing health insurance CEO",
+      "summary": "",
+      "url": "https://www.reuters.com/legal/government/mangione-due-sentencing-health-insurance-ceo-killing-case-2026-12-18/",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-18T21:27:37.000Z"
     },
     {
-      "title": "Rocket Report: Europe reuse plans keep flailing, Can we fix the launch crisis?",
-      "summary": "\"Could there be a spot that could do that without putting the population at risk?\"",
-      "url": "https://arstechnica.com/space/2026/12/rocket-report-europe-reuse-plans-keep-flailing-can-we-fix-the-launch-crisis/",
+      "title": "FreshBooks takes accounting platform offline after security threat",
+      "summary": "Cloud-based accounting and invoicing platform FreshBooks took its systems offline on Thursday after detecting a security threat, leaving customers unable to access their accounts…",
+      "url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-18T21:11:31.000Z"
+    },
+    {
+      "title": "Here's the roadmap for Starship's first flight from Florida's Space Coast",
+      "summary": "Fueling tests, engine integration, static fires, and another transoceanic shipment await.",
+      "url": "https://arstechnica.com/space/2026/12/heres-the-roadmap-for-starships-first-flight-from-floridas-space-coast/",
       "source": "Ars Technica",
       "topic": "tech",
-      "date": "2026-12-18T12:00:01.000Z"
+      "date": "2026-12-18T21:06:44.000Z"
     },
     {
-      "title": "In 2026, we asked what TVs were really doing with our data",
-      "summary": "The past few months have seen the biggest conversation around TV privacy in a decade - at least since Vizio settled claims it was spying on TV viewing in 2017. That settlement was…",
-      "url": "https://www.theverge.com/tech/1057095/tv-privacy-2026-acr-spying",
-      "source": "The Verge",
+      "title": "Why you shouldn't trust every CAPTCHA you see",
+      "summary": "It can be easy to fall into some CAPTCHA scams. Here's how to spot them.",
+      "url": "https://www.engadget.com/2344784/why-you-shouldnt-trust-every-captcha/",
+      "source": "Engadget",
       "topic": "tech",
-      "date": "2026-12-18T12:00:00.000Z"
+      "date": "2026-12-18T21:00:00.000Z"
     },
     {
-      "title": "Rivian thinks it can shrink Tesla’s self-driving lead — here’s how",
-      "summary": "Can Rivian catch up to Tesla? It's a question I pondered during Rivian's AI and Autonomy event last week in Palo Alto, California, at which the automaker made a series of bold…",
-      "url": "https://www.theverge.com/transportation/1057518/rivian-tesla-autonomous-driving-lidar-uber-d2-robotaxi-ai-day",
+      "title": "State Department takes systems offline amid cybersecurity investigation",
+      "summary": "The shutdown comes amid active exploitation of a critical Windows flaw.",
+      "url": "https://arstechnica.com/gadgets/2026/12/state-department-takes-systems-offline-amid-cybersecurity-investigation/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-18T20:48:59.000Z"
+    },
+    {
+      "title": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
+      "summary": "Wall Street projects trillion-dollar revenues for Anthropic, even as the AI company, safety researchers, and lawmakers push for restrictions on the pace of development of…",
+      "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-18T20:48:26.000Z"
+    },
+    {
+      "title": "7 tech gifts for mom that are anything but boring",
+      "summary": "She really doesn't need another candle.",
+      "url": "https://www.engadget.com/2347334/tech-gifts-for-mom-anything-but-boring/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-18T20:45:02.000Z"
+    },
+    {
+      "title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
+      "summary": "Two major Polish energy firms, Orlen and Tauron, have been hit by cyberattacks that disrupted operations and may have compromised data. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-18T20:12:09.000Z"
+    },
+    {
+      "title": "Ace Combat 8: Wings of Theve launches a free demo on Steam",
+      "summary": "Fly before you buy.",
+      "url": "https://www.pcgamer.com/games/sim/ace-combat-8-wings-of-theve-launches-a-free-demo-on-steam/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-18T20:04:21.000Z"
+    },
+    {
+      "title": "BioShock co-creator Ken Levine reckons AI can remove \"incredibly tedious steps\" of game dev, but is less interested in the tech as a…",
+      "summary": "Original BioShock co-creator and Judas director Ken Levine has chimed in on the AI debate, explaining that the tech can be useful for bypassing the \"incredibly tedious\" parts of…",
+      "url": "https://www.eurogamer.net/bioshock-ken-levine-ai-remove-tedious-steps",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-18T20:01:20.000Z"
+    },
+    {
+      "title": "TechCrunch’s 2027 event calendar features Austin, Miami, NYC, and more along the road to Disrupt",
+      "summary": "In 2027, all roads will lead to Disrupt, as we gather founders, innovators, and investors across a wider range of cities than we have in years.",
+      "url": "https://techcrunch.com/2026/12/18/techcrunchs-2027-event-calendar-features-austin-miami-nyc-and-more-along-the-road-to-disrupt/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-18T19:29:10.000Z"
+    },
+    {
+      "title": "Vampire Survivors’ new ‘time-waster’ party spinoff is free until Sunday",
+      "summary": "Vampire Survivors developer Poncle's next title is Vampire Party, a party game with a retro style where you throw rocks at your opponents. It's out now on Steam, and you can get…",
+      "url": "https://www.theverge.com/games/1059335/vampire-survivors-party-poncle",
       "source": "The Verge",
       "topic": "tech",
-      "date": "2026-12-18T12:00:00.000Z"
+      "date": "2026-12-18T19:01:12.000Z"
+    },
+    {
+      "title": "Vampire Survivors maker releases a surprise party game about throwing rocks at friends, and it's free for a short time",
+      "summary": "Vampire Survivors and Vampire Crawlers developer poncle has rounded out its trilogy of vampire-less vampire games with a seemingly delightful Christmas treat: Vampire Party. Read…",
+      "url": "https://www.eurogamer.net/vampire-survivors-party-game-free",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-18T18:36:00.000Z"
+    },
+    {
+      "title": "'We messed something up,' Epic says, as it removes Palworld from its store just 3 days after launch and cancels a planned Fortnite crossover",
+      "summary": "Epic hasn't said what kind of issue, whether technical or administrative, has created the problem.",
+      "url": "https://www.pcgamer.com/software/platforms/we-messed-something-up-epic-says-as-it-removes-palworld-from-its-store-just-3-days-after-launch-and-cancels-a-planned-fortnite-crossover/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-18T18:10:17.000Z"
+    },
+    {
+      "title": "Rand Miller is leaving Cyan Worlds, after 40 years - he will be Myst",
+      "summary": "Original Myst co-creator Rand Miller is retiring from Cyan Worlds, 40 years after the company's founding, and around 25 years after The Sims finally broke Myst's record as the…",
+      "url": "https://www.rockpapershotgun.com/rand-miller-is-leaving-cyan-worlds-after-40-years-he-will-be-myst",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-18T17:47:40.000Z"
+    },
+    {
+      "title": "Hooded Horse release new trailer for long-awaited space RTS Falling Frontier, with the devs now working on a demo after a \"huge and…",
+      "summary": "Of all the many strategy games massing in the gravity well of publishers Hooded Horse, Falling Frontier is the most alluring… and the most frustrating, because it's been six years…",
+      "url": "https://www.rockpapershotgun.com/hooded-horse-release-new-trailer-for-long-awaited-space-rts-falling-frontier-with-the-devs-now-working-on-a-demo-after-a-very-productive-2026",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-18T16:37:40.000Z"
+    },
+    {
+      "title": "A Kill Switch for AI Chips Is a Security Nightmare",
+      "summary": "The US government is considering a mandate that would brick AI chips if they cross into blacklisted territories. Security experts (and Nvidia) hate the idea.",
+      "url": "https://www.wired.com/story/a-kill-switch-for-ai-chips-is-a-security-nightmare/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-18T16:00:00.000Z"
+    },
+    {
+      "title": "Amazon’s latest streaming sticks are over 50 percent off right now",
+      "summary": "If your holiday plans include catching up on your favorite shows, you can pick up either of Amazon’s midrange streaming sticks for less than $30. Now through December 18th, Woot…",
+      "url": "https://www.theverge.com/gadgets/1058639/amazon-fire-tv-stick-4k-plus-ozlo-sleepbuds-deal-sale",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-18T15:21:38.000Z"
+    },
+    {
+      "title": "One of earth’s toughest creatures could survive on Mars for over 1,000 years",
+      "summary": "Microscopic creatures known as tardigrades could survive on Mars for more than 1,000 years if properly shielded from ultraviolet radiation while in a dormant state. Their…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261215010450.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-18T12:40:54.000Z"
+    },
+    {
+      "title": "Ancient Romans may have loved this mysterious plant into extinction",
+      "summary": "Silphium was one of the ancient world’s most treasured plants, valued by Greeks and Romans for its purported contraceptive properties, medicinal uses, and distinctive flavor. The…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261213004709.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-18T12:08:57.000Z"
     },
     {
       "title": "Duolingo Went ‘AI First.’ Some Power Users Are Rage-Quitting",
@@ -48,134 +176,6 @@
       "source": "Wired",
       "topic": "tech",
       "date": "2026-12-18T12:00:00.000Z"
-    },
-    {
-      "title": "Holy crap, that Intel chip is mostly cache now. I guess someone finally told them we like AMD's X3D processors",
-      "summary": "Chip render 'die shot' shows a Nova Lake-S BFC chip with an absolutely monstrous amount of L3 cache in the compute tile.",
-      "url": "https://www.pcgamer.com/hardware/processors/holy-crap-that-intel-chip-is-mostly-cache-now-i-guess-someone-finally-told-them-we-like-amds-x3d-processors/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-18T11:45:34.000Z"
-    },
-    {
-      "title": "Rand Miller, creator of Myst, is retiring from Cyan Worlds",
-      "summary": "Co-studio head Hannah Gamiel to become new CEO.",
-      "url": "https://www.pcgamer.com/gaming-industry/rand-miller-creator-of-myst-is-retiring-from-cyan-worlds/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-18T11:33:20.000Z"
-    },
-    {
-      "title": "IP address retention by ISPs approved in Germany",
-      "summary": "",
-      "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-18T11:30:32.000Z"
-    },
-    {
-      "title": "The Best Internet and Cell Phone Bundles (2026)",
-      "summary": "I dug through the fine print to find out what major carriers’ bundles actually cost, who qualifies, and what happens when the discounts end.",
-      "url": "https://www.wired.com/story/best-internet-and-cell-phone-bundles/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-18T11:30:00.000Z"
-    },
-    {
-      "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
-      "summary": "Barracuda Networks has released security patches to fix an Email Security Gateway (ESG) vulnerability exploited in command injection attacks. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-18T11:24:48.000Z"
-    },
-    {
-      "title": "Anthropic puts up $100 million for scientists to test possible AI biology discoveries",
-      "summary": "Molecular biologists and Claude agents unearthed tens of thousands of possible discoveries from publicly available genomics data, Anthropic said.",
-      "url": "https://www.engadget.com/2350237/anthropic-puts-up-100-million-for-scientists-to-test-possible-ai-biology-discoveries/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-18T11:19:43.000Z"
-    },
-    {
-      "title": "Deloitte data breach exposed info of nearly 390,000 employees",
-      "summary": "Deloitte, one of the world's largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a September hack. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-18T10:20:40.000Z"
-    },
-    {
-      "title": "Where to stream every first-round game of the 2026 College Football Playoff",
-      "summary": "You can stream all the games for the first round of College Football Playoff. Here's how.",
-      "url": "https://www.engadget.com/2350220/where-to-stream-2026-college-football-playoff-game-first-round/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-18T10:00:00.000Z"
-    },
-    {
-      "title": "Guild Wars 3's fourth and final playable species has been revealed, and it's an entirely new addition to the series",
-      "summary": "The fourth and final playable species coming to Guild Wars 3 at launch has been revealed, as the build up to the upcoming MMO has started to pick up steam. Read more",
-      "url": "https://www.eurogamer.net/guild-wars-3-fourth-species-revealed-vahti",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-18T09:17:10.000Z"
-    },
-    {
-      "title": "Lies, Damned Lies, and AI Benchmarks",
-      "summary": "",
-      "url": "https://hamel.dev/blog/posts/benchmarks/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-18T08:44:07.000Z"
-    },
-    {
-      "title": "Thinking Machines launches its real-time AI model in limited preview",
-      "summary": "After a bumpy year, Murati's Thinking Machines delivered a small but real win -- the real-time AI model it said was coming.",
-      "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-18T01:32:25.000Z"
-    },
-    {
-      "title": "India’s deep tech ambitions collide with its VCs’ risk appetite",
-      "summary": "Copperhead's fundraising struggles come as the number of Indian deep tech startups securing their first investment fell 53% in 2026.",
-      "url": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-18T01:02:00.000Z"
-    },
-    {
-      "title": "OpenAI reportedly delays smart speaker as it mulls potential business use",
-      "summary": "OpenAI canceled plans to unveil the gadget this year.",
-      "url": "https://arstechnica.com/gadgets/2026/12/openai-reportedly-delays-smart-speaker-as-it-mulls-potential-business-use/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-17T21:45:45.000Z"
-    },
-    {
-      "title": "Following the reveal of Injustice 3, fighting game players are reminiscing about the series' best - and wackiest - moments",
-      "summary": "One of the biggest reveals during The Game Awards 2026 was, of course, Injustice 3 , with NetherRealm chief creative officer Ed Boon walking on stage and giving the world the…",
-      "url": "https://www.eurogamer.net/injustice-3-fighting-game-players-look-back-at-series",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-17T17:27:30.000Z"
-    },
-    {
-      "title": "Scientists discover a strange Arctic microbe that eats like an animal and captures carbon like a plant",
-      "summary": "A newly identified Arctic bacterium appears to have an extraordinary survival strategy that combines characteristics of both plants and animals. Genetic evidence suggests it uses…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261216074049.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-17T12:15:25.000Z"
-    },
-    {
-      "title": "Ancient “penis worms” hold genetic secrets from the dawn of animal life",
-      "summary": "Ancient marine worms with remarkably well-preserved genomes are helping scientists uncover the secrets of animal evolution stretching back 540 million years. A surprising…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261217005629.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-17T11:43:09.000Z"
     },
     {
       "title": "These 10 charts show what changed in AI in 2026",
