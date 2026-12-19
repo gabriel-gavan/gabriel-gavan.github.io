@@ -1,21 +1,141 @@
 {
-  "updated": "2026-12-18T21:58:39.361Z",
+  "updated": "2026-12-19T05:09:34.058Z",
   "items": [
     {
-      "title": "The Issue with Nvidia No One Is Talking About",
-      "summary": "",
-      "url": "https://www.meidasplus.com/p/the-issue-with-nvidia-no-one-is-talking",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-18T21:36:10.000Z"
+      "title": "Honeybee semen contains a secret weapon against a deadly parasite",
+      "summary": "Scientists have uncovered a surprising natural defense that could help protect honeybees from a deadly fungal parasite threatening colonies worldwide. Researchers at UC Riverside…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261217005639.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-19T04:11:40.000Z"
     },
     {
-      "title": "Luigi Mangione sentenced to 35 years in prison for killing health insurance CEO",
+      "title": "Cybersecurity leaders are not alright",
+      "summary": "A massive uptick in AI-driven cyberattacks has CISOs on notice, alarmed, and freaked out about their ability to defend against cybercriminal and government attackers. Some believe…",
+      "url": "https://techcrunch.com/2026/12/18/cybersecurity-leaders-are-not-alright/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-19T02:45:00.000Z"
+    },
+    {
+      "title": "How powerful forces near Japan helped rip Baja California away from Mexico",
+      "summary": "Powerful tectonic forces near Japan may have helped tear Baja California away from mainland Mexico nearly 12 million years ago. Advanced computer simulations reveal that two…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261214215233.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-19T02:35:19.000Z"
+    },
+    {
+      "title": "Meta can use your Muse conversations to personalize ads on Facebook and Instagram",
+      "summary": "Meta has launched a new optional connector for Muse, which will allow it to use your conversations to serve more personalized content on its other apps.",
+      "url": "https://www.engadget.com/2351296/meta-interests-personalize-ads-facebook-and-instagram/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-19T02:24:49.000Z"
+    },
+    {
+      "title": "Expanding our safeguards on AI research",
       "summary": "",
-      "url": "https://www.reuters.com/legal/government/mangione-due-sentencing-health-insurance-ceo-killing-case-2026-12-18/",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
       "source": "Hacker News",
       "topic": "dev",
-      "date": "2026-12-18T21:27:37.000Z"
+      "date": "2026-12-19T01:45:19.000Z"
+    },
+    {
+      "title": "Cyberpunk 2077 playable at 70fps on Linux on M5 Max MacBook",
+      "summary": "",
+      "url": "https://weirdware.io/aurora/cyberpunk-performance.html",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-19T01:31:44.000Z"
+    },
+    {
+      "title": "What Colossal didn’t say about its dire wolves",
+      "summary": "The dire wolf story is coming apart.",
+      "url": "https://techcrunch.com/2026/12/18/what-colossal-didnt-say-about-its-dire-wolves/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-19T01:10:18.000Z"
+    },
+    {
+      "title": "Dean Hall has a new submarine management game out, and a new games platform to launch it on",
+      "summary": "Torpedia enters early access after almost nine years of development, on a games platform that's only a couple of months old.",
+      "url": "https://www.pcgamer.com/games/survival-crafting/dean-hall-has-a-new-submarine-management-game-out-and-a-new-games-platform-to-launch-it-on/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-19T00:11:02.000Z"
+    },
+    {
+      "title": "Linux app support fixes one of the Googlebooks’ biggest problems",
+      "summary": "Googlebooks finally have something they should have launched with: a full desktop version of Chrome. When we tested the first handful of Googlebooks earlier this year, they were…",
+      "url": "https://www.theverge.com/gadgets/1059753/googlebooks-linux-chrome-apps-lab",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-18T23:47:42.000Z"
+    },
+    {
+      "title": "Soldier Acquitted of Insider Trading Charges in Landmark Polymarket Case",
+      "summary": "The split verdict in the trial of a special forces soldier who made more than $400,000 betting on Nicolás Maduro’s capture is a setback for federal efforts to police insider…",
+      "url": "https://www.wired.com/story/soldier-acquitted-of-insider-trading-charges-in-landmark-polymarket-case/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-18T23:41:56.000Z"
+    },
+    {
+      "title": "6 tech gifts for the dad who has everything",
+      "summary": "If you can't get Dad something new, at least give him an upgrade.",
+      "url": "https://www.engadget.com/2351202/tech-gifts-for-dad-who-has-everything/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-18T23:36:58.000Z"
+    },
+    {
+      "title": "Chemists turn carbon dioxide from the air into recyclable plastic",
+      "summary": "During recycling, the carbon dioxide gets captured into a mineral.",
+      "url": "https://arstechnica.com/science/2026/12/chemists-turn-carbon-dioxide-from-the-air-into-recyclable-plastic/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-18T23:23:02.000Z"
+    },
+    {
+      "title": "ChatGPT’s Skydive voice control is now on Windows",
+      "summary": "OpenAI just launched its Skydive voice control mode for computers on macOS earlier this week, but it's now available on the ChatGPT desktop app for Windows, OpenAI announced…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-18T23:04:08.000Z"
+    },
+    {
+      "title": "PBS station learned “important lessons” after losing access to 50TB of data",
+      "summary": "Nine PBS couldn't access the data after its cloud service provider ghosted it.",
+      "url": "https://arstechnica.com/information-technology/2026/12/pbs-station-learned-important-lessons-after-losing-access-to-50tb-of-data/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-18T22:55:08.000Z"
+    },
+    {
+      "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
+      "summary": "Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million…",
+      "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-18T22:41:27.000Z"
+    },
+    {
+      "title": "Verizon Is Offering Bundles on Our Favorite Android Phones",
+      "summary": "Verizon’s limited-time deals include two of our favorite Android phones, plus a tablet and smartwatch.",
+      "url": "https://www.wired.com/story/verizon-samsung-google-december-2026-promotion/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-18T22:30:00.000Z"
+    },
+    {
+      "title": "Steam won't allow third-party events to fill in for the cancelled Next Fest because of the same 'build review process and backlog' that…",
+      "summary": "Rules for third-party events on Steam are being changed to make things better for organizers, and to avoid the problem that brought down the Next Fest planned for February.",
+      "url": "https://www.pcgamer.com/software/platforms/steam-wont-allow-third-party-events-to-fill-in-for-the-cancelled-next-fest-because-of-the-same-build-review-process-and-backlog-that-caused-the-next-fest-to-be-cancelled-in-the-first-place/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-18T22:18:01.000Z"
     },
     {
       "title": "FreshBooks takes accounting platform offline after security threat",
@@ -26,62 +146,6 @@
       "date": "2026-12-18T21:11:31.000Z"
     },
     {
-      "title": "Here's the roadmap for Starship's first flight from Florida's Space Coast",
-      "summary": "Fueling tests, engine integration, static fires, and another transoceanic shipment await.",
-      "url": "https://arstechnica.com/space/2026/12/heres-the-roadmap-for-starships-first-flight-from-floridas-space-coast/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-18T21:06:44.000Z"
-    },
-    {
-      "title": "Why you shouldn't trust every CAPTCHA you see",
-      "summary": "It can be easy to fall into some CAPTCHA scams. Here's how to spot them.",
-      "url": "https://www.engadget.com/2344784/why-you-shouldnt-trust-every-captcha/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-18T21:00:00.000Z"
-    },
-    {
-      "title": "State Department takes systems offline amid cybersecurity investigation",
-      "summary": "The shutdown comes amid active exploitation of a critical Windows flaw.",
-      "url": "https://arstechnica.com/gadgets/2026/12/state-department-takes-systems-offline-amid-cybersecurity-investigation/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-18T20:48:59.000Z"
-    },
-    {
-      "title": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
-      "summary": "Wall Street projects trillion-dollar revenues for Anthropic, even as the AI company, safety researchers, and lawmakers push for restrictions on the pace of development of…",
-      "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-18T20:48:26.000Z"
-    },
-    {
-      "title": "7 tech gifts for mom that are anything but boring",
-      "summary": "She really doesn't need another candle.",
-      "url": "https://www.engadget.com/2347334/tech-gifts-for-mom-anything-but-boring/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-18T20:45:02.000Z"
-    },
-    {
-      "title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
-      "summary": "Two major Polish energy firms, Orlen and Tauron, have been hit by cyberattacks that disrupted operations and may have compromised data. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-18T20:12:09.000Z"
-    },
-    {
-      "title": "Ace Combat 8: Wings of Theve launches a free demo on Steam",
-      "summary": "Fly before you buy.",
-      "url": "https://www.pcgamer.com/games/sim/ace-combat-8-wings-of-theve-launches-a-free-demo-on-steam/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-18T20:04:21.000Z"
-    },
-    {
       "title": "BioShock co-creator Ken Levine reckons AI can remove \"incredibly tedious steps\" of game dev, but is less interested in the tech as a…",
       "summary": "Original BioShock co-creator and Judas director Ken Levine has chimed in on the AI debate, explaining that the tech can be useful for bypassing the \"incredibly tedious\" parts of…",
       "url": "https://www.eurogamer.net/bioshock-ken-levine-ai-remove-tedious-steps",
@@ -90,36 +154,12 @@
       "date": "2026-12-18T20:01:20.000Z"
     },
     {
-      "title": "TechCrunch’s 2027 event calendar features Austin, Miami, NYC, and more along the road to Disrupt",
-      "summary": "In 2027, all roads will lead to Disrupt, as we gather founders, innovators, and investors across a wider range of cities than we have in years.",
-      "url": "https://techcrunch.com/2026/12/18/techcrunchs-2027-event-calendar-features-austin-miami-nyc-and-more-along-the-road-to-disrupt/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-18T19:29:10.000Z"
-    },
-    {
-      "title": "Vampire Survivors’ new ‘time-waster’ party spinoff is free until Sunday",
-      "summary": "Vampire Survivors developer Poncle's next title is Vampire Party, a party game with a retro style where you throw rocks at your opponents. It's out now on Steam, and you can get…",
-      "url": "https://www.theverge.com/games/1059335/vampire-survivors-party-poncle",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-18T19:01:12.000Z"
-    },
-    {
       "title": "Vampire Survivors maker releases a surprise party game about throwing rocks at friends, and it's free for a short time",
       "summary": "Vampire Survivors and Vampire Crawlers developer poncle has rounded out its trilogy of vampire-less vampire games with a seemingly delightful Christmas treat: Vampire Party. Read…",
       "url": "https://www.eurogamer.net/vampire-survivors-party-game-free",
       "source": "Eurogamer",
       "topic": "gaming",
       "date": "2026-12-18T18:36:00.000Z"
-    },
-    {
-      "title": "'We messed something up,' Epic says, as it removes Palworld from its store just 3 days after launch and cancels a planned Fortnite crossover",
-      "summary": "Epic hasn't said what kind of issue, whether technical or administrative, has created the problem.",
-      "url": "https://www.pcgamer.com/software/platforms/we-messed-something-up-epic-says-as-it-removes-palworld-from-its-store-just-3-days-after-launch-and-cancels-a-planned-fortnite-crossover/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-18T18:10:17.000Z"
     },
     {
       "title": "Rand Miller is leaving Cyan Worlds, after 40 years - he will be Myst",
@@ -136,46 +176,6 @@
       "source": "Rock Paper Shotgun",
       "topic": "gaming",
       "date": "2026-12-18T16:37:40.000Z"
-    },
-    {
-      "title": "A Kill Switch for AI Chips Is a Security Nightmare",
-      "summary": "The US government is considering a mandate that would brick AI chips if they cross into blacklisted territories. Security experts (and Nvidia) hate the idea.",
-      "url": "https://www.wired.com/story/a-kill-switch-for-ai-chips-is-a-security-nightmare/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-18T16:00:00.000Z"
-    },
-    {
-      "title": "Amazon’s latest streaming sticks are over 50 percent off right now",
-      "summary": "If your holiday plans include catching up on your favorite shows, you can pick up either of Amazon’s midrange streaming sticks for less than $30. Now through December 18th, Woot…",
-      "url": "https://www.theverge.com/gadgets/1058639/amazon-fire-tv-stick-4k-plus-ozlo-sleepbuds-deal-sale",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-18T15:21:38.000Z"
-    },
-    {
-      "title": "One of earth’s toughest creatures could survive on Mars for over 1,000 years",
-      "summary": "Microscopic creatures known as tardigrades could survive on Mars for more than 1,000 years if properly shielded from ultraviolet radiation while in a dormant state. Their…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261215010450.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-18T12:40:54.000Z"
-    },
-    {
-      "title": "Ancient Romans may have loved this mysterious plant into extinction",
-      "summary": "Silphium was one of the ancient world’s most treasured plants, valued by Greeks and Romans for its purported contraceptive properties, medicinal uses, and distinctive flavor. The…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261213004709.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-18T12:08:57.000Z"
-    },
-    {
-      "title": "Duolingo Went ‘AI First.’ Some Power Users Are Rage-Quitting",
-      "summary": "The language-learning app went hard on AI and added more mandatory games, causing some devotees to complain of errors and time-wasting sidequests, even as its daily user base…",
-      "url": "https://www.wired.com/story/duolingo-went-ai-first-some-power-users-are-rage-quitting/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-18T12:00:00.000Z"
     },
     {
       "title": "These 10 charts show what changed in AI in 2026",
