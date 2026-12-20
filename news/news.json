@@ -1,6 +1,78 @@
 {
-  "updated": "2026-12-20T17:20:28.451Z",
+  "updated": "2026-12-20T21:35:50.362Z",
   "items": [
+    {
+      "title": "Hooded Horse execs say any success for a niche genre helps everyone: 'We don't really see other companies as rivals'",
+      "summary": "\"It's a great example of the saying, 'a rising tide lifts all boats.'\"",
+      "url": "https://www.pcgamer.com/games/strategy/hooded-horse-execs-say-any-success-for-a-niche-genre-helps-everyone-we-dont-really-see-other-companies-as-rivals/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-20T21:27:12.000Z"
+    },
+    {
+      "title": "US Senate passes new chip export controls",
+      "summary": "The House could take up the bill on Monday.",
+      "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-20T21:05:06.000Z"
+    },
+    {
+      "title": "5 Apple CarPlay workarounds to try when your iPhone loses service",
+      "summary": "There are a few things you can download to your iPhone in case you have to drive somewhere with no cell service. Siri, unfortunately, is mostly a lost cause.",
+      "url": "https://www.engadget.com/2345313/apple-carplay-workarounds-for-lost-iphone-internet-service/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-20T21:00:00.000Z"
+    },
+    {
+      "title": "The Pearl Abyss game that looks like a creature collecting GTA re-emerges after 5 years to confirm a 2028 release window",
+      "summary": "Grand Theft Articuno.",
+      "url": "https://www.pcgamer.com/games/adventure/the-pearl-abyss-game-that-looks-like-a-creature-collecting-gta-re-emerges-after-5-years-to-confirm-a-2028-release-window/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-20T20:41:10.000Z"
+    },
+    {
+      "title": "Apple's iOS won't autocorrect certain words and phrases for you — here's why",
+      "summary": "A researcher found a secret list inside iOS that keeps your iPhone from predicting certain words and phrases. Here's what we know about it so far.",
+      "url": "https://www.engadget.com/2345327/why-apple-ios-wont-autocorrect-certain-words-phrases-gray-list/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-20T20:30:00.000Z"
+    },
+    {
+      "title": "I Got a Live Feed of Everyone's Gemini Chat Titles",
+      "summary": "",
+      "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-20T19:52:05.000Z"
+    },
+    {
+      "title": "The underrated pleasures of an internet radio",
+      "summary": "For anyone suffering digital burnout, an internet radio offers a screenless way to listen to thousands of stations worldwide",
+      "url": "https://techcrunch.com/2026/12/20/the-underrated-pleasures-of-an-internet-radio/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-20T18:34:00.000Z"
+    },
+    {
+      "title": "A 17 year old macOS bug",
+      "summary": "",
+      "url": "https://blog.yossarian.net/2026/12/20/a-17-year-old-macos-bug",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-20T18:11:16.000Z"
+    },
+    {
+      "title": "The Verge’s 2026 holiday gift guide",
+      "summary": "Gift-giving isn't just about grabbing something solid under a determined spending limit. It's an expression of love, a way to show someone how well you really know them. That…",
+      "url": "https://www.theverge.com/gadgets/1026041/holiday-gift-guide-2026",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-20T18:00:00.000Z"
+    },
     {
       "title": "Just 10 percent of Steam playtime in 2026 went to new releases, as players stick with older games",
       "summary": "Just 10 percent of all playtime on Steam this year went to games released in 2026. Read more",
@@ -8,54 +80,6 @@
       "source": "Eurogamer",
       "topic": "gaming",
       "date": "2026-12-20T17:18:10.000Z"
-    },
-    {
-      "title": "11 Gmail alternatives with better privacy protections",
-      "summary": "If you don't want your email to come at the expense of your privacy, give these alternative email services a look.",
-      "url": "https://www.engadget.com/2345102/gmail-alternatives-better-privacy-protections/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-20T17:15:00.000Z"
-    },
-    {
-      "title": "4 warning signs a Play Store app could threaten your security",
-      "summary": "Shady app listings often give themselves away. Four red flags reveal trouble early, helping you decide what deserves space on any Android handset.",
-      "url": "https://www.engadget.com/2345432/signs-play-store-app-threatens-security/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-20T17:15:00.000Z"
-    },
-    {
-      "title": "TechCrunch Mobility: From a beer run to a driverless truck business",
-      "summary": "Welcome back to TechCrunch Mobility, your hub for the future of transportation and, now more than ever, the role AI is playing in it.",
-      "url": "https://techcrunch.com/2026/12/20/techcrunch-mobility-from-a-beer-run-to-a-driverless-truck-business/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-20T17:05:00.000Z"
-    },
-    {
-      "title": "It's (Already) Too Late",
-      "summary": "",
-      "url": "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-20T16:41:00.000Z"
-    },
-    {
-      "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
-      "summary": "Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird…",
-      "url": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-20T16:10:00.000Z"
-    },
-    {
-      "title": "Silksong’s Sea of Sorrow isn’t just the best DLC Team Cherry's made—it’s the easiest",
-      "summary": "Set sail on Pharloom's underseas.",
-      "url": "https://www.pcgamer.com/games/action/silksongs-sea-of-sorrow-isnt-just-the-best-dlc-team-cherrys-made-its-the-easiest/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-20T16:00:00.000Z"
     },
     {
       "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
@@ -74,14 +98,6 @@
       "date": "2026-12-20T15:22:40.000Z"
     },
     {
-      "title": "Dang, League of Legends players sure do love ARAM Mayehm",
-      "summary": "Sometimes I forget just how many people play this game.",
-      "url": "https://www.pcgamer.com/games/moba/dang-league-of-legends-players-sure-do-love-aram-mayehm/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-20T15:00:00.000Z"
-    },
-    {
       "title": "Sonos’ original Ace headphones are a great buy at $120 off",
       "summary": "The best Sonos headphones you can buy are the $449 Ace Ultra. They feature stellar sound and improved noise cancellation, but their standout feature is Wi-Fi audio streaming…",
       "url": "https://www.theverge.com/gadgets/1059387/sonos-ace-noise-canceling-headphones-holiday-2026-deal-sale",
@@ -90,24 +106,8 @@
       "date": "2026-12-20T14:00:00.000Z"
     },
     {
-      "title": "What RLHF and human in the loop mean",
-      "summary": "",
-      "url": "https://skillfrog.io/articles/what-rlhf-and-human-in-the-loop-mean",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-20T13:27:42.000Z"
-    },
-    {
-      "title": "The US is supercharging car dependency",
-      "summary": "This is The Stepback, a weekly newsletter breaking down one essential story from the tech world. For more on the costs of car ownership, follow Andrew J. Hawkins. The Stepback…",
-      "url": "https://www.theverge.com/column/1057494/car-dependency-trump-mass-transit",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-20T13:00:00.000Z"
-    },
-    {
       "title": "What drove 2026’s extraordinary heat and storms? El Niño is only part of the answer.",
-      "summary": "Average global surface air temperature for an entire month was more than 2° Celsius.",
+      "summary": "Average global surface air temperature for an entire month was more than 2° Celsius warmer than in the preindustrial era.",
       "url": "https://arstechnica.com/science/2026/12/what-drove-2026s-extraordinary-heat-and-storms-el-nino-is-only-part-of-the-answer/",
       "source": "Ars Technica",
       "topic": "tech",
