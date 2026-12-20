@@ -1,6 +1,110 @@
 {
-  "updated": "2026-12-20T12:12:57.538Z",
+  "updated": "2026-12-20T17:20:28.451Z",
   "items": [
+    {
+      "title": "Just 10 percent of Steam playtime in 2026 went to new releases, as players stick with older games",
+      "summary": "Just 10 percent of all playtime on Steam this year went to games released in 2026. Read more",
+      "url": "https://www.eurogamer.net/steam-replay-2026-new-releases-10-percent-playtime",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-20T17:18:10.000Z"
+    },
+    {
+      "title": "11 Gmail alternatives with better privacy protections",
+      "summary": "If you don't want your email to come at the expense of your privacy, give these alternative email services a look.",
+      "url": "https://www.engadget.com/2345102/gmail-alternatives-better-privacy-protections/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-20T17:15:00.000Z"
+    },
+    {
+      "title": "4 warning signs a Play Store app could threaten your security",
+      "summary": "Shady app listings often give themselves away. Four red flags reveal trouble early, helping you decide what deserves space on any Android handset.",
+      "url": "https://www.engadget.com/2345432/signs-play-store-app-threatens-security/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-20T17:15:00.000Z"
+    },
+    {
+      "title": "TechCrunch Mobility: From a beer run to a driverless truck business",
+      "summary": "Welcome back to TechCrunch Mobility, your hub for the future of transportation and, now more than ever, the role AI is playing in it.",
+      "url": "https://techcrunch.com/2026/12/20/techcrunch-mobility-from-a-beer-run-to-a-driverless-truck-business/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-20T17:05:00.000Z"
+    },
+    {
+      "title": "It's (Already) Too Late",
+      "summary": "",
+      "url": "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-20T16:41:00.000Z"
+    },
+    {
+      "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
+      "summary": "Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird…",
+      "url": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-20T16:10:00.000Z"
+    },
+    {
+      "title": "Silksong’s Sea of Sorrow isn’t just the best DLC Team Cherry's made—it’s the easiest",
+      "summary": "Set sail on Pharloom's underseas.",
+      "url": "https://www.pcgamer.com/games/action/silksongs-sea-of-sorrow-isnt-just-the-best-dlc-team-cherrys-made-its-the-easiest/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-20T16:00:00.000Z"
+    },
+    {
+      "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
+      "summary": "A hacker has been sentenced to 100 months in prison for working with a Russian state-sponsored attack group to breach and disrupt systems at oil and gas infrastructure facilities…",
+      "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-20T15:26:44.000Z"
+    },
+    {
+      "title": "Megabonk developer Vedinad was YouTuber Dani all along, and he made the viral hit to prove he could do it without his audience",
+      "summary": "Megabonk developer Vedinad is YouTuber and indie developer Dani, he has confirmed, after fans spent months speculating that the two were the same person. Read more",
+      "url": "https://www.eurogamer.net/megabonk-developer-vedinad-danidev-reveal",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-20T15:22:40.000Z"
+    },
+    {
+      "title": "Dang, League of Legends players sure do love ARAM Mayehm",
+      "summary": "Sometimes I forget just how many people play this game.",
+      "url": "https://www.pcgamer.com/games/moba/dang-league-of-legends-players-sure-do-love-aram-mayehm/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-20T15:00:00.000Z"
+    },
+    {
+      "title": "Sonos’ original Ace headphones are a great buy at $120 off",
+      "summary": "The best Sonos headphones you can buy are the $449 Ace Ultra. They feature stellar sound and improved noise cancellation, but their standout feature is Wi-Fi audio streaming…",
+      "url": "https://www.theverge.com/gadgets/1059387/sonos-ace-noise-canceling-headphones-holiday-2026-deal-sale",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-20T14:00:00.000Z"
+    },
+    {
+      "title": "What RLHF and human in the loop mean",
+      "summary": "",
+      "url": "https://skillfrog.io/articles/what-rlhf-and-human-in-the-loop-mean",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-20T13:27:42.000Z"
+    },
+    {
+      "title": "The US is supercharging car dependency",
+      "summary": "This is The Stepback, a weekly newsletter breaking down one essential story from the tech world. For more on the costs of car ownership, follow Andrew J. Hawkins. The Stepback…",
+      "url": "https://www.theverge.com/column/1057494/car-dependency-trump-mass-transit",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-20T13:00:00.000Z"
+    },
     {
       "title": "What drove 2026’s extraordinary heat and storms? El Niño is only part of the answer.",
       "summary": "Average global surface air temperature for an entire month was more than 2° Celsius.",
@@ -26,52 +130,12 @@
       "date": "2026-12-20T12:00:00.000Z"
     },
     {
-      "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
-      "summary": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades. If verified…",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-20T11:59:15.000Z"
-    },
-    {
-      "title": "Like a Dragon boss says he's \"truly sorry\" for upsetting fans, but the series will keep making games for \"grown men\"",
-      "summary": "RGG Studio head Masayoshi Yokoyama has apologised to fans who were upset by his recent comments about Like a Dragon's female players, while reaffirming that the series will keep…",
-      "url": "https://www.eurogamer.net/like-a-dragon-yokoyama-apology-female-fans",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-20T11:57:30.000Z"
-    },
-    {
       "title": "The US Has a Poop Problem, and Congress Just Made It Worse",
       "summary": "BAAJA will weaken or entirely remove some of the ways factory farms are regulated, including how they manage their massive amounts of waste.",
       "url": "https://www.wired.com/story/the-us-has-a-poop-problem-and-congress-just-made-it-worse/",
       "source": "Wired",
       "topic": "tech",
       "date": "2026-12-20T11:30:00.000Z"
-    },
-    {
-      "title": "Cloudflare blocks users who try to avoid being fingerprinted",
-      "summary": "",
-      "url": "https://lemmy.ml/pictrs/image/62b066e7-d3b4-43c0-b8a2-b4b4f6d5fe2f.jpeg",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-20T11:13:15.000Z"
-    },
-    {
-      "title": "Arrowhead Games is finally addressing Helldivers 2's most annoying pair of problems: 'these systems were starting to crumble under their…",
-      "summary": "Stratagem bouncing and hellpod steering will be fixed in February next year.",
-      "url": "https://www.pcgamer.com/games/third-person-shooter/arrowhead-games-is-finally-addressing-helldivers-2s-most-annoying-pair-of-problems-these-systems-were-starting-to-crumble-under-their-own-weight/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-20T11:09:28.000Z"
-    },
-    {
-      "title": "US found forever chemicals, sewage sludge in milk, beef; downplayed risk",
-      "summary": "",
-      "url": "https://apnews.com/article/forever-chemicals-investigation-4645c8ca5a52ea82419a0a3601027388",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-20T10:44:11.000Z"
     },
     {
       "title": "The Sunday Papers",
@@ -82,30 +146,6 @@
       "date": "2026-12-20T10:00:00.000Z"
     },
     {
-      "title": "What do the different lines mean on Google Maps?",
-      "summary": "Google Maps uses colors to indicate how quickly traffic is moving, which are intuitive enough. But what do the thinner blue and green lines mean?",
-      "url": "https://www.engadget.com/2345348/google-maps-different-lines-meaning/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-20T01:30:00.000Z"
-    },
-    {
-      "title": "What does it mean when your Roku player has a red light?",
-      "summary": "Figure out how to get your streamer running like new.",
-      "url": "https://www.engadget.com/2345343/red-light-on-roku-player-meaning/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-20T01:00:00.000Z"
-    },
-    {
-      "title": "Ken Levine says he's 'not meaningfully involved' with the BioShock remake, 'But I'm psyched to check it out'",
-      "summary": "\"I appreciate that they asked me, but I'm not really involved with it.\"",
-      "url": "https://www.pcgamer.com/games/fps/ken-levine-says-hes-not-meaningfully-involved-with-the-bioshock-remake-but-im-psyched-to-check-it-out/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-20T00:19:38.000Z"
-    },
-    {
       "title": "Review: With Dune Part III, we have a sci-fi trilogy for the ages",
       "summary": "The vibes are great. Just don't think too hard about the glaring inconsistencies in plot, Paul Atreides's arc",
       "url": "https://arstechnica.com/culture/2026/12/review-with-dune-part-iii-we-have-a-sci-fi-trilogy-for-the-ages/",
@@ -114,52 +154,12 @@
       "date": "2026-12-19T21:46:30.000Z"
     },
     {
-      "title": "Kathy Hochul’s veto looks like good news for NYC surveillance pricing ban",
-      "summary": "NYC passed a separate ban on December 12.",
-      "url": "https://techcrunch.com/2026/12/19/kathy-hochuls-veto-looks-like-good-news-for-nyc-surveillance-pricing-ban/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-19T21:26:42.000Z"
-    },
-    {
-      "title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
-      "summary": "An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system has left his colleagues “confused and…",
-      "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-19T20:43:28.000Z"
-    },
-    {
-      "title": "These are our favorite on-sale gifts you can still grab ahead of Christmas",
-      "summary": "With Christmas around the corner and Black Friday behind us, you might think you’ve missed your chance to snag a deal on a would-be holiday gift. Fortunately, that’s not the case…",
-      "url": "https://www.theverge.com/gadgets/1056581/best-christmas-gifts-on-sale-last-minute-holiday-deals-2026",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-19T18:00:00.000Z"
-    },
-    {
-      "title": "BioShock remake passes 1 million wishlists less than a week after its Game Awards reveal",
-      "summary": "The ground-up remake of BioShock has passed 1 million wishlists, less than a week after it was revealed at The Game Awards . Read more",
-      "url": "https://www.eurogamer.net/bioshock-remake-1-million-wishlists",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-19T16:31:10.000Z"
-    },
-    {
       "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
       "summary": "Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware. The comments have appeared on…",
       "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
       "source": "BleepingComputer",
       "topic": "security",
       "date": "2026-12-19T15:26:32.000Z"
-    },
-    {
-      "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
-      "summary": "Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 2003 on its online store, Konami Style. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-19T15:17:34.000Z"
     },
     {
       "title": "Honeybee semen contains a secret weapon against a deadly parasite",
