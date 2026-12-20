@@ -1,13 +1,85 @@
 {
-  "updated": "2026-12-19T21:16:30.400Z",
+  "updated": "2026-12-20T04:57:52.889Z",
   "items": [
     {
-      "title": "4 useful tricks to get the most out of your Samsung Galaxy Watch's quick button",
-      "summary": "Change what the Galaxy Watch quick button does, from the stopwatch or flashlight to your favorite workout, using the watch or the Galaxy Wearable app.",
-      "url": "https://www.engadget.com/2345294/underrated-samsung-galaxy-watch-tricks-tips-quick-setup/",
+      "title": "AMD's Venice SoC: Navigating the Data Canals",
+      "summary": "",
+      "url": "https://chipsandcheese.com/p/amds-venice-soc-navigating-the-data",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-20T03:36:13.000Z"
+    },
+    {
+      "title": "Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash – 812 token/s",
+      "summary": "",
+      "url": "https://compute.cheap/models/deepseek-v4-1-flash",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-20T02:44:21.000Z"
+    },
+    {
+      "title": "What do the different lines mean on Google Maps?",
+      "summary": "Google Maps uses colors to indicate how quickly traffic is moving, which are intuitive enough. But what do the thinner blue and green lines mean?",
+      "url": "https://www.engadget.com/2345348/google-maps-different-lines-meaning/",
       "source": "Engadget",
       "topic": "tech",
-      "date": "2026-12-19T21:00:00.000Z"
+      "date": "2026-12-20T01:30:00.000Z"
+    },
+    {
+      "title": "What does it mean when your Roku player has a red light?",
+      "summary": "Figure out how to get your streamer running like new.",
+      "url": "https://www.engadget.com/2345343/red-light-on-roku-player-meaning/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-20T01:00:00.000Z"
+    },
+    {
+      "title": "Ken Levine says he's 'not meaningfully involved' with the BioShock remake, 'But I'm psyched to check it out'",
+      "summary": "\"I appreciate that they asked me, but I'm not really involved with it.\"",
+      "url": "https://www.pcgamer.com/games/fps/ken-levine-says-hes-not-meaningfully-involved-with-the-bioshock-remake-but-im-psyched-to-check-it-out/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-20T00:19:38.000Z"
+    },
+    {
+      "title": "Vampire Party is the latest Vampire Survivors spin-off that is seemingly, of all things, an homage to a PS1 party game from Konami you…",
+      "summary": "I have to wonder if the mission statement of Vampire Survivors developer poncle is just something along the lines of \"wouldn't it be funny if we did [insert random thing here]?\"…",
+      "url": "https://www.rockpapershotgun.com/vampire-party-is-the-latest-vampire-survivors-spin-off-that-is-seemingly-of-all-things-an-homage-to-a-ps1-party-game-from-konami-you-probably-havent-heard-of",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-19T22:55:00.000Z"
+    },
+    {
+      "title": "The Halo show and Warcraft movie went nowhere, so Xbox announces a Halo movie and Warcraft show instead",
+      "summary": "\"Just swap 'em around, it'll work this time for sure.\"",
+      "url": "https://www.pcgamer.com/movies-tv/the-halo-show-and-warcraft-movie-went-nowhere-so-xbox-announces-a-halo-movie-and-warcraft-show-instead/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-19T22:50:57.000Z"
+    },
+    {
+      "title": "Review: With Dune Part III, we have a sci-fi trilogy for the ages",
+      "summary": "The vibes are great. Just don't think too hard about the glaring inconsistencies in plot, Paul Atreides's arc",
+      "url": "https://arstechnica.com/culture/2026/12/review-with-dune-part-iii-we-have-a-sci-fi-trilogy-for-the-ages/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-19T21:46:30.000Z"
+    },
+    {
+      "title": "Your life is literally your money in Coinflict, a competitive Pokemon influenced roguelite RPG about betting it all on the contents of your…",
+      "summary": "Money, unfortunately, is life. Without it, you can't have a life, but with it, it controls your life! You already hate capitalism though I'm sure, so I don't need to explain this…",
+      "url": "https://www.rockpapershotgun.com/your-life-is-literally-your-money-in-coinflict-a-competitive-pokemon-influenced-roguelite-rpg-about-betting-it-all-on-the-contents-of-your-wallet",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-19T21:33:00.000Z"
+    },
+    {
+      "title": "Kathy Hochul’s veto looks like good news for NYC surveillance pricing ban",
+      "summary": "NYC passed a separate ban on December 12.",
+      "url": "https://techcrunch.com/2026/12/19/kathy-hochuls-veto-looks-like-good-news-for-nyc-surveillance-pricing-ban/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-19T21:26:42.000Z"
     },
     {
       "title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
@@ -18,76 +90,12 @@
       "date": "2026-12-19T20:43:28.000Z"
     },
     {
-      "title": "You can mass-delete all of your iCloud emails in only a few clicks",
-      "summary": "A cluttered inbox can eat into your iCloud storage fast. Here's how the Mail app on your iPhone or iPad can help you clean house in a few taps.",
-      "url": "https://www.engadget.com/2345288/how-to-mass-delete-all-emails-icloud/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-19T20:30:00.000Z"
-    },
-    {
-      "title": "Guild Wars 3 reveals final playable race: glowing elves with a 'sorrowful' history that ended 'well before the age of Guild Wars 1 and 2'",
-      "summary": "\"Being beautiful should be the least interesting thing about this new species.\"",
-      "url": "https://www.pcgamer.com/games/mmo/guild-wars-3-reveals-final-playable-race-glowing-elves-with-a-sorrowful-history-that-ended-well-before-the-age-of-guild-wars-1-and-2/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-19T20:09:16.000Z"
-    },
-    {
-      "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
-      "summary": "Anthropic said, \"We expect this approach to be unpopular.\"",
-      "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-19T20:05:57.000Z"
-    },
-    {
-      "title": "License plate cameras appear to violate Pennsylvania law against surveillance",
-      "summary": "",
-      "url": "https://www.mcall.com/2026/12/17/get-the-flock-out-license-plate-cameras-appear-to-violate-pa-law-against-surveillance/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-19T19:26:41.000Z"
-    },
-    {
-      "title": "Moonblade: The Goddess of the Abyss is a 3DS-looking metroidvania set in a hollowed out earth hidden behind a door that's been closed for…",
-      "summary": "I'm going to share a take with you all, and you need to be normal about it, alright? Okay, thank you. I think that outside of the PS2, the greatest era of graphics belongs to the…",
-      "url": "https://www.rockpapershotgun.com/moonblade-the-goddess-of-the-abyss-is-a-3ds-looking-metroidvania-set-in-a-hollowed-out-earth-hidden-behind-a-door-thats-been-closed-for-20000-years",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-19T18:54:00.000Z"
-    },
-    {
-      "title": "The Witcher 4 is still all about cool sidequests: 'This is something that people really like in our games'",
-      "summary": "Like a Thanksgiving meal, the sides are the best part.",
-      "url": "https://www.pcgamer.com/games/the-witcher/the-witcher-4-is-still-all-about-cool-sidequests-this-is-something-that-people-really-like-in-our-games/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-19T18:43:29.000Z"
-    },
-    {
-      "title": "SoCal cop tracked wife with Flock cameras for 2 years, prosecutors say",
-      "summary": "",
-      "url": "https://www.latimes.com/california/story/2026-12-18/newport-beach-police-officer-tracked-ex-wife-daughter-flock-cameras-prosecutors-allege",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-19T18:23:30.000Z"
-    },
-    {
       "title": "These are our favorite on-sale gifts you can still grab ahead of Christmas",
       "summary": "With Christmas around the corner and Black Friday behind us, you might think you’ve missed your chance to snag a deal on a would-be holiday gift. Fortunately, that’s not the case…",
       "url": "https://www.theverge.com/gadgets/1056581/best-christmas-gifts-on-sale-last-minute-holiday-deals-2026",
       "source": "The Verge",
       "topic": "tech",
       "date": "2026-12-19T18:00:00.000Z"
-    },
-    {
-      "title": "Raft's first expansion The Deep looks like a thalassophobic nightmare and perfect for those with a penchant for sunken cities",
-      "summary": "As a child myself and a friend were treated to a trip to Legoland by my parents. I got my drivers licence, I waited as my friend and dad went on a rollercoaster (I chickened out)…",
-      "url": "https://www.rockpapershotgun.com/rafts-first-expansion-the-deep-looks-like-a-thalassophobic-nightmare-and-perfect-for-those-with-a-penchant-for-sunken-cities",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-19T17:55:10.000Z"
     },
     {
       "title": "BioShock remake passes 1 million wishlists less than a week after its Game Awards reveal",
@@ -168,14 +176,6 @@
       "source": "ScienceDaily",
       "topic": "science",
       "date": "2026-12-19T02:35:19.000Z"
-    },
-    {
-      "title": "Chemists turn carbon dioxide from the air into recyclable plastic",
-      "summary": "During recycling, the carbon dioxide gets captured into a mineral.",
-      "url": "https://arstechnica.com/science/2026/12/chemists-turn-carbon-dioxide-from-the-air-into-recyclable-plastic/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-18T23:23:02.000Z"
     },
     {
       "title": "These 10 charts show what changed in AI in 2026",
