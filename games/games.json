@@ -10,7 +10,7 @@
       "category": "best"
     }
   ],
-  "trendingIds": ["neon-darts", "neon-chess", "neon-voxel-paint", "nebular-hyper-lane", "neon-jigsaw", "neon-nonogram", "neon-car-escape", "neon-bolts-nuts", "neon-color-sort", "neon-mahjong", "neon-trio-match", "neon-downtown", "neon-merge-drop", "neon-2048", "neon-hex-block-fit", "neon-bubble-pop", "neon-penalty", "neon-ludo", "neon-solitaire", "neon-block-fit", "neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
+  "trendingIds": ["neon-freecell", "neon-spider-solitaire", "neon-darts", "neon-chess", "neon-voxel-paint", "nebular-hyper-lane", "neon-jigsaw", "neon-nonogram", "neon-car-escape", "neon-bolts-nuts", "neon-color-sort", "neon-mahjong", "neon-trio-match", "neon-downtown", "neon-merge-drop", "neon-2048", "neon-hex-block-fit", "neon-bubble-pop", "neon-penalty", "neon-ludo", "neon-solitaire", "neon-block-fit", "neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
   "topPicks": [
     {
       "id": "neon-downtown",
@@ -587,6 +587,26 @@
     "thumb": "images/neon-ludo.webp",
     "desc": "3D Ludo for one to four players, against bots or with friends on one device. A 30-match World Tour through 6 worlds with a new rule in each: safe stars, compulsory captures, two dice, chests and teams. Pawns, dice and boards to unlock, and a Daily Match with the same dice for everyone.",
     "tags": ["board", "multiplayer", "casual", "featured"],
+    "category": "classic"
+  },
+    {
+    "id": "neon-spider-solitaire",
+    "title": "t_game_neon_spider_solitaire",
+    "url": "games/Neon Spider Solitaire/index.html",
+    "added": "2026-12-21",
+    "thumb": "images/neon-spider-solitaire.webp",
+    "desc": "3D Spider Solitaire with two decks on a candlelit table in a haunted manor: play with 1, 2 or 4 suits, build runs from King to Ace and clear all eight. A 90-deal Manor Tour through 6 rooms with 3 stars per deal, Classic games, a Daily Web with a fewest-moves leaderboard, undo and hints, and a shop of card backs, tables and spiders. Every 1- and 2-suit deal can be won.",
+    "tags": ["cards", "puzzle", "casual", "featured"],
+    "category": "classic"
+  },
+    {
+    "id": "neon-freecell",
+    "title": "t_game_neon_freecell",
+    "url": "games/Neon FreeCell/index.html",
+    "added": "2026-12-21",
+    "thumb": "images/neon-freecell.webp",
+    "desc": "3D FreeCell Solitaire on the deck of a pirate ship at sea: build down in alternating colours, park cards in the free cells and send all 52 home. A 90-deal Voyage through 6 ports where later ports lock free cells, 3 stars per deal, Classic numbered deals, a Daily Voyage with a fewest-moves leaderboard, undo and hints, and a shop of card backs, decks and parrots. Every Voyage deal was won by a solver.",
+    "tags": ["cards", "puzzle", "casual", "featured"],
     "category": "classic"
   },
     {

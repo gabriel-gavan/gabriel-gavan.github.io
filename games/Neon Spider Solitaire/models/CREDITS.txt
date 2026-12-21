@@ -1,0 +1,10 @@
+3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):
+- Dungeon Pack by Kay Lousberg (www.kaylousberg.com)
+- Round Wooden Table 01 by Poly Haven (polyhaven.com)
+- cards.png: Playing Cards Pack by Kenney (www.kenney.nl), arranged into one texture
+- rooms/*.hdr: reading_room, ballroom, fireplace and wooden_lounge HDRIs by Poly Haven (polyhaven.com, CC0), 1k versions
+Bundled and resized by scripts/pack_models.py.
+
+These models are CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), changed for the game (rebuilt, resized, materials converted, textures compressed):
+- "Low Poly Spider" by cptx032 (OpenGameArt)
+  https://opengameart.org/content/low-poly-spider

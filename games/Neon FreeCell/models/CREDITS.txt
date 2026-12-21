@@ -1,0 +1,17 @@
+3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):
+- Pirate Kit by Kenney (www.kenney.nl)
+- cards.png: Playing Cards Pack by Kenney (www.kenney.nl), arranged into one texture
+- deck/*.jpg: wood_floor_deck texture by Poly Haven (polyhaven.com, CC0), 1k version
+- skies/*.hdr: qwantani_sunrise, qwantani_mid_morning, kloofendal_48d_partly_cloudy, kloofendal_overcast, qwantani_sunset and
+  qwantani_moonrise pure-sky HDRIs by Poly Haven (polyhaven.com, CC0), 1k versions
+Bundled and resized by scripts/pack_models.py.
+
+These models are CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), changed for the game (rebuilt, resized, materials converted, textures compressed):
+- "Parrot" by Poly by Google (Poly Pizza)
+  https://poly.pizza/m/dfNjMLtO0pd
+- "Parrot" by Poly by Google (Poly Pizza)
+  https://poly.pizza/m/35EeLqGHH1y
+- "Macaw" by Poly by Google (Poly Pizza)
+  https://poly.pizza/m/frVFwZAW6z3
+- "Parrot" by jeremy (Poly Pizza)
+  https://poly.pizza/m/3zS1cxISN0E

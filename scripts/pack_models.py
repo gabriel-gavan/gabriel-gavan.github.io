@@ -835,6 +835,30 @@ NJG_BUNDLES = {
 }
 
 
+# Neon Spider Solitaire: a haunted manor. The Poly Haven round table (converted for Neon Chess by scripts/nch_table_blender.py),
+# the spider (scripts/nsp_spider_blender.py, CC BY 3.0) and KayKit Dungeon props: candles on the table, a cellar and a crypt round it
+NSP_BUNDLES = {
+    "manor": ["../../Neon Chess/models/table.glb", "oga-spider/spider.glb"]
+    + _ntm(KDG, ("candle_triple", "candle_lit", "candle_melted", "candle_thin_lit", "bottle_A_green", "bottle_B_brown", "bottle_A_labeled_brown",
+                 "coin_stack_small", "coin_stack_medium", "keyring", "plate_small", "chest", "chest_gold", "shelf_small_candles", "torch_lit",
+                 "torch_mounted", "floor_tile_large", "floor_tile_large_rocks", "wall", "wall_arched", "wall_window_closed", "wall_cracked",
+                 "pillar", "pillar_decorated", "column", "barrel_large", "barrel_small_stack", "keg_decorated", "crates_stacked", "shelves",
+                 "banner_patternA_red", "banner_thin_white", "rubble_large", "trunk_large_A", "table_long_decorated_A", "sword_shield",
+                 "keyring_hanging", "box_stacked", "stool"), ".gltf"),
+}
+
+NFC_BUNDLES = {
+    "voyage": ["polypizza-parrots/" + n + ".glb" for n in ("scarlet", "macaw", "blue", "green")]
+    + _ntm(KPIR, ("barrel", "boat-row-large", "boat-row-small", "bottle", "bottle-large", "cannon", "cannon-ball", "cannon-mobile", "chest",
+                  "crate", "crate-bottles", "flag-pirate", "flag-pirate-high", "flag-high-pennant", "mast", "mast-ropes", "palm-bend",
+                  "palm-detailed-bend", "palm-detailed-straight", "palm-straight", "patch-grass", "patch-sand", "patch-sand-foliage",
+                  "rocks-a", "rocks-b", "rocks-c", "rocks-sand-a", "rocks-sand-b", "rocks-sand-c", "ship-ghost", "ship-large", "ship-medium",
+                  "ship-pirate-large", "ship-pirate-medium", "ship-pirate-small", "ship-small", "ship-wreck", "structure-platform-dock",
+                  "structure-platform-dock-small", "structure", "structure-roof", "tower-complete-large", "tower-complete-small", "tower-watch",
+                  "castle-wall", "castle-gate", "tool-paddle", "tool-shovel", "hole")),
+}
+
+
 GAMES = {
     "njg": {"out": os.path.join(ROOT, "games", "Neon Jigsaw", "models"), "var": "NJG_KIT", "bundles": NJG_BUNDLES, "max_tex": 512, "cc_by": [],
             "cc0": "- Nature Kit, Pirate Kit, Space Kit, Furniture Kit by Kenney (www.kenney.nl)\n"
@@ -952,6 +976,24 @@ GAMES = {
             "cc0": "- Brick Kit, Furniture Kit, Platformer Kit by Kenney (www.kenney.nl)\n"
                    "- LowPoly Crystals Pack by iPoly3D (ipoly3d.com, opengameart.org/content/lowpoly-crystals-pack)\n"
                    "- room.hdr: Metro Noord HDRI by Poly Haven (polyhaven.com, CC0), resized by scripts/shrink_hdr.py\n"},
+    "nfc": {"out": os.path.join(ROOT, "games", "Neon FreeCell", "models"), "var": "NFC_KIT", "bundles": NFC_BUNDLES, "max_tex": 1024,
+            "cc_by": [('"Parrot" by Poly by Google (Poly Pizza)', "https://poly.pizza/m/dfNjMLtO0pd"),
+                      ('"Parrot" by Poly by Google (Poly Pizza)', "https://poly.pizza/m/35EeLqGHH1y"),
+                      ('"Macaw" by Poly by Google (Poly Pizza)', "https://poly.pizza/m/frVFwZAW6z3"),
+                      ('"Parrot" by jeremy (Poly Pizza)', "https://poly.pizza/m/3zS1cxISN0E")], "cc_version": "3.0",
+            "images": {"cards.png": nsol_cards},
+            "cc0": "- Pirate Kit by Kenney (www.kenney.nl)\n"
+                   "- cards.png: Playing Cards Pack by Kenney (www.kenney.nl), arranged into one texture\n"
+                   "- deck/*.jpg: wood_floor_deck texture by Poly Haven (polyhaven.com, CC0), 1k version\n"
+                   "- skies/*.hdr: qwantani_sunrise, qwantani_mid_morning, kloofendal_48d_partly_cloudy, kloofendal_overcast, qwantani_sunset and\n"
+                   "  qwantani_moonrise pure-sky HDRIs by Poly Haven (polyhaven.com, CC0), 1k versions\n"},
+    "nsp": {"out": os.path.join(ROOT, "games", "Neon Spider Solitaire", "models"), "var": "NSP_KIT", "bundles": NSP_BUNDLES, "max_tex": 1024,
+            "cc_by": [('"Low Poly Spider" by cptx032 (OpenGameArt)', "https://opengameart.org/content/low-poly-spider")], "cc_version": "3.0",
+            "images": {"cards.png": nsol_cards},
+            "cc0": "- Dungeon Pack by Kay Lousberg (www.kaylousberg.com)\n"
+                   "- Round Wooden Table 01 by Poly Haven (polyhaven.com)\n"
+                   "- cards.png: Playing Cards Pack by Kenney (www.kenney.nl), arranged into one texture\n"
+                   "- rooms/*.hdr: reading_room, ballroom, fireplace and wooden_lounge HDRIs by Poly Haven (polyhaven.com, CC0), 1k versions\n"},
     "nsol": {"out": os.path.join(ROOT, "games", "Neon Solitaire", "models"), "var": "NSOL_KIT", "bundles": NSOL_BUNDLES, "cc_by": [],
              "images": {"cards.png": nsol_cards},
              "cc0": "- Furniture Kit, Platformer Kit, City Kit Commercial, City Kit Suburban, Car Kit by Kenney (www.kenney.nl)\n"
