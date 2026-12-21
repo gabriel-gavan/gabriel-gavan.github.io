@@ -10,7 +10,7 @@
       "category": "best"
     }
   ],
-  "trendingIds": ["neon-voxel-paint", "neon-jigsaw", "neon-nonogram", "neon-car-escape", "neon-bolts-nuts", "neon-color-sort", "neon-mahjong", "neon-trio-match", "neon-downtown", "neon-merge-drop", "neon-2048", "neon-hex-block-fit", "neon-bubble-pop", "neon-penalty", "neon-ludo", "neon-solitaire", "neon-block-fit", "neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
+  "trendingIds": ["neon-darts", "neon-chess", "neon-voxel-paint", "nebular-hyper-lane", "neon-jigsaw", "neon-nonogram", "neon-car-escape", "neon-bolts-nuts", "neon-color-sort", "neon-mahjong", "neon-trio-match", "neon-downtown", "neon-merge-drop", "neon-2048", "neon-hex-block-fit", "neon-bubble-pop", "neon-penalty", "neon-ludo", "neon-solitaire", "neon-block-fit", "neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
   "topPicks": [
     {
       "id": "neon-downtown",
@@ -45,6 +45,16 @@
         "skill",
         "classic"
       ],
+      "category": "top"
+    },
+    {
+      "id": "nebular-hyper-lane",
+      "title": "t_game_nebular_hyper_lane",
+      "url": "games/Nebular Hyper-Lane/index.html",
+      "added": "2026-12-21",
+      "thumb": "images/nebular-hyper-lane.webp",
+      "desc": "Neon space lane runner: steer your wing, shoot red gates blue to grow your squad, dodge laser walls and destroy the Void Leviathan boss in a 30-second run. Submitted by Navula LLC.",
+      "tags": ["arcade", "shooter", "skill"],
       "category": "top"
     },
     {
@@ -420,6 +430,26 @@
     "category": "classic"
   },
     {
+    "id": "neon-darts",
+    "title": "t_game_neon_darts",
+    "url": "games/Neon Darts/index.html",
+    "added": "2026-12-21",
+    "thumb": "images/neon-darts.webp",
+    "desc": "3D darts with real dartboards and darts: pick from five boards and eight sets of darts, play 301 or 501 against the computer at six levels, climb a pub ladder of six opponents, master 30 checkout challenges, play the Daily Checkouts or throw with up to four friends on the same device (each seat a person or the computer) in 301/501, Around the Clock or Target. Hold to steady your hand, release to throw.",
+    "tags": ["sports", "multiplayer", "skill", "featured"],
+    "category": "skill"
+  },
+    {
+    "id": "neon-chess",
+    "title": "t_game_neon_chess",
+    "url": "games/Neon Chess/index.html",
+    "added": "2026-12-21",
+    "thumb": "images/neon-chess.webp",
+    "desc": "3D chess with real chess sets on a wooden table: play the computer at six levels from Beginner to Master, climb a ladder of six opponents who each play in their own room, solve 100 mate-in-1, 2 and 3 puzzles, race the clock in the Daily Puzzle or play a friend on the same device. Hints, take-backs, a move list, a shop of piece sets and rooms, quests and awards.",
+    "tags": ["board", "multiplayer", "strategy", "featured"],
+    "category": "classic"
+  },
+    {
     "id": "neon-voxel-paint",
     "title": "t_game_neon_voxel_paint",
     "url": "games/Neon Voxel Paint/index.html",
@@ -690,6 +720,17 @@
   }
   ],
   "skill": [
+    {
+    "id": "nose-blackhead-removal",
+    "title": "3D Nose Blackhead Removal",
+    "url": "https://noseblackheadgame.com/3d-nose-blackhead-removal-game",
+    "external": "web",
+    "added": "2026-12-21",
+    "thumb": "images/nose-blackhead-removal.webp",
+    "desc": "Spa game on the developer's own site: clean the blackheads from a 3D nose with seven tools, from a warm towel and an extractor to a pore strip, and compare the before and after.",
+    "tags": ["casual", "skill"],
+    "category": "skill"
+  },
     {
     "id": "word-glow",
     "title": "t_game_word_glow",

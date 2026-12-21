@@ -54,6 +54,11 @@ const GAMES = {
   "neon-jigsaw-daily": { min: 10, max: 7200, lower: true }, // seconds to finish today's Daily Jigsaw (+20 s per hint)
   "neon-voxel-paint": { min: 1, max: 10000000, lower: false }, // Rush score
   "neon-voxel-paint-daily": { min: 10, max: 7200, lower: true }, // seconds to paint today's Daily Paint (+10 s per miss, +20 s per booster)
+  "nebular-hyper-lane": { min: 100, max: 60000, lower: false }, // fleet power at the end of a run (submitted game by Navula LLC)
+  "neon-chess": { min: 1, max: 1000000, lower: false }, // games won against the computer (all time)
+  "neon-chess-daily": { min: 3, max: 3600, lower: true }, // seconds to solve today's Daily Puzzle (+15 s per wrong try, +30 s per hint)
+  "neon-darts": { min: 9, max: 999, lower: true }, // fewest darts to win a 501 leg against the computer
+  "neon-darts-daily": { min: 5, max: 60, lower: true }, // darts for today's 5 Daily Checkouts (12 per missed checkout)
   "neondash":        { min: 1, max: 10000000, lower: false }, // Neon Dash (Soldier Runner) score
   "neon-runner-rush": { min: 1, max: 10000000, lower: false },
   "survivor-arena":  { min: 1, max: 10000000, lower: false },

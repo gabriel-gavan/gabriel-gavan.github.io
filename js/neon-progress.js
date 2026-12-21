@@ -39,8 +39,8 @@
     "neon-car-escape": "", "neon-car-escape-daily": " 🚗",
     "neon-nonogram": "", "neon-nonogram-daily": " s",
     "neon-jigsaw": "", "neon-jigsaw-daily": " s",
-    "neon-voxel-paint": "", "neon-voxel-paint-daily": " s" }; // id -> unit
-  var LB_EXTRA = { "neon-downtown-daily": 1, "neon-merge-drop-daily": 1, "neon-2048-daily": 1, "neon-hex-block-fit-daily": 1, "neon-bubble-pop-daily": 1, "neon-penalty-daily": 1, "neon-ludo-daily": 1, "neon-solitaire-daily": 1, "neon-block-fit-daily": 1, "neon-hover-drift-daily": 1, "neon-heist-daily": 1, "fusion-drop-daily": 1, "neon-trio-match-daily": 1, "neon-mahjong-daily": 1, "neon-color-sort-daily": 1, "neon-bolts-nuts-daily": 1, "neon-car-escape-daily": 1, "neon-nonogram-daily": 1, "neon-jigsaw-daily": 1, "neon-voxel-paint-daily": 1, "neon-putt-18": 1 }; // boards that are not a game in games.json (a game reports to them with r.board)
+    "neon-voxel-paint": "", "neon-voxel-paint-daily": " s", "nebular-hyper-lane": "", "neon-chess": "", "neon-chess-daily": " s", "neon-darts": " darts", "neon-darts-daily": " darts" }; // id -> unit
+  var LB_EXTRA = { "neon-downtown-daily": 1, "neon-merge-drop-daily": 1, "neon-2048-daily": 1, "neon-hex-block-fit-daily": 1, "neon-bubble-pop-daily": 1, "neon-penalty-daily": 1, "neon-ludo-daily": 1, "neon-solitaire-daily": 1, "neon-block-fit-daily": 1, "neon-hover-drift-daily": 1, "neon-heist-daily": 1, "fusion-drop-daily": 1, "neon-trio-match-daily": 1, "neon-mahjong-daily": 1, "neon-color-sort-daily": 1, "neon-bolts-nuts-daily": 1, "neon-car-escape-daily": 1, "neon-nonogram-daily": 1, "neon-jigsaw-daily": 1, "neon-voxel-paint-daily": 1, "neon-chess-daily": 1, "neon-darts-daily": 1, "neon-putt-18": 1 }; // boards that are not a game in games.json (a game reports to them with r.board)
 
   // ---------- storage ----------
   function readJSON(key, fallback) {

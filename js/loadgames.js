@@ -193,10 +193,11 @@ function fillGrid(id, list) {
     const favAdd = trText("fav_add", "Add to favorites"), favRemove = trText("fav_remove", "Remove from favorites");
     c.innerHTML = safeList.map(g => {
         const title = typeof t === "function" ? t(g.title) : g.title;
-        // External games (Roblox) open in a new tab and carry a small badge.
-        const ext = g.external === "roblox";
+        // External games (Roblox, or a game on its developer's own site) open in a new tab and carry a small badge.
+        const ext = g.external === "roblox" || g.external === "web";
         const extAttrs = ext ? ' target="_blank" rel="noopener noreferrer"' : "";
-        const extBadge = ext ? '<span class="badge-external">Roblox ↗</span>' : "";
+        const extBadge = !ext ? "" : g.external === "roblox" ? '<span class="badge-external">Roblox ↗</span>'
+            : `<span class="badge-external">${trText("badge_ext_site", "Other site")} ↗</span>`;
 
         return `
         <div class="game-card${ext ? " game-card-external" : ""}"

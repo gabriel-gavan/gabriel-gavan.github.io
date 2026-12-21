@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Nebular Hyper-Lane - Free Neon Space Lane Runner with a Boss Fight</title>
+<meta name="description" content="Free neon space lane runner: steer your wing, shoot red gates blue to grow your squad, dodge laser walls and destroy the Void Leviathan boss in a 30-second run. Plays in the browser on computer and phone." />
+<meta name="theme-color" content="#020617" />
+<link rel="stylesheet" href="style.css" />
+<style>
+  /* hub additions: credit line, best score, end-screen buttons */
+  .credit { margin-top: 10px; font-size: 11px; color: #94a3b8; line-height: 1.4; }
+  .best { min-height: 16px; margin-top: 8px; font-size: 12px; font-weight: 800; color: #facc15; }
+  .newbest { display: none; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #facc15; color: #020617; font-size: 11px; font-weight: 900; vertical-align: 3px; }
+  .row { display: flex; gap: 8px; }
+  .row .btn { flex: 1; }
+  a.btn { text-align: center; }
+  .btn-ghost { background: rgba(30, 41, 59, 0.9); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.35); font-size: 13px; padding: 10px 14px; }
+  /* The hub banner from /js/ads.js is added at the end of <body>: below the screen, with the about text after it. */
+  #game-ad { position: absolute !important; left: 0; right: 0; top: 100vh; margin: 24px auto !important; }
+  body .game-about--below { top: calc(100vh + 160px); }
+  .game-about, .game-about * { -webkit-user-select: text; user-select: text; }
+</style>
+<!-- about-css --><link rel="stylesheet" href="/css/game-about.css"><!-- /about-css -->
+<!-- seo:start -->
+<link rel="canonical" href="https://neonminigamehub.com/games/Nebular%20Hyper-Lane/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neon Mini Game Hub">
+<meta property="og:title" content="Nebular Hyper-Lane – Play Free Online | Neon Mini Game Hub">
+<meta property="og:description" content="Neon space lane runner: steer your wing, shoot red gates blue to grow your squad, dodge laser walls and destroy the Void Leviathan boss in a 30-second run. Submitted by Navula LLC.">
+<meta property="og:url" content="https://neonminigamehub.com/games/Nebular%20Hyper-Lane/index.html">
+<meta property="og:image" content="https://neonminigamehub.com/images/og/nebular-hyper-lane.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nebular Hyper-Lane – Play Free Online | Neon Mini Game Hub">
+<meta name="twitter:description" content="Neon space lane runner: steer your wing, shoot red gates blue to grow your squad, dodge laser walls and destroy the Void Leviathan boss in a 30-second run. Submitted by Navula LLC.">
+<meta name="twitter:image" content="https://neonminigamehub.com/images/og/nebular-hyper-lane.jpg">
+<!-- seo:end -->
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c"></canvas>
+
+  <div class="hud" id="hud" style="display:none;">
+    <div class="pill"><span data-t="neb_squad">SQUAD</span> <strong id="hSquad">12</strong></div>
+    <div class="pill gold"><span data-t="neb_hull">HULL</span> <strong id="hHull">100%</strong></div>
+    <div class="pill"><span data-t="neb_dist">DIST</span> <strong id="hDist">0%</strong></div>
+  </div>
+
+  <button id="ultiBtn" data-t="neb_beam">⚡ FIRE ORBITAL BEAM</button>
+
+  <div class="overlay" id="startScreen">
+    <div class="card">
+      <div class="badge" data-t="neb_badge">Arcade runner</div>
+      <h1>NEBULAR: HYPER-LANE</h1>
+      <p class="sub" data-t="neb_intro">Drag or press ← / → to steer your wing. Shoot red gates to turn them blue (+20%, x2), dodge the red laser walls and destroy the Void Leviathan Mk.1!</p>
+      <p class="hint" data-t="neb_beam_hint">Space or the gold button fires the Orbital Beam when it is charged.</p>
+      <button class="btn btn-play" id="startBtn" data-t="neb_launch">LAUNCH ▶</button>
+      <a class="btn btn-ghost" href="/" data-t="neb_all_games">All games</a>
+      <div class="best" id="bestLine"></div>
+      <p class="credit" data-t="neb_credit">A browser demo of NEBULAR: Dreadnought Battles, an Android game by Navula LLC.</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="endScreen" style="display:none;">
+    <div class="card">
+      <div class="badge" id="endBadge">Sector breached!</div>
+      <h1 id="endTitle">VOID LEVIATHAN DESTROYED</h1>
+      <p class="sub" id="endSub"></p>
+      <div class="stats-grid">
+        <div class="stat"><div class="v" id="sSquad">48</div><div class="k" data-t="neb_stat_squad">Final squad</div></div>
+        <div class="stat"><div class="v" id="sGates">7</div><div class="k" data-t="neb_stat_gates">Gates</div></div>
+        <div class="stat"><div class="v" id="sScore">4,200</div><div class="k" data-t="neb_stat_power">Fleet power</div></div>
+      </div>
+      <div class="best"><span id="bestEnd"></span><span class="newbest" id="newBest" data-t="neb_new_best">New best!</span></div>
+      <button class="btn btn-play" id="retryBtn" data-t="neb_again">PLAY AGAIN ↻</button>
+      <div class="row">
+        <button class="btn btn-ghost" id="boardBtn" data-t="neb_board">🏆 Leaderboard</button>
+        <a class="btn btn-ghost" href="/" data-t="neb_all_games">All games</a>
+      </div>
+      <p class="credit" data-t="neb_credit">A browser demo of NEBULAR: Dreadnought Battles, an Android game by Navula LLC.</p>
+    </div>
+  </div>
+</div>
+
+<script src="/js/game-i18n.js"></script>
+<script src="strings.js"></script>
+<script src="game.js"></script>
+<!-- hub progress, leaderboards and ads (only on the site: absolute paths) -->
+<!-- about:start -->
+<section class="game-about game-about--below">
+  <h2 data-i18n="t_game_nebular_hyper_lane">Nebular Hyper-Lane</h2>
+  <p data-i18n="about_nebular_hyper_lane_intro">Nebular Hyper-Lane is a free neon space lane runner with a boss fight at the end. Steer your wing down a glowing hyper-lane for about 30 seconds, grow your squad at the gates and destroy the Void Leviathan Mk.1 before it escapes. It was submitted to the hub by Navula LLC as a browser demo of their Android game NEBULAR: Dreadnought Battles, and plays in your browser on a computer, phone or tablet.</p>
+  <h3 data-i18n="about_h_how">How to play</h3>
+  <p data-i18n="about_nebular_hyper_lane_how">Your wing fires on its own. Steer it into the lanes you want: red gates take squad and hull away, so shoot them until they turn blue and fly through them for +20%, +25% or x2 wingmen. Gold pods give a dual plasma cannon for a few seconds, and red drones give four wingmen when you shoot them down. Red laser walls cost a quarter of your hull, and the run ends if the hull reaches zero. After about 20 seconds the Void Leviathan Mk.1 appears: hit it before the clock runs out, or it escapes. Your fleet power grows with your squad, the gates you flip and the hull you keep, and it goes to the leaderboard.</p>
+  <h3 data-i18n="about_h_controls">Controls</h3>
+  <p data-i18n="about_nebular_hyper_lane_controls">Drag left and right on the screen, or use the arrow keys or A and D, to steer. When the gold button appears, tap it or press Space to fire the Orbital Beam: for a moment it burns through every wall and drone in your lane, flips red gates and hits the boss hard.</p>
+  <h3 data-i18n="about_h_tips">Tips</h3>
+  <p data-i18n="about_nebular_hyper_lane_tips">Stay behind a red gate long enough to flip it, then fly through it: the x2 gates are worth the most early on, when your squad is small. Shoot the gold pods for the dual cannon before a gate wave. If the beam is ready near the end, keep it for the Leviathan and line up under it as it sways from side to side.</p>
+</section>
+<!-- about:end -->
+<script src="/js/neon-progress.js"></script>
+<script src="/js/ads.js"></script>
+</body>
+</html>

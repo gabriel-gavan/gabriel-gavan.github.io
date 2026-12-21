@@ -1,0 +1,23 @@
+Neon Chess - credits
+
+3D models
+- "Chess Set" by Riley Queen, Poly Haven - CC0 1.0 (public domain)
+  https://polyhaven.com/a/chess_set
+  Converted to models/chess-classic.glb by scripts/nch_models_blender.py (pieces split and named, textures resized).
+- "Round Wooden Table 01" by Poly Haven - CC0 1.0
+  https://polyhaven.com/a/round_wooden_table_01
+  Converted to models/table.glb by scripts/nch_table_blender.py.
+- "Low Poly Chess Set v2" by justinaray and gubbins, OpenGameArt - CC BY 4.0
+  https://opengameart.org/content/3d-low-poly-chess-set-v2
+  https://creativecommons.org/licenses/by/4.0/
+  Changed: scaled to the board, new materials, converted to models/chess-lowpoly.glb by scripts/nch_lowpoly_blender.py.
+  Used by the Low poly, Candy and Neon glow sets.
+
+Rooms (HDRI backgrounds), Poly Haven - CC0 1.0, 1k versions
+- comfy_cafe, veranda, reading_room, fireplace, ballroom, neon_photostudio, wooden_lounge
+  https://polyhaven.com/hdris
+
+Code, chess engine, puzzles, sounds and music
+- Written for this game. The mate puzzles were found by scripts/chess_puzzles.js in games
+  between the game's own AI levels.
+- Three.js (MIT) is loaded from the jsDelivr CDN.

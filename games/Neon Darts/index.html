@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Neon Darts - Free 3D Darts: 501 vs Computer or Friends, Checkouts</title>
+<meta name="description" content="Free 3D darts: play 301 and 501 against the computer at six levels, climb a ladder of six pub opponents, practise 30 checkouts, play 2-4 players on one device and pick your dartboard and darts.">
+<meta name="theme-color" content="#14110d">
+<style>
+  :root { --chalk: #f3f1e8; --slate: #1d2a24; --cyan: #22e6ff; --pink: #ff4fd8; --gold: #ffd34d; --green: #6bff9e; --red: #ff5c7a;
+    --panel: rgba(14, 16, 22, .9); --pl: rgba(160, 200, 255, .26); }
+  * { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #14110d; color: #f2f4ff;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  #game { position: fixed; inset: 0; touch-action: none; }
+  #game canvas { display: block; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+  .hidden { display: none !important; }
+  .overlay { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--pl); font-weight: 800; font-size: 15px; }
+  .coin { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff6b0, #ffc21a 55%, #c98400); box-shadow: 0 0 8px rgba(255, 200, 40, .7); vertical-align: -2px; }
+  .btn { padding: 12px 24px; border-radius: 14px; font-weight: 900; font-size: 17px; color: #10142a; background: linear-gradient(180deg, #fff3c4, #ffd34d); box-shadow: 0 5px 0 #a97f12, 0 8px 22px rgba(255, 211, 77, .35); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #a97f12; }
+  .btn.cyan { background: linear-gradient(180deg, #a9f8ff, #22c8ef); box-shadow: 0 5px 0 #0a7fb0, 0 8px 22px rgba(25, 200, 255, .35); }
+  .btn.ghost { color: #f2f4ff; background: rgba(255, 255, 255, .08); border: 1px solid var(--pl); box-shadow: none; }
+  .chalkfont { font-family: "Segoe Print", "Comic Sans MS", "Chalkboard SE", cursive; }
+
+  /* ---------- in game ---------- */
+  #hud { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+  #hud > * { pointer-events: auto; }
+  /* the scoreboard: a small chalkboard at the top */
+  #scores { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; padding: 8px; border-radius: 12px;
+    background: #22302a; box-shadow: 0 0 0 5px #5a3b22, 0 8px 22px rgba(0, 0, 0, .5); max-width: calc(100vw - 130px); }
+  .ps { min-width: 92px; padding: 4px 10px 6px; border-radius: 8px; text-align: center; color: var(--chalk); font-family: "Segoe Print", "Comic Sans MS", cursive; border: 2px solid transparent; }
+  .ps.turn { border-color: var(--gold); background: rgba(255, 211, 77, .1); box-shadow: 0 0 14px rgba(255, 211, 77, .35); }
+  .ps .nm { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 120px; opacity: .85; }
+  .ps .nm i { font-style: normal; margin-right: 3px; }
+  .ps .rm { font-size: 30px; font-weight: 700; line-height: 1.05; }
+  .ps .sub { font-size: 11px; opacity: .7; white-space: nowrap; }
+  .ps .legs { color: var(--gold); letter-spacing: 2px; font-size: 11px; min-height: 13px; }
+  #visit { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 16px; background: var(--panel); border: 1px solid var(--pl); }
+  .dslot { width: 58px; height: 40px; border-radius: 10px; background: rgba(255, 255, 255, .06); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; }
+  .dslot.on { background: rgba(255, 211, 77, .18); color: var(--gold); }
+  .dslot.next { box-shadow: inset 0 0 0 2px var(--cyan); }
+  #v-total { min-width: 54px; text-align: center; font-size: 24px; font-weight: 900; }
+  #checkout { position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%); padding: 5px 12px; border-radius: 12px; background: rgba(14, 16, 22, .82); font-weight: 800; font-size: 14px; color: var(--green); white-space: nowrap; }
+  #topright { position: fixed; right: 12px; top: 10px; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  #reticle { position: fixed; left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; z-index: 4; pointer-events: none;
+    border: 2px solid rgba(255, 255, 255, .95); box-shadow: 0 0 0 1px rgba(0, 0, 0, .7), 0 0 12px rgba(34, 230, 255, .9), inset 0 0 0 1px rgba(0, 0, 0, .6); transition: width .1s, height .1s, margin .1s; }
+  #reticle::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: #fff; box-shadow: 0 0 4px #000; }
+  #reticle.steady { border-color: var(--green); box-shadow: 0 0 0 1px rgba(0, 0, 0, .7), 0 0 16px rgba(107, 255, 158, 1); }
+  #reticle.shaky { border-color: var(--red); }
+  #aimhint { position: fixed; bottom: 118px; left: 50%; transform: translateX(-50%); padding: 6px 14px; border-radius: 12px; background: rgba(14, 16, 22, .8); font-size: 13px; font-weight: 700; pointer-events: none; text-align: center; }
+  #banner { position: fixed; top: 38%; left: 50%; transform: translate(-50%, -50%); z-index: 6; padding: 10px 26px; border-radius: 18px; font-weight: 900; font-size: clamp(26px, 6vw, 46px);
+    background: rgba(14, 16, 22, .82); border: 2px solid var(--gold); color: var(--gold); pointer-events: none; text-align: center; max-width: 90vw; text-shadow: 0 0 18px rgba(255, 211, 77, .7); }
+  #banner.pop { animation: pop .35s ease-out; }
+  @keyframes pop { from { transform: translate(-50%, -50%) scale(.6); opacity: 0; } }
+  #hit { position: fixed; z-index: 6; pointer-events: none; font-weight: 900; font-size: 22px; color: #fff; text-shadow: 0 0 8px #000, 0 0 14px rgba(34, 230, 255, .9); animation: hitup 1s forwards; }
+  @keyframes hitup { to { transform: translateY(-40px); opacity: 0; } }
+
+  /* ---------- the menu: a pub chalkboard, the next opponent and the gift and quests on beer mats (this game only) ---------- */
+  #menu { display: block; padding: 12px; pointer-events: none; }
+  #menu > * { pointer-events: auto; }
+  #topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; position: relative; z-index: 2; }
+  #topbar .group { display: flex; gap: 8px; align-items: center; }
+  .iconbtn { width: 42px; height: 42px; border-radius: 13px; background: var(--panel); border: 1px solid var(--pl); font-size: 19px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; }
+  #lvlpill { flex-direction: column; align-items: stretch; gap: 5px; min-width: 128px; }
+  #lvlpill > div:first-child { white-space: nowrap; line-height: 1.25; }
+  .xpbar { height: 6px; border-radius: 3px; background: rgba(0, 0, 0, .5); overflow: hidden; }
+  .xpbar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--pink)); }
+  #chalk { position: absolute; left: 22px; top: 70px; width: 410px; max-height: calc(100vh - 90px); overflow-y: auto; padding: 18px 18px 14px; border-radius: 8px; color: var(--chalk);
+    background: radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, .07), transparent 60%), radial-gradient(ellipse at 80% 90%, rgba(255, 255, 255, .05), transparent 50%), #1f2c26;
+    box-shadow: 0 0 0 12px #6b4426, 0 0 0 14px #3a2412, inset 0 0 40px rgba(0, 0, 0, .55), 0 22px 50px rgba(0, 0, 0, .6); font-family: "Segoe Print", "Comic Sans MS", cursive; }
+  #chalk h1 { margin: 0 0 4px; font: 700 34px/1 "Segoe Print", "Comic Sans MS", cursive; letter-spacing: 3px; display: flex; align-items: center; gap: 10px; text-shadow: 0 0 2px rgba(255, 255, 255, .6); }
+  #chalk h1 .neon { font: 900 14px/1 "Segoe UI", sans-serif; letter-spacing: 4px; color: #fff; padding: 5px 8px 4px; border-radius: 6px; border: 2px solid var(--pink);
+    box-shadow: 0 0 12px var(--pink), inset 0 0 8px rgba(255, 79, 216, .6); text-shadow: 0 0 8px var(--pink); }
+  #chalk .tag { font-size: 13px; opacity: .7; margin-bottom: 10px; }
+  .crow { display: grid; grid-template-columns: 42px 1fr auto; align-items: center; width: 100%; text-align: left; padding: 8px 8px; margin: 2px 0; border-radius: 10px; color: var(--chalk);
+    border-bottom: 1px dashed rgba(243, 241, 232, .18); transition: background .15s; }
+  .crow:hover { background: rgba(255, 255, 255, .06); }
+  .crow .ic { font-size: 26px; line-height: 1; text-align: center; filter: grayscale(.2); }
+  .crow b { display: block; font-size: 19px; font-weight: 700; }
+  .crow small { display: block; font-size: 12px; opacity: .72; font-family: "Segoe UI", sans-serif; }
+  .crow .tally { font-size: 12px; opacity: .8; letter-spacing: 1px; color: var(--gold); }
+  .crow.main { background: rgba(255, 211, 77, .12); box-shadow: inset 0 0 0 2px rgba(255, 211, 77, .7), 0 0 16px rgba(255, 211, 77, .2); }
+  .crow.main b { color: var(--gold); font-size: 22px; }
+  .crow .new { font-family: "Segoe UI", sans-serif; font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 8px; background: var(--red); color: #fff; }
+  #gear { display: flex; align-items: center; gap: 10px; width: 100%; margin: 10px 0 4px; padding: 8px 10px; border-radius: 12px; border: 2px dashed rgba(243, 241, 232, .35); color: var(--chalk); text-align: left; }
+  #gear img { width: 46px; height: 46px; object-fit: contain; }
+  #gear .dart { width: 70px; height: 24px; object-fit: contain; }
+  #gear b { display: block; font-size: 15px; } #gear small { display: block; font-size: 11px; opacity: .7; font-family: "Segoe UI", sans-serif; }
+  #nav { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 10px; }
+  .cnav { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 0 6px; border-radius: 10px; color: var(--chalk); border: 1px solid rgba(243, 241, 232, .25); font-size: 11px; font-family: "Segoe UI", sans-serif; font-weight: 800; }
+  .cnav .g { font-size: 22px; line-height: 1; }
+  .cnav .badge { position: absolute; top: -5px; right: -3px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--red); color: #fff; font-size: 11px; line-height: 18px; text-align: center; }
+  #chalk .ledge { height: 10px; margin: 12px -18px -14px; background: linear-gradient(180deg, #7a4f2c, #4b2e17); position: relative; }
+  #chalk .ledge::before { content: ""; position: absolute; left: 30px; top: -6px; width: 46px; height: 8px; border-radius: 3px; background: #f3f1e8; box-shadow: 60px 1px 0 -1px #ffd6e8; }
+  /* beer mats */
+  .mat { position: absolute; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #2a1a0e;
+    background: radial-gradient(circle at 50% 50%, #fff8e6 0 52%, var(--mc, #c0392b) 53% 60%, #fff8e6 61% 66%, var(--mc, #c0392b) 67%); box-shadow: 0 10px 24px rgba(0, 0, 0, .5); }
+  .mat b { font-size: 13px; } .mat small { font-size: 11px; opacity: .8; max-width: 70%; }
+  .mat .em { font-size: 26px; }
+  #oppmat { left: 460px; top: 96px; width: 200px; height: 200px; transform: rotate(-6deg); --mc: var(--c, #c0392b); }
+  #oppmat .ph { font-size: 54px; line-height: 1; }
+  #oppmat b { font: 700 18px "Segoe Print", "Comic Sans MS", cursive; }
+  #oppmat .lvl { color: #c08a00; letter-spacing: 1px; }
+  #mats { position: absolute; right: 22px; bottom: 18px; display: flex; gap: 14px; }
+  #mats .mat { position: relative; width: 132px; height: 132px; }
+  #c-gift { transform: rotate(5deg); --mc: #1f6fb2; } #c-quests { transform: rotate(-4deg); --mc: #2a8f4a; }
+  #c-gift .dot { position: absolute; top: 14px; right: 22px; width: 12px; height: 12px; border-radius: 50%; background: var(--red); box-shadow: 0 0 8px var(--red); }
+  #credits { position: absolute; right: 14px; top: 62px; font-size: 10px; max-width: 320px; text-align: right; color: #fff; text-shadow: 0 1px 2px #000; opacity: .75; }
+
+  /* panels */
+  #panel { z-index: 13; background: rgba(6, 4, 14, .66); }
+  .box { width: min(640px, 94vw); max-height: 88vh; overflow: auto; padding: 18px; border-radius: 22px; background: linear-gradient(180deg, rgba(30, 40, 36, .98), rgba(14, 18, 16, .98));
+    border: 1px solid var(--pl); box-shadow: 0 0 40px rgba(255, 211, 77, .15); position: relative; }
+  .box h2 { margin: 0 0 12px; font-size: 22px; text-align: center; }
+  .box h3 { margin: 14px 0 8px; font-size: 15px; }
+  .box .x { position: absolute; right: 12px; top: 10px; width: 36px; height: 36px; border-radius: 12px; font-size: 22px; background: rgba(255, 255, 255, .08); }
+  .row { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, .05); margin-bottom: 8px; }
+  .row .grow { flex: 1; } .row small { display: block; opacity: .7; font-size: 12px; }
+  .bar { height: 7px; border-radius: 4px; background: rgba(0, 0, 0, .4); overflow: hidden; margin-top: 5px; }
+  .bar i { display: block; height: 100%; background: var(--green); }
+  .mini { padding: 7px 12px; border-radius: 11px; font-weight: 900; font-size: 13px; background: var(--gold); color: #1a1430; }
+  .mini.done { background: rgba(255, 255, 255, .12); color: #9fb; }
+  .tabs, .chap { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .tabs button, .chap button { padding: 7px 12px; border-radius: 12px; background: rgba(255, 255, 255, .07); font-weight: 800; font-size: 13px; }
+  .tabs button.on { background: var(--gold); color: #1a1430; }
+  .chap button.on { background: var(--pink); }
+  .chap button.locked { opacity: .4; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+  .item { padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 2px solid transparent; text-align: center; font-size: 13px; font-weight: 800; }
+  .item.on { border-color: var(--green); }
+  .item .sw { height: 70px; border-radius: 10px; margin-bottom: 6px; display: flex; justify-content: center; align-items: center; background: rgba(0, 0, 0, .3); font-size: 30px; overflow: hidden; }
+  .item .sw img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .item .sw.wall { background-size: cover; background-position: center; }
+  .item small { display: block; font-weight: 600; opacity: .7; font-size: 11px; }
+  .levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .lv { position: relative; aspect-ratio: 1; border-radius: 12px; background: rgba(255, 255, 255, .08); font-weight: 900; font-size: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .lv small { position: absolute; bottom: 4px; font-size: 11px; color: var(--gold); letter-spacing: 1px; }
+  .lv .sub { position: absolute; top: 4px; font-size: 10px; opacity: .7; font-weight: 700; }
+  .lv.next { background: linear-gradient(180deg, rgba(255, 211, 77, .4), rgba(255, 150, 40, .2)); box-shadow: inset 0 0 0 2px var(--gold); }
+  .lv.solved { background: rgba(107, 255, 158, .12); } .lv.locked { opacity: .35; }
+  .levels.three { grid-template-columns: repeat(3, 1fr); }
+  .opp { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, .05); margin-bottom: 12px; }
+  .opp .av { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 34px; background: radial-gradient(circle, var(--c), #1d2340 80%); flex: none; }
+  .set { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, .05); margin-bottom: 8px; font-weight: 800; gap: 10px; }
+  .toggle { min-width: 70px; padding: 7px 12px; border-radius: 11px; font-weight: 900; background: rgba(255, 255, 255, .12); }
+  .toggle.on { background: var(--green); color: #052; }
+  .choice { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .choice button { padding: 8px 12px; border-radius: 11px; background: rgba(255, 255, 255, .08); font-weight: 800; font-size: 13px; }
+  .choice button.on { background: var(--gold); color: #1a1430; }
+  .slot { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, .05); margin-bottom: 6px; }
+  .slot .pn { width: 26px; height: 26px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; background: var(--c); color: #111; flex: none; }
+  .slot .choice { flex: 1; }
+
+  #result { z-index: 12; background: radial-gradient(circle at 50% 40%, rgba(20, 30, 24, .5), rgba(6, 8, 8, .9)); text-align: center; padding: 12px 12px min(140px, 22vh); overflow-y: auto; justify-content: safe center; }
+  #result .label { font-size: clamp(30px, 6vw, 50px); font-weight: 900; margin: 0; }
+  #result .label.win { color: var(--green); text-shadow: 0 0 24px rgba(107, 255, 158, .6); }
+  #result .label.lose { color: var(--red); }
+  #r-why { font-weight: 700; opacity: .8; margin: 4px 0; }
+  #stars { display: flex; gap: 8px; justify-content: center; margin: 6px 0; font-size: 54px; }
+  #stars span { color: rgba(255, 255, 255, .15); transform: scale(.4); opacity: 0; animation: star .5s ease-out forwards; }
+  #stars span.on { color: var(--gold); text-shadow: 0 0 22px rgba(255, 211, 77, .9); }
+  @keyframes star { to { transform: scale(1); opacity: 1; } }
+  #r-score { font-size: 40px; font-weight: 900; }
+  #r-best { font-weight: 800; color: var(--gold); min-height: 20px; }
+  #rewards { display: flex; gap: 14px; justify-content: center; margin: 10px 0; }
+  #rewards .rw { padding: 8px 16px; border-radius: 14px; background: rgba(255, 255, 255, .08); font-weight: 900; font-size: 20px; display: flex; gap: 8px; align-items: center; }
+  #r-lines { font-size: 14px; line-height: 1.6; max-width: 92vw; margin: 4px auto 12px; }
+  #r-lines:not(:empty) { padding: 8px 14px; border-radius: 12px; background: rgba(0, 0, 0, .35); display: inline-block; }
+  #r-table { margin: 6px auto; border-collapse: collapse; font-size: 14px; }
+  #r-table td, #r-table th { padding: 4px 10px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+  #r-table th { opacity: .65; font-size: 12px; }
+  #result .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  #toasts { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 15; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+  .toast { padding: 10px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--gold); font-weight: 800; font-size: 14px; animation: toast 3.2s forwards; }
+  @keyframes toast { 0% { opacity: 0; transform: translateY(-10px); } 10%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  #loading { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; background: #14110d; font-weight: 800; }
+  #loading .spin { font-size: 46px; animation: hop 1s infinite ease-in-out; }
+  @keyframes hop { 50% { transform: translateX(14px) rotate(12deg); } }
+
+  /* The hub banner from /js/ads.js is added at the end of <body>: below the screen, with the about text after it. */
+  #game-ad { position: absolute !important; left: 0; right: 0; top: 100vh; margin: 24px auto !important; }
+  body .game-about--below { top: calc(100vh + 160px); }
+  .game-about, .game-about * { -webkit-user-select: text; user-select: text; }
+
+  @media (max-width: 980px) { #oppmat { display: none; } }
+  @media (max-width: 760px), (max-height: 600px) {
+    #chalk { left: 50%; transform: translateX(-50%); width: min(420px, calc(100vw - 40px)); top: 62px; max-height: calc(100vh - 200px); padding: 12px 12px 10px; }
+    #chalk h1 { font-size: 26px; }
+    .crow { padding: 5px 6px; } .crow b { font-size: 16px; } .crow.main b { font-size: 18px; } .crow .ic { font-size: 22px; }
+    #mats { left: 50%; right: auto; transform: translateX(-50%); bottom: 10px; }
+    #mats .mat { width: 104px; height: 104px; } #mats .mat .em { font-size: 20px; } #mats .mat b { font-size: 11px; } #mats .mat small { font-size: 9px; }
+    #credits { display: none; }
+    .ps { min-width: 66px; padding: 3px 6px 4px; } .ps .rm { font-size: 22px; } .ps .sub { display: none; }
+    #scores { max-width: calc(100vw - 70px); left: 8px; transform: none; overflow-x: auto; }
+    .dslot { width: 48px; height: 36px; font-size: 14px; }
+  }
+  @media (max-height: 600px) and (min-width: 761px) { #mats { display: none; } }
+</style>
+<script src="/js/game-i18n.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<!-- about-css --><link rel="stylesheet" href="/css/game-about.css"><!-- /about-css -->
+<!-- seo:start -->
+<link rel="canonical" href="https://neonminigamehub.com/games/Neon%20Darts/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neon Mini Game Hub">
+<meta property="og:title" content="Neon Darts – Play Free Online | Neon Mini Game Hub">
+<meta property="og:description" content="3D darts with real dartboards and darts: pick from five boards and eight sets of darts, play 301 or 501 against the computer at six levels, climb a pub ladder of six opponents, master 30 checkout challenges, play the Daily Checkouts or throw with up to four friends on the same device (each seat a person or the computer) in 301/501, Around the Clock or Target. Hold to steady your hand, release to throw.">
+<meta property="og:url" content="https://neonminigamehub.com/games/Neon%20Darts/index.html">
+<meta property="og:image" content="https://neonminigamehub.com/images/og/neon-darts.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Neon Darts – Play Free Online | Neon Mini Game Hub">
+<meta name="twitter:description" content="3D darts with real dartboards and darts: pick from five boards and eight sets of darts, play 301 or 501 against the computer at six levels, climb a pub ladder of six opponents, master 30 checkout challenges, play the Daily Checkouts or throw with up to four friends on the same device (each seat a person or the computer) in 301/501, Around the Clock or Target. Hold to steady your hand, release to throw.">
+<meta name="twitter:image" content="https://neonminigamehub.com/images/og/neon-darts.jpg">
+<!-- seo:end -->
+</head>
+<body>
+<div id="game"></div>
+<div id="reticle" class="hidden"></div>
+
+<div id="hud" class="hidden">
+  <div id="scores"></div>
+  <div id="topright"><button class="iconbtn" id="home-btn" aria-label="Main menu">🏠</button><button class="iconbtn" id="zoom-btn" aria-label="Zoom">🔍</button></div>
+  <div id="checkout" class="hidden"></div>
+  <div id="aimhint" class="hidden"></div>
+  <div id="visit"><div class="dslot" id="d0"></div><div class="dslot" id="d1"></div><div class="dslot" id="d2"></div><div id="v-total">0</div></div>
+</div>
+<div id="banner" class="hidden"></div>
+
+<div id="menu" class="overlay hidden">
+  <div id="topbar">
+    <div class="group">
+      <a class="iconbtn" id="hub-btn" href="/" aria-label="All games">🏠</a>
+      <div class="pill" id="lvlpill"><div><span id="m-level"></span> <small id="m-xp" style="opacity:.7;font-size:11px"></small></div><div class="xpbar"><i id="m-xpbar"></i></div></div>
+      <div class="pill">⭐ <span id="m-stars">0</span></div>
+    </div>
+    <div class="group">
+      <div class="pill"><span class="coin"></span><span id="m-coins">0</span></div>
+      <button class="iconbtn" id="settings-btn" aria-label="Settings">⚙</button>
+    </div>
+  </div>
+  <div id="chalk">
+    <h1 aria-label="Neon Darts"><span class="neon">NEON</span>DARTS</h1>
+    <div class="tag" id="tagline"></div>
+    <button class="crow main" id="playbtn"><span class="ic">🎯</span><span><b id="play-t"></b><small id="play-s"></small></span><span class="tally" id="play-r"></span></button>
+    <button class="crow" id="co-btn"><span class="ic">✔️</span><span><b id="co-t"></b><small id="co-s"></small></span><span class="tally" id="co-r"></span></button>
+    <button class="crow" id="quick-btn"><span class="ic">🤖</span><span><b id="quick-t"></b><small id="quick-s"></small></span><span></span></button>
+    <button class="crow" id="party-btn"><span class="ic">🍻</span><span><b id="party-t"></b><small id="party-s"></small></span><span></span></button>
+    <button class="crow" id="daily-btn"><span class="ic">📅</span><span><b id="daily-t"></b><small id="daily-s"></small></span><span class="new hidden" id="daily-new"></span></button>
+    <button class="crow" id="target-btn"><span class="ic">⭕</span><span><b id="target-t"></b><small id="target-s"></small></span><span class="tally" id="target-r"></span></button>
+    <button id="gear"><img id="gear-board" alt=""><img class="dart" id="gear-dart" alt=""><span><b id="gear-t"></b><small id="gear-s"></small></span></button>
+    <div id="nav">
+      <button class="cnav" id="nav-levels"><span class="g">🗺️</span><span id="nav-levels-t"></span></button>
+      <button class="cnav" id="nav-quests"><span class="g">📋</span><span id="nav-quests-t"></span><span class="badge hidden" id="nav-quests-n"></span></button>
+      <button class="cnav" id="nav-shop"><span class="g">🛒</span><span id="nav-shop-t"></span></button>
+      <button class="cnav" id="nav-awards"><span class="g">🏆</span><span id="nav-awards-t"></span></button>
+      <button class="cnav" id="nav-board"><span class="g">📊</span><span id="nav-board-t"></span></button>
+      <button class="cnav" id="nav-settings"><span class="g">⚙️</span><span id="nav-settings-t"></span></button>
+    </div>
+    <div class="ledge"></div>
+  </div>
+  <div class="mat" id="oppmat"><span class="ph" id="opp-ph"></span><b id="opp-name"></b><small class="lvl" id="opp-lvl"></small><small id="opp-sub"></small></div>
+  <div id="mats">
+    <button class="mat" id="c-gift"><span class="dot hidden" id="c-gift-dot"></span><span class="em">🎁</span><b id="c-gift-t"></b><small id="c-gift-s"></small></button>
+    <button class="mat" id="c-quests"><span class="em">📋</span><b id="c-quests-t"></b><small id="c-quests-s"></small></button>
+  </div>
+  <div id="credits"></div>
+</div>
+
+<div id="panel" class="overlay hidden"><div class="box"><button class="x" id="panel-x" aria-label="Close">×</button><div id="panel-body"></div></div></div>
+
+<div id="result" class="overlay hidden">
+  <p class="label" id="r-label"></p>
+  <div id="r-why"></div>
+  <div id="stars"></div>
+  <div id="r-score"></div>
+  <div id="r-best"></div>
+  <table id="r-table"></table>
+  <div id="rewards"><div class="rw"><span class="coin"></span><span id="r-coins">+0</span></div><div class="rw">XP <span id="r-xp">+0</span></div></div>
+  <div><div id="r-lines"></div></div>
+  <div class="btns">
+    <button class="btn" id="r-next"></button>
+    <button class="btn cyan" id="r-again"></button>
+    <button class="btn ghost" id="r-board" title="Leaderboard">🏆</button>
+    <button class="btn ghost" id="r-menu"></button>
+  </div>
+</div>
+
+<div id="toasts"></div>
+<div id="loading"><div class="spin">🎯</div><div id="loading-t">Loading…</div></div>
+
+<!-- main.js is a classic script that loads Three.js with import(), so the page also runs when opened from disk -->
+<script src="strings.js"></script>
+<script src="darts.js"></script>
+<script src="levels.js"></script>
+<script src="main.js"></script>
+<!-- hub progress, leaderboards and ads (only on the site: absolute paths) -->
+<!-- about:start -->
+<section class="game-about game-about--below">
+  <h2 data-i18n="t_game_neon_darts">Neon Darts</h2>
+  <p data-i18n="about_neon_darts_intro">Neon Darts is a free 3D darts game with real dartboards and darts. Choose from five dartboards and eight sets of darts, then play 301 or 501 against the computer at six levels, climb a ladder of six pub opponents, master 30 checkout challenges, play the Daily Checkouts or have a party with up to four players on the same computer, phone or tablet.</p>
+  <h3 data-i18n="about_h_how">How to play</h3>
+  <p data-i18n="about_neon_darts_how">Every player starts on 301 or 501 and throws three darts a visit, counting down to exactly zero. With double out the last dart must land in a double or the bull, and a visit that goes below zero, or leaves 1, is a bust and scores nothing. The outer ring is the double, the inner ring the treble, the green ring around the centre is 25 and the bull is 50. In the ladder you play three matches against each opponent, and winning the title match with enough stars brings the next, stronger player. Checkout challenges give you nine darts to finish a score on a double, and the Daily Checkouts are the same five finishes for everyone, ranked by the fewest darts. Party mode also has Around the Clock and Target games.</p>
+  <h3 data-i18n="about_h_controls">Controls</h3>
+  <p data-i18n="about_neon_darts_controls">Move the mouse to aim, hold the button to steady your hand and release to throw. On a phone or tablet, touch and drag to aim (the ring sits just above your finger so you can see it), hold still to steady it and lift your finger to throw. Hold too long and your hand starts to shake again. The magnifier button zooms in on the board, or press Z.</p>
+  <h3 data-i18n="about_h_tips">Tips</h3>
+  <p data-i18n="about_neon_darts_tips">Throw when the aim ring turns green: that is when your hand is steadiest. Aim for treble 20 to score fast, or treble 19 if your darts keep drifting into the 1 and 5. When you can finish, the game shows a checkout route under the score. Leave yourself an even number like 32 or 40 so a missed double still leaves a double. In Target Practice, every ring counts, so aim for the middle.</p>
+</section>
+<!-- about:end -->
+<script src="/js/neon-progress.js"></script>
+<script src="/js/ads.js"></script>
+</body>
+</html>

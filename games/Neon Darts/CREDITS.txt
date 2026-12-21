@@ -1,0 +1,40 @@
+Neon Darts - credits
+
+Dartboards and darts (the player chooses any of them in Board & Darts)
+- "Dartboard" by Poly Haven - CC0 1.0 (public domain)
+  https://polyhaven.com/a/dartboard
+  -> models/boards/ph.glb (Classic Bristle)
+- "Dart Board with Three Darts" by Glowbox 3D, Sketchfab - CC BY 4.0
+  https://sketchfab.com/3d-models/dart-board-with-three-darts-e066e32310af4765b8f115742eeb1bc4
+  -> models/boards/gb.glb (Club Board), models/darts/gb.glb (Steel Classic)
+- "Darts" by chaschinkaa, Sketchfab - CC BY 4.0
+  https://sketchfab.com/3d-models/darts-9f5c4f172e304004a8ecf22df7819b1e
+  -> models/boards/ch.glb (Cabinet Board), models/darts/ch_green.glb, models/darts/ch_red.glb
+- "Darts Game" by Incg5764, Sketchfab - CC BY 4.0
+  https://sketchfab.com/3d-models/darts-game-e78a6a6ea8bd47308e6aff0a39b5a3f7
+  -> models/boards/inc.glb (Arcade Board), models/darts/inc.glb (Arcade Dart)
+- "Dartboard" and "Darts" by Jarlan Perez, Poly Pizza - CC BY 3.0
+  https://poly.pizza/m/drNqt_5ReeP
+  https://poly.pizza/m/eab-9L4WRWZ
+  https://creativecommons.org/licenses/by/3.0/
+  -> models/boards/jp.glb (Low-Poly Board), models/darts/jp_yellow.glb; models/darts/jp_red.glb is a recoloured copy
+- "dartboard set" from OpenGameArt (node 99195) - CC0 1.0
+  -> models/boards/oga.glb (the 25-50-75-100 Target Board), models/darts/oga_green.glb, models/darts/oga_purple.glb
+
+CC BY licence: https://creativecommons.org/licenses/by/4.0/
+Changes to every model: only the board or one dart kept, turned so the face looks at the player with 20 at the top,
+the bull moved to the origin and scaled to a real board (double ring 170 mm) or dart (150 mm), textures resized to
+1024 px, exported to glTF. Done by scripts/ndr_models_blender.py with the measurements in scripts/ndr_calib.json
+(scripts/ndr_calibrate.py finds each board's centre, size and turn from its picture so the scoring lines up).
+
+Walls, Poly Haven - CC0 1.0, 1k versions
+- brick_wall_001, brown_planks_03, concrete_wall_003, blue_painted_planks, beige_wall_001, black_painted_planks
+  https://polyhaven.com/textures
+
+Rooms (HDRI lighting), Poly Haven - CC0 1.0, 1k versions
+- comfy_cafe, wooden_lounge, colorful_studio, neon_photostudio
+  https://polyhaven.com/hdris
+
+Code, rules, computer players, sounds and music
+- Written for this game (darts.js, levels.js, main.js). Sounds and music are made in the browser with Web Audio.
+- Three.js (MIT) is loaded from the jsDelivr CDN.
