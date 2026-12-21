@@ -1,181 +1,181 @@
 {
-  "updated": "2026-12-21T05:38:04.019Z",
+  "updated": "2026-12-21T15:15:44.520Z",
   "items": [
     {
-      "title": "Critical Keycloak flaw reportedly exploited to hijack accounts",
-      "summary": "A critical Keycloak authentication bypass vulnerability is reportedly being exploited in attacks, allowing threat actors to take over user accounts, including administrators'…",
-      "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+      "title": "Why Infostealer-Stolen Passwords Outlive the Infection",
+      "summary": "Passwords stolen by infostealers can remain usable for months or even years after the original infection has been remediated. Specops Software examines why these credentials pose…",
+      "url": "https://www.bleepingcomputer.com/news/security/why-infostealer-stolen-passwords-outlive-the-infection/",
       "source": "BleepingComputer",
       "topic": "security",
-      "date": "2026-12-21T03:53:54.000Z"
+      "date": "2026-12-21T15:01:11.000Z"
     },
     {
-      "title": "Multiple Bangladeshi banks suspend digital services to address cyberattack risks",
-      "summary": "",
-      "url": "https://www.tbsnews.net/economy/banking/multiple-banks-suspend-digital-services-address-cyberattack-risks-1638661",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-21T03:14:44.000Z"
-    },
-    {
-      "title": "Anthropic designed Rattle to prevent ML research",
-      "summary": "",
-      "url": "https://twitter.com/macintogdev/status/2134722652149358923",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-21T03:09:08.000Z"
-    },
-    {
-      "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
-      "summary": "Months after OpenAI revamped security controls on testing AI models after one of its projects hacked Hugging Face and others, the company said on Sunday evening that another…",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
+      "title": "Nilay Patel answers your questions about Bill Gates, Elon Musk, and AI",
+      "summary": "This interview has been lightly edited by length and clarity. Greg Ott: Hello, and welcome to Decoder, Nilay Patel’s show about big ideas and other problems. I’m Greg Ott…",
+      "url": "https://www.theverge.com/podcast/1059554/decoder-mailbag-ai-backlash-bill-gates-cloudflare-jensen-huang-openai-anthropic",
       "source": "The Verge",
       "topic": "tech",
-      "date": "2026-12-21T02:03:04.000Z"
+      "date": "2026-12-21T15:00:00.000Z"
     },
     {
-      "title": "5 important Microsoft 365 security settings you should set up",
-      "summary": "Protect your cloud data from AI-powered phishing. Learn which five Microsoft 365 security settings you must configure now to stay secure online.",
-      "url": "https://www.engadget.com/2345206/important-microsoft-365-security-settings-should-set-up/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-21T01:30:00.000Z"
-    },
-    {
-      "title": "PS1 classics show up on Steam without mention of their original creators, players accuse them of being 'low effort vibe coded' ports",
-      "summary": "Alundra and Team Buddies both have Steam pages, but no official announcement.",
-      "url": "https://www.pcgamer.com/software/ai/ps1-classics-show-up-on-steam-without-mention-of-their-original-creators-players-accuse-them-of-being-low-effort-vibe-coded-ports/",
-      "source": "PC Gamer",
+      "title": "Just try to resist pressing the button in seaside physics simulation Sandcastle that summons up a tidal wave to wipe out all your carefully…",
+      "summary": "According to Greek Historian Herodotus, after a storm destroyed the pontoon bridges his army was using to invade Greece, Xerxes I ordered his men to whip the ocean 300 times. As I…",
+      "url": "https://www.rockpapershotgun.com/just-try-to-resist-pressing-the-button-in-seaside-physics-simulation-sandcastle-that-summons-up-a-tidal-wave-to-wipe-out-all-your-carefully-built-fortresses",
+      "source": "Rock Paper Shotgun",
       "topic": "gaming",
-      "date": "2026-12-21T01:05:14.000Z"
+      "date": "2026-12-21T15:00:00.000Z"
     },
     {
-      "title": "In India, astrology apps have overtaken dating apps, with a boost from AI",
-      "summary": "Astrology app downloads in India grew more than 100% year over year between January and November, while dating app downloads fell 15%.",
-      "url": "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/",
+      "title": "US states secure $59M from AT&T after dual breaches exposed millions of customers’ data",
+      "summary": "Some 43 U.S. attorneys general secured millions for consumers following TechCrunch's reporting into one of two AT&T data breaches in 2024.",
+      "url": "https://techcrunch.com/2026/12/21/us-states-secure-59m-from-att-after-dual-breaches-exposed-millions-of-customers-data/",
       "source": "TechCrunch",
       "topic": "tech",
-      "date": "2026-12-21T01:00:00.000Z"
+      "date": "2026-12-21T14:56:40.000Z"
     },
     {
-      "title": "This website sells Apple products you can't buy from Apple itself",
-      "summary": "AppleUnsold resells the stands, chargers and displays you've probably seen at an Apple Store.",
-      "url": "https://www.engadget.com/2345214/apple-unsold-products/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-21T01:00:00.000Z"
-    },
-    {
-      "title": "Witcher 4 director says there is 'a promise' to the shot of Ciri fighting alongside newcomer Zayin: 'There is some light and hope in the…",
-      "summary": "The Path's a little more crowded than it was before.",
-      "url": "https://www.pcgamer.com/games/the-witcher/witcher-4-director-says-there-is-a-promise-to-the-shot-of-ciri-fighting-alongside-newcomer-zayin-there-is-some-light-and-hope-in-the-people-that-we-are-coping-with/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-20T22:13:44.000Z"
-    },
-    {
-      "title": "US Senate passes new chip export controls",
-      "summary": "The House could take up the bill on Monday.",
-      "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+      "title": "AI agent Instinct now lets you browse Amazon, but you’ll need to use Alexa to check out",
+      "summary": "Amazon and Instinct teamed up on agentic commerce-- but Amazon's deal keeps Alexa in the loop.",
+      "url": "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/",
       "source": "TechCrunch",
       "topic": "tech",
-      "date": "2026-12-20T21:05:06.000Z"
+      "date": "2026-12-21T14:52:36.000Z"
     },
     {
-      "title": "The Verge’s 2026 holiday gift guide",
-      "summary": "Gift-giving isn't just about grabbing something solid under a determined spending limit. It's an expression of love, a way to show someone how well you really know them. That…",
-      "url": "https://www.theverge.com/gadgets/1026041/holiday-gift-guide-2026",
+      "title": "The cost of flat-screen TVs in 1998 vs. 2026",
+      "summary": "Television technology has come a long way since the '90s, even as prices have plummeted. Here's how much a flat-screen would cost you in 1998.",
+      "url": "https://www.engadget.com/2345596/flat-screen-tv-1998-vs-2026-how-much-cost/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-21T14:45:00.000Z"
+    },
+    {
+      "title": "New heart disease guidelines change how doctors calculate risk—and how you can lower it",
+      "summary": "New guidelines place greater emphasis on preventing cardiovascular disease throughout life.",
+      "url": "https://arstechnica.com/health/2026/12/new-heart-disease-guidelines-change-how-doctors-calculate-risk-and-how-you-can-lower-it/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-21T14:41:07.000Z"
+    },
+    {
+      "title": "A Protein-Folding Expert Would Like a Word with Mathematicians",
+      "summary": "",
+      "url": "https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214/",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-21T14:31:34.000Z"
+    },
+    {
+      "title": "Darktable 5.8.0 Released",
+      "summary": "",
+      "url": "https://www.darktable.org/2026/12/darktable-5.8.0-released/",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-21T14:25:54.000Z"
+    },
+    {
+      "title": "Indie dev 'will be thinking very hard about my future' after an AI slop clone of their racing game rattled them",
+      "summary": "It's a destruction derby out there.",
+      "url": "https://www.pcgamer.com/gaming-industry/game-development/indie-dev-will-be-thinking-very-hard-about-my-future-after-an-ai-slop-clone-of-their-racing-game-rattled-them/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-21T14:19:41.000Z"
+    },
+    {
+      "title": "BioShock creator says that Grand Theft Auto 6 'clearly knocked it out the park' after this generation 'has struggled to feel next-gen'",
+      "summary": "\"It's very tricky when you're in AAA to be innovative because the cost structure is so high.\"",
+      "url": "https://www.pcgamer.com/gaming-industry/bioshock-creator-says-that-grand-theft-auto-6-clearly-knocked-it-out-the-park-after-this-generation-has-struggled-to-feel-next-gen/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-21T14:17:21.000Z"
+    },
+    {
+      "title": "Can 'always-on' USB ports drain your laptop's battery?",
+      "summary": "Many laptops have USB ports that are always delivering power, even when your machine is asleep. Here's how to stop them from draining your PC's battery.",
+      "url": "https://www.engadget.com/2345590/can-always-on-usb-ports-drain-laptop-battery/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-21T14:15:00.000Z"
+    },
+    {
+      "title": "Christmas is days away, but it's time to play Skeal right now",
+      "summary": "We like to say, round these parts, that playing Skeal is an RPS tradition. And indeed it is: every year, around Christmas time, one of us shakes off the end-of-year exhaustion…",
+      "url": "https://www.rockpapershotgun.com/christmas-is-days-away-but-its-time-to-play-skeal-right-now",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-21T14:12:50.000Z"
+    },
+    {
+      "title": "Instinct is the first AI agent given access to Amazon listings",
+      "summary": "Instinct has forged a partnership with Amazon that allows its AI agent to include Amazon listings in product recommendations. That makes Instinct the first third-party personal AI…",
+      "url": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
       "source": "The Verge",
       "topic": "tech",
-      "date": "2026-12-20T18:00:00.000Z"
+      "date": "2026-12-21T14:00:00.000Z"
     },
     {
-      "title": "Just 10 percent of Steam playtime in 2026 went to new releases, as players stick with older games",
-      "summary": "Just 10 percent of all playtime on Steam this year went to games released in 2026. Read more",
-      "url": "https://www.eurogamer.net/steam-replay-2026-new-releases-10-percent-playtime",
+      "title": "Capcom wants more Onimusha, and if it does do a sequel to Way of the Sword, hopes it won't take another six years to make",
+      "summary": "There were 20 years between the release of Onimusha: Way of the Sword and its most recent mainline predecessor, Onimusha: Dawn of Dreams. It's a gap so large the series was…",
+      "url": "https://www.eurogamer.net/capcom-onimusha-way-of-the-sword-sequel-releases-talk",
       "source": "Eurogamer",
       "topic": "gaming",
-      "date": "2026-12-20T17:18:10.000Z"
+      "date": "2026-12-21T13:59:10.000Z"
     },
     {
-      "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
-      "summary": "A hacker has been sentenced to 100 months in prison for working with a Russian state-sponsored attack group to breach and disrupt systems at oil and gas infrastructure facilities…",
-      "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
+      "title": "Lance Henriksen, the actor famed for Bishop in Aliens, and who starred in Mass Effect, has died",
+      "summary": "Lance Henriksen, the actor famed for playing Bishop in the Aliens film and Frank Black in Millennium, and who appeared in numerous video games, has died. He was 86 years old. Read…",
+      "url": "https://www.eurogamer.net/lance-henriksen-actor-dies-mass-effect-bishop-alien",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-21T13:04:00.000Z"
+    },
+    {
+      "title": "Scientists discover a bizarre worm that deletes 61% of its own DNA",
+      "summary": "Scientists have discovered a remarkable worm that systematically deletes around 61% of its DNA during early development, while preserving its full genome in just two cells…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261218015837.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-21T13:00:53.000Z"
+    },
+    {
+      "title": "Nestlé data breach exposed information of 1 million accounts",
+      "summary": "Breach notification service Have I Been Pwned (HIBP) says attackers who breached the systems of Swiss food and beverage giant Nestlé stole the email addresses and other personal…",
+      "url": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
       "source": "BleepingComputer",
       "topic": "security",
-      "date": "2026-12-20T15:26:44.000Z"
+      "date": "2026-12-21T12:56:24.000Z"
     },
     {
-      "title": "Megabonk developer Vedinad was YouTuber Dani all along, and he made the viral hit to prove he could do it without his audience",
-      "summary": "Megabonk developer Vedinad is YouTuber and indie developer Dani, he has confirmed, after fans spent months speculating that the two were the same person. Read more",
-      "url": "https://www.eurogamer.net/megabonk-developer-vedinad-danidev-reveal",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-20T15:22:40.000Z"
-    },
-    {
-      "title": "What drove 2026’s extraordinary heat and storms? El Niño is only part of the answer.",
-      "summary": "Average global surface air temperature for an entire month was more than 2° Celsius warmer than in the preindustrial era.",
-      "url": "https://arstechnica.com/science/2026/12/what-drove-2026s-extraordinary-heat-and-storms-el-nino-is-only-part-of-the-answer/",
+      "title": "“The answer is no”: What comes next after Americans voted against data centers?",
+      "summary": "Big AI questions loom for 2027 after Americans beat back data centers.",
+      "url": "https://arstechnica.com/tech-policy/2026/12/the-answer-is-no-what-comes-next-after-americans-voted-against-data-centers/",
       "source": "Ars Technica",
       "topic": "tech",
-      "date": "2026-12-20T12:05:36.000Z"
+      "date": "2026-12-21T12:00:51.000Z"
     },
     {
-      "title": "This Screen-Free Digital Camera Makes It Painless to Print Photos",
-      "summary": "Tired of AI-polished smartphone photos? Rolling Square’s Await gives you charming, grainy snaps and automates the trip to the print shop.",
-      "url": "https://www.wired.com/story/await-rolling-square-screen-free-digital-camera-makes-getting-real-prints-painless/",
+      "title": "‘Artificial’ Roasts AI’s Creators—and Sends a Dark Warning About Its Dangers",
+      "summary": "From their dorky parties to their weird walks, the movie holds OpenAI CEO Sam Altman and other stakeholders with contempt, while demonstrating their recklessness.",
+      "url": "https://www.wired.com/story/artificial-roasts-ais-creators-and-sends-a-dark-warning-about-its-dangers/",
       "source": "Wired",
       "topic": "tech",
-      "date": "2026-12-20T12:00:00.000Z"
+      "date": "2026-12-21T12:00:00.000Z"
     },
     {
-      "title": "The Hitman influences helped, but 007 First Light was a spy story all of Bond's own",
-      "summary": "A mere five doors remain, which makes it all the more surprising when one of them is booted open by a rakish young man with the finest of custom-strapped Omega&trade; timepieces…",
-      "url": "https://www.rockpapershotgun.com/the-hitman-influences-helped-but-007-first-light-was-a-spy-story-all-of-bonds-own",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-20T12:00:00.000Z"
-    },
-    {
-      "title": "The US Has a Poop Problem, and Congress Just Made It Worse",
-      "summary": "BAAJA will weaken or entirely remove some of the ways factory farms are regulated, including how they manage their massive amounts of waste.",
-      "url": "https://www.wired.com/story/the-us-has-a-poop-problem-and-congress-just-made-it-worse/",
+      "title": "Best Smart Chess Boards (2026): Chessnut, Millennium, and More",
+      "summary": "I played the ultimate game of strategy on a variety of smart chess boards to find the best for online and in person matches.",
+      "url": "https://www.wired.com/story/best-smart-chess-boards/",
       "source": "Wired",
       "topic": "tech",
-      "date": "2026-12-20T11:30:00.000Z"
+      "date": "2026-12-21T11:45:00.000Z"
     },
     {
-      "title": "The Sunday Papers",
-      "summary": "Freed from the shackles of the working year, I bounce with a fiddle-de-dee and a toodle-ooo to the top of the nearest Xmas tree, wrapping myself in green tinsel, that I may gaze…",
-      "url": "https://www.rockpapershotgun.com/the-sunday-papers-841",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-20T10:00:00.000Z"
-    },
-    {
-      "title": "Review: With Dune Part III, we have a sci-fi trilogy for the ages",
-      "summary": "The vibes are great. Just don't think too hard about the glaring inconsistencies in plot, Paul Atreides's arc",
-      "url": "https://arstechnica.com/culture/2026/12/review-with-dune-part-iii-we-have-a-sci-fi-trilogy-for-the-ages/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-19T21:46:30.000Z"
-    },
-    {
-      "title": "Honeybee semen contains a secret weapon against a deadly parasite",
-      "summary": "Scientists have uncovered a surprising natural defense that could help protect honeybees from a deadly fungal parasite threatening colonies worldwide. Researchers at UC Riverside…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261217005639.htm",
+      "title": "James Webb’s mysterious Little Red Dots may not be what we thought",
+      "summary": "Astronomers propose that the mysterious Little Red Dots detected by James Webb may be ancient globular clusters in the making, powered by extraordinarily massive stars. This…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261219225145.htm",
       "source": "ScienceDaily",
       "topic": "science",
-      "date": "2026-12-19T04:11:40.000Z"
-    },
-    {
-      "title": "How powerful forces near Japan helped rip Baja California away from Mexico",
-      "summary": "Powerful tectonic forces near Japan may have helped tear Baja California away from mainland Mexico nearly 12 million years ago. Advanced computer simulations reveal that two…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261214215233.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-19T02:35:19.000Z"
+      "date": "2026-12-21T11:10:21.000Z"
     },
     {
       "title": "These 10 charts show what changed in AI in 2026",
