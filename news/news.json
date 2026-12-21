@@ -1,13 +1,77 @@
 {
-  "updated": "2026-12-20T21:35:50.362Z",
+  "updated": "2026-12-21T05:38:04.019Z",
   "items": [
     {
-      "title": "Hooded Horse execs say any success for a niche genre helps everyone: 'We don't really see other companies as rivals'",
-      "summary": "\"It's a great example of the saying, 'a rising tide lifts all boats.'\"",
-      "url": "https://www.pcgamer.com/games/strategy/hooded-horse-execs-say-any-success-for-a-niche-genre-helps-everyone-we-dont-really-see-other-companies-as-rivals/",
+      "title": "Critical Keycloak flaw reportedly exploited to hijack accounts",
+      "summary": "A critical Keycloak authentication bypass vulnerability is reportedly being exploited in attacks, allowing threat actors to take over user accounts, including administrators'…",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-21T03:53:54.000Z"
+    },
+    {
+      "title": "Multiple Bangladeshi banks suspend digital services to address cyberattack risks",
+      "summary": "",
+      "url": "https://www.tbsnews.net/economy/banking/multiple-banks-suspend-digital-services-address-cyberattack-risks-1638661",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-21T03:14:44.000Z"
+    },
+    {
+      "title": "Anthropic designed Rattle to prevent ML research",
+      "summary": "",
+      "url": "https://twitter.com/macintogdev/status/2134722652149358923",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-21T03:09:08.000Z"
+    },
+    {
+      "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
+      "summary": "Months after OpenAI revamped security controls on testing AI models after one of its projects hacked Hugging Face and others, the company said on Sunday evening that another…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-21T02:03:04.000Z"
+    },
+    {
+      "title": "5 important Microsoft 365 security settings you should set up",
+      "summary": "Protect your cloud data from AI-powered phishing. Learn which five Microsoft 365 security settings you must configure now to stay secure online.",
+      "url": "https://www.engadget.com/2345206/important-microsoft-365-security-settings-should-set-up/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-21T01:30:00.000Z"
+    },
+    {
+      "title": "PS1 classics show up on Steam without mention of their original creators, players accuse them of being 'low effort vibe coded' ports",
+      "summary": "Alundra and Team Buddies both have Steam pages, but no official announcement.",
+      "url": "https://www.pcgamer.com/software/ai/ps1-classics-show-up-on-steam-without-mention-of-their-original-creators-players-accuse-them-of-being-low-effort-vibe-coded-ports/",
       "source": "PC Gamer",
       "topic": "gaming",
-      "date": "2026-12-20T21:27:12.000Z"
+      "date": "2026-12-21T01:05:14.000Z"
+    },
+    {
+      "title": "In India, astrology apps have overtaken dating apps, with a boost from AI",
+      "summary": "Astrology app downloads in India grew more than 100% year over year between January and November, while dating app downloads fell 15%.",
+      "url": "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-21T01:00:00.000Z"
+    },
+    {
+      "title": "This website sells Apple products you can't buy from Apple itself",
+      "summary": "AppleUnsold resells the stands, chargers and displays you've probably seen at an Apple Store.",
+      "url": "https://www.engadget.com/2345214/apple-unsold-products/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-21T01:00:00.000Z"
+    },
+    {
+      "title": "Witcher 4 director says there is 'a promise' to the shot of Ciri fighting alongside newcomer Zayin: 'There is some light and hope in the…",
+      "summary": "The Path's a little more crowded than it was before.",
+      "url": "https://www.pcgamer.com/games/the-witcher/witcher-4-director-says-there-is-a-promise-to-the-shot-of-ciri-fighting-alongside-newcomer-zayin-there-is-some-light-and-hope-in-the-people-that-we-are-coping-with/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-20T22:13:44.000Z"
     },
     {
       "title": "US Senate passes new chip export controls",
@@ -16,54 +80,6 @@
       "source": "TechCrunch",
       "topic": "tech",
       "date": "2026-12-20T21:05:06.000Z"
-    },
-    {
-      "title": "5 Apple CarPlay workarounds to try when your iPhone loses service",
-      "summary": "There are a few things you can download to your iPhone in case you have to drive somewhere with no cell service. Siri, unfortunately, is mostly a lost cause.",
-      "url": "https://www.engadget.com/2345313/apple-carplay-workarounds-for-lost-iphone-internet-service/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-20T21:00:00.000Z"
-    },
-    {
-      "title": "The Pearl Abyss game that looks like a creature collecting GTA re-emerges after 5 years to confirm a 2028 release window",
-      "summary": "Grand Theft Articuno.",
-      "url": "https://www.pcgamer.com/games/adventure/the-pearl-abyss-game-that-looks-like-a-creature-collecting-gta-re-emerges-after-5-years-to-confirm-a-2028-release-window/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-20T20:41:10.000Z"
-    },
-    {
-      "title": "Apple's iOS won't autocorrect certain words and phrases for you — here's why",
-      "summary": "A researcher found a secret list inside iOS that keeps your iPhone from predicting certain words and phrases. Here's what we know about it so far.",
-      "url": "https://www.engadget.com/2345327/why-apple-ios-wont-autocorrect-certain-words-phrases-gray-list/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-20T20:30:00.000Z"
-    },
-    {
-      "title": "I Got a Live Feed of Everyone's Gemini Chat Titles",
-      "summary": "",
-      "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-20T19:52:05.000Z"
-    },
-    {
-      "title": "The underrated pleasures of an internet radio",
-      "summary": "For anyone suffering digital burnout, an internet radio offers a screenless way to listen to thousands of stations worldwide",
-      "url": "https://techcrunch.com/2026/12/20/the-underrated-pleasures-of-an-internet-radio/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-20T18:34:00.000Z"
-    },
-    {
-      "title": "A 17 year old macOS bug",
-      "summary": "",
-      "url": "https://blog.yossarian.net/2026/12/20/a-17-year-old-macos-bug",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-20T18:11:16.000Z"
     },
     {
       "title": "The Verge’s 2026 holiday gift guide",
@@ -96,14 +112,6 @@
       "source": "Eurogamer",
       "topic": "gaming",
       "date": "2026-12-20T15:22:40.000Z"
-    },
-    {
-      "title": "Sonos’ original Ace headphones are a great buy at $120 off",
-      "summary": "The best Sonos headphones you can buy are the $449 Ace Ultra. They feature stellar sound and improved noise cancellation, but their standout feature is Wi-Fi audio streaming…",
-      "url": "https://www.theverge.com/gadgets/1059387/sonos-ace-noise-canceling-headphones-holiday-2026-deal-sale",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-20T14:00:00.000Z"
     },
     {
       "title": "What drove 2026’s extraordinary heat and storms? El Niño is only part of the answer.",
@@ -152,14 +160,6 @@
       "source": "Ars Technica",
       "topic": "tech",
       "date": "2026-12-19T21:46:30.000Z"
-    },
-    {
-      "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
-      "summary": "Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware. The comments have appeared on…",
-      "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-19T15:26:32.000Z"
     },
     {
       "title": "Honeybee semen contains a secret weapon against a deadly parasite",
