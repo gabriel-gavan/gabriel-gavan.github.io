@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Neon Spider Solitaire - Free 3D Spider Solitaire: 1, 2 or 4 Suits</title>
+<meta name="description" content="Free 3D Spider Solitaire in a haunted manor: 1, 2 or 4 suits, undo and hints, a 90-deal Manor Tour through 6 rooms, Classic games and a Daily Web. Every deal can be won.">
+<meta name="theme-color" content="#0c0814">
+<style>
+  :root { --violet: #b46bff; --venom: #4affb0; --bone: #f2eaff; --gold: #ffd34d; --blood: #ff4f6e; --panel: rgba(18, 10, 30, .88); --line: rgba(190, 150, 255, .3); }
+  * { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #0c0814; color: var(--bone);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  #game { position: fixed; inset: 0; touch-action: none; }
+  #game canvas { display: block; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+  button:disabled { opacity: .4; cursor: default; }
+  .hidden { display: none !important; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--panel);
+    border: 1px solid var(--line); font-weight: 800; font-size: 15px; box-shadow: 0 4px 16px rgba(0, 0, 0, .35); }
+  .coin { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff6b0, #ffc21a 55%, #c98400);
+    box-shadow: 0 0 8px rgba(255, 200, 40, .7); vertical-align: -2px; }
+  .btn { padding: 13px 26px; border-radius: 16px; font-weight: 900; font-size: 18px; letter-spacing: .5px; color: #160628;
+    background: linear-gradient(180deg, #dcb8ff, #a45cff); box-shadow: 0 5px 0 #5a2a9a, 0 8px 22px rgba(180, 107, 255, .45); transition: transform .08s; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #5a2a9a; }
+  .btn.venom { background: linear-gradient(180deg, #b6ffd8, #3ef0a0); box-shadow: 0 5px 0 #138a58, 0 8px 22px rgba(74, 255, 176, .35); color: #04261a; }
+  .btn.gold { background: linear-gradient(180deg, #ffe89a, #ffc21a); box-shadow: 0 5px 0 #b07a00, 0 8px 22px rgba(255, 200, 40, .4); }
+  .btn.ghost { color: var(--bone); background: rgba(255, 255, 255, .08); border: 1px solid var(--line); box-shadow: none; }
+  .chip { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 12px; font-weight: 800; background: rgba(255, 255, 255, .1); margin: 2px 4px 0 0; white-space: nowrap; }
+  .chip.ok { background: rgba(74, 255, 176, .18); color: #b6ffd8; }
+  .chip.no { background: rgba(255, 90, 110, .18); color: #ffb3bf; }
+  .dot { position: absolute; right: -3px; top: -3px; width: 13px; height: 13px; border-radius: 50%; background: var(--blood); box-shadow: 0 0 8px var(--blood); }
+
+  /* HUD while playing */
+  #hud { position: fixed; top: 10px; left: 10px; right: 10px; z-index: 5; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; gap: 8px; }
+  #hud .pill, #hud button { pointer-events: auto; }
+  #goalbox { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; max-width: 38vw; }
+  #lvl-name { font-size: 13px; white-space: nowrap; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; }
+  #goal { display: flex; flex-wrap: wrap; }
+  #goal .chip { background: var(--panel); border: 1px solid var(--line); }
+  #scorebox { text-align: center; padding: 6px 22px 7px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0, 0, 0, .35); min-width: 120px; }
+  #score { font-size: 30px; font-weight: 900; text-shadow: 0 0 14px rgba(180, 107, 255, .9), 0 2px 4px rgba(0, 0, 0, .6); line-height: 1; }
+  #best { font-size: 12px; opacity: .8; font-weight: 700; margin-top: 3px; white-space: nowrap; }
+  #rightbox { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  #home-btn, #pause-btn { width: 40px; height: 40px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); font-size: 18px; }
+  #tools { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 5; display: flex; gap: 10px; align-items: center; }
+  .tool { width: 58px; height: 52px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); font-size: 24px; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); position: relative; }
+  #b-deal { width: 74px; background: linear-gradient(180deg, rgba(90, 40, 150, .95), rgba(40, 14, 70, .95)); }
+  #deal-n { position: absolute; right: -6px; top: -6px; min-width: 22px; height: 22px; border-radius: 11px; background: var(--venom); color: #04261a; font-size: 13px; font-weight: 900; line-height: 22px; padding: 0 5px; }
+  .pop { position: fixed; z-index: 6; pointer-events: none; font-weight: 900; font-size: 24px; color: var(--venom); transform: translate(-50%, -50%);
+    text-shadow: 0 0 10px rgba(74, 255, 176, .7), 0 2px 4px rgba(0, 0, 0, .7); animation: pop 0.9s ease-out forwards; }
+  @keyframes pop { to { opacity: 0; transform: translate(-50%, -160%); } }
+  #hint { position: fixed; left: 50%; bottom: 78px; transform: translateX(-50%); z-index: 6; width: max-content; max-width: min(92vw, 640px); text-align: center; pointer-events: none;
+    padding: 10px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--gold); font-weight: 800; font-size: 16px; box-shadow: 0 0 20px rgba(255, 211, 77, .35); }
+
+  /* overlays */
+  .overlay { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  /* ---------- the main menu: cards hanging on silk threads, and a spider web of buttons ---------- */
+  #menu { display: block; pointer-events: none; }
+  #menu > * { pointer-events: auto; }
+  #menu::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 22% 30%, rgba(12, 6, 22, .55), transparent 60%); }
+  #topbar { position: absolute; top: 12px; right: 14px; display: flex; gap: 8px; align-items: center; }
+  a.iconbtn { display: flex; align-items: center; justify-content: center; text-decoration: none; flex: none; }
+  .iconbtn { width: 42px; height: 42px; border-radius: 13px; background: var(--panel); border: 1px solid var(--line); font-size: 19px; }
+  #brand { position: absolute; left: 3.5vw; top: 3vh; pointer-events: none; }
+  #brand h1 { margin: 0; font-size: clamp(40px, 6.6vw, 86px); font-weight: 900; letter-spacing: 3px; line-height: .9; font-family: Georgia, "Times New Roman", serif;
+    color: #f6eeff; text-shadow: 0 0 6px #fff, 0 0 18px var(--violet), 0 0 42px var(--violet), 0 4px 3px rgba(0, 0, 0, .6); }
+  #brand h1 span { color: #d8fff0; text-shadow: 0 0 6px #fff, 0 0 18px var(--venom), 0 0 40px var(--venom); }
+  #brand h2 { margin: 4px 0 0 4px; font-size: clamp(16px, 2vw, 24px); letter-spacing: clamp(8px, 1.6vw, 18px); font-weight: 800; color: #cdb6ff; }
+  #brand p { margin: 8px 0 0 4px; font-weight: 700; opacity: .85; font-size: 15px; text-shadow: 0 2px 4px #000; }
+  /* a tag hangs from the top of the screen on its thread and sways */
+  #tags { position: absolute; left: 3vw; top: 0; display: flex; gap: clamp(10px, 1.6vw, 22px); align-items: flex-start; }
+  .hang { position: relative; transform-origin: 50% 0; animation: sway 5s ease-in-out infinite; display: flex; flex-direction: column; align-items: center; }
+  .hang:nth-child(2) { animation-duration: 6.2s; animation-delay: -1.4s; }
+  .hang:nth-child(3) { animation-duration: 5.6s; animation-delay: -3s; }
+  @keyframes sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+  .thread { width: 2px; background: linear-gradient(180deg, rgba(220, 200, 255, .1), rgba(230, 215, 255, .85)); box-shadow: 0 0 6px rgba(200, 160, 255, .8); }
+  .hang:nth-child(1) .thread { height: calc(30vh + 10px); }
+  .hang:nth-child(2) .thread { height: calc(30vh + 44px); }
+  .hang:nth-child(3) .thread { height: calc(30vh + 22px); }
+  .tag { position: relative; cursor: pointer; display: block; width: clamp(150px, 15vw, 196px); padding: 16px 12px 14px; border-radius: 14px; text-align: center;
+    background: linear-gradient(170deg, rgba(48, 22, 80, .95), rgba(16, 8, 30, .96)); border: 2px solid rgba(200, 160, 255, .55);
+    box-shadow: 0 0 22px rgba(180, 107, 255, .35), inset 0 0 18px rgba(180, 107, 255, .18), 0 12px 24px rgba(0, 0, 0, .5); transition: transform .12s, box-shadow .12s; }
+  .tag::before { content: ""; position: absolute; top: -8px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #0c0814; border: 2px solid rgba(220, 200, 255, .8); }
+  .tag:hover { transform: scale(1.04); box-shadow: 0 0 34px rgba(180, 107, 255, .6), inset 0 0 18px rgba(180, 107, 255, .25), 0 12px 24px rgba(0, 0, 0, .5); }
+  .tag:active { transform: scale(.97); }
+  .tag .ic { display: block; font-size: 30px; line-height: 1; margin-bottom: 6px; filter: drop-shadow(0 0 8px rgba(180, 107, 255, .8)); }
+  .tag b { display: block; font-size: 19px; font-weight: 900; letter-spacing: 1px; font-family: Georgia, serif; }
+  .tag small { display: block; font-size: 12px; font-weight: 700; opacity: .78; margin-top: 4px; }
+  #tag-tour { border-color: rgba(74, 255, 176, .7); box-shadow: 0 0 26px rgba(74, 255, 176, .35), inset 0 0 18px rgba(74, 255, 176, .15), 0 12px 24px rgba(0, 0, 0, .5); }
+  #tag-tour b { color: #c8ffe6; text-shadow: 0 0 12px rgba(74, 255, 176, .8); }
+  #tag-daily { border-color: rgba(255, 211, 77, .65); }
+  #tag-daily b { color: #ffe9a8; }
+  .suits { display: flex; gap: 4px; justify-content: center; margin-top: 8px; }
+  .suits button { padding: 4px 7px; border-radius: 9px; font-size: 13px; font-weight: 900; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .15); }
+  .suits button.on { background: var(--violet); color: #160628; border-color: #e0c8ff; }
+  /* the web: round buttons on the threads of a glowing web */
+  #web { position: absolute; right: 2vw; top: 50%; width: min(44vw, 74vh); height: min(44vw, 74vh); transform: translateY(-46%); }
+  #web svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 4px rgba(190, 150, 255, .9)); pointer-events: none; }
+  .node { position: absolute; width: 22%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 40% 35%, rgba(70, 34, 120, .96), rgba(14, 6, 28, .97)); border: 2px solid rgba(200, 160, 255, .65);
+    box-shadow: 0 0 18px rgba(180, 107, 255, .45), 0 8px 18px rgba(0, 0, 0, .5); transition: transform .12s; }
+  .node:hover { transform: translate(-50%, -50%) scale(1.08); }
+  .node span { font-size: clamp(20px, 2.6vw, 32px); line-height: 1; }
+  .node b { font-size: clamp(10px, 1vw, 13px); font-weight: 900; margin-top: 3px; max-width: 92%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .node small { font-size: 10px; opacity: .75; font-weight: 800; }
+  #hubnode { position: absolute; left: 50%; top: 50%; width: 30%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+    background: conic-gradient(var(--venom) calc(var(--p, 0) * 1%), rgba(255, 255, 255, .1) 0); padding: 5px; box-shadow: 0 0 26px rgba(74, 255, 176, .35); }
+  #hubnode > div { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #2c1650, #0c0616); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  #m-level { font-weight: 900; font-size: clamp(15px, 1.7vw, 22px); font-family: Georgia, serif; }
+  #m-xp { font-size: 11px; opacity: .7; font-weight: 700; }
+  #m-starsbox { font-weight: 900; font-size: clamp(12px, 1.2vw, 15px); margin-top: 3px; color: var(--gold); }
+  #credits { position: absolute; left: 12px; bottom: 8px; font-size: 10px; opacity: .55; max-width: 420px; }
+
+  #panel { z-index: 13; background: rgba(6, 2, 14, .68); }
+  .box { width: min(560px, 94vw); max-height: 88vh; overflow: auto; padding: 18px; border-radius: 22px; background: linear-gradient(180deg, rgba(40, 18, 70, .97), rgba(14, 6, 28, .97));
+    border: 1px solid var(--line); box-shadow: 0 0 40px rgba(180, 107, 255, .25); position: relative; }
+  .box h2 { margin: 0 0 12px; font-size: 22px; text-align: center; font-family: Georgia, serif; }
+  .box .sub { text-align: center; margin: -4px 0 10px; font-weight: 800; opacity: .75; }
+  .box .x { position: absolute; right: 12px; top: 10px; width: 36px; height: 36px; border-radius: 12px; font-size: 22px; background: rgba(255, 255, 255, .08); }
+  .row { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, .05); margin-bottom: 8px; }
+  .row .grow { flex: 1; }
+  .row small { display: block; opacity: .7; font-size: 12px; }
+  .bar { height: 7px; border-radius: 4px; background: rgba(0, 0, 0, .4); overflow: hidden; margin-top: 5px; }
+  .bar i { display: block; height: 100%; background: var(--venom); }
+  .mini { padding: 7px 12px; border-radius: 11px; font-weight: 900; font-size: 13px; background: var(--violet); color: #160628; }
+  .mini.done { background: rgba(255, 255, 255, .12); color: #9fb; }
+  .tabs { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .tabs button { padding: 7px 14px; border-radius: 12px; background: rgba(255, 255, 255, .07); font-weight: 800; font-size: 14px; }
+  .tabs button.on { background: var(--violet); color: #160628; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+  .item { padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 2px solid transparent; text-align: center; font-size: 13px; font-weight: 800; }
+  .item.on { border-color: var(--venom); }
+  .item .sw { height: 46px; border-radius: 10px; margin: 0 auto 6px; background: rgba(0, 0, 0, .3); }
+  .item .sw.back { width: 34px; border-radius: 5px; background: repeating-linear-gradient(45deg, var(--c), var(--c) 4px, rgba(255, 255, 255, .55) 4px, rgba(255, 255, 255, .55) 6px); border: 3px solid #fff; }
+  .item .sw.wood { background: repeating-linear-gradient(100deg, #8a5a34, #a8743e 6px, #7a4a28 11px); background-blend-mode: multiply; position: relative; overflow: hidden; }
+  .item .sw.wood::after { content: ""; position: absolute; inset: 0; background: var(--c); mix-blend-mode: multiply; }
+  .item .sw.spider { display: flex; align-items: center; justify-content: center; font-size: 34px; background: radial-gradient(circle, var(--g), rgba(0, 0, 0, .3) 70%); filter: drop-shadow(0 0 2px var(--c)); }
+  .levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .lv { aspect-ratio: 1; border-radius: 14px; background: rgba(255, 255, 255, .08); font-weight: 900; font-size: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .lv small { font-size: 11px; color: var(--gold); letter-spacing: 1px; }
+  .lv.next { background: linear-gradient(180deg, #b6ffd8, #3ef0a0); color: #04261a; box-shadow: 0 0 16px rgba(74, 255, 176, .6); }
+  .lv.locked { opacity: .35; }
+  .chap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .chap button { padding: 8px 6px; border-radius: 12px; background: rgba(255, 255, 255, .07); font-weight: 800; font-size: 13px; }
+  .chap button.on { background: var(--violet); color: #160628; }
+  .chap button.locked { opacity: .4; }
+  .statgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; text-align: center; }
+  .statgrid div { padding: 8px 4px; border-radius: 12px; background: rgba(255, 255, 255, .06); }
+  .statgrid b { display: block; font-size: 20px; color: var(--venom); }
+  .statgrid small { font-size: 11px; opacity: .75; }
+  .set { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, .05); margin-bottom: 8px; font-weight: 800; }
+  .toggle { min-width: 70px; padding: 7px 12px; border-radius: 11px; font-weight: 900; background: rgba(255, 255, 255, .12); }
+  .toggle.on { background: var(--venom); color: #04261a; }
+  .credits-full { font-size: 12px; opacity: .7; line-height: 1.5; }
+
+  #result { z-index: 12; background: radial-gradient(circle at 50% 40%, rgba(40, 12, 70, .55), rgba(6, 2, 14, .86)); text-align: center; }
+  #result .label { font-size: clamp(30px, 6vw, 52px); font-weight: 900; letter-spacing: 1px; margin: 0; font-family: Georgia, serif; }
+  #result .label.win { color: var(--venom); text-shadow: 0 0 24px rgba(74, 255, 176, .6); }
+  #result .label.lose { color: #ff7a8a; text-shadow: 0 0 24px rgba(255, 90, 110, .6); }
+  #stars { display: flex; gap: 8px; justify-content: center; margin: 8px 0; font-size: 56px; }
+  #stars span { color: rgba(255, 255, 255, .15); transform: scale(.4); opacity: 0; animation: star .5s ease-out forwards; }
+  #stars span.on { color: var(--gold); text-shadow: 0 0 22px rgba(255, 211, 77, .9); }
+  @keyframes star { to { transform: scale(1); opacity: 1; } }
+  #r-goals { margin-bottom: 6px; }
+  #r-score { font-size: 46px; font-weight: 900; text-shadow: 0 0 16px rgba(180, 107, 255, .8); }
+  #r-stats { font-weight: 800; opacity: .85; }
+  #r-best { font-weight: 800; color: var(--gold); min-height: 22px; }
+  #rewards { display: flex; gap: 14px; justify-content: center; margin: 10px 0; }
+  #rewards .rw { padding: 8px 16px; border-radius: 14px; background: rgba(255, 255, 255, .08); font-weight: 900; font-size: 20px; display: flex; gap: 8px; align-items: center; }
+  #r-lines { font-size: 14px; line-height: 1.6; max-width: 92vw; margin: 4px auto 12px; }
+  #r-lines:not(:empty) { padding: 8px 14px; border-radius: 12px; background: rgba(0, 0, 0, .35); display: inline-block; }
+  #result .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  /* the hub's "Play next" card sits at the bottom of the screen: keep the buttons above it */
+  #result { padding-bottom: min(150px, 24vh); overflow-y: auto; justify-content: safe center; }
+  #pause, #stuck { z-index: 12; background: rgba(6, 2, 14, .72); gap: 12px; }
+  #pause h2, #stuck h2 { font-size: 36px; margin: 0 0 6px; font-family: Georgia, serif; }
+  #toasts { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 15; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+  .toast { padding: 10px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--gold); font-weight: 800; font-size: 14px; animation: toast 3.2s forwards; text-align: center; max-width: 92vw; }
+  @keyframes toast { 0% { opacity: 0; transform: translateY(-10px); } 10%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  #loading { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; background: #0c0814; font-weight: 800; }
+  #loading .spin { font-size: 46px; animation: dangle 1.2s infinite ease-in-out; transform-origin: 50% -40px; }
+  @keyframes dangle { 50% { transform: translateY(14px) rotate(8deg); } }
+
+  /* The hub banner from /js/ads.js is added at the end of <body>. Nothing else on this full-screen page is in the page flow, so it would land
+     on top of the game. Put it below the screen, with the about text after it. */
+  #game-ad { position: absolute !important; left: 0; right: 0; top: 100vh; margin: 24px auto !important; }
+  body .game-about--below { top: calc(100vh + 160px); }
+
+  @media (max-width: 760px) {
+    #brand { left: 0; right: 0; top: 10px; text-align: center; }
+    #brand h1 { font-size: 40px; }
+    #brand h2 { font-size: 14px; letter-spacing: 9px; margin-left: 9px; }
+    #brand p { font-size: 13px; margin-top: 4px; }
+    #topbar { top: auto; bottom: 10px; right: 10px; }
+    #tags { left: 0; right: 0; justify-content: center; gap: 8px; }
+    .hang:nth-child(1) .thread { height: 150px; }
+    .hang:nth-child(2) .thread { height: 168px; }
+    .hang:nth-child(3) .thread { height: 156px; }
+    .tag { width: 30vw; padding: 12px 6px 10px; }
+    .tag .ic { font-size: 22px; margin-bottom: 4px; }
+    .tag b { font-size: 14px; }
+    .tag small { font-size: 10px; }
+    .suits button { padding: 3px 4px; font-size: 11px; }
+    #web { right: auto; left: 50%; top: auto; bottom: 58px; width: min(88vw, 44vh); height: min(88vw, 44vh); transform: translateX(-50%); }
+    .node b { font-size: 10px; }
+    .node small { font-size: 9px; }
+    #credits { display: none; }
+    #score { font-size: 24px; }
+    #scorebox { min-width: 90px; padding: 5px 12px; }
+    .pill { font-size: 12px; padding: 5px 9px; }
+    #goalbox { max-width: 34vw; }
+    .chip { font-size: 10px; padding: 1px 6px; }
+  }
+  @media (min-width: 761px) and (max-height: 600px) {
+    #brand h1 { font-size: 40px; }
+    #brand p { display: none; }
+    .hang .thread { height: 120px !important; }
+    #web { width: min(40vw, 84vh); height: min(40vw, 84vh); }
+  }
+</style>
+<script src="/js/game-i18n.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<!-- about-css --><link rel="stylesheet" href="/css/game-about.css"><!-- /about-css -->
+<!-- seo:start -->
+<link rel="canonical" href="https://neonminigamehub.com/games/Neon%20Spider%20Solitaire/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neon Mini Game Hub">
+<meta property="og:title" content="Neon Spider Solitaire – Play Free Online | Neon Mini Game Hub">
+<meta property="og:description" content="3D Spider Solitaire with two decks on a candlelit table in a haunted manor: play with 1, 2 or 4 suits, build runs from King to Ace and clear all eight. A 90-deal Manor Tour through 6 rooms with 3 stars per deal, Classic games, a Daily Web with a fewest-moves leaderboard, undo and hints, and a shop of card backs, tables and spiders. Every 1- and 2-suit deal can be won.">
+<meta property="og:url" content="https://neonminigamehub.com/games/Neon%20Spider%20Solitaire/index.html">
+<meta property="og:image" content="https://neonminigamehub.com/images/og/neon-spider-solitaire.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Neon Spider Solitaire – Play Free Online | Neon Mini Game Hub">
+<meta name="twitter:description" content="3D Spider Solitaire with two decks on a candlelit table in a haunted manor: play with 1, 2 or 4 suits, build runs from King to Ace and clear all eight. A 90-deal Manor Tour through 6 rooms with 3 stars per deal, Classic games, a Daily Web with a fewest-moves leaderboard, undo and hints, and a shop of card backs, tables and spiders. Every 1- and 2-suit deal can be won.">
+<meta name="twitter:image" content="https://neonminigamehub.com/images/og/neon-spider-solitaire.jpg">
+<!-- seo:end -->
+</head>
+<body>
+<div id="game"></div>
+
+<div id="hud" class="hidden">
+  <div id="goalbox">
+    <div class="pill" id="lvl-name"></div>
+    <div id="goal"></div>
+  </div>
+  <div id="scorebox"><div id="score">500</div><div id="best"></div></div>
+  <div id="rightbox">
+    <div style="display:flex;gap:6px"><button id="home-btn" aria-label="Main menu">🏠</button><button id="pause-btn" aria-label="Pause">❚❚</button></div>
+    <div class="pill" id="moves"></div>
+    <div class="pill" id="timer"></div>
+    <div class="pill"><span class="coin"></span><span id="hud-coins">0</span></div>
+  </div>
+</div>
+<div id="tools" class="hidden">
+  <button class="tool" id="b-undo" aria-label="Undo">↶</button>
+  <button class="tool" id="b-deal" aria-label="Deal">🂠<span id="deal-n">5</span></button>
+  <button class="tool" id="b-hint" aria-label="Hint">💡</button>
+</div>
+<div id="hint" class="hidden"></div>
+
+<div id="menu" class="overlay hidden">
+  <div id="brand"><h1><span>NEON</span> SPIDER</h1><h2>SOLITAIRE</h2><p id="m-tagline"></p></div>
+  <div id="tags">
+    <div class="hang"><i class="thread"></i><button class="tag" id="tag-tour"><span class="ic">🏰</span><b id="tag-tour-t"></b><small id="tag-tour-s"></small></button></div>
+    <div class="hang"><i class="thread"></i><div class="tag" id="tag-classic" role="button" tabindex="0"><span class="ic">🕷️</span><b id="tag-classic-t"></b><small id="tag-classic-s"></small>
+      <div class="suits"><button id="suit-1"></button><button id="suit-2"></button><button id="suit-4"></button></div></div></div>
+    <div class="hang"><i class="thread"></i><button class="tag" id="tag-daily"><span class="ic">🕸️</span><b id="tag-daily-t"></b><small id="tag-daily-s"></small></button></div>
+  </div>
+  <div id="web">
+    <svg viewBox="-100 -100 200 200" aria-hidden="true"><g id="web-lines" fill="none" stroke="rgba(215,190,255,.6)" stroke-width=".6"></g></svg>
+    <div id="hubnode"><div id="m-xpring"><span id="m-level"></span><span id="m-xp"></span><span id="m-starsbox">⭐ <span id="m-stars">0</span></span></div></div>
+    <button class="node" id="node-rooms"><span>🏰</span><b></b></button>
+    <button class="node" id="node-quests"><span>📜</span><b></b><small></small></button>
+    <button class="node" id="node-gift"><span>🎁</span><b></b><small></small></button>
+    <button class="node" id="node-shop"><span>🛍️</span><b></b></button>
+    <button class="node" id="node-awards"><span>🏆</span><b></b></button>
+    <button class="node" id="node-board"><span>📊</span><b></b></button>
+    <button class="node" id="node-settings"><span>⚙️</span><b></b></button>
+  </div>
+  <div id="topbar">
+    <div class="pill"><span class="coin"></span><span id="m-coins">0</span></div>
+    <a class="iconbtn" id="hub-btn" href="/" aria-label="All games">🏠</a>
+  </div>
+  <div id="credits"></div>
+</div>
+
+<div id="panel" class="overlay hidden"><div class="box"><button class="x" id="panel-x" aria-label="Close">×</button><div id="panel-body"></div></div></div>
+
+<div id="result" class="overlay hidden">
+  <p class="label" id="r-label"></p>
+  <div id="stars"></div>
+  <div id="r-goals"></div>
+  <div id="r-score">0</div>
+  <div id="r-stats"></div>
+  <div id="r-best"></div>
+  <div id="rewards"><div class="rw"><span class="coin"></span><span id="r-coins">+0</span></div><div class="rw">XP <span id="r-xp">+0</span></div></div>
+  <div><div id="r-lines"></div></div>
+  <div class="btns">
+    <button class="btn venom" id="r-next"></button>
+    <button class="btn" id="r-again"></button>
+    <button class="btn ghost" id="r-board" title="Leaderboard">🏆</button>
+    <button class="btn ghost" id="r-menu"></button>
+  </div>
+</div>
+
+<div id="pause" class="overlay hidden">
+  <h2 id="p-title"></h2>
+  <button class="btn venom" id="p-resume"></button>
+  <button class="btn" id="p-restart"></button>
+  <button class="btn ghost" id="p-giveup"></button>
+  <button class="btn ghost" id="p-quit"></button>
+</div>
+
+<div id="stuck" class="overlay hidden">
+  <h2 id="st-title"></h2>
+  <button class="btn gold" id="st-undo"></button>
+  <button class="btn ghost" id="st-quit"></button>
+</div>
+
+<div id="toasts"></div>
+<div id="loading"><div class="spin">🕷️</div><div id="loading-t">Loading…</div></div>
+
+<script>
+  // the web behind the menu buttons: spokes, and rings that sag between them; the buttons sit where the threads meet
+  (function () {
+    const g = document.getElementById('web-lines'), N = 7, rings = [30, 46, 62, 78, 94];
+    const ang = (i) => -Math.PI / 2 + (i / N) * Math.PI * 2;
+    let h = '';
+    for (let i = 0; i < N; i++) h += `<line x1="0" y1="0" x2="${(Math.cos(ang(i)) * 100).toFixed(1)}" y2="${(Math.sin(ang(i)) * 100).toFixed(1)}" stroke-width=".9"/>`;
+    for (const r of rings) {
+      let d = '';
+      for (let i = 0; i <= N; i++) {
+        const a = ang(i % N), x = Math.cos(a) * r, y = Math.sin(a) * r;
+        if (!i) d += `M${x.toFixed(1)} ${y.toFixed(1)}`;
+        else { const m = (ang(i - 1) + ang(i)) / 2, s = r * 0.88; d += ` Q${(Math.cos(m) * s).toFixed(1)} ${(Math.sin(m) * s).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`; }
+      }
+      h += `<path d="${d}"/>`;
+    }
+    g.innerHTML = h;
+    ['node-rooms', 'node-quests', 'node-gift', 'node-shop', 'node-awards', 'node-board', 'node-settings'].forEach((id, i) => {
+      const el = document.getElementById(id), r = 0.385;
+      el.style.left = (50 + Math.cos(ang(i)) * r * 100) + '%';
+      el.style.top = (50 + Math.sin(ang(i)) * r * 100) + '%';
+    });
+  })();
+</script>
+<!-- main.js is a classic script that loads Three.js with import(), so the page also runs when opened from disk -->
+<script src="strings.js"></script>
+<script src="deal.js"></script>
+<script src="deal-list.js"></script>
+<script src="levels.js"></script>
+<script src="main.js"></script>
+<!-- hub progress, leaderboards and ads (only on the site: absolute paths) -->
+<!-- about:start -->
+<section class="game-about game-about--below">
+  <h2 data-i18n="t_game_neon_spider_solitaire">Neon Spider Solitaire</h2>
+  <p data-i18n="about_neon_spider_solitaire_intro">Neon Spider Solitaire is a free 3D Spider Solitaire game with two decks on a candlelit table in a haunted manor. Every 1- and 2-suit deal can be won. Play the 90-deal Manor Tour through 6 rooms, Classic games with 1, 2 or 4 suits, or the Daily Web in your browser on a computer, phone or tablet.</p>
+  <h3 data-i18n="about_h_how">How to play</h3>
+  <p data-i18n="about_neon_spider_solitaire_how">Build the columns down, one rank at a time: a 6 goes on any 7. Cards of one suit in order move together. Build a full run from King to Ace in one suit and it leaves the table. Clear all eight runs to win. When you run out of moves, deal a new row from the stock, but only when no column is empty. Each Manor Tour deal gives 1 star for winning and 2 more for its goals: few moves, a fast time or no undo.</p>
+  <h3 data-i18n="about_h_controls">Controls</h3>
+  <p data-i18n="about_neon_spider_solitaire_controls">Tap a card to move it and the cards below it to the best column, or drag them with the mouse or your finger. Tap the stock or the deal button to deal a new row. Keys: Space deals, H gives a hint, Ctrl+Z undoes, and P or Esc pauses.</p>
+  <h3 data-i18n="about_h_tips">Tips</h3>
+  <p data-i18n="about_neon_spider_solitaire_tips">Turn over the face-down cards first. Build in one suit whenever you can, because only runs of one suit move together. Keep an empty column for as long as you can: it is the best tool in the game. Start with 1 suit, then try 2 suits and the 4-suit rooms of the cellar and the crypt.</p>
+</section>
+<!-- about:end -->
+<script src="/js/neon-progress.js"></script>
+<script src="/js/ads.js"></script>
+</body>
+</html>

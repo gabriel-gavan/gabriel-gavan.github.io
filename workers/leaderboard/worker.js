@@ -59,6 +59,10 @@ const GAMES = {
   "neon-chess-daily": { min: 3, max: 3600, lower: true }, // seconds to solve today's Daily Puzzle (+15 s per wrong try, +30 s per hint)
   "neon-darts": { min: 9, max: 999, lower: true }, // fewest darts to win a 501 leg against the computer
   "neon-darts-daily": { min: 5, max: 60, lower: true }, // darts for today's 5 Daily Checkouts (12 per missed checkout)
+  "neon-spider-solitaire": { min: 1, max: 1000000, lower: false }, // games won (all time)
+  "neon-spider-solitaire-daily": { min: 40, max: 5000, lower: true }, // fewest moves to win today's Daily Web (same 2-suit deal for everyone)
+  "neon-freecell": { min: 1, max: 1000000, lower: false }, // games won (all time)
+  "neon-freecell-daily": { min: 30, max: 5000, lower: true }, // fewest moves to win today's Daily Voyage (same deal for everyone)
   "neondash":        { min: 1, max: 10000000, lower: false }, // Neon Dash (Soldier Runner) score
   "neon-runner-rush": { min: 1, max: 10000000, lower: false },
   "survivor-arena":  { min: 1, max: 10000000, lower: false },

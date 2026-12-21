@@ -1,0 +1,27 @@
+Neon Spider Solitaire - credits
+
+3D models
+- "Low Poly Spider" by cptx032, OpenGameArt - CC BY 3.0
+  https://opengameart.org/content/low-poly-spider
+  https://creativecommons.org/licenses/by/3.0/
+  Changed: ground plane removed, new material, centred and resized by scripts/nsp_spider_blender.py,
+  then bundled into models/manor.glb by scripts/pack_models.py.
+- "Round Wooden Table 01" by Poly Haven - CC0 1.0 (public domain)
+  https://polyhaven.com/a/round_wooden_table_01
+- Dungeon Pack by Kay Lousberg (KayKit) - CC0 1.0
+  https://kaylousberg.com
+  Candles, bottles, coins, keys, barrels, pillars, torches, walls and floor tiles of the rooms.
+
+Cards
+- Playing Cards Pack by Kenney - CC0 1.0
+  https://www.kenney.nl
+  Arranged into models/cards.png by scripts/pack_models.py.
+
+Rooms (HDRI backgrounds), Poly Haven - CC0 1.0, 1k versions
+- reading_room, ballroom, fireplace, wooden_lounge
+  https://polyhaven.com/hdris
+
+Code, deals, sounds and music
+- Written for this game. The deals were picked by scripts/spider_deals.js: the 1- and 2-suit deals
+  were all won by its solver; the 4-suit deals are ranked by how far it got.
+- Three.js (MIT) is loaded from the jsDelivr CDN.

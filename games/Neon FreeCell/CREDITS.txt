@@ -1,0 +1,29 @@
+Neon FreeCell - credits
+
+3D models
+- Parrots, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), from Poly Pizza:
+  - "Parrot" by Poly by Google - https://poly.pizza/m/dfNjMLtO0pd (Scarlet)
+  - "Parrot" by Poly by Google - https://poly.pizza/m/35EeLqGHH1y (Macaw)
+  - "Macaw" by Poly by Google - https://poly.pizza/m/frVFwZAW6z3 (Blue Macaw)
+  - "Parrot" by jeremy - https://poly.pizza/m/3zS1cxISN0E (Green Polly)
+  Changed: rebuilt, resized, materials converted and textures compressed, then bundled into
+  models/voyage.glb by scripts/pack_models.py.
+- Pirate Kit by Kenney - CC0 1.0
+  https://www.kenney.nl
+  Cannons, barrels, crates, chest, mast, ships, islands, towers, palms and the other port pieces.
+
+Cards
+- Playing Cards Pack by Kenney - CC0 1.0
+  https://www.kenney.nl
+  Arranged into models/cards.png by scripts/pack_models.py.
+
+Textures and skies, Poly Haven - CC0 1.0, 1k versions
+- wood_floor_deck (the ship's deck) - https://polyhaven.com/a/wood_floor_deck
+- qwantani_sunrise, qwantani_mid_morning, kloofendal_48d_partly_cloudy, kloofendal_overcast,
+  qwantani_sunset and qwantani_moonrise (pure-sky versions) - https://polyhaven.com/hdris
+
+Code, deals, sounds and music
+- Written for this game. Deal numbers use the classic numbered FreeCell shuffle. The Voyage
+  deals were picked by scripts/freecell_deals.js: every one was won by its solver with the
+  number of free cells its port allows (4, 3 or 2).
+- Three.js (MIT) is loaded from the jsDelivr CDN.
