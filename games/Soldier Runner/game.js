@@ -43,6 +43,7 @@ export default function initGame(
     let sJump, sHit, sPower;
 	let coins = 0;
 	const COIN_POINTS = 10; // each coin adds to the score
+	const MAX_EXTRA_DIFFICULTY = 2; // difficulty tops out at 1 + 2 = 3 (road speed 0.75 per tick)
 	const TICK = 1 / 60; // the game logic was tuned for 60 steps a second
 	let tickAcc = 0;
     let coinRotationSpeed = 0.08;
@@ -1101,7 +1102,11 @@ export default function initGame(
 
 			
 			const dx = Math.abs(obs.position.x - player.position.x);
-			const dz = Math.abs(obs.position.z - player.position.z);
+			// z gap to the player over the whole step the obstacle just moved (prevZ -> z), so a fast obstacle
+			// can't jump over the hit box between two ticks
+			const prevZ = obs.position.z - speed;
+			const pz = player.position.z;
+			const dz = pz < prevZ ? prevZ - pz : pz > obs.position.z ? pz - obs.position.z : 0;
 			
 			// FALLING CHUNKS
 			if (obs.userData?.type === "fallChunk") {
@@ -1137,9 +1142,6 @@ export default function initGame(
 			}
 			// GAP (ROAD HOLE) COLLISION
 			if (obs.userData?.type === "hole") {
-				const dx = Math.abs(obs.position.x - player.position.x);
-				const dz = Math.abs(obs.position.z - player.position.z);
-
 				const holeWidth = 1.2;
 				const holeLength = 1.2;
 
@@ -1153,8 +1155,8 @@ export default function initGame(
 
 				continue;
 			}
-			// CLEANUP BEFORE COLLISION CHECK
-			if (obs.position.z > player.position.z + 1.5) {
+			// CLEANUP BEFORE COLLISION CHECK (only once it was already behind the player before this step)
+			if (prevZ > player.position.z + 1.5) {
 				scene.remove(obs);
 				obstacles.splice(i, 1);
 				continue;
@@ -1326,7 +1328,10 @@ export default function initGame(
 		// --- PROGRESSION ---
 		distance += TICK * 10 * difficulty;
 		score = Math.floor(distance * 2) + coins * COIN_POINTS;
-		difficulty = 1 + distance / 500;
+		// Ramps up like before at the start (1 + distance / 500) but levels off at 3x. It used to grow without
+		// limit: distance grew with speed and speed with distance, so after ~1 km obstacles moved more than a
+		// hit box per tick, passed through the player and the run never ended.
+		difficulty = 1 + MAX_EXTRA_DIFFICULTY * (1 - Math.exp(-distance / (500 * MAX_EXTRA_DIFFICULTY)));
 
 		// --- PLAYER FORWARD MOVEMENT (safe) ---
 		const speed = 0.25 * difficulty;

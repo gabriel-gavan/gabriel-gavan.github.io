@@ -1,0 +1,14 @@
+Nebular Hyper-Lane
+==================
+
+Game, code and art: Navula LLC, submitted to Neon Mini Game Hub through the submit page
+(submission 7fa63d81-82a5-4638-a482-378c8c12cd4b, received 2026-12-17).
+It is a browser demo of their Android game NEBULAR: Dreadnought Battles
+(Google Play: com.navula.nebular).
+
+Hub changes (2026-12-21):
+- texts moved to strings.js and lang/*.json (12 languages);
+- running out of time against the boss is no longer counted as a win;
+- fleet power goes to the hub's best score, stars and the "nebular-hyper-lane" leaderboard;
+- store promotion trimmed to one credit line (QR code and repeated store lines removed);
+- hub scripts (progress, leaderboard, ads) and the About text added.

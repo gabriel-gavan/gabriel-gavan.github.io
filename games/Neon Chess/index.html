@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Neon Chess - Free 3D Chess vs Computer or a Friend, with Puzzles</title>
+<meta name="description" content="Free 3D chess: play the computer at six levels, climb a ladder of six opponents in their own rooms, solve 100 mate-in-1, 2 and 3 puzzles and a Daily Puzzle, or play a friend on the same computer or phone.">
+<meta name="theme-color" content="#1a1410">
+<style>
+  :root { --ink: #1d2340; --paper: #f7f1e3; --line: rgba(29, 35, 64, .16); --cyan: #22e6ff; --pink: #ff4fd8; --gold: #ffd34d; --green: #6bff9e; --red: #ff5c7a;
+    --panel: rgba(16, 14, 30, .9); --pl: rgba(160, 200, 255, .26); }
+  * { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #1a1410; color: #f2f4ff;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  #game { position: fixed; inset: 0; touch-action: none; }
+  #game canvas { display: block; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+  .hidden { display: none !important; }
+  .overlay { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--pl); font-weight: 800; font-size: 15px; }
+  .coin { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff6b0, #ffc21a 55%, #c98400); box-shadow: 0 0 8px rgba(255, 200, 40, .7); vertical-align: -2px; }
+  .btn { padding: 12px 24px; border-radius: 14px; font-weight: 900; font-size: 17px; color: #10142a; background: linear-gradient(180deg, #fff3c4, #ffd34d); box-shadow: 0 5px 0 #a97f12, 0 8px 22px rgba(255, 211, 77, .35); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #a97f12; }
+  .btn.cyan { background: linear-gradient(180deg, #a9f8ff, #22c8ef); box-shadow: 0 5px 0 #0a7fb0, 0 8px 22px rgba(25, 200, 255, .35); }
+  .btn.ghost { color: #f2f4ff; background: rgba(255, 255, 255, .08); border: 1px solid var(--pl); box-shadow: none; }
+
+  /* ---------- in game ---------- */
+  #hud { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+  #hud > * { pointer-events: auto; }
+  .who { position: fixed; left: 12px; display: flex; align-items: center; gap: 10px; padding: 7px 14px 7px 7px; border-radius: 16px; background: var(--panel); border: 1px solid var(--pl);
+    min-width: 200px; max-width: min(360px, 60vw); transition: box-shadow .2s, border-color .2s; }
+  .who.turn { border-color: var(--gold); box-shadow: 0 0 18px rgba(255, 211, 77, .45); }
+  #who-top { top: 10px; } #who-bot { bottom: 10px; }
+  .who .av { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; background: #2a2540; flex: none; box-shadow: inset 0 0 0 2px var(--c, #555); }
+  .who b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .who small { display: block; font-size: 12px; opacity: .75; }
+  .who .caps { font-size: 16px; letter-spacing: -2px; min-height: 18px; white-space: nowrap; overflow: hidden; }
+  .who .caps i { font-style: normal; font-size: 12px; letter-spacing: 0; opacity: .8; margin-left: 6px; }
+  .who .think { display: none; font-size: 12px; color: var(--gold); }
+  .who.thinking .think { display: block; }
+  #tools { position: fixed; right: 12px; bottom: 10px; display: flex; gap: 8px; }
+  .tool { width: 50px; height: 50px; border-radius: 15px; background: var(--panel); border: 1px solid var(--pl); font-size: 21px; position: relative; display: flex; align-items: center; justify-content: center; }
+  .tool small { position: absolute; bottom: -2px; left: 0; right: 0; font-size: 9px; font-weight: 800; opacity: .75; }
+  .tool:disabled { opacity: .35; }
+  #topright { position: fixed; right: 12px; top: 10px; display: flex; gap: 8px; align-items: center; }
+  #clock { font-weight: 900; font-variant-numeric: tabular-nums; }
+  #moves { position: fixed; right: 12px; top: 64px; max-height: min(420px, calc(100vh - 150px)); width: 190px; overflow-y: auto; padding: 10px 12px; border-radius: 16px; background: var(--panel); border: 1px solid var(--pl);
+    font: 600 13px/1.65 ui-monospace, Consolas, monospace; }
+  #moves .mv { display: grid; grid-template-columns: 28px 1fr 1fr; }
+  #moves .mv span:first-child { opacity: .5; }
+  #moves .last { color: var(--gold); }
+  #banner { position: fixed; top: 74px; left: 50%; transform: translateX(-50%); z-index: 6; padding: 8px 18px; border-radius: 14px; font-weight: 900; font-size: 16px;
+    background: rgba(16, 14, 30, .92); border: 1px solid var(--gold); color: var(--gold); pointer-events: none; text-align: center; max-width: 90vw; }
+  #promo { z-index: 14; background: rgba(6, 4, 14, .6); }
+  #promo .box { text-align: center; }
+  #promo .pick { display: flex; gap: 10px; justify-content: center; }
+  #promo .pick button { width: 74px; height: 84px; border-radius: 16px; font-size: 48px; background: var(--paper); color: var(--ink); box-shadow: 0 4px 0 #b9ab8a; }
+
+  /* ---------- the menu: a tournament scoresheet on a clipboard, the board in play behind it (this game only) ---------- */
+  #menu { display: block; padding: 12px; pointer-events: none; }
+  #menu > * { pointer-events: auto; }
+  #topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; position: relative; z-index: 2; }
+  #topbar .group { display: flex; gap: 8px; align-items: center; }
+  .iconbtn { width: 42px; height: 42px; border-radius: 13px; background: var(--panel); border: 1px solid var(--pl); font-size: 19px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; }
+  #lvlpill { flex-direction: column; align-items: stretch; gap: 5px; min-width: 128px; }
+  #lvlpill > div:first-child { white-space: nowrap; line-height: 1.25; }
+  .xpbar { height: 6px; border-radius: 3px; background: rgba(0, 0, 0, .5); overflow: hidden; }
+  .xpbar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--pink)); }
+  #board-clip { position: absolute; left: 22px; top: 66px; width: 400px; max-height: calc(100vh - 86px); display: flex; flex-direction: column; }
+  #clip-top { height: 34px; margin: 0 auto -14px; width: 150px; border-radius: 10px 10px 6px 6px; background: linear-gradient(180deg, #d8dde6, #8d95a3); box-shadow: 0 3px 6px rgba(0, 0, 0, .4), inset 0 2px 0 #fff;
+    position: relative; z-index: 2; }
+  #clip-top::after { content: ""; position: absolute; left: 50%; top: 9px; width: 46px; height: 10px; margin-left: -23px; border-radius: 6px; background: #4a5160; }
+  #sheet { position: relative; background: var(--paper); color: var(--ink); border-radius: 6px; padding: 22px 18px 14px; overflow-y: auto;
+    box-shadow: 0 0 0 10px #6b4a2e, 0 0 0 12px #3f2a18, 0 20px 50px rgba(0, 0, 0, .6);
+    background-image: repeating-linear-gradient(180deg, transparent 0 33px, var(--line) 33px 34px); }
+  #sheet h1 { margin: 0; font: 900 30px/1 Georgia, "Times New Roman", serif; letter-spacing: 2px; display: flex; align-items: baseline; gap: 10px; }
+  #sheet h1 .neon { font: 900 13px/1 "Segoe UI", sans-serif; letter-spacing: 4px; color: #fff; background: #1d2340; padding: 4px 7px 3px; border-radius: 4px; box-shadow: 0 0 10px rgba(255, 79, 216, .6); }
+  #sheet .meta { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 2px 8px; font-size: 12px; margin: 10px 0 8px; align-items: end; }
+  #sheet .meta span { opacity: .6; }
+  #sheet .meta b { border-bottom: 1px solid var(--ink); font: italic 700 14px/1.2 "Segoe Script", "Comic Sans MS", cursive; color: #2b48b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rowh { display: grid; grid-template-columns: 30px 1fr 1fr; font-size: 11px; font-weight: 800; opacity: .55; letter-spacing: 1px; border-bottom: 2px solid var(--ink); padding-bottom: 3px; }
+  .srow { display: grid; grid-template-columns: 30px 1fr; align-items: center; width: 100%; text-align: left; min-height: 52px; border-bottom: 1px solid var(--line); color: var(--ink); padding: 4px 0; }
+  .srow .no { font: 900 18px Georgia, serif; opacity: .55; }
+  .srow .cell { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 10px; transition: background .15s; }
+  .srow:hover .cell { background: rgba(29, 35, 64, .07); }
+  .srow .pc { font-size: 30px; line-height: 1; width: 34px; text-align: center; }
+  .srow b { display: block; font-size: 17px; }
+  .srow small { display: block; font-size: 12px; opacity: .7; }
+  .srow.main .cell { background: #1d2340; color: #fff; box-shadow: 0 4px 0 #0b0e1e, 0 0 18px rgba(255, 211, 77, .35); }
+  .srow.main .pc { color: var(--gold); text-shadow: 0 0 10px rgba(255, 211, 77, .7); }
+  .srow .tag { margin-left: auto; font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 8px; background: var(--red); color: #fff; }
+  #pieces-nav { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 12px; }
+  .pnav { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0 5px; border-radius: 10px; color: var(--ink); background: rgba(29, 35, 64, .06); border: 1px solid var(--line); font-size: 11px; font-weight: 800; }
+  .pnav .g { font-size: 26px; line-height: 1; }
+  .pnav .dot { position: absolute; }
+  .pnav { position: relative; }
+  .pnav .badge { position: absolute; top: -5px; right: -3px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--red); color: #fff; font-size: 11px; line-height: 18px; }
+  #sheet .sig { display: flex; justify-content: space-between; font-size: 11px; margin-top: 10px; opacity: .6; }
+  /* the next opponent: a photo pinned to the clipboard */
+  #polaroid { position: absolute; left: 440px; top: 86px; width: 170px; padding: 10px 10px 12px; background: #fff; color: var(--ink); border-radius: 3px; transform: rotate(4deg);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .5); text-align: center; }
+  #polaroid::before { content: ""; position: absolute; top: -9px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff9ab0, #d0244a); box-shadow: 0 2px 4px rgba(0, 0, 0, .4); }
+  #polaroid .ph { height: 120px; border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 70px; background: radial-gradient(circle at 50% 40%, var(--c), #1d2340 75%); }
+  #polaroid b { display: block; font: italic 700 18px "Segoe Script", "Comic Sans MS", cursive; margin-top: 6px; }
+  #polaroid small { display: block; font-size: 11px; opacity: .7; }
+  #polaroid .lvl { color: #c99a00; letter-spacing: 1px; font-size: 13px; }
+  /* gift and quests: a chess clock */
+  #chessclock { position: absolute; right: 18px; bottom: 16px; width: 300px; padding: 26px 12px 12px; border-radius: 16px 16px 12px 12px; background: linear-gradient(180deg, #4a2e1a, #2a180c);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .55), inset 0 2px 0 rgba(255, 255, 255, .15); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #chessclock::before, #chessclock::after { content: ""; position: absolute; top: -10px; width: 46px; height: 14px; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, #f0f0f0, #9aa); }
+  #chessclock::before { left: 52px; } #chessclock::after { right: 52px; top: -6px; }
+  .face { position: relative; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #fffdf6, #e8e0cc 70%, #b9ae92); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 0 5px #20140a, inset 0 0 0 7px #c9a25a; text-align: center; padding: 14px; }
+  .face b { font-size: 13px; } .face small { font-size: 11px; opacity: .75; }
+  .face .flag { position: absolute; top: 18%; right: 22%; width: 10px; height: 14px; background: var(--red); clip-path: polygon(0 0, 100% 30%, 0 60%); }
+  .face .em { font-size: 24px; }
+  #credits { position: absolute; right: 14px; top: 62px; font-size: 10px; max-width: 300px; text-align: right; color: #fff; text-shadow: 0 1px 2px #000; opacity: .75; }
+
+  /* panels */
+  #panel { z-index: 13; background: rgba(6, 4, 14, .66); }
+  .box { width: min(600px, 94vw); max-height: 88vh; overflow: auto; padding: 18px; border-radius: 22px; background: linear-gradient(180deg, rgba(36, 30, 60, .98), rgba(16, 12, 30, .98));
+    border: 1px solid var(--pl); box-shadow: 0 0 40px rgba(255, 211, 77, .15); position: relative; }
+  .box h2 { margin: 0 0 12px; font-size: 22px; text-align: center; }
+  .box h3 { margin: 14px 0 8px; font-size: 15px; }
+  .box .x { position: absolute; right: 12px; top: 10px; width: 36px; height: 36px; border-radius: 12px; font-size: 22px; background: rgba(255, 255, 255, .08); }
+  .row { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, .05); margin-bottom: 8px; }
+  .row .grow { flex: 1; } .row small { display: block; opacity: .7; font-size: 12px; }
+  .bar { height: 7px; border-radius: 4px; background: rgba(0, 0, 0, .4); overflow: hidden; margin-top: 5px; }
+  .bar i { display: block; height: 100%; background: var(--green); }
+  .mini { padding: 7px 12px; border-radius: 11px; font-weight: 900; font-size: 13px; background: var(--gold); color: #1a1430; }
+  .mini.done { background: rgba(255, 255, 255, .12); color: #9fb; }
+  .tabs, .chap { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .tabs button, .chap button { padding: 7px 12px; border-radius: 12px; background: rgba(255, 255, 255, .07); font-weight: 800; font-size: 13px; }
+  .tabs button.on { background: var(--gold); color: #1a1430; }
+  .chap button.on { background: var(--pink); }
+  .chap button.locked { opacity: .4; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 10px; }
+  .item { padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 2px solid transparent; text-align: center; font-size: 13px; font-weight: 800; }
+  .item.on { border-color: var(--green); }
+  .item .sw { height: 52px; border-radius: 10px; margin-bottom: 6px; display: flex; justify-content: center; align-items: center; gap: 4px; background: rgba(0, 0, 0, .3); font-size: 30px; }
+  .item .sw.room { background-size: cover; background-position: center; }
+  .levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .lv { position: relative; aspect-ratio: 1; border-radius: 12px; background: rgba(255, 255, 255, .08); font-weight: 900; font-size: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .lv small { position: absolute; bottom: 4px; font-size: 11px; color: var(--gold); letter-spacing: 1px; }
+  .lv .sub { position: absolute; top: 4px; font-size: 10px; opacity: .7; font-weight: 700; }
+  .lv.next { background: linear-gradient(180deg, rgba(255, 211, 77, .4), rgba(255, 150, 40, .2)); box-shadow: inset 0 0 0 2px var(--gold); }
+  .lv.solved { background: rgba(107, 255, 158, .12); } .lv.locked { opacity: .35; }
+  .opp { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, .05); margin-bottom: 12px; }
+  .opp .av { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 34px; background: radial-gradient(circle, var(--c), #1d2340 80%); flex: none; }
+  .set { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, .05); margin-bottom: 8px; font-weight: 800; gap: 10px; }
+  .toggle { min-width: 70px; padding: 7px 12px; border-radius: 11px; font-weight: 900; background: rgba(255, 255, 255, .12); }
+  .toggle.on { background: var(--green); color: #052; }
+  .choice { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .choice button { padding: 8px 12px; border-radius: 11px; background: rgba(255, 255, 255, .08); font-weight: 800; font-size: 13px; }
+  .choice button.on { background: var(--gold); color: #1a1430; }
+
+  #result { z-index: 12; background: radial-gradient(circle at 50% 40%, rgba(40, 24, 10, .45), rgba(8, 4, 14, .88)); text-align: center; padding: 12px 12px min(140px, 22vh); overflow-y: auto; justify-content: safe center; }
+  #result .label { font-size: clamp(30px, 6vw, 50px); font-weight: 900; margin: 0; }
+  #result .label.win { color: var(--green); text-shadow: 0 0 24px rgba(107, 255, 158, .6); }
+  #result .label.lose { color: var(--red); }
+  #r-why { font-weight: 700; opacity: .8; margin: 4px 0; }
+  #stars { display: flex; gap: 8px; justify-content: center; margin: 6px 0; font-size: 54px; }
+  #stars span { color: rgba(255, 255, 255, .15); transform: scale(.4); opacity: 0; animation: star .5s ease-out forwards; }
+  #stars span.on { color: var(--gold); text-shadow: 0 0 22px rgba(255, 211, 77, .9); }
+  @keyframes star { to { transform: scale(1); opacity: 1; } }
+  #r-score { font-size: 40px; font-weight: 900; }
+  #r-best { font-weight: 800; color: var(--gold); min-height: 20px; }
+  #rewards { display: flex; gap: 14px; justify-content: center; margin: 10px 0; }
+  #rewards .rw { padding: 8px 16px; border-radius: 14px; background: rgba(255, 255, 255, .08); font-weight: 900; font-size: 20px; display: flex; gap: 8px; align-items: center; }
+  #r-lines { font-size: 14px; line-height: 1.6; max-width: 92vw; margin: 4px auto 12px; }
+  #r-lines:not(:empty) { padding: 8px 14px; border-radius: 12px; background: rgba(0, 0, 0, .35); display: inline-block; }
+  #result .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  #toasts { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 15; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+  .toast { padding: 10px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--gold); font-weight: 800; font-size: 14px; animation: toast 3.2s forwards; }
+  @keyframes toast { 0% { opacity: 0; transform: translateY(-10px); } 10%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  #loading { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; background: #1a1410; font-weight: 800; }
+  #loading .spin { font-size: 46px; animation: hop 1s infinite ease-in-out; }
+  @keyframes hop { 50% { transform: translateY(-14px) rotate(-12deg); } }
+
+  /* The hub banner from /js/ads.js is added at the end of <body>: below the screen, with the about text after it. */
+  #game-ad { position: absolute !important; left: 0; right: 0; top: 100vh; margin: 24px auto !important; }
+  body .game-about--below { top: calc(100vh + 160px); }
+  .game-about, .game-about * { -webkit-user-select: text; user-select: text; }
+
+  @media (max-width: 900px) {
+    #moves { display: none; }
+    #polaroid { display: none; }
+  }
+  @media (max-width: 760px), (max-height: 560px) {
+    #board-clip { left: 50%; transform: translateX(-50%); width: min(420px, calc(100vw - 36px)); top: 60px; max-height: calc(100vh - 210px); }
+    #chessclock { left: 50%; right: auto; transform: translateX(-50%); width: min(300px, 86vw); bottom: 12px; padding: 18px 10px 8px; grid-template-columns: 1fr 1fr; }
+    .face { aspect-ratio: auto; border-radius: 40px; min-height: 64px; padding: 8px; }
+    .face .flag { display: none; }
+    #credits { display: none; }
+    #sheet { padding: 16px 12px 10px; }
+    #sheet .meta { display: none; }
+    .srow { min-height: 44px; }
+    .srow .pc { font-size: 24px; }
+    .srow b { font-size: 15px; }
+    .who { min-width: 0; max-width: calc(100vw - 150px); padding: 5px 10px 5px 5px; }
+    .who .av { width: 34px; height: 34px; font-size: 20px; }
+    #tools { right: 8px; bottom: 8px; gap: 6px; }
+    .tool { width: 44px; height: 44px; font-size: 18px; }
+    #who-bot { bottom: 62px; }
+  }
+  @media (max-height: 560px) and (min-width: 761px) {
+    #chessclock { display: none; }
+  }
+</style>
+<script src="/js/game-i18n.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<!-- about-css --><link rel="stylesheet" href="/css/game-about.css"><!-- /about-css -->
+<!-- seo:start -->
+<link rel="canonical" href="https://neonminigamehub.com/games/Neon%20Chess/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neon Mini Game Hub">
+<meta property="og:title" content="Neon Chess – Play Free Online | Neon Mini Game Hub">
+<meta property="og:description" content="3D chess with real chess sets on a wooden table: play the computer at six levels from Beginner to Master, climb a ladder of six opponents who each play in their own room, solve 100 mate-in-1, 2 and 3 puzzles, race the clock in the Daily Puzzle or play a friend on the same device. Hints, take-backs, a move list, a shop of piece sets and rooms, quests and awards.">
+<meta property="og:url" content="https://neonminigamehub.com/games/Neon%20Chess/index.html">
+<meta property="og:image" content="https://neonminigamehub.com/images/og/neon-chess.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Neon Chess – Play Free Online | Neon Mini Game Hub">
+<meta name="twitter:description" content="3D chess with real chess sets on a wooden table: play the computer at six levels from Beginner to Master, climb a ladder of six opponents who each play in their own room, solve 100 mate-in-1, 2 and 3 puzzles, race the clock in the Daily Puzzle or play a friend on the same device. Hints, take-backs, a move list, a shop of piece sets and rooms, quests and awards.">
+<meta name="twitter:image" content="https://neonminigamehub.com/images/og/neon-chess.jpg">
+<!-- seo:end -->
+</head>
+<body>
+<div id="game"></div>
+
+<div id="hud" class="hidden">
+  <div class="who" id="who-top"><div class="av" id="top-av"></div><div><b id="top-name"></b><small id="top-sub"></small><div class="caps" id="top-caps"></div><small class="think" id="top-think"></small></div></div>
+  <div class="who" id="who-bot"><div class="av" id="bot-av"></div><div><b id="bot-name"></b><small id="bot-sub"></small><div class="caps" id="bot-caps"></div><small class="think" id="bot-think"></small></div></div>
+  <div id="topright"><div class="pill hidden" id="clock-pill">⏱ <span id="clock">0:00</span></div><button class="iconbtn" id="home-btn" aria-label="Main menu">🏠</button></div>
+  <div id="moves"></div>
+  <div id="tools">
+    <button class="tool" id="t-undo" aria-label="Take back">↶<small id="t-undo-t"></small></button>
+    <button class="tool" id="t-hint" aria-label="Hint">💡<small id="t-hint-t"></small></button>
+    <button class="tool" id="t-flip" aria-label="Turn the board">🔄<small id="t-flip-t"></small></button>
+    <button class="tool" id="t-resign" aria-label="Resign">🏳️<small id="t-resign-t"></small></button>
+  </div>
+</div>
+<div id="banner" class="hidden"></div>
+
+<div id="menu" class="overlay hidden">
+  <div id="topbar">
+    <div class="group">
+      <a class="iconbtn" id="hub-btn" href="/" aria-label="All games">🏠</a>
+      <div class="pill" id="lvlpill"><div><span id="m-level"></span> <small id="m-xp" style="opacity:.7;font-size:11px"></small></div><div class="xpbar"><i id="m-xpbar"></i></div></div>
+      <div class="pill">⭐ <span id="m-stars">0</span></div>
+    </div>
+    <div class="group">
+      <div class="pill"><span class="coin"></span><span id="m-coins">0</span></div>
+      <button class="iconbtn" id="settings-btn" aria-label="Settings">⚙</button>
+    </div>
+  </div>
+  <div id="board-clip">
+    <div id="clip-top"></div>
+    <div id="sheet">
+      <h1 aria-label="Neon Chess"><span class="neon">NEON</span>CHESS</h1>
+      <div class="meta"><span id="meta-event-l"></span><b id="meta-event"></b><span id="meta-round-l"></span><b id="meta-round"></b><span id="meta-white-l"></span><b id="meta-white"></b><span id="meta-black-l"></span><b id="meta-black"></b></div>
+      <div class="rowh"><span>#</span><span id="rowh-a"></span><span id="rowh-b"></span></div>
+      <button class="srow main" id="playbtn"><span class="no">1.</span><span class="cell"><span class="pc">♚</span><span><b id="play-t"></b><small id="play-s"></small></span></span></button>
+      <button class="srow" id="puzzle-btn"><span class="no">2.</span><span class="cell"><span class="pc">♞</span><span><b id="puzzle-t"></b><small id="puzzle-s"></small></span></span></button>
+      <button class="srow" id="quick-btn"><span class="no">3.</span><span class="cell"><span class="pc">♝</span><span><b id="quick-t"></b><small id="quick-s"></small></span></span></button>
+      <button class="srow" id="friend-btn"><span class="no">4.</span><span class="cell"><span class="pc">♟</span><span><b id="friend-t"></b><small id="friend-s"></small></span></span></button>
+      <button class="srow" id="daily-btn"><span class="no">5.</span><span class="cell"><span class="pc">♛</span><span><b id="daily-t"></b><small id="daily-s"></small></span><span class="tag hidden" id="daily-new"></span></span></button>
+      <div id="pieces-nav">
+        <button class="pnav" id="nav-levels"><span class="g">♜</span><span id="nav-levels-t"></span></button>
+        <button class="pnav" id="nav-quests"><span class="g">♟</span><span id="nav-quests-t"></span><span class="badge hidden" id="nav-quests-n"></span></button>
+        <button class="pnav" id="nav-shop"><span class="g">♕</span><span id="nav-shop-t"></span></button>
+        <button class="pnav" id="nav-awards"><span class="g">♔</span><span id="nav-awards-t"></span></button>
+        <button class="pnav" id="nav-board"><span class="g">♗</span><span id="nav-board-t"></span></button>
+        <button class="pnav" id="nav-settings"><span class="g">♘</span><span id="nav-settings-t"></span></button>
+      </div>
+      <div class="sig"><span id="sig-a"></span><span id="sig-b"></span></div>
+    </div>
+  </div>
+  <div id="polaroid"><div class="ph" id="pol-ph"></div><b id="pol-name"></b><small class="lvl" id="pol-lvl"></small><small id="pol-sub"></small></div>
+  <div id="chessclock">
+    <button class="face" id="c-gift"><span class="flag"></span><span class="em">🎁</span><b id="c-gift-t"></b><small id="c-gift-s"></small></button>
+    <button class="face" id="c-quests"><span class="em">📋</span><b id="c-quests-t"></b><small id="c-quests-s"></small></button>
+  </div>
+  <div id="credits"></div>
+</div>
+
+<div id="panel" class="overlay hidden"><div class="box"><button class="x" id="panel-x" aria-label="Close">×</button><div id="panel-body"></div></div></div>
+<div id="promo" class="overlay hidden"><div class="box" style="width:auto"><h2 id="promo-t"></h2><div class="pick" id="promo-pick"></div></div></div>
+
+<div id="result" class="overlay hidden">
+  <p class="label" id="r-label"></p>
+  <div id="r-why"></div>
+  <div id="stars"></div>
+  <div id="r-score"></div>
+  <div id="r-best"></div>
+  <div id="rewards"><div class="rw"><span class="coin"></span><span id="r-coins">+0</span></div><div class="rw">XP <span id="r-xp">+0</span></div></div>
+  <div><div id="r-lines"></div></div>
+  <div class="btns">
+    <button class="btn" id="r-next"></button>
+    <button class="btn cyan" id="r-again"></button>
+    <button class="btn ghost" id="r-view"></button>
+    <button class="btn ghost" id="r-board" title="Leaderboard">🏆</button>
+    <button class="btn ghost" id="r-menu"></button>
+  </div>
+</div>
+
+<div id="toasts"></div>
+<div id="loading"><div class="spin">♞</div><div id="loading-t">Loading…</div></div>
+
+<!-- main.js is a classic script that loads Three.js with import(), so the page also runs when opened from disk -->
+<script src="strings.js"></script>
+<script src="chess.js"></script>
+<script src="levels.js"></script>
+<script src="puzzles.js"></script>
+<script src="main.js"></script>
+<!-- hub progress, leaderboards and ads (only on the site: absolute paths) -->
+<!-- about:start -->
+<section class="game-about game-about--below">
+  <h2 data-i18n="t_game_neon_chess">Neon Chess</h2>
+  <p data-i18n="about_neon_chess_intro">Neon Chess is a free 3D chess game with real chess sets on a wooden table. Play the computer at six levels from Beginner to Master, climb a ladder of six opponents who each play in their own room, solve 100 mate puzzles, race the clock in the Daily Puzzle or play a friend on the same computer, phone or tablet.</p>
+  <h3 data-i18n="about_h_how">How to play</h3>
+  <p data-i18n="about_neon_chess_how">The rules are the normal rules of chess, with castling, en passant, promotion and draws by stalemate, threefold repetition, the fifty-move rule and too few pieces. In the ladder you play five games against each opponent, as White and as Black, and the fifth is the title match. A win with no hints or take-backs gives 3 stars, and winning the title match with enough stars brings the next, stronger opponent. Mate puzzles show a position where one move starts a forced checkmate in 1, 2 or 3 moves, and the computer defends as well as it can. The Daily Puzzle is the same for everyone and is ranked by time. In Two players mode you take turns on one device and the board turns to the player to move.</p>
+  <h3 data-i18n="about_h_controls">Controls</h3>
+  <p data-i18n="about_neon_chess_controls">Click or tap a piece to see where it can go, then click or tap the square, or drag the piece there. When a pawn reaches the last rank, choose the new piece. Undo takes back your last move, Hint lights up a good move, Turn spins the board around and Resign ends the game. On a keyboard, H gives a hint, U or Ctrl+Z takes back a move, F turns the board and Esc clears the selection.</p>
+  <h3 data-i18n="about_h_tips">Tips</h3>
+  <p data-i18n="about_neon_chess_tips">Bring out your knights and bishops early, castle to keep your king safe and look at every check and capture your opponent has before you move. Against the lower levels, look for pieces left unprotected. In mate puzzles the answer is often a check, or a quiet move that takes the king's last free square, so try the forcing moves first. Hints and take-backs cost stars in the ladder, but quick games are a good place to practise with them.</p>
+</section>
+<!-- about:end -->
+<script src="/js/neon-progress.js"></script>
+<script src="/js/ads.js"></script>
+</body>
+</html>
