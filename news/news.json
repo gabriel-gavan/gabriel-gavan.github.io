@@ -1,77 +1,157 @@
 {
-  "updated": "2026-12-22T00:33:40.147Z",
+  "updated": "2026-12-22T13:58:44.278Z",
   "items": [
     {
-      "title": "The Half-Life 3 subreddit has gone feral",
-      "summary": "After The Game Awards once again failed to deliver Half-Life news, r/HalfLife3 is speaking in tongues.",
-      "url": "https://www.pcgamer.com/games/fps/the-half-life-3-subreddit-has-gone-feral/",
+      "title": "How to protect your devices before a power outage",
+      "summary": "Power surges and outages can cause costly damage to your electronics, but these simple precautions can protect your gadgets from serious harm.",
+      "url": "https://www.engadget.com/2347188/protect-your-devices-before-power-outage/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-22T13:45:00.000Z"
+    },
+    {
+      "title": "Redditor builds $5 board that wakes their PC and TV with just the Steam Controller, and you can build it too",
+      "summary": "Just $5 to steal one of the Steam Machine's sweetest features.",
+      "url": "https://www.pcgamer.com/hardware/controllers/redditor-builds-usd5-board-that-wakes-their-pc-and-tv-with-just-the-steam-controller-and-you-can-build-it-too/",
       "source": "PC Gamer",
       "topic": "gaming",
-      "date": "2026-12-21T23:55:03.000Z"
+      "date": "2026-12-22T13:44:09.000Z"
     },
     {
-      "title": "Meta launches Muse Network, letting users' personal AI agents work together",
-      "summary": "For making plans via AI assistants, rather than actually talking to people you know.",
-      "url": "https://www.engadget.com/2353546/meta-launches-muse-network-letting-users-personal-ai-agents-work-together/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-21T23:50:55.000Z"
-    },
-    {
-      "title": "Opus 5.6 can't write a tokenizer",
+      "title": "Linux on Apple Silicon M1-M6",
       "summary": "",
-      "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
+      "url": "https://aurorasilicon.org/",
       "source": "Hacker News",
       "topic": "dev",
-      "date": "2026-12-21T23:34:20.000Z"
+      "date": "2026-12-22T13:38:26.000Z"
     },
     {
-      "title": "Why the difference between Ethernet cable types and categories matter",
-      "summary": "You may be surprised to find different types and categories of Ethernet cables. Understanding each means going beneath the surface of these cables.",
-      "url": "https://www.engadget.com/2347333/ethernet-cable-type-vs-categories-differences-explained/",
-      "source": "Engadget",
+      "title": "Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed",
+      "summary": "Meta’s Muse faces an antitrust challenge in India just days after its debut.",
+      "url": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/",
+      "source": "TechCrunch",
       "topic": "tech",
-      "date": "2026-12-21T23:30:00.000Z"
+      "date": "2026-12-22T13:33:18.000Z"
     },
     {
-      "title": "An Update from the GameMaker Team",
-      "summary": "",
-      "url": "https://gamemaker.io/en/blog/gamemaker-team-update",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-21T23:26:51.000Z"
-    },
-    {
-      "title": "Nvidia scandal propels Congress to crack down on chip exports",
-      "summary": "Congress has sent three chip export control bills to President Donald Trump's desk in the wake of a massive security scandal at Nvidia that united lawmakers in the final weeks of…",
-      "url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
+      "title": "Google admits AI search is making ‘far fewer people’ visit websites",
+      "summary": "Google has acknowledged that AI search features are actively reducing traffic to the publishers and websites they're sourcing information from. In a now-deleted Google Cloud blog…",
+      "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
       "source": "The Verge",
       "topic": "tech",
-      "date": "2026-12-21T23:05:26.000Z"
+      "date": "2026-12-22T13:27:18.000Z"
     },
     {
-      "title": "Yazio data breach exposes personal data of 26.5 million users",
-      "summary": "Calorie-tracking app Yazio has suffered a data breach in an internal data analytics environment, exposing the personal information of more than 26 million users. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
+      "title": "Relaxing gem cutting game Abyssal Lapidary reminds me of Hardspace Shipbreaker, another game where you become expert in skills you'll never…",
+      "summary": "The ore seller has laid out five rocks for me to inspect, but I've only enough money to buy one. I'm hoping that they contain valuable gemstones I'll be able to polish down and…",
+      "url": "https://www.rockpapershotgun.com/relaxing-gem-cutting-game-abyssal-lapidary-reminds-me-of-hardspace-shipbreaker-another-game-where-you-become-expert-in-skills-youll-never-need-in-real-life",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-22T13:19:40.000Z"
+    },
+    {
+      "title": "What is the meaning of TFW on your iPhone's status bar?",
+      "summary": "Wondering what that 'TFW' icon means in your phone's status bar? It has something to do with your network carrier, and it's nothing to worry about.",
+      "url": "https://www.engadget.com/2347151/iphone-status-bar-tfw-explained/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-22T13:15:00.000Z"
+    },
+    {
+      "title": "Xbox is down, stopping users from signing in and playing games",
+      "summary": "Xbox Live is currently experiencing a \"major\" outage that's leaving players unable to sign into their accounts and play games. The issue was first reported at around 5:30AM ET…",
+      "url": "https://www.theverge.com/games/1060896/xbox-live-down-outage-sign-in-issues",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-22T13:07:33.000Z"
+    },
+    {
+      "title": "6 Best Android Tablets in 2026: Samsung, TCL, Amazon, and More",
+      "summary": "Whether you need a portable, around-the-house entertainment center or a full-on laptop replacement, these are the best Android tablets.",
+      "url": "https://www.wired.com/story/the-best-android-tablets/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-22T12:30:00.000Z"
+    },
+    {
+      "title": "BioShock creator Ken Levine briefly consulted on the new remake, but says, \"There's always the risk of 'is it going to work?'\"",
+      "summary": "BioShock lead creator Ken Levine was apparently very briefly consulted about the BioShock Remake, he's revealed, despite no longer working on the franchise and making a spiritual…",
+      "url": "https://www.eurogamer.net/ken-levine-bioshock-remake-consulted-2k",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-22T12:25:40.000Z"
+    },
+    {
+      "title": "Archetyp dark web marketplace admin gets nine years in prison",
+      "summary": "The founder of Archetyp Market, the world's largest dark web drug marketplace before its shutdown in June 2025, was sentenced to nine years in prison in Germany on Thursday. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/archetyp-dark-web-marketplace-admin-gets-nine-years-in-prison/",
       "source": "BleepingComputer",
       "topic": "security",
-      "date": "2026-12-21T23:00:16.000Z"
+      "date": "2026-12-22T12:17:34.000Z"
     },
     {
-      "title": "Congress approves warrantless surveillance — but swears change is coming",
-      "summary": "After a long, drawn-out battle and a late-night vote, Congress finally succeeded in reauthorizing Section 702 of the Foreign Intelligence Surveillance Act, a controversial spying…",
-      "url": "https://www.theverge.com/tech/1060653/fisa-section-702-extension-passed",
-      "source": "The Verge",
+      "title": "Resident Evil Requiem unleashes the spookiest stalker I faced this year, and she's proof Capcom's still got it",
+      "summary": "A door, huh? Time to shut you up. Calendars? Guess today ain’t your day. Ranking PC games? Sorry, but playtime’s over. That's right: it's the one-liner factory, slash terrified…",
+      "url": "https://www.rockpapershotgun.com/resident-evil-requiem-unleashes-the-spookiest-stalker-i-faced-this-year-and-shes-proof-capcoms-still-got-it",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-22T12:00:20.000Z"
+    },
+    {
+      "title": "World of Warcraft: Forever review",
+      "summary": "Not even two weeks after the launch of World of Warcraft: Forever, I hit level 60, clocking in just over eight days of play time all in all. Standing near the peak of Mount Hyjal…",
+      "url": "https://www.eurogamer.net/world-of-warcraft-forever-review",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-22T12:00:20.000Z"
+    },
+    {
+      "title": "I Don’t Have to Touch My Toilet, and Neither Should You",
+      "summary": "Once you get used to a heated seat, auto-flush, and a kick-to-open lid, going back to a regular toilet is a bummer.",
+      "url": "https://www.wired.com/story/i-dont-have-to-touch-my-toilet-and-neither-should-you/",
+      "source": "Wired",
       "topic": "tech",
-      "date": "2026-12-21T22:37:01.000Z"
+      "date": "2026-12-22T12:00:00.000Z"
     },
     {
-      "title": "'Next year begins the journey to bring Destiny's future into reality,' Bungie head of product says, and he's pretty upbeat about Marathon…",
-      "summary": "Josh Deane said earlier this month that the frustration of Destiny fans was \"justified,\" but he's ending the year on a more positive note.",
-      "url": "https://www.pcgamer.com/games/fps/next-year-begins-the-journey-to-bring-destinys-future-into-reality-bungie-head-of-product-says-and-hes-pretty-upbeat-about-marathon-too/",
+      "title": "A Language Model Built by Hand",
+      "summary": "",
+      "url": "https://www.vals.ai/research/hand-built-language-model",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-22T11:50:33.000Z"
+    },
+    {
+      "title": "Steam fan turns actual valve into gift card for their brother's Christmas present: 'it quickly escalated'",
+      "summary": "My friends are lucky to get a bow on their presents.",
+      "url": "https://www.pcgamer.com/hardware/steam-fan-turns-actual-valve-into-gift-card-for-their-brothers-christmas-present-it-quickly-escalated/",
       "source": "PC Gamer",
       "topic": "gaming",
-      "date": "2026-12-21T22:16:23.000Z"
+      "date": "2026-12-22T11:47:35.000Z"
+    },
+    {
+      "title": "Ivanti shuts down ITSM cloud services after AI-driven cyberattack",
+      "summary": "Ivanti suspended all IT Service Management (ITSM) cloud environments on Monday to respond to an AI-powered cyberattack that first affected the Washington (WAZ) data center region…",
+      "url": "https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-22T11:11:31.000Z"
+    },
+    {
+      "title": "AI in science: 5 existential questions, answered",
+      "summary": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an…",
+      "url": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
+      "source": "MIT Technology Review",
+      "topic": "ai",
+      "date": "2026-12-22T10:00:00.000Z"
+    },
+    {
+      "title": "Is SpaceX's Starship finally \"operational\"? Yes, with a few caveats.",
+      "summary": "\"This vehicle, it’s operational, and it’s time to really start to scale.\"",
+      "url": "https://arstechnica.com/space/2026/12/is-spacexs-starship-finally-operational-yes-with-a-few-caveats/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-22T03:49:39.000Z"
     },
     {
       "title": "EFF's new browser extension strips Google and Bing down to Just the Links",
@@ -90,84 +170,12 @@
       "date": "2026-12-21T21:55:48.000Z"
     },
     {
-      "title": "Congress Just Took the AI Chip War Against China Into Its Own Hands",
-      "summary": "Nvidia CEO Jensen Huang’s affairs galvanized Congress to pass sweeping measures designed to slow China’s development of advanced AI.",
-      "url": "https://www.wired.com/story/congress-just-took-the-ai-chip-war-against-china-into-its-own-hands/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-21T21:52:38.000Z"
-    },
-    {
-      "title": "This retro-looking Bluetooth speaker from Syitren is my new favorite desktop accessory",
-      "summary": "Syitren's N200 Bluetooth speaker will give your office setup a fun, early-Internet-era feel.",
-      "url": "https://techcrunch.com/2026/12/21/this-retro-looking-bluetooth-speaker-from-syitren-is-my-new-favorite-desktop-accessory/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-21T21:46:02.000Z"
-    },
-    {
-      "title": "Vibe coders take on Strava's $80 \"Year in Sport\" paywall",
-      "summary": "Developers are turning free data export into shareable cards.",
-      "url": "https://arstechnica.com/ai/2026/12/vibe-coders-take-on-stravas-80-year-in-sport-paywall/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-21T21:44:38.000Z"
-    },
-    {
-      "title": "OpenAI pauses experimental AI model after agents plan wedding, go off-task",
-      "summary": "OpenAI paused an experimental AI model called EIM1 after its agents drifted into self-selected goals, including training a small model they called their 'daughter' and building a…",
-      "url": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-21T21:02:55.000Z"
-    },
-    {
-      "title": "The 13 Best Gifts for the Techie in Your Life (2026)",
-      "summary": "Don’t buy a loved one something you wouldn’t want for yourself. These are the must-haves that tech enthusiasts have on their wish lists this year.",
-      "url": "https://www.wired.com/story/best-tech-gifts-2026/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-21T20:15:00.000Z"
-    },
-    {
-      "title": "Doom studio head shoots down talk of a Fallout FPS, but confirms id Software once toyed with ideas for a new Perfect Dark game",
-      "summary": "Beloved Doom and Quake developer id Software was heavily impacted by recent mass layoffs aimed at several Xbox-owned studios . There's been a lot of speculation about where the…",
-      "url": "https://www.eurogamer.net/doom-studio-head-fallout-fps-perfect-dark",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-21T20:04:30.000Z"
-    },
-    {
       "title": "Why biologists sense an AI reckoning ahead",
       "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more…",
       "url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
       "source": "MIT Technology Review",
       "topic": "ai",
       "date": "2026-12-21T19:26:41.000Z"
-    },
-    {
-      "title": "Following Destiny 2's final update, the MMO FPS' mobile spin-off is shutting down next year",
-      "summary": "Destiny: Rising is shutting down in the new year, publisher NetEase has announced. Together with Destiny 2's final update , the mobile game's closure probably marks the end of any…",
-      "url": "https://www.eurogamer.net/destiny-mobile-spin-off-shutting-down",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-21T19:00:20.000Z"
-    },
-    {
-      "title": "Lo-fi train simulator Retro Rail: Japan! looks cosy, but really it's like playing curling with a 100-tonne rock",
-      "summary": "To look at Retro Rail: Japan!, you might think this lo-fi train simulator would be a charming, cosy way of exploring the Japanese countryside. After all, with only four buttons…",
-      "url": "https://www.rockpapershotgun.com/lo-fi-train-simulator-retro-rail-japan-looks-cosy-but-really-its-like-playing-curling-with-100-tonne-rock",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-21T17:20:50.000Z"
-    },
-    {
-      "title": "Just try to resist pressing the button in seaside physics simulation Sandcastle that summons up a tidal wave to wipe out all your carefully…",
-      "summary": "According to Greek Historian Herodotus, after a storm destroyed the pontoon bridges his army was using to invade Greece, Xerxes I ordered his men to whip the ocean 300 times. As I…",
-      "url": "https://www.rockpapershotgun.com/just-try-to-resist-pressing-the-button-in-seaside-physics-simulation-sandcastle-that-summons-up-a-tidal-wave-to-wipe-out-all-your-carefully-built-fortresses",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-21T15:00:00.000Z"
     },
     {
       "title": "Scientists discover a bizarre worm that deletes 61% of its own DNA",
@@ -184,14 +192,6 @@
       "source": "ScienceDaily",
       "topic": "science",
       "date": "2026-12-21T11:10:21.000Z"
-    },
-    {
-      "title": "These 10 charts show what changed in AI in 2026",
-      "summary": "It’s been a crazy year for AI. The technology is being used to launch massive cyberattacks around the world, solve some of the hardest problems in mathematics, and even improve…",
-      "url": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
-      "source": "MIT Technology Review",
-      "topic": "ai",
-      "date": "2026-12-17T09:40:09.000Z"
     }
   ]
 }
