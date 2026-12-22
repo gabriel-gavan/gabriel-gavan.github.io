@@ -1,0 +1,17 @@
+Prism Guard (حارس البلورة)
+==========================
+
+Game, code, art and sound: Hamo Games (Mohammed El-Sayed, محمد السيد), submitted to Neon Mini Game Hub
+through the submit page (submission 26cbf302-de15-4b07-b2bf-bd6ca1d8c9f9, received 2026-12-22).
+Plain HTML5 canvas and JavaScript: all art is drawn in code and all sound is made with WebAudio.
+No outside libraries, fonts, images or sound files.
+
+Hub changes (2026-12-22):
+- texts in the hub's 12 languages (strings.js and lang/*.json, keys pg_*); the developer's Arabic stays on
+  the language button (ع), and the page now starts in the hub's language instead of Arabic;
+- the service worker and install manifest were removed (their offline cache would also have kept old copies
+  of the hub's own scripts on this page); the "More games" link from the submission text is not shown,
+  the credit line on the start screen stays;
+- score goes to the hub's best score, stars (waves 5, 10 and 15) and the "prism-guard" leaderboard,
+  with leaderboard and All games buttons on the start and game-over screens;
+- hub scripts (progress, leaderboard, ads) and the About text added.

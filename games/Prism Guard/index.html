@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05060f">
+<meta name="color-scheme" content="dark">
+<title>Prism Guard - Free One-Thumb Arcade Game: Spin the Shield, Bounce Every Shot Back</title>
+<meta name="description" content="Free one-thumb arcade game: spin a ring of light around a crystal and bounce every shot back at whoever fired it. Endless waves, a boss every five waves, combos and Overdrive. Plays in the browser on phone and computer.">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* hub additions: leaderboard and All games buttons, room for the about text below the screen */
+  .hubrow{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+  .hubrow .mini{text-decoration:none;display:inline-flex;align-items:center}
+  #game-ad{position:absolute !important;left:0;right:0;top:100vh;margin:24px auto !important}
+  body .game-about--below{top:calc(100vh + 160px)}
+  .game-about,.game-about *{-webkit-user-select:text;user-select:text}
+</style>
+<!-- about-css --><link rel="stylesheet" href="/css/game-about.css"><!-- /about-css -->
+<!-- seo:start -->
+<link rel="canonical" href="https://neonminigamehub.com/games/Prism%20Guard/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neon Mini Game Hub">
+<meta property="og:title" content="Prism Guard – Play Free Online | Neon Mini Game Hub">
+<meta property="og:description" content="One-thumb arcade shield game: spin a ring of light around a crystal and bounce every shot back at whoever fired it. Endless waves, a boss every five waves, PERFECT blocks, combos up to x10 and Overdrive. Submitted by Hamo Games.">
+<meta property="og:url" content="https://neonminigamehub.com/games/Prism%20Guard/index.html">
+<meta property="og:image" content="https://neonminigamehub.com/images/og/prism-guard.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prism Guard – Play Free Online | Neon Mini Game Hub">
+<meta name="twitter:description" content="One-thumb arcade shield game: spin a ring of light around a crystal and bounce every shot back at whoever fired it. Endless waves, a boss every five waves, PERFECT blocks, combos up to x10 and Overdrive. Submitted by Hamo Games.">
+<meta name="twitter:image" content="https://neonminigamehub.com/images/og/prism-guard.jpg">
+<!-- seo:end -->
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="Prism Guard game field"></canvas>
+
+  <!-- ===== HUD ===== -->
+  <div id="hud" aria-hidden="true">
+    <div class="topbar">
+      <div class="hearts" id="hearts"></div>
+      <div class="scorebox">
+        <div class="score" id="score">0</div>
+        <div class="sublabel" data-pg="score">Score</div>
+      </div>
+      <div class="topbtns">
+        <button class="iconbtn" id="btnLang" aria-label="Language">ع</button>
+        <button class="iconbtn" id="btnSound" aria-label="Sound">
+          <span class="sndOn">♪</span><span class="sndOff">✕</span>
+        </button>
+        <button class="iconbtn" id="btnPause" aria-label="Pause">❚❚</button>
+      </div>
+    </div>
+
+    <div class="subbar">
+      <div class="pill" id="wavePill"><span data-pg="wave">Wave</span> <b id="waveNum">1</b></div>
+      <div class="pill combo" id="comboPill">×<b id="comboNum">1</b></div>
+      <div class="pill best" id="bestPill"><span data-pg="best">Best</span> <b id="bestNum">0</b></div>
+    </div>
+
+    <div class="chargewrap" id="chargeWrap"><div class="chargebar" id="chargeBar"></div><div class="chargelabel" data-pg="surge">SURGE</div></div>
+
+    <div class="bosswrap" id="bossWrap"><div class="bosslabel"><span data-pg="boss">BOSS</span></div><div class="bossbar"><i id="bossBar"></i></div></div>
+
+    <div class="banner" id="banner"></div>
+    <div class="hint" id="hint" data-pg="hint">Drag to spin the shield</div>
+  </div>
+
+  <!-- ===== START ===== -->
+  <div class="screen show" id="startScreen">
+    <div class="panel">
+      <div class="crest" aria-hidden="true"><canvas id="crestCanvas" width="220" height="220"></canvas></div>
+      <h1 class="title"><span data-pg="title">Prism Guard</span></h1>
+      <div class="subtitle" data-pg="title2">حارس البلورة</div>
+      <p class="tagline" data-pg="tagline">Spin the shield. Bounce every shot back.</p>
+
+      <button class="bigbtn" id="btnPlay"><span data-pg="play">Play</span></button>
+
+      <div class="howto">
+        <div class="htrow"><span class="hticon">↻</span><span data-pg="how1">Drag with one thumb to spin the shield around the crystal.</span></div>
+        <div class="htrow"><span class="hticon">⟲</span><span data-pg="how2">Reflected shots kill. Block near the middle of the shield for a PERFECT.</span></div>
+        <div class="htrow"><span class="hticon">◆</span><span data-pg="how3">3 hearts. A boss every 5 waves. A full charge opens Overdrive.</span></div>
+      </div>
+
+      <div class="stats">
+        <div><span data-pg="best">Best</span> <b id="startBest">0</b></div>
+        <div><span data-pg="bestWave">Best wave</span> <b id="startBestWave">0</b></div>
+      </div>
+      <div class="starttools">
+        <button class="mini" id="btnLang2">العربية</button>
+        <button class="mini" id="btnSound2">♪ <span data-pg="sound">Sound</span></button>
+      </div>
+      <div class="hubrow">
+        <button class="mini" id="btnBoard1" data-pg="board">🏆 Leaderboard</button>
+        <a class="mini" href="/" data-pg="all_games">All games</a>
+      </div>
+      <div class="credit">Hamo Games · محمد السيد</div>
+    </div>
+  </div>
+
+  <!-- ===== PAUSE ===== -->
+  <div class="screen" id="pauseScreen">
+    <div class="panel small">
+      <h2 data-pg="paused">Paused</h2>
+      <button class="bigbtn" id="btnResume"><span data-pg="resume">Resume</span></button>
+      <button class="ghostbtn" id="btnRestart"><span data-pg="restart">Restart</span></button>
+    </div>
+  </div>
+
+  <!-- ===== GAME OVER ===== -->
+  <div class="screen" id="overScreen">
+    <div class="panel">
+      <h2 data-pg="over">Game Over</h2>
+      <div class="bigscore" id="overScore">0</div>
+      <div class="newbest" id="newBest" data-pg="newBest">New best!</div>
+      <div class="stats">
+        <div><span data-pg="best">Best</span> <b id="overBest">0</b></div>
+        <div><span data-pg="bestWave">Best wave</span> <b id="overWave">0</b></div>
+      </div>
+      <button class="bigbtn" id="btnAgain"><span data-pg="again">Play again</span></button>
+      <div class="hubrow">
+        <button class="mini" id="btnBoard2" data-pg="board">🏆 Leaderboard</button>
+        <a class="mini" href="/" data-pg="all_games">All games</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/game-i18n.js"></script>
+<script src="strings.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/state.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/update.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+<!-- hub progress, leaderboards and ads (only on the site: absolute paths) -->
+<!-- about:start -->
+<section class="game-about game-about--below">
+  <h2 data-i18n="t_game_prism_guard">Prism Guard</h2>
+  <p data-i18n="about_prism_guard_intro">Prism Guard is a free one-thumb arcade game. You are a crystal at the centre of a dying star, and a ring of light is your only shield: spin it so that every shot bounces back at whoever fired it. Waves never end, a boss arrives every five waves, and your best score goes to the leaderboard. It was made by Hamo Games (Mohammed El-Sayed) and submitted to the hub, and it plays in your browser on a phone, tablet or computer.</p>
+  <h3 data-i18n="about_h_how">How to play</h3>
+  <p data-i18n="about_prism_guard_how">Enemies come in from every side of the screen. Turn the shield to meet them: shots that hit it fly back and destroy what they hit, and enemies that touch it shatter. A shot that slips past the shield costs one of your three hearts, and the game ends when all three are gone. Blocking with the middle of the shield is a PERFECT, worth more points and a shockwave. Blocks in a row build a combo that multiplies your score up to ten times, and they fill the SURGE bar: when it is full you get six seconds of Overdrive, with a shield twice as wide that fires a shockwave on every block. Turrets circle and shoot, splitters break in two, zippers dash straight at you and bombers take three hits.</p>
+  <h3 data-i18n="about_h_controls">Controls</h3>
+  <p data-i18n="about_prism_guard_controls">On a phone or tablet, drag anywhere with one thumb to spin the shield. On a computer, move the mouse and the shield turns to face it, or use the Left and Right arrow keys or A and D. P or Esc pauses and Enter starts a new game. The ع button switches the game to Arabic, the developer's own language, and back.</p>
+  <h3 data-i18n="about_h_tips">Tips</h3>
+  <p data-i18n="about_prism_guard_tips">Keep the shield between the crystal and the closest threat, and turn early: the shield eases into place. Watch for the dashed yellow line, which shows where a zipper is about to dash. Aim for PERFECT blocks to fill the SURGE bar faster, and save Overdrive for crowded waves and bosses. Reflected shots curve a little toward nearby enemies, so a turret's own fire is the quickest way to bring it down.</p>
+</section>
+<!-- about:end -->
+<script src="/js/neon-progress.js"></script>
+<script src="/js/ads.js"></script>
+</body>
+</html>

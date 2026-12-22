@@ -10,7 +10,7 @@
       "category": "best"
     }
   ],
-  "trendingIds": ["neon-freecell", "neon-spider-solitaire", "neon-darts", "neon-chess", "neon-voxel-paint", "nebular-hyper-lane", "neon-jigsaw", "neon-nonogram", "neon-car-escape", "neon-bolts-nuts", "neon-color-sort", "neon-mahjong", "neon-trio-match", "neon-downtown", "neon-merge-drop", "neon-2048", "neon-hex-block-fit", "neon-bubble-pop", "neon-penalty", "neon-ludo", "neon-solitaire", "neon-block-fit", "neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
+  "trendingIds": ["prism-guard", "neon-freecell", "neon-spider-solitaire", "neon-darts", "neon-chess", "neon-voxel-paint", "nebular-hyper-lane", "neon-jigsaw", "neon-nonogram", "neon-car-escape", "neon-bolts-nuts", "neon-color-sort", "neon-mahjong", "neon-trio-match", "neon-downtown", "neon-merge-drop", "neon-2048", "neon-hex-block-fit", "neon-bubble-pop", "neon-penalty", "neon-ludo", "neon-solitaire", "neon-block-fit", "neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
   "topPicks": [
     {
       "id": "neon-downtown",
@@ -45,6 +45,16 @@
         "skill",
         "classic"
       ],
+      "category": "top"
+    },
+    {
+      "id": "prism-guard",
+      "title": "t_game_prism_guard",
+      "url": "games/Prism Guard/index.html",
+      "added": "2026-12-22",
+      "thumb": "images/prism-guard.webp",
+      "desc": "One-thumb arcade shield game: spin a ring of light around a crystal and bounce every shot back at whoever fired it. Endless waves, a boss every five waves, PERFECT blocks, combos up to x10 and Overdrive. Submitted by Hamo Games.",
+      "tags": ["arcade", "shooter", "skill"],
       "category": "top"
     },
     {
