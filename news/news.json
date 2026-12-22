@@ -1,21 +1,165 @@
 {
-  "updated": "2026-12-21T15:15:44.520Z",
+  "updated": "2026-12-22T00:33:40.147Z",
   "items": [
     {
-      "title": "Why Infostealer-Stolen Passwords Outlive the Infection",
-      "summary": "Passwords stolen by infostealers can remain usable for months or even years after the original infection has been remediated. Specops Software examines why these credentials pose…",
-      "url": "https://www.bleepingcomputer.com/news/security/why-infostealer-stolen-passwords-outlive-the-infection/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-21T15:01:11.000Z"
+      "title": "The Half-Life 3 subreddit has gone feral",
+      "summary": "After The Game Awards once again failed to deliver Half-Life news, r/HalfLife3 is speaking in tongues.",
+      "url": "https://www.pcgamer.com/games/fps/the-half-life-3-subreddit-has-gone-feral/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-21T23:55:03.000Z"
     },
     {
-      "title": "Nilay Patel answers your questions about Bill Gates, Elon Musk, and AI",
-      "summary": "This interview has been lightly edited by length and clarity. Greg Ott: Hello, and welcome to Decoder, Nilay Patel’s show about big ideas and other problems. I’m Greg Ott…",
-      "url": "https://www.theverge.com/podcast/1059554/decoder-mailbag-ai-backlash-bill-gates-cloudflare-jensen-huang-openai-anthropic",
+      "title": "Meta launches Muse Network, letting users' personal AI agents work together",
+      "summary": "For making plans via AI assistants, rather than actually talking to people you know.",
+      "url": "https://www.engadget.com/2353546/meta-launches-muse-network-letting-users-personal-ai-agents-work-together/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-21T23:50:55.000Z"
+    },
+    {
+      "title": "Opus 5.6 can't write a tokenizer",
+      "summary": "",
+      "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-21T23:34:20.000Z"
+    },
+    {
+      "title": "Why the difference between Ethernet cable types and categories matter",
+      "summary": "You may be surprised to find different types and categories of Ethernet cables. Understanding each means going beneath the surface of these cables.",
+      "url": "https://www.engadget.com/2347333/ethernet-cable-type-vs-categories-differences-explained/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-21T23:30:00.000Z"
+    },
+    {
+      "title": "An Update from the GameMaker Team",
+      "summary": "",
+      "url": "https://gamemaker.io/en/blog/gamemaker-team-update",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-21T23:26:51.000Z"
+    },
+    {
+      "title": "Nvidia scandal propels Congress to crack down on chip exports",
+      "summary": "Congress has sent three chip export control bills to President Donald Trump's desk in the wake of a massive security scandal at Nvidia that united lawmakers in the final weeks of…",
+      "url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
       "source": "The Verge",
       "topic": "tech",
-      "date": "2026-12-21T15:00:00.000Z"
+      "date": "2026-12-21T23:05:26.000Z"
+    },
+    {
+      "title": "Yazio data breach exposes personal data of 26.5 million users",
+      "summary": "Calorie-tracking app Yazio has suffered a data breach in an internal data analytics environment, exposing the personal information of more than 26 million users. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-21T23:00:16.000Z"
+    },
+    {
+      "title": "Congress approves warrantless surveillance — but swears change is coming",
+      "summary": "After a long, drawn-out battle and a late-night vote, Congress finally succeeded in reauthorizing Section 702 of the Foreign Intelligence Surveillance Act, a controversial spying…",
+      "url": "https://www.theverge.com/tech/1060653/fisa-section-702-extension-passed",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-21T22:37:01.000Z"
+    },
+    {
+      "title": "'Next year begins the journey to bring Destiny's future into reality,' Bungie head of product says, and he's pretty upbeat about Marathon…",
+      "summary": "Josh Deane said earlier this month that the frustration of Destiny fans was \"justified,\" but he's ending the year on a more positive note.",
+      "url": "https://www.pcgamer.com/games/fps/next-year-begins-the-journey-to-bring-destinys-future-into-reality-bungie-head-of-product-says-and-hes-pretty-upbeat-about-marathon-too/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-21T22:16:23.000Z"
+    },
+    {
+      "title": "EFF's new browser extension strips Google and Bing down to Just the Links",
+      "summary": "A clever workaround strips AI summaries while preserving useful search tools.",
+      "url": "https://arstechnica.com/gadgets/2026/12/effs-new-browser-extension-strips-google-and-bing-down-to-just-the-links/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-21T22:11:56.000Z"
+    },
+    {
+      "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
+      "summary": "In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making.",
+      "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-21T21:55:48.000Z"
+    },
+    {
+      "title": "Congress Just Took the AI Chip War Against China Into Its Own Hands",
+      "summary": "Nvidia CEO Jensen Huang’s affairs galvanized Congress to pass sweeping measures designed to slow China’s development of advanced AI.",
+      "url": "https://www.wired.com/story/congress-just-took-the-ai-chip-war-against-china-into-its-own-hands/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-21T21:52:38.000Z"
+    },
+    {
+      "title": "This retro-looking Bluetooth speaker from Syitren is my new favorite desktop accessory",
+      "summary": "Syitren's N200 Bluetooth speaker will give your office setup a fun, early-Internet-era feel.",
+      "url": "https://techcrunch.com/2026/12/21/this-retro-looking-bluetooth-speaker-from-syitren-is-my-new-favorite-desktop-accessory/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-21T21:46:02.000Z"
+    },
+    {
+      "title": "Vibe coders take on Strava's $80 \"Year in Sport\" paywall",
+      "summary": "Developers are turning free data export into shareable cards.",
+      "url": "https://arstechnica.com/ai/2026/12/vibe-coders-take-on-stravas-80-year-in-sport-paywall/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-21T21:44:38.000Z"
+    },
+    {
+      "title": "OpenAI pauses experimental AI model after agents plan wedding, go off-task",
+      "summary": "OpenAI paused an experimental AI model called EIM1 after its agents drifted into self-selected goals, including training a small model they called their 'daughter' and building a…",
+      "url": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-21T21:02:55.000Z"
+    },
+    {
+      "title": "The 13 Best Gifts for the Techie in Your Life (2026)",
+      "summary": "Don’t buy a loved one something you wouldn’t want for yourself. These are the must-haves that tech enthusiasts have on their wish lists this year.",
+      "url": "https://www.wired.com/story/best-tech-gifts-2026/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-21T20:15:00.000Z"
+    },
+    {
+      "title": "Doom studio head shoots down talk of a Fallout FPS, but confirms id Software once toyed with ideas for a new Perfect Dark game",
+      "summary": "Beloved Doom and Quake developer id Software was heavily impacted by recent mass layoffs aimed at several Xbox-owned studios . There's been a lot of speculation about where the…",
+      "url": "https://www.eurogamer.net/doom-studio-head-fallout-fps-perfect-dark",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-21T20:04:30.000Z"
+    },
+    {
+      "title": "Why biologists sense an AI reckoning ahead",
+      "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more…",
+      "url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
+      "source": "MIT Technology Review",
+      "topic": "ai",
+      "date": "2026-12-21T19:26:41.000Z"
+    },
+    {
+      "title": "Following Destiny 2's final update, the MMO FPS' mobile spin-off is shutting down next year",
+      "summary": "Destiny: Rising is shutting down in the new year, publisher NetEase has announced. Together with Destiny 2's final update , the mobile game's closure probably marks the end of any…",
+      "url": "https://www.eurogamer.net/destiny-mobile-spin-off-shutting-down",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-21T19:00:20.000Z"
+    },
+    {
+      "title": "Lo-fi train simulator Retro Rail: Japan! looks cosy, but really it's like playing curling with a 100-tonne rock",
+      "summary": "To look at Retro Rail: Japan!, you might think this lo-fi train simulator would be a charming, cosy way of exploring the Japanese countryside. After all, with only four buttons…",
+      "url": "https://www.rockpapershotgun.com/lo-fi-train-simulator-retro-rail-japan-looks-cosy-but-really-its-like-playing-curling-with-100-tonne-rock",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-21T17:20:50.000Z"
     },
     {
       "title": "Just try to resist pressing the button in seaside physics simulation Sandcastle that summons up a tidal wave to wipe out all your carefully…",
@@ -26,148 +170,12 @@
       "date": "2026-12-21T15:00:00.000Z"
     },
     {
-      "title": "US states secure $59M from AT&T after dual breaches exposed millions of customers’ data",
-      "summary": "Some 43 U.S. attorneys general secured millions for consumers following TechCrunch's reporting into one of two AT&T data breaches in 2024.",
-      "url": "https://techcrunch.com/2026/12/21/us-states-secure-59m-from-att-after-dual-breaches-exposed-millions-of-customers-data/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-21T14:56:40.000Z"
-    },
-    {
-      "title": "AI agent Instinct now lets you browse Amazon, but you’ll need to use Alexa to check out",
-      "summary": "Amazon and Instinct teamed up on agentic commerce-- but Amazon's deal keeps Alexa in the loop.",
-      "url": "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-21T14:52:36.000Z"
-    },
-    {
-      "title": "The cost of flat-screen TVs in 1998 vs. 2026",
-      "summary": "Television technology has come a long way since the '90s, even as prices have plummeted. Here's how much a flat-screen would cost you in 1998.",
-      "url": "https://www.engadget.com/2345596/flat-screen-tv-1998-vs-2026-how-much-cost/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-21T14:45:00.000Z"
-    },
-    {
-      "title": "New heart disease guidelines change how doctors calculate risk—and how you can lower it",
-      "summary": "New guidelines place greater emphasis on preventing cardiovascular disease throughout life.",
-      "url": "https://arstechnica.com/health/2026/12/new-heart-disease-guidelines-change-how-doctors-calculate-risk-and-how-you-can-lower-it/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-21T14:41:07.000Z"
-    },
-    {
-      "title": "A Protein-Folding Expert Would Like a Word with Mathematicians",
-      "summary": "",
-      "url": "https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-21T14:31:34.000Z"
-    },
-    {
-      "title": "Darktable 5.8.0 Released",
-      "summary": "",
-      "url": "https://www.darktable.org/2026/12/darktable-5.8.0-released/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-21T14:25:54.000Z"
-    },
-    {
-      "title": "Indie dev 'will be thinking very hard about my future' after an AI slop clone of their racing game rattled them",
-      "summary": "It's a destruction derby out there.",
-      "url": "https://www.pcgamer.com/gaming-industry/game-development/indie-dev-will-be-thinking-very-hard-about-my-future-after-an-ai-slop-clone-of-their-racing-game-rattled-them/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-21T14:19:41.000Z"
-    },
-    {
-      "title": "BioShock creator says that Grand Theft Auto 6 'clearly knocked it out the park' after this generation 'has struggled to feel next-gen'",
-      "summary": "\"It's very tricky when you're in AAA to be innovative because the cost structure is so high.\"",
-      "url": "https://www.pcgamer.com/gaming-industry/bioshock-creator-says-that-grand-theft-auto-6-clearly-knocked-it-out-the-park-after-this-generation-has-struggled-to-feel-next-gen/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-21T14:17:21.000Z"
-    },
-    {
-      "title": "Can 'always-on' USB ports drain your laptop's battery?",
-      "summary": "Many laptops have USB ports that are always delivering power, even when your machine is asleep. Here's how to stop them from draining your PC's battery.",
-      "url": "https://www.engadget.com/2345590/can-always-on-usb-ports-drain-laptop-battery/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-21T14:15:00.000Z"
-    },
-    {
-      "title": "Christmas is days away, but it's time to play Skeal right now",
-      "summary": "We like to say, round these parts, that playing Skeal is an RPS tradition. And indeed it is: every year, around Christmas time, one of us shakes off the end-of-year exhaustion…",
-      "url": "https://www.rockpapershotgun.com/christmas-is-days-away-but-its-time-to-play-skeal-right-now",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-21T14:12:50.000Z"
-    },
-    {
-      "title": "Instinct is the first AI agent given access to Amazon listings",
-      "summary": "Instinct has forged a partnership with Amazon that allows its AI agent to include Amazon listings in product recommendations. That makes Instinct the first third-party personal AI…",
-      "url": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-21T14:00:00.000Z"
-    },
-    {
-      "title": "Capcom wants more Onimusha, and if it does do a sequel to Way of the Sword, hopes it won't take another six years to make",
-      "summary": "There were 20 years between the release of Onimusha: Way of the Sword and its most recent mainline predecessor, Onimusha: Dawn of Dreams. It's a gap so large the series was…",
-      "url": "https://www.eurogamer.net/capcom-onimusha-way-of-the-sword-sequel-releases-talk",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-21T13:59:10.000Z"
-    },
-    {
-      "title": "Lance Henriksen, the actor famed for Bishop in Aliens, and who starred in Mass Effect, has died",
-      "summary": "Lance Henriksen, the actor famed for playing Bishop in the Aliens film and Frank Black in Millennium, and who appeared in numerous video games, has died. He was 86 years old. Read…",
-      "url": "https://www.eurogamer.net/lance-henriksen-actor-dies-mass-effect-bishop-alien",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-21T13:04:00.000Z"
-    },
-    {
       "title": "Scientists discover a bizarre worm that deletes 61% of its own DNA",
       "summary": "Scientists have discovered a remarkable worm that systematically deletes around 61% of its DNA during early development, while preserving its full genome in just two cells…",
       "url": "https://www.sciencedaily.com/releases/2026/12/261218015837.htm",
       "source": "ScienceDaily",
       "topic": "science",
       "date": "2026-12-21T13:00:53.000Z"
-    },
-    {
-      "title": "Nestlé data breach exposed information of 1 million accounts",
-      "summary": "Breach notification service Have I Been Pwned (HIBP) says attackers who breached the systems of Swiss food and beverage giant Nestlé stole the email addresses and other personal…",
-      "url": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-21T12:56:24.000Z"
-    },
-    {
-      "title": "“The answer is no”: What comes next after Americans voted against data centers?",
-      "summary": "Big AI questions loom for 2027 after Americans beat back data centers.",
-      "url": "https://arstechnica.com/tech-policy/2026/12/the-answer-is-no-what-comes-next-after-americans-voted-against-data-centers/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-21T12:00:51.000Z"
-    },
-    {
-      "title": "‘Artificial’ Roasts AI’s Creators—and Sends a Dark Warning About Its Dangers",
-      "summary": "From their dorky parties to their weird walks, the movie holds OpenAI CEO Sam Altman and other stakeholders with contempt, while demonstrating their recklessness.",
-      "url": "https://www.wired.com/story/artificial-roasts-ais-creators-and-sends-a-dark-warning-about-its-dangers/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-21T12:00:00.000Z"
-    },
-    {
-      "title": "Best Smart Chess Boards (2026): Chessnut, Millennium, and More",
-      "summary": "I played the ultimate game of strategy on a variety of smart chess boards to find the best for online and in person matches.",
-      "url": "https://www.wired.com/story/best-smart-chess-boards/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-21T11:45:00.000Z"
     },
     {
       "title": "James Webb’s mysterious Little Red Dots may not be what we thought",
@@ -184,14 +192,6 @@
       "source": "MIT Technology Review",
       "topic": "ai",
       "date": "2026-12-17T09:40:09.000Z"
-    },
-    {
-      "title": "Bots have taken over the internet. The data confirms it",
-      "summary": "The internet has never been busier, but at the same time it feels awfully lonely out there. That might be because bots now outnumber humans for the first time. That’s the headline…",
-      "url": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/",
-      "source": "MIT Technology Review",
-      "topic": "ai",
-      "date": "2026-12-16T14:00:00.000Z"
     }
   ]
 }
