@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Neon Bowling - Free 3D Ten-Pin Bowling with Real Physics</title>
+<meta name="description" content="Free 3D ten-pin bowling in a neon bowling hall with real ball and pin physics: swipe to roll, add spin to hook the ball, bowl full 10-frame games, clear spare leaves and play a 60-challenge Tour through 6 alleys.">
+<meta name="theme-color" content="#0a0716">
+<style>
+  :root { --pink: #ff5a8a; --cyan: #5ad8ff; --violet: #ff5a8a; --venom: #5ad8ff; --bone: #f6f2ff; --gold: #ffd34d; --blood: #ff4f6e; --lime: #c8ff5a;
+    --panel: rgba(14, 10, 30, .88); --line: rgba(180, 140, 255, .32); }
+  * { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #0a0716; color: var(--bone);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  #game { position: fixed; inset: 0; touch-action: none; }
+  #game canvas { display: block; touch-action: none; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+  button:disabled { opacity: .4; cursor: default; }
+  .hidden { display: none !important; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--panel);
+    border: 1px solid var(--line); font-weight: 800; font-size: 15px; box-shadow: 0 4px 16px rgba(0, 0, 0, .35); }
+  .coin { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff6b0, #ffc21a 55%, #c98400);
+    box-shadow: 0 0 8px rgba(255, 200, 40, .7); vertical-align: -2px; }
+  .btn { padding: 13px 26px; border-radius: 16px; font-weight: 900; font-size: 18px; letter-spacing: .5px; color: #160628;
+    background: linear-gradient(180deg, #ffb6cc, #ff4f86); box-shadow: 0 5px 0 #a8204e, 0 8px 22px rgba(255, 90, 138, .45); transition: transform .08s; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #a8204e; }
+  .btn.venom { background: linear-gradient(180deg, #c4f4ff, #3ac8f0); box-shadow: 0 5px 0 #12789a, 0 8px 22px rgba(90, 216, 255, .35); color: #04202a; }
+  .btn.gold { background: linear-gradient(180deg, #ffe89a, #ffc21a); box-shadow: 0 5px 0 #b07a00, 0 8px 22px rgba(255, 200, 40, .4); }
+  .btn.ghost { color: var(--bone); background: rgba(255, 255, 255, .08); border: 1px solid var(--line); box-shadow: none; }
+  .chip { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 12px; font-weight: 800; background: rgba(255, 255, 255, .1); margin: 2px 4px 0 0; white-space: nowrap; }
+  .chip.ok { background: rgba(90, 216, 255, .22); color: #c8fff0; }
+  .chip.no { background: rgba(255, 90, 110, .18); color: #ffb3bf; }
+  .dot { position: absolute; right: -3px; top: -3px; width: 13px; height: 13px; border-radius: 50%; background: var(--blood); box-shadow: 0 0 8px var(--blood); }
+
+  /* ---------- the HUD: a score sheet like the monitors over the lanes ---------- */
+  #hud { position: fixed; top: 8px; left: 8px; right: 8px; z-index: 5; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; gap: 8px; }
+  #hud .pill, #hud button { pointer-events: auto; }
+  #leftbox { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; max-width: 30vw; }
+  #lvl-name { font-size: 13px; white-space: nowrap; max-width: 30vw; overflow: hidden; text-overflow: ellipsis; display: block; }
+  #goal { display: flex; flex-wrap: wrap; }
+  #goal .chip { background: var(--panel); border: 1px solid var(--line); }
+  #midbox { flex: 1; display: flex; justify-content: center; min-width: 0; }
+  .sheet { display: flex; border: 2px solid #3a2a6a; border-radius: 8px; overflow: hidden; background: rgba(6, 4, 18, .9); box-shadow: 0 0 18px rgba(255, 90, 138, .3), 0 4px 16px rgba(0, 0, 0, .5); }
+  .fr { width: 46px; border-left: 1px solid #3a2a6a; display: flex; flex-direction: column; font-family: Consolas, "Courier New", monospace; }
+  .fr:first-child { border-left: 0; }
+  .fr.tenth { width: 62px; }
+  .fr b { font-size: 9px; text-align: center; background: #1a1236; color: #b8a8e8; line-height: 13px; }
+  .fr span { display: flex; justify-content: flex-end; height: 18px; }
+  .fr span i { font-style: normal; width: 17px; text-align: center; font-weight: 900; font-size: 13px; line-height: 18px; border-left: 1px solid #2a2050; border-bottom: 1px solid #2a2050; color: #fff; }
+  .fr span i.x { color: var(--pink); text-shadow: 0 0 8px var(--pink); }
+  .fr span i.s { color: var(--cyan); text-shadow: 0 0 8px var(--cyan); }
+  .fr em { font-style: normal; font-weight: 900; font-size: 15px; text-align: center; line-height: 20px; color: #ffe8a0; min-height: 20px; }
+  .fr.cur { background: rgba(255, 90, 138, .18); }
+  .fr.cur b { background: var(--pink); color: #200818; }
+  #countbox { text-align: center; padding: 6px 22px 7px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 0 18px rgba(90, 216, 255, .25); font-weight: 800; font-size: 12px; }
+  #countbox .big { font-size: 24px; font-weight: 900; text-shadow: 0 0 14px rgba(255, 90, 138, .9); }
+  #rightbox { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  #home-btn, #pause-btn { width: 40px; height: 40px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); font-size: 18px; }
+  /* the pin diagram: the 10 pins as dots, lit while standing */
+  #pindia { display: grid; grid-template-columns: repeat(8, 9px); grid-auto-rows: 15px; gap: 0 3px; padding: 8px 10px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+  #pindia i { width: 15px; height: 15px; border-radius: 50%; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); }
+  #pindia i.on { background: radial-gradient(circle at 40% 35%, #fff, #ffd0dc 50%, var(--pink)); box-shadow: 0 0 8px var(--pink); border-color: #fff; }
+  #pindia i:nth-child(1) { grid-column: 1 / span 2; } #pindia i:nth-child(2) { grid-column: 3 / span 2; } #pindia i:nth-child(3) { grid-column: 5 / span 2; } #pindia i:nth-child(4) { grid-column: 7 / span 2; }
+  #pindia i:nth-child(5) { grid-column: 2 / span 2; } #pindia i:nth-child(6) { grid-column: 4 / span 2; } #pindia i:nth-child(7) { grid-column: 6 / span 2; }
+  #pindia i:nth-child(8) { grid-column: 3 / span 2; } #pindia i:nth-child(9) { grid-column: 5 / span 2; }
+  #pindia i:nth-child(10) { grid-column: 4 / span 2; }
+  /* spin, speed and the power meter */
+  #controls { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 5; display: flex; gap: 10px; align-items: center; }
+  .spinbtn { width: 54px; height: 50px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); font-size: 24px; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }
+  .spinbtn:active { transform: scale(.94); }
+  #spinbox { min-width: 104px; text-align: center; padding: 6px 12px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+  #spin-t { font-size: 11px; font-weight: 800; opacity: .75; letter-spacing: 1px; text-transform: uppercase; }
+  #spin-v { font-size: 16px; font-weight: 900; color: var(--cyan); text-shadow: 0 0 8px rgba(90, 216, 255, .7); white-space: nowrap; }
+  #speed { position: fixed; right: 14px; bottom: 16px; z-index: 5; font-family: Consolas, monospace; font-weight: 900; font-size: 20px; color: var(--lime); text-shadow: 0 0 10px rgba(200, 255, 90, .8);
+    padding: 6px 12px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); }
+  #power { position: fixed; left: 18px; bottom: 90px; z-index: 6; width: 26px; height: 180px; border-radius: 13px; background: var(--panel); border: 2px solid var(--line); overflow: hidden; display: flex; align-items: flex-end; }
+  #power-fill { width: 100%; height: 0; background: linear-gradient(0deg, var(--cyan), var(--lime), var(--gold), var(--pink)); background-size: 100% 180px; background-position: bottom; }
+  #hint { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); z-index: 6; width: max-content; max-width: min(92vw, 640px); text-align: center; pointer-events: none;
+    padding: 10px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--gold); font-weight: 800; font-size: 15px; line-height: 1.4; box-shadow: 0 0 20px rgba(255, 211, 77, .35); }
+  /* STRIKE! and friends */
+  .call { position: fixed; left: 50%; top: 38%; z-index: 7; pointer-events: none; transform: translate(-50%, -50%) scale(.3); opacity: 0; white-space: nowrap;
+    font-weight: 900; font-size: clamp(34px, 8vw, 84px); letter-spacing: 3px; font-style: italic; color: #fff; }
+  .call.show { animation: call 1.6s ease-out forwards; }
+  .call.strike { text-shadow: 0 0 10px #fff, 0 0 26px var(--pink), 0 0 60px var(--pink); }
+  .call.spare { text-shadow: 0 0 10px #fff, 0 0 26px var(--cyan), 0 0 60px var(--cyan); }
+  .call.pins { font-size: clamp(26px, 5vw, 48px); text-shadow: 0 0 18px rgba(200, 255, 90, .8); }
+  .call.miss { font-size: clamp(26px, 5vw, 48px); color: #ffb3bf; text-shadow: 0 0 18px rgba(255, 90, 110, .8); }
+  @keyframes call { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(-6deg); } 15% { opacity: 1; transform: translate(-50%, -50%) scale(1.12) rotate(-3deg); }
+    25% { transform: translate(-50%, -50%) scale(1) rotate(-3deg); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -70%) scale(1) rotate(-3deg); } }
+
+  .overlay { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  /* ---------- the main menu: the scoreboard over the lanes, the alleys as lane strips, a ball to roll and pins to tap ---------- */
+  #menu { display: block; pointer-events: none; }
+  #menu > * { pointer-events: auto; }
+  #menu::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(8, 4, 20, .78), transparent 55%), linear-gradient(90deg, rgba(8, 4, 20, .4), transparent 40%); }
+  #topbar { position: absolute; top: 12px; right: 14px; display: flex; gap: 8px; align-items: center; }
+  a.iconbtn { display: flex; align-items: center; justify-content: center; text-decoration: none; flex: none; }
+  .iconbtn { width: 42px; height: 42px; border-radius: 13px; background: var(--panel); border: 1px solid var(--line); font-size: 19px; }
+  #xpbox { padding: 5px 12px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); font-size: 12px; font-weight: 800; min-width: 128px; }
+  #xpbox .bar { height: 5px; margin-top: 3px; }
+  #m-stars-b { color: var(--gold); }
+  /* the LED scoreboard */
+  #board { position: absolute; left: 50%; top: 2.4vh; transform: translateX(-50%); pointer-events: none; padding: 10px 18px 12px; border-radius: 14px;
+    background: #05030c; border: 3px solid #2a1e4a; box-shadow: 0 0 0 2px #000, 0 0 30px rgba(255, 90, 138, .35), inset 0 0 26px rgba(90, 216, 255, .12); text-align: center; }
+  #board h1 { position: relative; margin: 0; font-family: Consolas, "Courier New", monospace; font-size: clamp(30px, 5.4vw, 72px); font-weight: 900; letter-spacing: 6px; line-height: 1; color: #ffe6f0;
+    text-shadow: 0 0 4px #fff, 0 0 14px var(--pink), 0 0 34px var(--pink); }
+  #board h1 span { color: #e0fbff; text-shadow: 0 0 4px #fff, 0 0 14px var(--cyan), 0 0 34px var(--cyan); }
+  /* the dot matrix over the letters */
+  #board h1::after { content: ""; position: absolute; inset: -4px; background: radial-gradient(circle, transparent 55%, rgba(5, 3, 12, .75) 70%) 0 0 / 4px 4px; pointer-events: none; }
+  #board p { margin: 6px 0 0; font-weight: 800; font-size: 13px; color: #c8b8ff; letter-spacing: .5px; }
+  #mini { display: inline-flex; margin-top: 8px; border: 1px solid #3a2a6a; border-radius: 6px; overflow: hidden; font-family: Consolas, monospace; }
+  #mini i { font-style: normal; width: 26px; padding: 2px 0; font-weight: 900; font-size: 13px; border-left: 1px solid #3a2a6a; color: var(--pink); text-shadow: 0 0 6px var(--pink); }
+  #mini i:first-child { border-left: 0; }
+  #mini i:nth-child(even) { color: var(--cyan); text-shadow: 0 0 6px var(--cyan); }
+  #mini em { font-style: normal; padding: 2px 10px; border-left: 2px solid #3a2a6a; font-weight: 900; font-size: 13px; color: var(--gold); background: #120c26; white-space: nowrap; }
+  #mini em small { font-size: 9px; opacity: .7; margin-right: 5px; letter-spacing: 1px; }
+  /* the Tour: six lanes seen from above */
+  #tour { position: absolute; left: 3vw; bottom: 3.5vh; width: min(52vw, 620px); }
+  #tour h3 { margin: 0 0 6px 4px; font-size: 15px; letter-spacing: 3px; text-transform: uppercase; color: #c8b8ff; text-shadow: 0 0 10px rgba(180, 140, 255, .6); }
+  #alleys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; height: clamp(170px, 30vh, 280px); }
+  .alley { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 10px 2px 8px; border-radius: 8px 8px 4px 4px; overflow: hidden;
+    background: linear-gradient(90deg, #1a1626 0 10%, transparent 10% 90%, #1a1626 90%), repeating-linear-gradient(90deg, #d8b888 0 4px, #c8a474 4px 5px), #d8b888;
+    box-shadow: inset 0 0 0 2px var(--c, #ff5a8a), 0 0 16px color-mix(in srgb, var(--c, #ff5a8a) 50%, transparent), 0 8px 18px rgba(0, 0, 0, .5); color: #2a1a0a; transition: transform .12s; }
+  .alley::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 6, 24, .1), rgba(10, 6, 24, .55)); pointer-events: none; }
+  .alley:hover { transform: translateY(-4px); }
+  .alley > * { position: relative; }
+  /* the pins at the far end of each lane strip */
+  .alley .rack { width: 34px; height: 26px; background: radial-gradient(circle, #fff 2.2px, transparent 2.8px) 0 0 / 8.5px 6.5px; clip-path: polygon(50% 100%, 0 0, 100% 0); filter: drop-shadow(0 0 3px var(--c)); opacity: .95; }
+  .alley span { font-size: 24px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .6)); }
+  .alley b { font-size: 11px; font-weight: 900; line-height: 1.1; text-align: center; padding: 2px 4px; border-radius: 6px; background: rgba(255, 246, 228, .92); max-width: 94%; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
+  .alley small { font-size: 11px; font-weight: 900; color: #fff; text-shadow: 0 1px 3px #000; }
+  .alley.here { animation: lanebeat 1.4s infinite; }
+  .alley.here::after { content: ""; position: absolute; right: 7px; bottom: 26px; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, var(--c) 60%); box-shadow: 0 0 12px var(--c); }
+  .alley.done small::before { content: "✔ "; color: var(--lime); }
+  .alley.locked { filter: grayscale(.85) brightness(.55); }
+  .alley.locked span::after { content: "🔒"; position: absolute; font-size: 14px; margin: 14px 0 0 -6px; }
+  @keyframes lanebeat { 50% { box-shadow: inset 0 0 0 3px var(--c), 0 0 30px var(--c), 0 8px 18px rgba(0, 0, 0, .5); } }
+  /* the ball: Play */
+  #play { position: absolute; left: calc(3vw + min(52vw, 620px) + 2vw); bottom: 4vh; width: clamp(120px, 15vw, 170px); aspect-ratio: 1; border-radius: 50%; color: #fff;
+    background: radial-gradient(circle at 32% 28%, #ffd0e0 0, #ff5a8a 22%, #c0105a 60%, #5a0430 100%); box-shadow: 0 0 0 3px rgba(255, 255, 255, .15), 0 0 40px rgba(255, 90, 138, .7), 0 14px 30px rgba(0, 0, 0, .55);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; transition: transform .15s; }
+  #play:hover { transform: rotate(-12deg) scale(1.04); }
+  #play:active { transform: scale(.96); }
+  #play .holes { position: absolute; top: 15%; left: 50%; width: 46px; height: 30px; transform: translateX(-50%); }
+  #play .holes i { position: absolute; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 50% 60%, #1a0010, #3a0020); box-shadow: inset 0 2px 3px #000, 0 1px 0 rgba(255, 255, 255, .3); }
+  #play .holes i:nth-child(1) { left: 2px; top: 0; } #play .holes i:nth-child(2) { right: 2px; top: 0; } #play .holes i:nth-child(3) { left: 50%; margin-left: -8px; top: 15px; width: 16px; height: 16px; }
+  #play b { font-size: clamp(22px, 2.6vw, 30px); font-weight: 900; letter-spacing: 3px; margin-top: 22%; text-shadow: 0 2px 6px rgba(0, 0, 0, .5); }
+  #play small { font-size: 11px; font-weight: 800; opacity: .92; max-width: 86%; text-align: center; line-height: 1.15; }
+  /* the right side: two score tickets and a row of pins */
+  #side { position: absolute; right: 3vw; bottom: 3.5vh; width: min(27vw, 330px); display: flex; flex-direction: column; gap: 12px; }
+  .ticket { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 20px; text-align: left; border-radius: 10px; color: #1a0a2a;
+    background: linear-gradient(90deg, #fff8e8, #ffe8c8); box-shadow: 0 8px 20px rgba(0, 0, 0, .45), 0 0 18px rgba(255, 211, 77, .25); transition: transform .12s;
+    -webkit-mask: radial-gradient(circle at 0 50%, transparent 9px, #000 10px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 9px, #000 10px) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle at 0 50%, transparent 9px, #000 10px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 9px, #000 10px) right / 51% 100% no-repeat; }
+  .ticket::after { content: ""; position: absolute; right: 62px; top: 8px; bottom: 8px; border-left: 2px dashed rgba(90, 40, 120, .35); }
+  .ticket:hover { transform: translateX(-4px) rotate(-.6deg); }
+  .ticket > span { font-size: 28px; }
+  .ticket .grow { flex: 1; min-width: 0; padding-right: 54px; }
+  .ticket b { display: block; font-size: 19px; font-weight: 900; letter-spacing: .5px; }
+  .ticket small { display: block; font-size: 12px; font-weight: 700; opacity: .8; }
+  .ticket .stub { position: absolute; right: 14px; top: 50%; transform: translateY(-50%) rotate(-90deg); font-size: 10px; font-weight: 900; letter-spacing: 2px; color: #a8204e; }
+  #card-daily { background: linear-gradient(90deg, #e8fbff, #c8f0ff); }
+  #card-daily .stub { color: #12789a; }
+  #tickets { display: flex; flex-direction: column; gap: 10px; }
+  #pinrow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; align-items: end; }
+  .pinb { position: relative; height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6px; color: #2a0a1a;
+    background: linear-gradient(180deg, transparent 0 26%, #e01a4a 26% 30%, transparent 30% 34%, #e01a4a 34% 38%, transparent 38%), radial-gradient(ellipse 50% 22% at 50% 12%, #fff 98%, transparent 100%),
+      radial-gradient(ellipse 60% 52% at 50% 70%, #fff 98%, transparent 100%), linear-gradient(90deg, transparent 32%, #fff 32% 68%, transparent 68%);
+    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .5)); transition: transform .15s; transform-origin: 50% 100%; }
+  .pinb:hover { transform: rotate(-9deg); }
+  .pinb span { font-size: 19px; }
+  .pinb b { font-size: 9px; font-weight: 900; line-height: 1.05; text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 2px; }
+  .pinb .dot { right: 8px; top: 2px; }
+  #credits { position: absolute; left: 50%; transform: translateX(-50%); bottom: 4px; font-size: 10px; opacity: .55; max-width: 520px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  #panel { z-index: 13; background: rgba(4, 2, 12, .7); }
+  .box { width: min(560px, 94vw); max-height: 88vh; overflow: auto; padding: 18px; border-radius: 22px; background: linear-gradient(180deg, rgba(34, 22, 66, .97), rgba(10, 6, 24, .97));
+    border: 1px solid var(--line); box-shadow: 0 0 40px rgba(255, 90, 138, .25); position: relative; }
+  .box h2 { margin: 0 0 12px; font-size: 22px; text-align: center; letter-spacing: .5px; }
+  .box h3 { font-size: 15px; margin: 12px 0 8px; }
+  .box .sub { text-align: center; margin: -4px 0 10px; font-weight: 800; opacity: .75; font-size: 14px; }
+  .box .x { position: absolute; right: 12px; top: 10px; width: 36px; height: 36px; border-radius: 12px; font-size: 22px; background: rgba(255, 255, 255, .08); }
+  .row { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, .05); margin-bottom: 8px; }
+  .row .grow { flex: 1; }
+  .row small { display: block; opacity: .7; font-size: 12px; }
+  .bar { height: 7px; border-radius: 4px; background: rgba(0, 0, 0, .4); overflow: hidden; margin-top: 5px; }
+  .bar i { display: block; height: 100%; background: var(--venom); }
+  .mini { padding: 7px 12px; border-radius: 11px; font-weight: 900; font-size: 13px; background: var(--violet); color: #160628; }
+  .mini.done { background: rgba(255, 255, 255, .12); color: #9fb; }
+  .tabs { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .tabs button { padding: 7px 14px; border-radius: 12px; background: rgba(255, 255, 255, .07); font-weight: 800; font-size: 14px; }
+  .tabs button.on { background: var(--violet); color: #160628; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+  .item { padding: 10px; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 2px solid transparent; text-align: center; font-size: 13px; font-weight: 800; }
+  .item.on { border-color: var(--venom); }
+  .item .sw { height: 46px; border-radius: 10px; margin: 0 auto 6px; background: rgba(0, 0, 0, .3); }
+  .item .sw.ball { width: 46px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, var(--c2) 0, var(--c) 30%, #000 120%); box-shadow: 0 0 12px var(--c); }
+  .item .sw.pin { width: 22px; border-radius: 40% 40% 30% 30% / 25% 25% 60% 60%; background: linear-gradient(180deg, #fff 0 30%, var(--c) 30% 36%, #fff 36% 42%, var(--c) 42% 48%, #fff 48%); box-shadow: 0 0 10px var(--c); }
+  .item .sw.wood { background: repeating-linear-gradient(90deg, #d8b888 0 6px, #c8a474 6px 7px); position: relative; overflow: hidden; }
+  .item .sw.wood::after { content: ""; position: absolute; inset: 0; background: var(--c); mix-blend-mode: multiply; }
+  .levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .lv { aspect-ratio: 1; border-radius: 14px; background: rgba(255, 255, 255, .08); font-weight: 900; font-size: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+  .lv .ic { font-size: 13px; }
+  .lv small { font-size: 11px; color: var(--gold); letter-spacing: 1px; }
+  .lv.next { background: linear-gradient(180deg, #ffb6cc, #ff4f86); color: #200818; box-shadow: 0 0 16px rgba(255, 90, 138, .6); }
+  .lv.next small { color: #5a1030; }
+  .lv.locked { opacity: .35; }
+  .chap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .chap button { padding: 8px 6px; border-radius: 12px; background: rgba(255, 255, 255, .07); font-weight: 800; font-size: 13px; }
+  .chap button.on { background: var(--violet); color: #160628; }
+  .chap button.locked { opacity: .4; }
+  .statgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; text-align: center; }
+  .statgrid div { padding: 8px 4px; border-radius: 12px; background: rgba(255, 255, 255, .06); }
+  .statgrid b { display: block; font-size: 20px; color: var(--venom); }
+  .statgrid small { font-size: 11px; opacity: .75; }
+  .set { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, .05); margin-bottom: 8px; font-weight: 800; }
+  .toggle { min-width: 70px; padding: 7px 12px; border-radius: 11px; font-weight: 900; background: rgba(255, 255, 255, .12); }
+  .toggle.on { background: var(--venom); color: #04261a; }
+  .credits-full { font-size: 12px; opacity: .7; line-height: 1.5; }
+
+  #result { z-index: 12; background: radial-gradient(circle at 50% 40%, rgba(40, 14, 60, .55), rgba(4, 2, 12, .88)); text-align: center; }
+  #result .label { font-size: clamp(30px, 6vw, 52px); font-weight: 900; letter-spacing: 1px; margin: 0; font-style: italic; }
+  #result .label.win { color: var(--cyan); text-shadow: 0 0 24px rgba(90, 216, 255, .6); }
+  #result .label.lose { color: #ff7a8a; text-shadow: 0 0 24px rgba(255, 90, 110, .6); }
+  #stars { display: flex; gap: 8px; justify-content: center; margin: 8px 0; font-size: 56px; }
+  #stars span { color: rgba(255, 255, 255, .15); transform: scale(.4); opacity: 0; animation: star .5s ease-out forwards; }
+  #stars span.on { color: var(--gold); text-shadow: 0 0 22px rgba(255, 211, 77, .9); }
+  @keyframes star { to { transform: scale(1); opacity: 1; } }
+  #r-goals { margin-bottom: 6px; }
+  #r-score { font-size: 46px; font-weight: 900; text-shadow: 0 0 16px rgba(255, 90, 138, .8); }
+  #r-stats { font-weight: 800; opacity: .85; }
+  #r-sheet { display: flex; justify-content: center; margin: 8px auto; max-width: 96vw; overflow-x: auto; }
+  #r-best { font-weight: 800; color: var(--gold); min-height: 22px; }
+  #rewards { display: flex; gap: 14px; justify-content: center; margin: 10px 0; }
+  #rewards .rw { padding: 8px 16px; border-radius: 14px; background: rgba(255, 255, 255, .08); font-weight: 900; font-size: 20px; display: flex; gap: 8px; align-items: center; }
+  #r-lines { font-size: 14px; line-height: 1.6; max-width: 92vw; margin: 4px auto 12px; }
+  #r-lines:not(:empty) { padding: 8px 14px; border-radius: 12px; background: rgba(0, 0, 0, .35); display: inline-block; }
+  #result .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  /* the hub's "Play next" card sits at the bottom of the screen: keep the buttons above it */
+  #result { padding-bottom: min(150px, 24vh); overflow-y: auto; justify-content: safe center; }
+  #pause { z-index: 12; background: rgba(4, 2, 12, .74); gap: 12px; }
+  #pause h2 { font-size: 36px; margin: 0 0 6px; font-style: italic; }
+  #toasts { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 15; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+  .toast { padding: 10px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--gold); font-weight: 800; font-size: 14px; animation: toast 3.2s forwards; text-align: center; max-width: 92vw; }
+  @keyframes toast { 0% { opacity: 0; transform: translateY(-10px); } 10%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  #loading { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; background: #0a0716; font-weight: 800; }
+  #loading .spin { font-size: 46px; animation: rollin 1.2s infinite linear; }
+  @keyframes rollin { to { transform: rotate(360deg); } }
+
+  /* The hub banner from /js/ads.js is added at the end of <body>. Nothing else on this full-screen page is in the page flow, so it would land
+     on top of the game. Put it below the screen, with the about text after it. */
+  #game-ad { position: absolute !important; left: 0; right: 0; top: 100vh; margin: 24px auto !important; }
+  body .game-about--below { top: calc(100vh + 160px); }
+
+  @media (max-width: 760px) {
+    #board { top: 8px; padding: 8px 12px 9px; width: max-content; max-width: 96vw; }
+    #board h1 { font-size: 30px; letter-spacing: 3px; }
+    #board p { font-size: 11px; margin-top: 4px; }
+    #mini i { width: 18px; font-size: 11px; }
+    #mini em { padding: 2px 6px; font-size: 11px; }
+    #topbar { top: auto; bottom: 8px; right: 8px; }
+    #xpbox { display: none; }
+    #tour { left: 3vw; right: 3vw; width: auto; top: 150px; bottom: auto; }
+    #tour h3 { font-size: 12px; }
+    #alleys { height: 150px; gap: 5px; }
+    .alley b { font-size: 9px; }
+    .alley span { font-size: 18px; }
+    .alley .rack { width: 26px; height: 20px; background-size: 6.5px 5px; }
+    #play { left: 50%; transform: translateX(-50%); bottom: auto; top: 335px; width: 118px; }
+    #play:hover { transform: translateX(-50%) rotate(-12deg); }
+    #play:active { transform: translateX(-50%) scale(.96); }
+    #side { left: 3vw; right: 3vw; width: auto; bottom: 58px; gap: 8px; }
+    #tickets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ticket { padding: 8px 8px 8px 14px; gap: 6px; }
+    .ticket::after, .ticket .stub { display: none; }
+    .ticket .grow { padding-right: 0; }
+    .ticket > span { font-size: 22px; }
+    .ticket b { font-size: 15px; }
+    .ticket small { font-size: 10px; }
+    .pinb { height: 66px; }
+    .pinb span { font-size: 15px; }
+    .pinb b { font-size: 8px; }
+    #credits { display: none; }
+    #leftbox { max-width: 24vw; }
+    #lvl-name { font-size: 11px; max-width: 24vw; }
+    #goal { display: none; }
+    .fr { width: 29px; }
+    .fr.tenth { width: 39px; }
+    .fr span i { width: 11px; font-size: 10px; }
+    .fr em { font-size: 11px; }
+    .fr b { font-size: 8px; line-height: 11px; }
+    #midbox { position: fixed; left: 4px; right: 4px; top: 54px; }
+    #pindia { grid-template-columns: repeat(8, 6px); grid-auto-rows: 10px; padding: 6px 8px; gap: 0 2px; }
+    #pindia i { width: 10px; height: 10px; }
+    .pill { font-size: 12px; padding: 5px 9px; }
+    .chip { font-size: 10px; padding: 1px 6px; }
+    #speed { font-size: 14px; bottom: 74px; right: 8px; }
+    #rightbox .pill { display: none; }
+    #pindia { margin-top: 50px; }
+    #hint { bottom: 76px; font-size: 13px; }
+  }
+  @media (min-width: 761px) and (max-height: 620px) {
+    #board h1 { font-size: 36px; }
+    #board p { display: none; }
+    #alleys { height: 150px; }
+    #play { width: 120px; }
+    .pinb { height: 70px; }
+  }
+</style>
+<script src="/js/game-i18n.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+  "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
+} }
+</script>
+<!-- about-css --><link rel="stylesheet" href="/css/game-about.css"><!-- /about-css -->
+<!-- seo:start -->
+<link rel="canonical" href="https://neonminigamehub.com/games/Neon%20Bowling/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Neon Mini Game Hub">
+<meta property="og:title" content="Neon Bowling – Play Free Online | Neon Mini Game Hub">
+<meta property="og:description" content="3D ten-pin bowling in a neon bowling hall with real ball and pin physics: swipe to roll, set the spin to hook the ball into the pocket, and watch the pins fly. A 60-challenge Tour through 6 alleys with bumpers, hook lanes, a black-light night, sliding blockers and pro splits, full 10-frame Classic games with a high-score leaderboard, and the Daily Spares with the same 10 leaves for everyone.">
+<meta property="og:url" content="https://neonminigamehub.com/games/Neon%20Bowling/index.html">
+<meta property="og:image" content="https://neonminigamehub.com/images/og/neon-bowling.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Neon Bowling – Play Free Online | Neon Mini Game Hub">
+<meta name="twitter:description" content="3D ten-pin bowling in a neon bowling hall with real ball and pin physics: swipe to roll, set the spin to hook the ball into the pocket, and watch the pins fly. A 60-challenge Tour through 6 alleys with bumpers, hook lanes, a black-light night, sliding blockers and pro splits, full 10-frame Classic games with a high-score leaderboard, and the Daily Spares with the same 10 leaves for everyone.">
+<meta name="twitter:image" content="https://neonminigamehub.com/images/og/neon-bowling.jpg">
+<!-- seo:end -->
+</head>
+<body>
+<div id="game"></div>
+
+<div id="hud" class="hidden">
+  <div id="leftbox">
+    <div class="pill" id="lvl-name"></div>
+    <div id="goal"></div>
+  </div>
+  <div id="midbox"><div id="sheetbox"></div><div id="countbox" class="hidden"></div></div>
+  <div id="rightbox">
+    <div style="display:flex;gap:6px"><button id="home-btn" aria-label="Main menu">🏠</button><button id="pause-btn" aria-label="Pause">❚❚</button></div>
+    <div class="pill"><span class="coin"></span><span id="hud-coins">0</span></div>
+    <div id="pindia" aria-hidden="true"></div>
+  </div>
+</div>
+<div id="controls" class="hidden">
+  <button class="spinbtn" id="spin-l" aria-label="Spin left">↶</button>
+  <div id="spinbox"><div id="spin-t">Spin</div><div id="spin-v"></div></div>
+  <button class="spinbtn" id="spin-r" aria-label="Spin right">↷</button>
+</div>
+<div id="speed" class="hidden"></div>
+<div id="power" class="hidden"><div id="power-fill"></div></div>
+<div id="hint" class="hidden"></div>
+<div id="call" class="call"></div>
+
+<div id="menu" class="overlay hidden">
+  <div id="board">
+    <h1><span>NEON</span> BOWLING</h1>
+    <p id="m-tagline"></p>
+    <div id="mini"><i>X</i><i>9</i><i>/</i><i>X</i><i>X</i><i>8</i><i>/</i><i>X</i><em><small id="m-best-l"></small><span id="m-best"></span></em></div>
+  </div>
+  <div id="tour">
+    <h3 id="m-tour-t"></h3>
+    <div id="alleys">
+      <button class="alley" id="alley-1"><i class="rack"></i><span>🎳</span><b></b><small></small></button>
+      <button class="alley" id="alley-2"><i class="rack"></i><span>🎯</span><b></b><small></small></button>
+      <button class="alley" id="alley-3"><i class="rack"></i><span>🌀</span><b></b><small></small></button>
+      <button class="alley" id="alley-4"><i class="rack"></i><span>🌙</span><b></b><small></small></button>
+      <button class="alley" id="alley-5"><i class="rack"></i><span>🚧</span><b></b><small></small></button>
+      <button class="alley" id="alley-6"><i class="rack"></i><span>🏆</span><b></b><small></small></button>
+    </div>
+  </div>
+  <button id="play"><span class="holes"><i></i><i></i><i></i></span><b id="play-t"></b><small id="play-s"></small></button>
+  <div id="side">
+    <div id="tickets">
+      <button class="ticket" id="card-classic"><span>🎳</span><div class="grow"><b id="card-classic-t"></b><small id="card-classic-s"></small></div><i class="stub">ADMIT 1</i></button>
+      <button class="ticket" id="card-daily"><span>📅</span><div class="grow"><b id="card-daily-t"></b><small id="card-daily-s"></small></div><i class="stub">DAILY</i></button>
+    </div>
+    <div id="pinrow">
+      <button class="pinb" id="node-quests"><span>📋</span><b></b></button>
+      <button class="pinb" id="node-gift"><span>🎁</span><b></b></button>
+      <button class="pinb" id="node-shop"><span>🛍️</span><b></b></button>
+      <button class="pinb" id="node-awards"><span>🏆</span><b></b></button>
+      <button class="pinb" id="node-board"><span>📊</span><b></b></button>
+      <button class="pinb" id="node-settings"><span>⚙️</span><b></b></button>
+    </div>
+  </div>
+  <div id="topbar">
+    <div id="xpbox"><span id="m-level"></span> · <span id="m-stars-b">⭐ <span id="m-stars">0</span></span><div class="bar"><i id="m-xpbar"></i></div><div id="m-xp" style="opacity:.7;font-size:10px"></div></div>
+    <div class="pill"><span class="coin"></span><span id="m-coins">0</span></div>
+    <a class="iconbtn" id="hub-btn" href="/" aria-label="All games">🏠</a>
+  </div>
+  <div id="credits"></div>
+</div>
+
+<div id="panel" class="overlay hidden"><div class="box"><button class="x" id="panel-x" aria-label="Close">×</button><div id="panel-body"></div></div></div>
+
+<div id="result" class="overlay hidden">
+  <p class="label" id="r-label"></p>
+  <div id="stars"></div>
+  <div id="r-goals"></div>
+  <div id="r-score">0</div>
+  <div id="r-stats"></div>
+  <div id="r-sheet"></div>
+  <div id="r-best"></div>
+  <div id="rewards"><div class="rw"><span class="coin"></span><span id="r-coins">+0</span></div><div class="rw">XP <span id="r-xp">+0</span></div></div>
+  <div><div id="r-lines"></div></div>
+  <div class="btns">
+    <button class="btn venom" id="r-next"></button>
+    <button class="btn" id="r-again"></button>
+    <button class="btn ghost" id="r-board" title="Leaderboard">🏆</button>
+    <button class="btn ghost" id="r-menu"></button>
+  </div>
+</div>
+
+<div id="pause" class="overlay hidden">
+  <h2 id="p-title"></h2>
+  <button class="btn venom" id="p-resume"></button>
+  <button class="btn" id="p-restart"></button>
+  <button class="btn ghost" id="p-giveup"></button>
+  <button class="btn ghost" id="p-quit"></button>
+</div>
+
+<div id="toasts"></div>
+<div id="loading"><div class="spin">🎳</div><div id="loading-t">Loading…</div></div>
+
+<!-- main.js is a classic script that loads Three.js and cannon-es with import(), so the page also runs when opened from disk -->
+<script src="strings.js"></script>
+<script src="levels.js"></script>
+<script src="main.js"></script>
+<!-- hub progress, leaderboards and ads (only on the site: absolute paths) -->
+<!-- about:start -->
+<section class="game-about game-about--below">
+  <h2 data-i18n="t_game_neon_bowling">Neon Bowling</h2>
+  <p data-i18n="about_neon_bowling_intro">Neon Bowling is a free 3D ten-pin bowling game in a neon bowling hall, with real physics for the ball and every pin. Play the 60-challenge Tour through 6 alleys, bowl full 10-frame Classic games for the high-score leaderboard, or clear the Daily Spares in your browser on a computer, phone or tablet.</p>
+  <h3 data-i18n="about_h_how">How to play</h3>
+  <p data-i18n="about_neon_bowling_how">Each game has 10 frames, with two balls in a frame to knock down all 10 pins. Knocking them all down with the first ball is a strike: the frame scores 10 plus your next two balls. Clearing them with the second ball is a spare: 10 plus your next ball. In the tenth frame a strike or spare gives you extra balls, and 12 strikes in a row is a perfect 300. The Tour challenges ask for a score in a few frames, a number of strikes or pins, or spares from set pin leaves, with 3 stars for each. Later alleys have more hook, a dark black-light lane, sliding blockers and tough splits.</p>
+  <h3 data-i18n="about_h_controls">Controls</h3>
+  <p data-i18n="about_neon_bowling_controls">Drag sideways to move the ball along the foul line, then swipe up to roll it: a faster swipe rolls a faster ball, and the direction of the swipe sets the angle. The two spin buttons add hook to the left or right. On a keyboard, the Left and Right arrows move the ball, A and D aim, Q and E set the spin, and holding Space charges the power meter: let go to roll. P or Esc pauses.</p>
+  <h3 data-i18n="about_h_tips">Tips</h3>
+  <p data-i18n="about_neon_bowling_tips">The ball goes straight on the oil at the front of the lane and hooks on the dry part near the pins. For strikes, roll into the pocket between the head pin and the pin behind it on your hooking side, with some spin for a good angle. For a single pin, a straight ball is the most accurate. Use the aim guide while you learn: in later alleys it gets shorter, so watch the arrows on the lane.</p>
+</section>
+<!-- about:end -->
+<script src="/js/neon-progress.js"></script>
+<script src="/js/ads.js"></script>
+</body>
+</html>

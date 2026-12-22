@@ -858,6 +858,11 @@ NFC_BUNDLES = {
                   "castle-wall", "castle-gate", "tool-paddle", "tool-shovel", "hole")),
 }
 
+NBW_BUNDLES = {
+    # made by scripts/nbw_models_blender.py (pin, ball) and scripts/nbw_club_blender.py (the hall)
+    "hall": ["nbw-models/pin.glb", "nbw-models/ball.glb", "nbw-models/club.glb"],
+}
+
 
 GAMES = {
     "njg": {"out": os.path.join(ROOT, "games", "Neon Jigsaw", "models"), "var": "NJG_KIT", "bundles": NJG_BUNDLES, "max_tex": 512, "cc_by": [],
@@ -987,6 +992,15 @@ GAMES = {
                    "- deck/*.jpg: wood_floor_deck texture by Poly Haven (polyhaven.com, CC0), 1k version\n"
                    "- skies/*.hdr: qwantani_sunrise, qwantani_mid_morning, kloofendal_48d_partly_cloudy, kloofendal_overcast, qwantani_sunset and\n"
                    "  qwantani_moonrise pure-sky HDRIs by Poly Haven (polyhaven.com, CC0), 1k versions\n"},
+    "nbw": {"out": os.path.join(ROOT, "games", "Neon Bowling", "models"), "var": "NBW_KIT", "bundles": NBW_BUNDLES, "max_tex": 1024,
+            "cc_by": [('"Bowling Pin" by Piterus13 (Sketchfab), made lighter and resized by scripts/nbw_models_blender.py',
+                       "https://sketchfab.com/3d-models/bowling-pin-cfbd4e4318914726a43db552ae1258f2"),
+                      ('"Bowling Ball" by MSerdar Tekin (Sketchfab), resized and recoloured by scripts/nbw_models_blender.py',
+                       "https://sketchfab.com/3d-models/bowling-ball-fc8f1162901a4e38b506fe1ab229f296"),
+                      ('"Bowling Club" by tiunov.se (Sketchfab): the hall, fitted to the lane and made lighter by scripts/nbw_club_blender.py',
+                       "https://sketchfab.com/3d-models/bowling-club-0b8fae45fcda4fe78f93bb2a899401a6")],
+            "cc_version": "4.0",
+            "cc0": "- hall/neon_photostudio_1k.hdr: Neon Photostudio HDRI by Poly Haven (polyhaven.com, CC0), 1k version\n"},
     "nsp": {"out": os.path.join(ROOT, "games", "Neon Spider Solitaire", "models"), "var": "NSP_KIT", "bundles": NSP_BUNDLES, "max_tex": 1024,
             "cc_by": [('"Low Poly Spider" by cptx032 (OpenGameArt)', "https://opengameart.org/content/low-poly-spider")], "cc_version": "3.0",
             "images": {"cards.png": nsol_cards},

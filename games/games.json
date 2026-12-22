@@ -10,7 +10,7 @@
       "category": "best"
     }
   ],
-  "trendingIds": ["prism-guard", "neon-freecell", "neon-spider-solitaire", "neon-darts", "neon-chess", "neon-voxel-paint", "nebular-hyper-lane", "neon-jigsaw", "neon-nonogram", "neon-car-escape", "neon-bolts-nuts", "neon-color-sort", "neon-mahjong", "neon-trio-match", "neon-downtown", "neon-merge-drop", "neon-2048", "neon-hex-block-fit", "neon-bubble-pop", "neon-penalty", "neon-ludo", "neon-solitaire", "neon-block-fit", "neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
+  "trendingIds": ["neon-bowling", "prism-guard", "neon-freecell", "neon-spider-solitaire", "neon-darts", "neon-chess", "neon-voxel-paint", "nebular-hyper-lane", "neon-jigsaw", "neon-nonogram", "neon-car-escape", "neon-bolts-nuts", "neon-color-sort", "neon-mahjong", "neon-trio-match", "neon-downtown", "neon-merge-drop", "neon-2048", "neon-hex-block-fit", "neon-bubble-pop", "neon-penalty", "neon-ludo", "neon-solitaire", "neon-block-fit", "neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
   "topPicks": [
     {
       "id": "neon-downtown",
@@ -428,6 +428,48 @@
   "category": "top"
 }
   ],
+  "sports": [
+    {
+      "id": "neon-bowling",
+      "title": "t_game_neon_bowling",
+      "url": "games/Neon Bowling/index.html",
+      "added": "2026-12-22",
+      "thumb": "images/neon-bowling.webp",
+      "desc": "3D ten-pin bowling in a neon bowling hall with real ball and pin physics: swipe to roll, set the spin to hook the ball into the pocket, and watch the pins fly. A 60-challenge Tour through 6 alleys with bumpers, hook lanes, a black-light night, sliding blockers and pro splits, full 10-frame Classic games with a high-score leaderboard, and the Daily Spares with the same 10 leaves for everyone.",
+      "tags": ["sports", "skill", "arcade", "featured"],
+      "category": "sports"
+    },
+    {
+      "id": "neon-darts",
+      "title": "t_game_neon_darts",
+      "url": "games/Neon Darts/index.html",
+      "added": "2026-12-21",
+      "thumb": "images/neon-darts.webp",
+      "desc": "3D darts with real dartboards and darts: pick from five boards and eight sets of darts, play 301 or 501 against the computer at six levels, climb a pub ladder of six opponents, master 30 checkout challenges, play the Daily Checkouts or throw with up to four friends on the same device (each seat a person or the computer) in 301/501, Around the Clock or Target. Hold to steady your hand, release to throw.",
+      "tags": ["sports", "multiplayer", "skill", "featured"],
+      "category": "sports"
+    },
+    {
+      "id": "neon-penalty",
+      "title": "t_game_neon_penalty",
+      "url": "games/Neon Penalty/index.html",
+      "added": "2026-12-11",
+      "thumb": "images/neon-penalty.webp",
+      "desc": "3D penalty shootout: swipe to shoot, bend free kicks around the wall, and dive to save as the goalkeeper. A 48-match career through 6 cups with shootouts, wind and snow, Sudden Death for the longest run of goals, kits, balls and players to unlock, and a Daily Cup with the same ten kicks for everyone.",
+      "tags": ["sports", "skill", "arcade", "featured"],
+      "category": "sports"
+    },
+    {
+      "id": "neon-putt",
+      "title": "t_game_neon_putt",
+      "url": "games/Neon Putt/index.html",
+      "added": "2026-12-03",
+      "thumb": "images/neon-putt.webp",
+      "desc": "Neon mini golf: 18 holes (play the front 9 or the full course) with bumpers, water, sand, warp portals and moving gates. Drag back to aim, release to putt and chase par.",
+      "tags": ["skill", "arcade", "sports"],
+      "category": "sports"
+    }
+  ],
   "classic": [
     {
     "id": "fusion-drop",
@@ -438,16 +480,6 @@
     "desc": "Drop neon orbs into the tank. Two identical orbs fuse into a bigger one — chain fusions all the way to the Nova before the tank overflows.",
     "tags": ["puzzle", "arcade", "casual"],
     "category": "classic"
-  },
-    {
-    "id": "neon-darts",
-    "title": "t_game_neon_darts",
-    "url": "games/Neon Darts/index.html",
-    "added": "2026-12-21",
-    "thumb": "images/neon-darts.webp",
-    "desc": "3D darts with real dartboards and darts: pick from five boards and eight sets of darts, play 301 or 501 against the computer at six levels, climb a pub ladder of six opponents, master 30 checkout challenges, play the Daily Checkouts or throw with up to four friends on the same device (each seat a person or the computer) in 301/501, Around the Clock or Target. Hold to steady your hand, release to throw.",
-    "tags": ["sports", "multiplayer", "skill", "featured"],
-    "category": "skill"
   },
     {
     "id": "neon-chess",
@@ -578,16 +610,6 @@
     "desc": "3D bubble shooter: aim, bounce off the walls and pop groups of three glass bubbles, then watch everything below them fall. 160 levels in 8 worlds with bombs, rainbow bubbles, moving blocks, critters to free and UFO bosses, an Endless mode, launchers and boosters to unlock, and a Daily Puzzle with the same board for everyone.",
     "tags": ["puzzle", "arcade", "casual", "featured"],
     "category": "puzzle"
-  },
-    {
-    "id": "neon-penalty",
-    "title": "t_game_neon_penalty",
-    "url": "games/Neon Penalty/index.html",
-    "added": "2026-12-11",
-    "thumb": "images/neon-penalty.webp",
-    "desc": "3D penalty shootout: swipe to shoot, bend free kicks around the wall, and dive to save as the goalkeeper. A 48-match career through 6 cups with shootouts, wind and snow, Sudden Death for the longest run of goals, kits, balls and players to unlock, and a Daily Cup with the same ten kicks for everyone.",
-    "tags": ["sports", "skill", "arcade", "featured"],
-    "category": "skill"
   },
     {
     "id": "neon-ludo",
@@ -769,16 +791,6 @@
     "thumb": "images/word-glow.webp",
     "desc": "Guess the hidden five-letter word in six tries. A new daily word in 8 languages, plus unlimited practice and streak stats.",
     "tags": ["puzzle", "logic", "word"],
-    "category": "skill"
-  },
-    {
-    "id": "neon-putt",
-    "title": "t_game_neon_putt",
-    "url": "games/Neon Putt/index.html",
-    "added": "2026-12-03",
-    "thumb": "images/neon-putt.webp",
-    "desc": "Neon mini golf: 18 holes (play the front 9 or the full course) with bumpers, water, sand, warp portals and moving gates. Drag back to aim, release to putt and chase par.",
-    "tags": ["skill", "arcade", "sports"],
     "category": "skill"
   },
     {

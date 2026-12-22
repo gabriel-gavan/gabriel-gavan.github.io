@@ -64,6 +64,8 @@ const GAMES = {
   "neon-spider-solitaire-daily": { min: 40, max: 5000, lower: true }, // fewest moves to win today's Daily Web (same 2-suit deal for everyone)
   "neon-freecell": { min: 1, max: 1000000, lower: false }, // games won (all time)
   "neon-freecell-daily": { min: 30, max: 5000, lower: true }, // fewest moves to win today's Daily Voyage (same deal for everyone)
+  "neon-bowling": { min: 1, max: 300, lower: false }, // the score of one 10-frame Classic game
+  "neon-bowling-daily": { min: 1, max: 1100, lower: false }, // Daily Spares: 100 per spare made + 1 per pin (same 10 leaves for everyone)
   "neondash":        { min: 1, max: 10000000, lower: false }, // Neon Dash (Soldier Runner) score
   "neon-runner-rush": { min: 1, max: 10000000, lower: false },
   "survivor-arena":  { min: 1, max: 10000000, lower: false },
