@@ -55,6 +55,7 @@ const GAMES = {
   "neon-voxel-paint": { min: 1, max: 10000000, lower: false }, // Rush score
   "neon-voxel-paint-daily": { min: 10, max: 7200, lower: true }, // seconds to paint today's Daily Paint (+10 s per miss, +20 s per booster)
   "nebular-hyper-lane": { min: 100, max: 60000, lower: false }, // fleet power at the end of a run (submitted game by Navula LLC)
+  "prism-guard": { min: 1, max: 50000000, lower: false }, // score of one endless run (submitted game by Hamo Games)
   "neon-chess": { min: 1, max: 1000000, lower: false }, // games won against the computer (all time)
   "neon-chess-daily": { min: 3, max: 3600, lower: true }, // seconds to solve today's Daily Puzzle (+15 s per wrong try, +30 s per hint)
   "neon-darts": { min: 9, max: 999, lower: true }, // fewest darts to win a 501 leg against the computer

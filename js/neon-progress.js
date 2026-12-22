@@ -39,7 +39,7 @@
     "neon-car-escape": "", "neon-car-escape-daily": " 🚗",
     "neon-nonogram": "", "neon-nonogram-daily": " s",
     "neon-jigsaw": "", "neon-jigsaw-daily": " s",
-    "neon-voxel-paint": "", "neon-voxel-paint-daily": " s", "nebular-hyper-lane": "", "neon-chess": "", "neon-chess-daily": " s", "neon-darts": " darts", "neon-darts-daily": " darts", "neon-spider-solitaire": " 🏆", "neon-spider-solitaire-daily": " 🕸️", "neon-freecell": " 🏆", "neon-freecell-daily": " ⚓" }; // id -> unit
+    "neon-voxel-paint": "", "neon-voxel-paint-daily": " s", "nebular-hyper-lane": "", "prism-guard": "", "neon-chess": "", "neon-chess-daily": " s", "neon-darts": " darts", "neon-darts-daily": " darts", "neon-spider-solitaire": " 🏆", "neon-spider-solitaire-daily": " 🕸️", "neon-freecell": " 🏆", "neon-freecell-daily": " ⚓" }; // id -> unit
   var LB_EXTRA = { "neon-downtown-daily": 1, "neon-merge-drop-daily": 1, "neon-2048-daily": 1, "neon-hex-block-fit-daily": 1, "neon-bubble-pop-daily": 1, "neon-penalty-daily": 1, "neon-ludo-daily": 1, "neon-solitaire-daily": 1, "neon-block-fit-daily": 1, "neon-hover-drift-daily": 1, "neon-heist-daily": 1, "fusion-drop-daily": 1, "neon-trio-match-daily": 1, "neon-mahjong-daily": 1, "neon-color-sort-daily": 1, "neon-bolts-nuts-daily": 1, "neon-car-escape-daily": 1, "neon-nonogram-daily": 1, "neon-jigsaw-daily": 1, "neon-voxel-paint-daily": 1, "neon-chess-daily": 1, "neon-darts-daily": 1, "neon-spider-solitaire-daily": 1, "neon-freecell-daily": 1, "neon-putt-18": 1 }; // boards that are not a game in games.json (a game reports to them with r.board)
 
   // ---------- storage ----------
@@ -214,7 +214,7 @@
     np_lb_title: "🏆 Leaderboard", np_lb_day: "Today", np_lb_week: "This week", np_lb_all: "All time",
     np_lb_you: "You: #{rank} of {total}", np_lb_empty: "No scores yet — be the first!",
     np_lb_error: "The leaderboard is not available right now.", np_lb_loading: "Loading…",
-    np_lb_name: "Your name", np_lb_save: "Save", np_lb_saved: "Saved!",
+    np_lb_name: "Your name", np_lb_save: "Save name", np_lb_save_fail: "Not saved, try again", np_lb_saved: "Saved!",
     np_lb_rank_day: "🏆 #{n} on today's leaderboard!", np_lb_rank_all: "🏆 #{n} of all time!",
     np_lb_today_in: "🏆 Today's top in {game}", np_lb_see: "See all"
   };
@@ -447,7 +447,7 @@
     ".you{margin:8px 2px 0;font-size:13px;color:#fde68a;font-weight:800;min-height:1em}",
     ".nmrow{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:13px;color:#94a3b8}",
     ".nmrow input{flex:1;min-width:0;background:#0f172a;border:1px solid rgba(148,163,184,.4);border-radius:8px;color:#f8fafc;padding:7px 9px;font-size:16px}",
-    ".nmrow button{background:rgba(250,204,21,.15);border:1px solid rgba(250,204,21,.6);color:#fef3c7;border-radius:8px;padding:7px 12px;font-weight:800;cursor:pointer}",
+    ".nmrow button{white-space:nowrap;background:rgba(250,204,21,.15);border:1px solid rgba(250,204,21,.6);color:#fef3c7;border-radius:8px;padding:7px 12px;font-weight:800;cursor:pointer}",
     "@keyframes fade{from{opacity:0}}",
     ".next.top{top:16px;bottom:auto}",
     ".x{position:absolute;top:6px;right:8px;background:none;border:0;color:#94a3b8;font-size:20px;cursor:pointer;line-height:1;padding:4px}",
@@ -683,11 +683,16 @@
       if (v.length < 2) return;
       setItem("nr_lb_name", v);
       lbFetch("/name", { pid: playerId(), name: v }).then(function (res) {
-        if (res && res.name) { setItem("nr_lb_name", res.name); input.value = res.name; }
+        if (!res || !res.ok) throw new Error("not saved");
+        if (res.name) { setItem("nr_lb_name", res.name); input.value = res.name; }
         save.textContent = "✓ " + t("np_lb_saved");
         setTimeout(function () { save.textContent = t("np_lb_save"); }, 1600);
         show(tabs.querySelector(".on").dataset.p);
-      }).catch(function () { save.textContent = "✓ " + t("np_lb_saved"); });
+      }).catch(function () {
+        // the server did not take the name: say so instead of pretending it worked
+        save.textContent = "✗ " + t("np_lb_save_fail");
+        setTimeout(function () { save.textContent = t("np_lb_save"); }, 3000);
+      });
     };
     r.appendChild(boardEl);
     show(period || "day");
