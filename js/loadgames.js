@@ -21,6 +21,7 @@ function safeParseJSON(raw, fallback) {
 function normalizeGamesList(games) {
     const list = [];
     if (Array.isArray(games?.topPicks)) list.push(...games.topPicks);
+    if (Array.isArray(games?.sports)) list.push(...games.sports);
     if (Array.isArray(games?.classic)) list.push(...games.classic);
     if (Array.isArray(games?.skill)) list.push(...games.skill);
     if (Array.isArray(games?.strategy)) list.push(...games.strategy);
@@ -121,6 +122,7 @@ async function loadGames() {
 
     // Existing sections
     fillGrid("grid-topPicks", games.topPicks);
+    fillGrid("grid-sports", games.sports);
     fillGrid("grid-classic", games.classic);
     fillGrid("grid-skill", games.skill);
     fillGrid("grid-strategy", games.strategy);
@@ -140,6 +142,7 @@ async function loadGames() {
 
     // Games outside Top Picks — keeps the hero sections from repeating the same titles.
     const otherGames = [
+        ...(Array.isArray(games.sports) ? games.sports : []),
         ...(Array.isArray(games.classic) ? games.classic : []),
         ...(Array.isArray(games.skill) ? games.skill : []),
         ...(Array.isArray(games.strategy) ? games.strategy : []),
@@ -168,7 +171,7 @@ async function loadGames() {
             // new visitor: take turns from each category (each list is ordered best first),
             // leaving out partner demos and the tiny filler games
             const FALLBACK_SKIP = new Set(["p2e-command", "tictactoe-ai", "guess-number"]);
-            const lists = ["strategy", "skill", "classic"].map(k => (Array.isArray(games[k]) ? games[k] : [])
+            const lists = ["strategy", "sports", "skill", "classic"].map(k => (Array.isArray(games[k]) ? games[k] : [])
                 .filter(g => !topPickIds.has(g.id) && !bestGames.some(b => b.id === g.id) && !FALLBACK_SKIP.has(g.id)));
             const out = [];
             for (let i = 0; out.length < ADDICTIVE_COUNT && lists.some(l => i < l.length); i++) {

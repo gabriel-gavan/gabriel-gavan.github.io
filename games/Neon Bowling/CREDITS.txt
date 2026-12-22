@@ -1,0 +1,20 @@
+Neon Bowling - credits
+======================
+
+3D models (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ - changed for the game):
+- "Bowling Club" by tiunov.se - https://sketchfab.com/3d-models/bowling-club-0b8fae45fcda4fe78f93bb2a899401a6
+  (the whole hall: lanes, gutters, pinsetters, ball returns, ceiling lights, lounge; scaled to real lane width,
+  the lanes shortened to the game's length, lighter meshes, its own pins left out - scripts/nbw_club_blender.py)
+- "Bowling Pin" by Piterus13 - https://sketchfab.com/3d-models/bowling-pin-cfbd4e4318914726a43db552ae1258f2
+  (made lighter and resized by scripts/nbw_models_blender.py)
+- "Bowling Ball" by MSerdar Tekin - https://sketchfab.com/3d-models/bowling-ball-fc8f1162901a4e38b506fe1ab229f296
+  (resized, finger holes given their own material, recoloured with code-drawn swirls)
+
+CC0 (public domain):
+- Neon Photostudio HDRI by Poly Haven - https://polyhaven.com/a/neon_photostudio
+
+Libraries (MIT):
+- three.js - https://threejs.org
+- cannon-es - https://github.com/pmndrs/cannon-es
+
+Full model list: models/CREDITS.txt

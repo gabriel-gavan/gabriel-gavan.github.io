@@ -1,0 +1,11 @@
+3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):
+- hall/neon_photostudio_1k.hdr: Neon Photostudio HDRI by Poly Haven (polyhaven.com, CC0), 1k version
+Bundled and resized by scripts/pack_models.py.
+
+These models are CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed for the game (rebuilt, resized, materials converted, textures compressed):
+- "Bowling Pin" by Piterus13 (Sketchfab), made lighter and resized by scripts/nbw_models_blender.py
+  https://sketchfab.com/3d-models/bowling-pin-cfbd4e4318914726a43db552ae1258f2
+- "Bowling Ball" by MSerdar Tekin (Sketchfab), resized and recoloured by scripts/nbw_models_blender.py
+  https://sketchfab.com/3d-models/bowling-ball-fc8f1162901a4e38b506fe1ab229f296
+- "Bowling Club" by tiunov.se (Sketchfab): the hall, fitted to the lane and made lighter by scripts/nbw_club_blender.py
+  https://sketchfab.com/3d-models/bowling-club-0b8fae45fcda4fe78f93bb2a899401a6
