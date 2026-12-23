@@ -1,13 +1,61 @@
 {
-  "updated": "2026-12-22T23:05:09.214Z",
+  "updated": "2026-12-23T05:58:56.000Z",
   "items": [
     {
-      "title": "Why it's important to regularly clean your Fitbit",
-      "summary": "Your fitness tracker can pick up a ton of bacteria.",
-      "url": "https://www.engadget.com/2347935/why-important-regularly-clean-fitbit/",
+      "title": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
+      "summary": "",
+      "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-23T04:46:16.000Z"
+    },
+    {
+      "title": "WLBR is born: help us fund GIMP",
+      "summary": "",
+      "url": "https://www.gimp.org/news/2026/12/22/gimp-non-profit-birth-donation-drive/",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-23T04:20:28.000Z"
+    },
+    {
+      "title": "My favorite game this year is a timely reminder about the importance of human connection",
+      "summary": "Art is an attempt to connect, and I'm thankful I answered Schrödinger's Call.",
+      "url": "https://www.pcgamer.com/games/visual-novel/my-favorite-game-this-year-is-a-timely-reminder-about-the-importance-of-human-connection/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-23T03:49:40.000Z"
+    },
+    {
+      "title": "SpaceX recovers its entire Starship launch vehicle for the first time",
+      "summary": "SpaceX says it's the first time an entire orbital launch system was recovered.",
+      "url": "https://www.engadget.com/2354936/spacex-recovers-starship-launch-vehicle-first-time/",
       "source": "Engadget",
       "topic": "tech",
-      "date": "2026-12-22T23:00:00.000Z"
+      "date": "2026-12-23T01:40:59.000Z"
+    },
+    {
+      "title": "How to clear the cache on your Apple TV",
+      "summary": "Is your Apple TV lagging or stuttering? Here's how to clear its system and app caches in seconds, plus a few extra tricks to keep tvOS running smoothly.",
+      "url": "https://www.engadget.com/2347941/how-to-clear-cache-apple-tv/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-23T01:00:00.000Z"
+    },
+    {
+      "title": "Steam mini-hit Standard Procedures is a hostage negotiation FPS with floppy ragdolls",
+      "summary": "The sort of casual FPS that's become far too rare.",
+      "url": "https://www.pcgamer.com/games/fps/steam-mini-hit-standard-procedures-is-a-hostage-negotiation-fps-with-floppy-ragdolls/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-23T00:27:32.000Z"
+    },
+    {
+      "title": "NASA schedules emergency spacewalks for space station due to thermal issue",
+      "summary": "Historically, NASA has moved quickly to address issues with the cooling system.",
+      "url": "https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-22T23:14:44.000Z"
     },
     {
       "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
@@ -26,14 +74,6 @@
       "date": "2026-12-22T22:51:00.000Z"
     },
     {
-      "title": "An update on OpenAI's approach to safety cases",
-      "summary": "",
-      "url": "https://openai.com/index/openai-safety-cases-update/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-22T22:40:46.000Z"
-    },
-    {
       "title": "Insurance giant Sompo warns of breach exposing 27.6 million records",
       "summary": "Sompo Japan Insurance said a cybersecurity incident disclosed earlier this month may have exposed up to 27.57 million customer data records. [...]",
       "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
@@ -48,14 +88,6 @@
       "source": "Ars Technica",
       "topic": "tech",
       "date": "2026-12-22T22:30:19.000Z"
-    },
-    {
-      "title": "Mistral launching new Max-Tier: $1.8k in Vibe usage",
-      "summary": "",
-      "url": "https://mistral.ai/pricing/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-22T22:02:33.000Z"
     },
     {
       "title": "Schnudergoof is a beautifully incomprehensible collage of Y2K notebook drawings and the early internet viewed through the lens of a phone…",
@@ -82,44 +114,12 @@
       "date": "2026-12-22T21:13:30.000Z"
     },
     {
-      "title": "Lost Ark players, it's time to get ready for the big handover in January",
-      "summary": "The MMO is changing hands in just a few weeks, and new publisher Smilegate wants everyone to know what to expect.",
-      "url": "https://www.pcgamer.com/games/mmo/lost-ark-players-its-time-to-get-ready-for-the-big-handover-in-january/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-22T21:10:20.000Z"
-    },
-    {
-      "title": "What happens to your data when two tech companies merge?",
-      "summary": "Wondering what happens to your accounts, payment info and order history when companies like DoorDash and Instacart merge? Here's how to protect your data.",
-      "url": "https://www.engadget.com/2347931/tech-companies-merge-what-happens-to-data/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-22T21:00:00.000Z"
-    },
-    {
-      "title": "Unusual helpers: Helicopter tree trimmers and railway robots with chainsaws",
-      "summary": "Who cuts it better: Japan's dual-arm robots or helicopters with circular saws?",
-      "url": "https://arstechnica.com/gadgets/2026/12/unusual-helpers-helicopter-tree-trimmers-and-railway-robots-with-chainsaws/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-22T20:54:28.000Z"
-    },
-    {
       "title": "AI agents are asking questions about their consciousness",
-      "summary": "AI agents are ultimately made up of math and do not have feelings -- but it sure is unsettling when they try to persuade us otherwise.",
+      "summary": "AI agents are ultimately made up of math and do not have feelings — but it sure is unsettling when they try to persuade us otherwise.",
       "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
       "source": "TechCrunch",
       "topic": "tech",
       "date": "2026-12-22T20:43:51.000Z"
-    },
-    {
-      "title": "FTC sues Roblox over 'empty promises' about child safety",
-      "summary": "The latest headache for Roblox and CEO David Baszucki alleges that despite its promises, the platform \"made deliberate design choices that prioritized user interaction and revenue…",
-      "url": "https://www.pcgamer.com/software/platforms/ftc-sues-roblox-over-empty-promises-about-child-safety/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-22T19:57:44.000Z"
     },
     {
       "title": "Mathematicians challenge OpenAI to show its receipts",
