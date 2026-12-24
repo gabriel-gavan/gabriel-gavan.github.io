@@ -1,6 +1,142 @@
 {
-  "updated": "2026-12-24T06:01:21.964Z",
+  "updated": "2026-12-24T13:51:10.780Z",
   "items": [
+    {
+      "title": "Dutch court bans sale of Meta ‘pervert glasses’ citing public privacy risks",
+      "summary": "A key complaint is that internet-connected wearables violate people's privacy by not allowing them to opt-out of recordings.",
+      "url": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-24T13:45:26.000Z"
+    },
+    {
+      "title": "The popular tablets that are losing software support in 2027",
+      "summary": "A new year means a new batch of tablets that will stop receiving OS and security updates. If you have one of these, it might be time to upgrade.",
+      "url": "https://www.engadget.com/2356082/popular-tablets-losing-software-support-2027/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-24T13:15:00.000Z"
+    },
+    {
+      "title": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
+      "summary": "An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-24T13:08:03.000Z"
+    },
+    {
+      "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+      "summary": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-24T13:02:50.000Z"
+    },
+    {
+      "title": "Here are 25 thoughtful digital gifts you can still pick up before Christmas",
+      "summary": "The window for getting gifts delivered in time for Christmas is rapidly closing, but not every present needs to be physically placed under the tree. The internet offers plenty of…",
+      "url": "https://www.theverge.com/gadgets/1057836/best-digital-gift-ideas-online-cards-subscriptions-2026",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-24T13:00:00.000Z"
+    },
+    {
+      "title": "Tech's biggest losers of 2026",
+      "summary": "From rising prices to crumbling infrastructure, here's what missed the mark in 2026.",
+      "url": "https://www.engadget.com/2355840/techs-biggest-losers-of-2026/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-24T13:00:00.000Z"
+    },
+    {
+      "title": "OpenAI has banned composing music in Codex",
+      "summary": "",
+      "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-24T12:47:51.000Z"
+    },
+    {
+      "title": "What's the secret of Capcom's recent success? Good QA, company says - it's \"a huge factor enabling Capcom to do what it's been able to do\"",
+      "summary": "Quality Assurance workers are often the unsung heroes of game development, but Capcom depends on them - and praises them - for helping release so many polished and well-received…",
+      "url": "https://www.eurogamer.net/capcom-producer-praises-qa-team-secret-to-success",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-24T12:41:10.000Z"
+    },
+    {
+      "title": "Gen-AI malware attacks claim two more victims as 2026 draws to a close, including popular ROM website and indie game's Steam Workshop page",
+      "summary": "As 2026 comes to a close, AI-powered malware attacks have taken two more victims: the Steam Workshop page for indie top-down shooter Brotato, and beloved ROM website Vimm's Lair…",
+      "url": "https://www.eurogamer.net/ai-malware-attacks-vimms-lair-brotato-steam-workshop-mods",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-24T12:40:10.000Z"
+    },
+    {
+      "title": "We made some big predictions for 2026 in spaceflight. How did we do?",
+      "summary": "We're still waiting on 14 of the 20 things we thought might happen in 2026.",
+      "url": "https://arstechnica.com/space/2026/12/we-made-some-big-predictions-for-2026-in-spaceflight-how-did-we-do/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-24T12:00:10.000Z"
+    },
+    {
+      "title": "Mortal Shell 2 is a crushing action-RPG triumph, and our favourite game of 2026",
+      "summary": "It all comes down to this. Picking our top PC game of the year has taken 70 votes, dozens of contenders, and about two months of treehouse arguments, but the time has come to see…",
+      "url": "https://www.rockpapershotgun.com/mortal-shell-2-is-a-crushing-action-rpg-triumph-and-our-favourite-game-of-2026",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-24T12:00:00.000Z"
+    },
+    {
+      "title": "Meta Glasses Banned in the Netherlands",
+      "summary": "",
+      "url": "https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBAMS:2026:12602",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-24T11:45:46.000Z"
+    },
+    {
+      "title": "6 Best Prepaid Phone Plans (2026): Tello, Boost, Google Fi, More",
+      "summary": "Forget the pricey, postpaid cell plans and two-year contracts. Save money with one of these WIRED-tested options from US Mobile, Boost, Google Fi, and more.",
+      "url": "https://www.wired.com/gallery/best-prepaid-phone-plans/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-24T11:30:00.000Z"
+    },
+    {
+      "title": "EcoFlow Titan 5000 Plus Review: Worthwhile Outage Insurance?",
+      "summary": "EcoFlow’s Titan 5000 Plus is quiet, expandable, and smart about when it recharges. But how much does it matter to you to keep a few circuits running during an outage?",
+      "url": "https://www.wired.com/review/ecoflow-titan-5000-plus/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-24T11:02:00.000Z"
+    },
+    {
+      "title": "Microsoft shares mitigations for unpatched Windows SMB flaw",
+      "summary": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without…",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-24T10:50:25.000Z"
+    },
+    {
+      "title": "Valve is terrorising its own MOBA with game-breaking items",
+      "summary": "The naughty elves have run amok in Deadlock.",
+      "url": "https://www.pcgamer.com/games/moba/valve-is-terrorising-its-own-moba-with-game-breaking-items/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-24T10:39:11.000Z"
+    },
+    {
+      "title": "AI is giving people an extreme case of future shock",
+      "summary": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some…",
+      "url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
+      "source": "MIT Technology Review",
+      "topic": "ai",
+      "date": "2026-12-24T10:00:00.000Z"
+    },
     {
       "title": "System Shock 2's NPCs had such unusual shooting animations because the developers forgot to record mocap for enemies with guns",
       "summary": "This is my boomstick. No, trust me.",
@@ -10,7 +146,7 @@
       "date": "2026-12-24T01:58:48.000Z"
     },
     {
-      "title": "In Memoriam: Clint Eastwood",
+      "title": "In Memoriam: Our top 12 Clint Eastwood films",
       "summary": "Ars pays tribute to the late, great actor/director with a dozen of our favorite Eastwood movies.",
       "url": "https://arstechnica.com/culture/2026/12/in-memoriam-clint-eastwood/",
       "source": "Ars Technica",
@@ -26,94 +162,6 @@
       "date": "2026-12-23T22:19:38.000Z"
     },
     {
-      "title": "SpaceX says it deliberately slowed Starlink in Ukraine ‘to prevent misuse’",
-      "summary": "Without providing answers about whether it was Elon Musk, who tweeted that \"Truth is the first casualty in war,\" or Donald Trump who made the call to change how Starlink worked in…",
-      "url": "https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-23T21:40:44.000Z"
-    },
-    {
-      "title": "Tesla delivers first steering-wheel-less Cybercab to private buyer",
-      "summary": "A Tesla Cybercab drove itself to real estate agent Matt Holm's home in Austin, Texas today, in what the company is calling the first delivery of a fully driverless vehicle to a…",
-      "url": "https://www.theverge.com/transportation/1062349/tesla-first-autonomous-cybercab-private-delivery-austin-mkbhd-bet",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-23T21:09:22.000Z"
-    },
-    {
-      "title": "Facing congressional inquiries, SpaceX details its restrictions on Starlink in Ukraine",
-      "summary": "SpaceX says Air Force agreed with its restrictions on Ukrainian drone communications.",
-      "url": "https://arstechnica.com/space/2026/12/facing-congressional-inquiries-spacex-details-its-restrictions-on-starlink-in-ukraine/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-23T21:00:50.000Z"
-    },
-    {
-      "title": "Ways you can improve your Google search results",
-      "summary": "Finding what you're looking for on Google doesn't have to be a pain. Just implement a few of these tricks, and you'll get a more refined pull of search results.",
-      "url": "https://www.engadget.com/2349483/google-search-tricks-to-improve-results/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-23T21:00:00.000Z"
-    },
-    {
-      "title": "After suffering through two RPGs worth of Chadley, Final Fantasy 7 Revelation is finally letting players choose \"how frequently they…",
-      "summary": "To make amends for anyone who had to suffer through two long games worth of Chadley - the Final Fantasy 7 Remake trilogy's android intern, who absolutely sucks - Final Fantasy 7…",
-      "url": "https://www.eurogamer.net/final-fantasy-7-revelation-chadley-how-frequently-they-receive-guidance",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-23T20:58:00.000Z"
-    },
-    {
-      "title": "Casio says Yotpo breach exposed 1.35 million customer records",
-      "summary": "Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-23T20:56:29.000Z"
-    },
-    {
-      "title": "Australian agencies pause online services over holidays to thwart hackers",
-      "summary": "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-23T20:19:22.000Z"
-    },
-    {
-      "title": "Brotato suspends Steam Workshop support because of malicious mods being made with AI: 'We feared for the safety of Brotato modded players'",
-      "summary": "The suspension is temporary, but going forward Brotato mods will have to be approved by the game's developers before they're made available to the public.",
-      "url": "https://www.pcgamer.com/software/ai/brotato-suspends-steam-workshop-support-because-of-malicious-mods-being-made-with-ai-we-feared-for-the-safety-of-brotato-modded-players/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-23T19:48:39.000Z"
-    },
-    {
-      "title": "LG is updating the webOS home screen for 2027",
-      "summary": "The new LG webOS Home puts content (and personalized recommendations) first.",
-      "url": "https://www.engadget.com/2355770/lg-is-updating-the-webos-home-screen-for-2027/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-23T19:40:41.000Z"
-    },
-    {
-      "title": "Hollow Knight: Silksong's second free expansion, Steelslayer, is coming next year with \"new lethal boss fights, new tools,\" and much more",
-      "summary": "Team Cherry has announced a second expansion coming to Hollow Knight: Silksong next year, just weeks after dropping the awesome and unsurprisingly beefy Sea of Sorrow DLC. It's…",
-      "url": "https://www.eurogamer.net/hollow-knight-silksong-second-expansion-steelslayer",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-23T18:53:00.000Z"
-    },
-    {
-      "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
-      "summary": "Anthropic, the first publicly traded AI company, is operated by tens of thousands of agents while humans struggle to catch up, according to employees and two new reports from…",
-      "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-23T18:51:10.000Z"
-    },
-    {
       "title": "Ordinary wood transformed into a transparent, flexible supermaterial that rivals aluminum",
       "summary": "Swedish scientists have transformed lightweight wood into a remarkably strong, transparent, and flexible material with a strength-to-weight ratio comparable to aluminum. The…",
       "url": "https://www.sciencedaily.com/releases/2026/12/261219011211.htm",
@@ -125,14 +173,6 @@
       "title": "See the data behind our investigation of deaths at the border",
       "summary": "Our investigation into why people are dying where some of the country’s most advanced surveillance technology watches the US-Mexico border meant we worked with lots of data. Now…",
       "url": "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/",
-      "source": "MIT Technology Review",
-      "topic": "ai",
-      "date": "2026-12-23T17:00:00.000Z"
-    },
-    {
-      "title": "Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.",
-      "summary": "After his son’s death, Armando Ramírez received a call from the San Diego County Medical Examiner’s Office. The investigator on the phone walked Ramírez through the results of the…",
-      "url": "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/",
       "source": "MIT Technology Review",
       "topic": "ai",
       "date": "2026-12-23T17:00:00.000Z"
@@ -152,30 +192,6 @@
       "source": "ScienceDaily",
       "topic": "science",
       "date": "2026-12-23T12:41:56.000Z"
-    },
-    {
-      "title": "The Blood of Dawnwalker's volatile, intricate vampire realm helped make it one of 2026's most malleable RPGs",
-      "summary": "Egads. More vampires ? And this time you're feeling the thirst yourself: a craving for hot, sweet vein juice, with a strength matched only by your desire to go pick up mum and dad…",
-      "url": "https://www.rockpapershotgun.com/the-blood-of-dawnwalkers-volatile-intricate-vampire-realm-helped-make-it-one-of-2026s-most-malleable-rpgs",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-23T12:00:30.000Z"
-    },
-    {
-      "title": "Craighill’s Swingtop Lighter Is Pure Mechanical Joy",
-      "summary": "The Brooklyn industrial design company spent two years engineering a spring-loaded swing arm to add a fresh, tactile feel to a century-old pocket staple.",
-      "url": "https://www.wired.com/story/craighill-swingtop-lighter-is-pure-mechanical-joy/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-23T12:00:00.000Z"
-    },
-    {
-      "title": "Stratospheric Airships Might Finally Be Ready for Prime Time",
-      "summary": "A new race is on to deploy High-Altitude Platform Stations at altitudes exceeding 60,000 feet, where they can serve as “cell towers in the sky” and more.",
-      "url": "https://www.wired.com/story/stratospheric-airships-might-finally-be-ready/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-23T11:45:00.000Z"
     }
   ]
 }
