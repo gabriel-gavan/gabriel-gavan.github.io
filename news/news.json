@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-23T22:55:44.973Z",
+  "updated": "2026-12-24T06:01:21.964Z",
   "items": [
+    {
+      "title": "System Shock 2's NPCs had such unusual shooting animations because the developers forgot to record mocap for enemies with guns",
+      "summary": "This is my boomstick. No, trust me.",
+      "url": "https://www.pcgamer.com/games/fps/system-shock-2s-npcs-had-such-unusual-shooting-animations-because-the-developers-forgot-to-record-mocap-for-enemies-with-guns/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-24T01:58:48.000Z"
+    },
+    {
+      "title": "In Memoriam: Clint Eastwood",
+      "summary": "Ars pays tribute to the late, great actor/director with a dozen of our favorite Eastwood movies.",
+      "url": "https://arstechnica.com/culture/2026/12/in-memoriam-clint-eastwood/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-23T23:10:59.000Z"
+    },
     {
       "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
       "summary": "\"Models are now smarter than people in some important ways,\" Altman wrote in a post on X.",
@@ -18,28 +34,12 @@
       "date": "2026-12-23T21:40:44.000Z"
     },
     {
-      "title": "DEA Rule Permanently Allows Controlled Substance Prescribing via Telehealth",
-      "summary": "",
-      "url": "https://jamanetwork.com/journals/jama/fullarticle/2858623?guestAccessKey=9a0a9bd3-955d-44ec-bdb5-300688ee473e",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-23T21:18:15.000Z"
-    },
-    {
       "title": "Tesla delivers first steering-wheel-less Cybercab to private buyer",
       "summary": "A Tesla Cybercab drove itself to real estate agent Matt Holm's home in Austin, Texas today, in what the company is calling the first delivery of a fully driverless vehicle to a…",
       "url": "https://www.theverge.com/transportation/1062349/tesla-first-autonomous-cybercab-private-delivery-austin-mkbhd-bet",
       "source": "The Verge",
       "topic": "tech",
       "date": "2026-12-23T21:09:22.000Z"
-    },
-    {
-      "title": "Exercise does not cause Atrial Fibrillation in men",
-      "summary": "",
-      "url": "https://www.hippocraticpost.com/heart-lung/exercise-does-not-cause-atrial-fibrillation-in-men/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-23T21:04:41.000Z"
     },
     {
       "title": "Facing congressional inquiries, SpaceX details its restrictions on Starlink in Ukraine",
@@ -98,14 +98,6 @@
       "date": "2026-12-23T19:40:41.000Z"
     },
     {
-      "title": "One of the most intricate planetary missions ever stung by its own complexity",
-      "summary": "BepiColombo's failure to ditch its sunshield could have limited impacts on scientific return.",
-      "url": "https://arstechnica.com/space/2026/12/europes-bepicolombo-spacecraft-finds-another-obstacle-on-rocky-ride-to-mercury/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-23T19:00:10.000Z"
-    },
-    {
       "title": "Hollow Knight: Silksong's second free expansion, Steelslayer, is coming next year with \"new lethal boss fights, new tools,\" and much more",
       "summary": "Team Cherry has announced a second expansion coming to Hollow Knight: Silksong next year, just weeks after dropping the awesome and unsurprisingly beefy Sea of Sorrow DLC. It's…",
       "url": "https://www.eurogamer.net/hollow-knight-silksong-second-expansion-steelslayer",
@@ -120,14 +112,6 @@
       "source": "TechCrunch",
       "topic": "tech",
       "date": "2026-12-23T18:51:10.000Z"
-    },
-    {
-      "title": "Team Cherry delivers for the holidays: A new Silksong expansion is coming next year",
-      "summary": "Steelslayer, like Sea of Sorrow before it, will be free for all players.",
-      "url": "https://www.pcgamer.com/games/action/team-cherry-delivers-for-the-holidays-a-new-silksong-expansion-is-coming-next-year/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-23T18:29:09.000Z"
     },
     {
       "title": "Ordinary wood transformed into a transparent, flexible supermaterial that rivals aluminum",
