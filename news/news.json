@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-24T22:53:06.978Z",
+  "updated": "2026-12-25T05:58:02.712Z",
   "items": [
+    {
+      "title": "Opus had silently removed full protein sequences from our mutation SFT data",
+      "summary": "",
+      "url": "https://twitter.com/wufang40615703/status/2136311263143874671",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-25T05:34:38.000Z"
+    },
+    {
+      "title": "What's New in Ruby 4.1",
+      "summary": "",
+      "url": "https://nithinbekal.com/posts/ruby-4-1/",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-25T02:58:54.000Z"
+    },
     {
       "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
       "summary": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship…",
@@ -26,28 +42,12 @@
       "date": "2026-12-24T22:02:10.000Z"
     },
     {
-      "title": "Amazon Makes Its Pregnant Workers Hoist, Haul, and Strain in Violation",
-      "summary": "",
-      "url": "https://rewirenewsgroup.com/2026/12/23/amazon-pregnant-workers-lawsuit/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-24T21:58:46.000Z"
-    },
-    {
       "title": "4 new Tesla models making their debut in 2027",
       "summary": "What does Tesla have in store for 2027? Minor tweaks, a new model variant, a brand-new car and a final farewell to one of the most divisive vehicles ever.",
       "url": "https://www.engadget.com/2356089/tesla-new-models-debut-2027/",
       "source": "Engadget",
       "topic": "tech",
       "date": "2026-12-24T21:00:00.000Z"
-    },
-    {
-      "title": "Roc is sans-io",
-      "summary": "",
-      "url": "https://arjunbajaj.com/roc-is-sans-io/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-24T20:40:16.000Z"
     },
     {
       "title": "Singapore healthcare data breach impacts 1.1 million people",
