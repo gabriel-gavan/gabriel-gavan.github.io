@@ -1,6 +1,118 @@
 {
-  "updated": "2026-12-26T13:00:24.570Z",
+  "updated": "2026-12-26T21:48:42.396Z",
   "items": [
+    {
+      "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+      "summary": "vEen before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five…",
+      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-26T21:30:32.000Z"
+    },
+    {
+      "title": "The reason why your PlayStation 5 has so many firmware updates",
+      "summary": "It might seem like your PlayStation 5 is getting way more firmware updates than it needs, but Sony pushes them to your console for several good reasons.",
+      "url": "https://www.engadget.com/2352744/playstation-5-firmware-updates-reason-why-so-many/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-26T21:30:00.000Z"
+    },
+    {
+      "title": "Just 56 neurons drive buffer overflow detection in Qwen3-32B",
+      "summary": "",
+      "url": "https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-26T21:18:28.000Z"
+    },
+    {
+      "title": "Here's how much SiriusXM cost in 2020 vs. 2026",
+      "summary": "The price of SiriusXM has gone up since 2020, but you can still save by taking advantage of trials, snagging promotions and doing some simple negotiating.",
+      "url": "https://www.engadget.com/2352886/how-much-siriusxm-cost-2020-vs-2026/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-26T21:15:00.000Z"
+    },
+    {
+      "title": "It’s a tough time for influencers",
+      "summary": "There’s been a sharp downturn in the financial prospects for most influencers.",
+      "url": "https://techcrunch.com/2026/12/26/its-a-tough-time-for-influencers/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-26T20:56:38.000Z"
+    },
+    {
+      "title": "UK Pirate Radio – Archive of British pirate radio stations",
+      "summary": "",
+      "url": "https://ukpirateradio.co.uk/",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-26T20:44:20.000Z"
+    },
+    {
+      "title": "The criminally overlooked Jak & Daxter racing game has joined the original trio on PC with an unofficial port",
+      "summary": "Be still, my speeding kart: Jak X: Combat Racing is free from its console prison.",
+      "url": "https://www.pcgamer.com/games/racing/the-criminally-overlooked-jak-and-daxter-racing-game-has-joined-the-original-trio-on-pc-with-an-unofficial-port/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-26T19:44:26.000Z"
+    },
+    {
+      "title": "Spike Chunsoft says it will take 'firm action' against leaked Danganrona 2x2 footage and 'pursue further legal action' in the most serious…",
+      "summary": "\"We will not tolerate actions that compromise the expectations of those eagerly anticipating this title.\"",
+      "url": "https://www.pcgamer.com/games/visual-novel/spike-chunsoft-says-it-will-take-firm-action-against-leaked-danganrona-2x2-footage-and-pursue-further-legal-action-in-the-most-serious-cases/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-26T18:29:55.000Z"
+    },
+    {
+      "title": "AI may have solved one of math’s greatest mysteries, but no human understands the proof",
+      "summary": "After more than 165 years, one of mathematics’ most famous unsolved problems may finally have met its match. Mathematician Levent Alpöge has used AI to produce a claimed proof of…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261220235615.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-26T17:47:54.000Z"
+    },
+    {
+      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+      "summary": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems…",
+      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-26T16:49:38.000Z"
+    },
+    {
+      "title": "The RPS Selection Box: Callum's bonus games of the year 2026",
+      "summary": "And so we reach the end of another year. I must say, it's not been my best in terms of gaming efficiency. I played all sorts for guides, and found myself finishing very little of…",
+      "url": "https://www.rockpapershotgun.com/the-rps-selection-box-callum-bonus-games-of-the-year-2026",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-26T16:00:00.000Z"
+    },
+    {
+      "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+      "summary": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over…",
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-26T15:32:34.000Z"
+    },
+    {
+      "title": "No colonoscopy needed? New stool test detects 90% of colorectal cancer cases",
+      "summary": "Scientists have discovered that subtle differences in gut bacteria can reveal the presence of colorectal cancer with remarkable accuracy. Their machine learning tool detected 90%…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261220230524.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-26T13:54:53.000Z"
+    },
+    {
+      "title": "One company says Congress just gave it a green light for deep-sea mining",
+      "summary": "The Trump administration just certified one company's plans to mine the deep sea, the latest step in a contentious saga over what rules would govern such an endeavor. Democrats…",
+      "url": "https://www.theverge.com/report/1062338/deep-sea-mining-battery-minerals-tmc-trump-baaja-permit",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-26T13:00:00.000Z"
+    },
     {
       "title": "The 50 best games of 2026, ranked: 50-41",
       "summary": "Hello! It's that time of year again, although this time we're doing things slightly differently. Here on this page we'll be counting down our 50 best games of 2026 as ever, but…",
@@ -26,15 +138,7 @@
       "date": "2026-12-26T12:00:00.000Z"
     },
     {
-      "title": "PC Gamer Hardware Awards: The best gaming handheld of 2026 is... the Acer Predator Atlas 8",
-      "summary": "Yes, the new Intel handheld chips are really that good right now.",
-      "url": "https://www.pcgamer.com/hardware/handheld-gaming-pcs/pc-gamer-hardware-awards-the-best-gaming-handheld-of-2026-is-the-acer-predator-atlas-8/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-26T12:00:00.000Z"
-    },
-    {
-      "title": "The RPS 100: Reader Edition (2025) - your favourite games of all time",
+      "title": "The RPS 100: Reader Edition (2026) - your favourite games of all time",
       "summary": "Welcome to the fourth RPS 100: Reader Edition. Coming hot on the tails of our staff rundown of the best PC games of all time , this is your opportunity to tell us what we got…",
       "url": "https://www.rockpapershotgun.com/the-rps-100-reader-edition-2025-your-favourite-games-of-all-time-1",
       "source": "Rock Paper Shotgun",
@@ -50,14 +154,6 @@
       "date": "2026-12-26T11:31:00.000Z"
     },
     {
-      "title": "The second RPS Christmas Cracker 2026",
-      "summary": "In this strange twilight. 'twixt Yuletide and the next star voyage, the RPS treehouse hurriedly conspires. Quills scratch and parchments spill as its panicked denizens roll up…",
-      "url": "https://www.rockpapershotgun.com/the-second-rps-christmas-cracker-2026",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-26T10:00:00.000Z"
-    },
-    {
       "title": "Hearing The Legend of Zelda: Ocarina of Time's Saria's Song for the very first time made me want to live in Kokiri Forest",
       "summary": "As 2026 draws to a close, Eurogamer is celebrating another stellar year of releases with a look at some of our favourite video game moments from across the last 12 months. Today…",
       "url": "https://www.eurogamer.net/the-legend-of-zelda-ocarina-of-time-best-of-2026",
@@ -66,92 +162,12 @@
       "date": "2026-12-26T10:00:00.000Z"
     },
     {
-      "title": "A look back at the European unicorns of 2026",
-      "summary": "57 new unicorns were born out of Europe in 2026 — more than one a week.",
-      "url": "https://techcrunch.com/2026/12/25/meet-the-new-european-unicorns-of-2026/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-25T23:45:00.000Z"
-    },
-    {
-      "title": "2026 was the year AI pace-quitting became a thing",
-      "summary": "Forget rage-quitting — AI researchers are pace-quitting over fears that development is outstripping safety, fueling a growing push for regulation that could reshape the race…",
-      "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-25T23:25:29.000Z"
-    },
-    {
-      "title": "Your next set of power tools may include Bluetooth — here's why",
-      "summary": "Bluetooth power tools have some legitimate perks, but not everyone needs to purchase them.",
-      "url": "https://www.engadget.com/2356418/why-set-power-tools-may-include-bluetooth/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-25T21:00:00.000Z"
-    },
-    {
-      "title": "Genuine question: does anyone really care about DLSS 5 now?",
-      "summary": "From an AI pariah to a graphics feature most will never think about again.",
-      "url": "https://www.pcgamer.com/hardware/graphics-cards/genuine-question-does-anyone-really-care-about-dlss-5-now/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-25T18:00:00.000Z"
-    },
-    {
-      "title": "Here's how much AppleCare cost in 2020 vs. 2026",
-      "summary": "AppleCare plans have turned from a one-time purchase into a subscription, and covering a Pro iPhone now costs about 50 percent more.",
-      "url": "https://www.engadget.com/2356416/how-much-applecare-cost-2020-vs-2026/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-25T17:45:00.000Z"
-    },
-    {
-      "title": "16,000 whales have found an unexpected feeding paradise in the Arctic",
-      "summary": "Rising ocean temperatures and disappearing sea ice have turned East Greenland into an unexpected feeding paradise for thousands of baleen whales. While these enormous newcomers…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261215225731.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-25T15:33:18.000Z"
-    },
-    {
-      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
-      "summary": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their…",
-      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-25T15:21:32.000Z"
-    },
-    {
-      "title": "NASA’s Hubble spots a bizarre galaxy whose center spins sideways",
-      "summary": "A seemingly ordinary spiral galaxy photographed by Hubble hides a remarkable secret: its inner stars and gas rotate perpendicular to the rest of the galaxy. Scientists suspect…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261213035439.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-25T13:46:57.000Z"
-    },
-    {
-      "title": "I tried Adam Mosseri’s $300 Negroni and unfortunately it’s very good",
-      "summary": "I was tapping idly through Instagram stories earlier this year when a Negroni recipe stopped me in my tracks. Adam Mosseri, Meta's head of Instagram, was the author of the post…",
-      "url": "https://www.theverge.com/tech/1060515/meta-instagram-adam-mosseri-negroni",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-25T13:00:00.000Z"
-    },
-    {
       "title": "My smoke alarm expired like a carton of milk—your holiday gadgets don’t have to",
       "summary": "This holiday season, give the gift of repairability.",
       "url": "https://arstechnica.com/gadgets/2026/12/my-smoke-alarm-expired-like-a-carton-of-milk-your-holiday-gadgets-dont-have-to/",
       "source": "Ars Technica",
       "topic": "tech",
       "date": "2026-12-25T11:00:28.000Z"
-    },
-    {
-      "title": "Singapore healthcare data breach impacts 1.1 million people",
-      "summary": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI…",
-      "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-24T20:35:45.000Z"
     },
     {
       "title": "Celebrate nature's wild and wacky creatures with Animal Oddballs",
