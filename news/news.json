@@ -1,13 +1,37 @@
 {
-  "updated": "2026-12-25T22:53:18.069Z",
+  "updated": "2026-12-26T05:51:18.833Z",
   "items": [
     {
-      "title": "/visualize (open-source skill to visualize anything)",
+      "title": "Goodbye, Indie Hacking",
       "summary": "",
-      "url": "https://aaryan1524.github.io/Visualize/",
+      "url": "https://www.coryzue.com/writing/the-end-of-an-era/",
       "source": "Hacker News",
       "topic": "dev",
-      "date": "2026-12-25T21:11:10.000Z"
+      "date": "2026-12-26T04:40:48.000Z"
+    },
+    {
+      "title": "The Coming Technological Singularity, Vernor Vinge (1993)",
+      "summary": "",
+      "url": "https://mindstalk.net/vinge/vinge-sing.html",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-26T02:23:44.000Z"
+    },
+    {
+      "title": "A look back at the European unicorns of 2026",
+      "summary": "57 new unicorns were born out of Europe in 2026 — more than one a week.",
+      "url": "https://techcrunch.com/2026/12/25/meet-the-new-european-unicorns-of-2026/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-25T23:45:00.000Z"
+    },
+    {
+      "title": "2026 was the year AI pace-quitting became a thing",
+      "summary": "Forget rage-quitting — AI researchers are pace-quitting over fears that development is outstripping safety, fueling a growing push for regulation that could reshape the race…",
+      "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-25T23:25:29.000Z"
     },
     {
       "title": "Your next set of power tools may include Bluetooth — here's why",
@@ -16,14 +40,6 @@
       "source": "Engadget",
       "topic": "tech",
       "date": "2026-12-25T21:00:00.000Z"
-    },
-    {
-      "title": "Recreation of the EIM-1 wedding alignment incident",
-      "summary": "",
-      "url": "https://heartofthelake.art/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-25T20:44:57.000Z"
     },
     {
       "title": "Genuine question: does anyone really care about DLSS 5 now?",
@@ -138,14 +154,6 @@
       "date": "2026-12-25T08:00:00.000Z"
     },
     {
-      "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
-      "summary": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship…",
-      "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-24T22:32:42.000Z"
-    },
-    {
       "title": "Singapore healthcare data breach impacts 1.1 million people",
       "summary": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI…",
       "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
@@ -160,14 +168,6 @@
       "source": "Ars Technica",
       "topic": "tech",
       "date": "2026-12-24T18:44:38.000Z"
-    },
-    {
-      "title": "Maven Pet tracks your dog’s vitals so you can chew them over with AI",
-      "summary": "Maven Pet turns your pet's collar into a Fitbit with a chatbot.",
-      "url": "https://techcrunch.com/2026/12/24/maven-pet-tracks-your-dogs-vitals-so-you-can-chew-them-over-with-ai/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-24T16:38:02.000Z"
     },
     {
       "title": "What's the secret of Capcom's recent success? Good QA, company says - it's \"a huge factor enabling Capcom to do what it's been able to do\"",
