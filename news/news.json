@@ -1,6 +1,38 @@
 {
-  "updated": "2026-12-26T21:48:42.396Z",
+  "updated": "2026-12-27T05:43:18.913Z",
   "items": [
+    {
+      "title": "WorldFlow – Large-scale Text-to-Video Generation in Representation Space",
+      "summary": "",
+      "url": "https://tianxingwu.github.io/pages/WorldFlow/",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-27T04:36:46.000Z"
+    },
+    {
+      "title": "New Model Decay",
+      "summary": "",
+      "url": "https://jeremycai.com/writing/new-model-decay",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-27T04:25:33.000Z"
+    },
+    {
+      "title": "Don't waste your money by making the wrong PC upgrades",
+      "summary": "Certain PC hardware upgrades just aren't worth it because they don't necessarily deliver the meaningful benefits and enhancements you'd expect.",
+      "url": "https://www.engadget.com/2353278/wrong-pc-upgrades-dont-waste-money/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-27T01:30:00.000Z"
+    },
+    {
+      "title": "How to block apps from using mobile data on your Android phone",
+      "summary": "If the apps on your Android phone are driving up your mobile data bill, you have options for limiting it. Sometimes, you can turn off data usage entirely.",
+      "url": "https://www.engadget.com/2353198/how-to-block-apps-from-mobile-data-use-android-phone/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-27T01:00:00.000Z"
+    },
     {
       "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
       "summary": "vEen before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five…",
@@ -10,44 +42,12 @@
       "date": "2026-12-26T21:30:32.000Z"
     },
     {
-      "title": "The reason why your PlayStation 5 has so many firmware updates",
-      "summary": "It might seem like your PlayStation 5 is getting way more firmware updates than it needs, but Sony pushes them to your console for several good reasons.",
-      "url": "https://www.engadget.com/2352744/playstation-5-firmware-updates-reason-why-so-many/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-26T21:30:00.000Z"
-    },
-    {
-      "title": "Just 56 neurons drive buffer overflow detection in Qwen3-32B",
-      "summary": "",
-      "url": "https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-26T21:18:28.000Z"
-    },
-    {
-      "title": "Here's how much SiriusXM cost in 2020 vs. 2026",
-      "summary": "The price of SiriusXM has gone up since 2020, but you can still save by taking advantage of trials, snagging promotions and doing some simple negotiating.",
-      "url": "https://www.engadget.com/2352886/how-much-siriusxm-cost-2020-vs-2026/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-26T21:15:00.000Z"
-    },
-    {
       "title": "It’s a tough time for influencers",
       "summary": "There’s been a sharp downturn in the financial prospects for most influencers.",
       "url": "https://techcrunch.com/2026/12/26/its-a-tough-time-for-influencers/",
       "source": "TechCrunch",
       "topic": "tech",
       "date": "2026-12-26T20:56:38.000Z"
-    },
-    {
-      "title": "UK Pirate Radio – Archive of British pirate radio stations",
-      "summary": "",
-      "url": "https://ukpirateradio.co.uk/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-26T20:44:20.000Z"
     },
     {
       "title": "The criminally overlooked Jak & Daxter racing game has joined the original trio on PC with an unofficial port",
