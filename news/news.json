@@ -1,6 +1,38 @@
 {
-  "updated": "2026-12-27T22:15:25.540Z",
+  "updated": "2026-12-28T06:27:41.309Z",
   "items": [
+    {
+      "title": "FM Radio Cartridge for Game Boy",
+      "summary": "",
+      "url": "https://epbarger.github.io/electronics/2026/08/25/game-boy-fm-radio-cartridge.html",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-28T04:39:26.000Z"
+    },
+    {
+      "title": "University of Arizona Systems Down After Cybersecurity Incident",
+      "summary": "",
+      "url": "https://it.arizona.edu/incident",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-28T03:45:35.000Z"
+    },
+    {
+      "title": "The purpose of the four colored dots button on your Samsung remote",
+      "summary": "Samsung TV remotes have a button with four colored dots and no explanation. Here's what each color does and whether the button works on your TV.",
+      "url": "https://www.engadget.com/2353332/samsung-remote-four-colored-dots-button-purpose/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-28T02:15:00.000Z"
+    },
+    {
+      "title": "The One UI 9 features missing from the Samsung Galaxy S24 Ultra",
+      "summary": "Despite having the hardware capabilities, the S24 isn't getting several of the new features.",
+      "url": "https://www.engadget.com/2354146/one-ui-9-features-missing-samsung-galaxy-s24-ultra/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-28T01:30:00.000Z"
+    },
     {
       "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
       "summary": "A message sent on behalf of President Donald Trump reportedly warned congressional Republicans that new chip export controls “could end up, literally, in World War III.\"",
@@ -16,38 +48,6 @@
       "source": "TechCrunch",
       "topic": "tech",
       "date": "2026-12-27T22:00:00.000Z"
-    },
-    {
-      "title": "The pros and cons of buying an unlocked phone vs. one locked to a carrier",
-      "summary": "Deciding between an unlocked phone and a carrier-locked model? Weigh the pros and cons of upfront costs, carrier deals, travel freedom and resale value.",
-      "url": "https://www.engadget.com/2354119/pros-cons-unlocked-phones-vs-locked/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-27T22:00:00.000Z"
-    },
-    {
-      "title": "How to format a USB drive on your MacBook",
-      "summary": "You should also consider which file system is best for your needs.",
-      "url": "https://www.engadget.com/2354118/how-to-format-usb-drive-macbook/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-27T21:30:00.000Z"
-    },
-    {
-      "title": "The anime girl blocking bots from websites",
-      "summary": "",
-      "url": "https://www.keyspace.blog/p/the-anime-girl-protecting-websites",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-27T19:34:00.000Z"
-    },
-    {
-      "title": "AI debt insurance cost surges to record level",
-      "summary": "",
-      "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-27T19:28:49.000Z"
     },
     {
       "title": "Doja Cat has spoken: 'Square Enix your website is so garbage'",
