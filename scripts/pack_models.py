@@ -28,6 +28,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "games", "Assets for Games", "extracted")
 MAX_TEX = 1024
+RECOMPRESS = False
 
 KC = "kenney-city-commercial/Models/GLB format/"
 KR = "kenney-city-roads/Models/GLB format/"
@@ -864,6 +865,12 @@ NBW_BUNDLES = {
 }
 
 
+NAH_BUNDLES = {
+    # made by scripts/nah_models_blender.py
+    "kit": ["nah-models/items.glb", "nah-models/table_lady.glb", "nah-models/table_diwad.glb", "nah-models/table_cosimo.glb"],
+    "hall": ["nah-models/club.glb", "nah-models/claw.glb", "nah-models/arcade.glb"],
+}
+
 GAMES = {
     "njg": {"out": os.path.join(ROOT, "games", "Neon Jigsaw", "models"), "var": "NJG_KIT", "bundles": NJG_BUNDLES, "max_tex": 512, "cc_by": [],
             "cc0": "- Nature Kit, Pirate Kit, Space Kit, Furniture Kit by Kenney (www.kenney.nl)\n"
@@ -992,6 +999,18 @@ GAMES = {
                    "- deck/*.jpg: wood_floor_deck texture by Poly Haven (polyhaven.com, CC0), 1k version\n"
                    "- skies/*.hdr: qwantani_sunrise, qwantani_mid_morning, kloofendal_48d_partly_cloudy, kloofendal_overcast, qwantani_sunset and\n"
                    "  qwantani_moonrise pure-sky HDRIs by Poly Haven (polyhaven.com, CC0), 1k versions\n"},
+    "nah": {"out": os.path.join(ROOT, "games", "Neon Air Hockey", "models"), "var": "NAH_KIT", "bundles": NAH_BUNDLES, "max_tex": 1024, "recompress": True,
+            "cc_by": [('"Air Hockey Arcade .glb (v0.9) FREE Low Poly" by LordSamueliSolo / Lady Lion Studios (Sketchfab): the Arena table',
+                       "https://sketchfab.com/3d-models/air-hockey-arcade-glb-v09-free-low-poly-1034b318b6724a34b92bdb88acf41cb7"),
+                      ('"Air Hockey" by DIWAD (Sketchfab): the Neon Night table', "https://sketchfab.com/3d-models/air-hockey-d5d89d567fc540349671cc2a82ef4921"),
+                      ('"Air Hockey Table" by Cosimo (Sketchfab): the Pro Glow table', "https://sketchfab.com/3d-models/air-hockey-table-307d78ccabd5498bbf19a15ca08ac479"),
+                      ('"Air Hockey Items" by drlecter (Sketchfab): the mallets and the puck', "https://sketchfab.com/3d-models/air-hockey-items-eea0faf40cf04be6b41f42fbe6448a9f"),
+                      ('"Chopper\'s Night - Cyberpunk Nightclub" by LeandroRiquelme (Sketchfab): the hall, made lighter',
+                       "https://sketchfab.com/3d-models/choppers-night-cyberpunk-nightclub-c9f96afb6e53454f8296d2126a22793d"),
+                      ('"Claw Machine" by Victoria Reinhold (Sketchfab)', "https://sketchfab.com/3d-models/claw-machine-1bb221027d914639907eb6ea7f1551af"),
+                      ('"Rusty Japanese Arcade" by Toni Garcia Vilche (Sketchfab)', "https://sketchfab.com/3d-models/rusty-japanese-arcade-2938ae13a77c46e8afabb41eba18e699")],
+            "cc_version": "4.0",
+            "cc0": "- (none: every model here is CC BY, listed below; fitted by scripts/nah_models_blender.py)\n"},
     "nbw": {"out": os.path.join(ROOT, "games", "Neon Bowling", "models"), "var": "NBW_KIT", "bundles": NBW_BUNDLES, "max_tex": 1024,
             "cc_by": [('"Bowling Pin" by Piterus13 (Sketchfab), made lighter and resized by scripts/nbw_models_blender.py',
                        "https://sketchfab.com/3d-models/bowling-pin-cfbd4e4318914726a43db552ae1258f2"),
@@ -1297,9 +1316,11 @@ def shrink(data):
     """Return (bytes, mime). Small images are kept as they are; big ones are resized (and JPEG'd if opaque)."""
     im = Image.open(io.BytesIO(data))
     if max(im.size) <= MAX_TEX:
-        return data, "image/png" if data[:4] == b"\x89PNG" else "image/jpeg"
-    k = MAX_TEX / max(im.size)
-    im = im.resize((max(1, round(im.size[0] * k)), max(1, round(im.size[1] * k))), Image.LANCZOS)
+        if not RECOMPRESS or data[:4] != b"\x89PNG" or len(data) < 60000:
+            return data, "image/png" if data[:4] == b"\x89PNG" else "image/jpeg"
+    else:
+        k = MAX_TEX / max(im.size)
+        im = im.resize((max(1, round(im.size[0] * k)), max(1, round(im.size[1] * k))), Image.LANCZOS)
     out = io.BytesIO()
     if im.mode in ("RGBA", "LA", "P") and im.convert("RGBA").getextrema()[3][0] < 255:
         im.convert("RGBA").save(out, "PNG", optimize=True)
@@ -1456,9 +1477,10 @@ def bundle(name, sources, out_dir):
 
 
 def pack(game):
-    global MAX_TEX
+    global MAX_TEX, RECOMPRESS
     cfg = GAMES[game]
     MAX_TEX = cfg.get("max_tex", 1024)
+    RECOMPRESS = cfg.get("recompress", False)  # also turn small opaque PNGs into JPEGs
     out_dir = cfg["out"]
     os.makedirs(out_dir, exist_ok=True)
     embedded = {}

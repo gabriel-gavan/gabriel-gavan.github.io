@@ -67,6 +67,8 @@ const GAMES = {
   "neon-freecell-daily": { min: 30, max: 5000, lower: true }, // fewest moves to win today's Daily Voyage (same deal for everyone)
   "neon-bowling": { min: 1, max: 300, lower: false }, // the score of one 10-frame Classic game
   "neon-bowling-daily": { min: 1, max: 1100, lower: false }, // Daily Spares: 100 per spare made + 1 per pin (same 10 leaves for everyone)
+  "neon-air-hockey": { min: 1, max: 100000, lower: false }, // total match wins (Tour + Quick Match vs the computer)
+  "neon-air-hockey-daily": { min: 1, max: 5000, lower: false }, // Daily Blitz: 100 per goal - 50 per goal against + 300 for the win, 90 s (same opponent and table rules for everyone)
   "neondash":        { min: 1, max: 10000000, lower: false }, // Neon Dash (Soldier Runner) score
   "neon-runner-rush": { min: 1, max: 10000000, lower: false },
   "survivor-arena":  { min: 1, max: 10000000, lower: false },
