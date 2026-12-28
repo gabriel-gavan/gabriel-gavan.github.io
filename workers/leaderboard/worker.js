@@ -4,6 +4,7 @@
                                               -> { ok, ranks: { day: {rank,total}, week: {...}, all: {...} } }
    GET  /top?game=fusion-drop&period=day|week|all&pid=...  -> { top: [{ name, score, me }], me: {rank,total,score} }
    POST /name   { pid, name }               -> renames the player on every board
+   /chess/*                                 -> Neon Chess online rooms (see the chess section below)
 
    Days and weeks are UTC, so everyone shares the same board. Player ids are random strings made by
    the browser (no accounts, no personal data). IP addresses are only used, hashed, for rate limiting. */
@@ -134,15 +135,15 @@ async function sha256(text) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
 }
-async function rateLimited(env, request) {
+async function rateLimited(env, request, kind, max) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  const key = await sha256("neon-lb:" + ip);
+  const key = await sha256((kind || "neon-lb:") + ip);
   const win = Math.floor(Date.now() / 60000);
   const row = await env.DB.prepare(
     `INSERT INTO limits (ip, win, n) VALUES (?1, ?2, 1)
      ON CONFLICT(ip) DO UPDATE SET n = CASE WHEN limits.win = ?2 THEN limits.n + 1 ELSE 1 END, win = ?2
      RETURNING n`).bind(key, win).first();
-  return row && row.n > PER_MINUTE;
+  return row && row.n > (max || PER_MINUTE);
 }
 
 async function rankOf(env, game, period, score, lower) {
@@ -213,6 +214,162 @@ async function postName(env, body, origin) {
   return json({ ok: true, name }, 200, origin);
 }
 
+/* ---------- Neon Chess online: two players, each on their own device, in a room with a 6-letter code ----------
+   POST /chess/new   { name, color: w|b|r, clock: minutes (0 = none), inc: seconds } -> { key, state }
+   POST /chess/join  { code, name }                  -> { key, state }  (the free seat)
+   GET  /chess/state?code=...&key=...                -> { state }       (polled by both players)
+   POST /chess/move  { code, key, n, uci, end }      -> { state }       (n = the number of moves before this one)
+   POST /chess/act   { code, key, act }              -> { state }       (resign | draw | accept | decline | rematch | cancel | invalid)
+   Each seat has a secret key, known only to the browser that took it. The pages check that every move is legal;
+   the server checks whose turn it is, keeps the clocks, and stores the game until nobody has touched it for 3 days. */
+const CODE_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const END_REASONS = ["mate", "stalemate", "fifty", "repetition", "material"];
+const CLOCKS = { 0: [0], 3: [2], 5: [0, 3], 10: [0, 5], 15: [10], 30: [0] }; // minutes -> allowed increments (seconds)
+function randStr(n, abc) {
+  const a = new Uint8Array(n);
+  crypto.getRandomValues(a);
+  return [...a].map(b => abc[b % abc.length]).join("");
+}
+const cleanCode = (c) => typeof c === "string" && /^[A-Z0-9]{6}$/.test(c.toUpperCase()) ? c.toUpperCase() : null;
+const cleanKey = (k) => typeof k === "string" && /^[a-z0-9]{24}$/.test(k) ? k : null;
+function seatOf(row, key) { return key && row.wkey === key ? "w" : key && row.bkey === key ? "b" : null; }
+function chessView(row, side, now) {
+  const opp = side === "w" ? "b" : "w";
+  return {
+    code: row.code, v: row.ver, game: row.game, side, status: row.status,
+    moves: row.moves ? row.moves.split(" ") : [], result: row.result || "", reason: row.reason || "",
+    offer: row.offer || "", rematch: row.rematch || "",
+    names: { w: row.wname || "", b: row.bname || "" },
+    clock: row.clock, inc: row.inc, wtime: row.wtime, btime: row.btime,
+    turnAge: row.status === "play" ? now - row.turn_ts : 0,
+    oppAge: row["seen_" + opp] ? now - row["seen_" + opp] : -1
+  };
+}
+async function chessRow(env, code) {
+  return await env.DB.prepare("SELECT * FROM chess_rooms WHERE code = ?1").bind(code).first();
+}
+// writes a change only if nobody else changed the room in between (ver is bumped on every change)
+async function chessWrite(env, row, set) {
+  const keys = Object.keys(set);
+  const sql = `UPDATE chess_rooms SET ${keys.map((k, i) => `${k} = ?${i + 3}`).join(", ")}, ver = ver + 1, updated = ?2 WHERE code = ?1 AND ver = ${row.ver}`;
+  const r = await env.DB.prepare(sql).bind(row.code, Date.now(), ...keys.map(k => set[k])).run();
+  return r.meta && r.meta.changes > 0;
+}
+// the side to move has run out of time
+function flagged(row, now) {
+  if (row.status !== "play" || !row.clock) return null;
+  const side = (row.moves ? row.moves.split(" ").length : 0) % 2 === 0 ? "w" : "b";
+  const left = row[side + "time"] - (now - row.turn_ts);
+  return left <= 0 ? side : null;
+}
+async function checkFlag(env, row, now) {
+  const side = flagged(row, now);
+  if (!side) return row;
+  await chessWrite(env, row, { status: "over", result: side === "w" ? "0-1" : "1-0", reason: "time", offer: "", [side + "time"]: 0 });
+  return await chessRow(env, row.code);
+}
+
+async function chessNew(env, body, origin, now) {
+  let side = body.color === "w" || body.color === "b" ? body.color : (Math.random() < 0.5 ? "w" : "b");
+  const mins = Number(body.clock) || 0, inc = Number(body.inc) || 0;
+  if (!CLOCKS[mins] || !CLOCKS[mins].includes(inc)) return json({ ok: false, error: "invalid" }, 400, origin);
+  const key = randStr(24, "abcdefghijklmnopqrstuvwxyz0123456789");
+  const name = cleanName(body.name, key);
+  const ms = mins * 60000;
+  for (let i = 0; i < 5; i++) {
+    const code = randStr(6, CODE_ABC);
+    const r = await env.DB.prepare(
+      `INSERT OR IGNORE INTO chess_rooms (code, ver, game, wkey, bkey, wname, bname, moves, status, result, reason, offer, rematch, clock, inc, wtime, btime, turn_ts, seen_w, seen_b, created, updated)
+       VALUES (?1, 1, 1, ?2, ?3, ?4, ?5, '', 'wait', '', '', '', '', ?6, ?7, ?8, ?8, ?9, ?10, ?11, ?9, ?9)`)
+      .bind(code, side === "w" ? key : null, side === "b" ? key : null, side === "w" ? name : null, side === "b" ? name : null,
+        mins, inc, ms, now, side === "w" ? now : 0, side === "b" ? now : 0).run();
+    if (r.meta && r.meta.changes > 0) {
+      // now and then, drop rooms nobody has touched for 3 days (or never joined for a day)
+      if (Math.random() < 0.05) await env.DB.prepare("DELETE FROM chess_rooms WHERE updated < ?1 OR (status = 'wait' AND updated < ?2)").bind(now - 3 * 864e5, now - 864e5).run();
+      return json({ ok: true, key, state: chessView(await chessRow(env, code), side, now) }, 200, origin);
+    }
+  }
+  return json({ ok: false, error: "server" }, 500, origin);
+}
+
+async function chessJoin(env, body, origin, now) {
+  const code = cleanCode(body.code);
+  const row = code && await chessRow(env, code);
+  if (!row) return json({ ok: false, error: "gone" }, 404, origin);
+  if (row.status !== "wait") return json({ ok: false, error: "full" }, 409, origin);
+  const side = row.wkey ? "b" : "w";
+  const key = randStr(24, "abcdefghijklmnopqrstuvwxyz0123456789");
+  const ok = await chessWrite(env, row, { [side + "key"]: key, [side + "name"]: cleanName(body.name, key), status: "play", turn_ts: now, ["seen_" + side]: now });
+  if (!ok) return json({ ok: false, error: "full" }, 409, origin);
+  return json({ ok: true, key, state: chessView(await chessRow(env, code), side, now) }, 200, origin);
+}
+
+async function chessState(env, url, origin, now) {
+  const code = cleanCode(url.searchParams.get("code"));
+  let row = code && await chessRow(env, code);
+  if (!row) return json({ ok: false, error: "gone" }, 404, origin);
+  const side = seatOf(row, cleanKey(url.searchParams.get("key")));
+  if (!side) return json({ ok: false, error: "key" }, 403, origin);
+  // "online" for the other player: written at most every 30 seconds (an update that matches nothing writes nothing)
+  if (now - (row["seen_" + side] || 0) > 30000) await env.DB.prepare(`UPDATE chess_rooms SET seen_${side} = ?2 WHERE code = ?1 AND seen_${side} < ?3`).bind(code, now, now - 30000).run();
+  row = await checkFlag(env, row, now);
+  return json({ ok: true, state: chessView(row, side, now) }, 200, origin, { "Cache-Control": "no-store" });
+}
+
+async function chessMove(env, body, origin, now) {
+  const code = cleanCode(body.code);
+  let row = code && await chessRow(env, code);
+  if (!row) return json({ ok: false, error: "gone" }, 404, origin);
+  const side = seatOf(row, cleanKey(body.key));
+  if (!side) return json({ ok: false, error: "key" }, 403, origin);
+  row = await checkFlag(env, row, now);
+  const moves = row.moves ? row.moves.split(" ") : [];
+  const turn = moves.length % 2 === 0 ? "w" : "b";
+  const uci = String(body.uci || "");
+  if (row.status !== "play" || turn !== side || Number(body.n) !== moves.length || !/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(uci) || moves.length >= 1200)
+    return json({ ok: false, error: "turn", state: chessView(row, side, now) }, 409, origin);
+  const set = { moves: moves.concat(uci).join(" "), turn_ts: now, offer: row.offer === side ? row.offer : "" };
+  if (row.clock) set[side + "time"] = row[side + "time"] - (now - row.turn_ts) + row.inc * 1000;
+  // the end of the game as the mover's page saw it (the other page checks the same position)
+  const end = body.end || null;
+  if (end && END_REASONS.includes(end.reason) && ["1-0", "0-1", "1/2-1/2"].includes(end.result)) Object.assign(set, { status: "over", result: end.result, reason: end.reason, offer: "" });
+  if (!await chessWrite(env, row, set)) return json({ ok: false, error: "turn", state: chessView(await chessRow(env, code), side, now) }, 409, origin);
+  return json({ ok: true, state: chessView(await chessRow(env, code), side, now) }, 200, origin);
+}
+
+async function chessAct(env, body, origin, now) {
+  const code = cleanCode(body.code);
+  let row = code && await chessRow(env, code);
+  if (!row) return json({ ok: false, error: "gone" }, 404, origin);
+  const side = seatOf(row, cleanKey(body.key));
+  if (!side) return json({ ok: false, error: "key" }, 403, origin);
+  row = await checkFlag(env, row, now);
+  const opp = side === "w" ? "b" : "w", act = body.act;
+  const win = side === "w" ? "1-0" : "0-1", lose = side === "w" ? "0-1" : "1-0";
+  let set = null;
+  if (act === "cancel" && row.status === "wait") {
+    await env.DB.prepare("DELETE FROM chess_rooms WHERE code = ?1 AND status = 'wait'").bind(code).run();
+    return json({ ok: true, state: null }, 200, origin);
+  }
+  if (row.status === "play") {
+    if (act === "resign") set = { status: "over", result: lose, reason: "resign", offer: "" };
+    else if (act === "invalid") set = { status: "over", result: win, reason: "invalid", offer: "" }; // the other page sent an impossible move
+    else if (act === "draw" && !row.offer) set = { offer: side };
+    else if (act === "accept" && row.offer === opp) set = { status: "over", result: "1/2-1/2", reason: "agreed", offer: "" };
+    else if (act === "decline" && row.offer === opp) set = { offer: "" };
+  } else if (row.status === "over" && act === "rematch") {
+    if (row.rematch === opp) {
+      // both want another game: same room, colours swapped
+      const ms = row.clock * 60000;
+      set = { game: row.game + 1, wkey: row.bkey, bkey: row.wkey, wname: row.bname, bname: row.wname, seen_w: row.seen_b, seen_b: row.seen_w,
+        moves: "", status: "play", result: "", reason: "", offer: "", rematch: "", wtime: ms, btime: ms, turn_ts: now };
+    } else if (!row.rematch) set = { rematch: side };
+  }
+  if (set && !await chessWrite(env, row, set)) return json({ ok: false, error: "busy" }, 409, origin);
+  row = await chessRow(env, code);
+  return json({ ok: !!set, state: chessView(row, seatOf(row, cleanKey(body.key)), now) }, 200, origin);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -220,6 +377,21 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
     try {
       if (request.method === "GET" && url.pathname === "/top") return await getTop(env, url, origin);
+      if (url.pathname.startsWith("/chess/")) {
+        const now = Date.now(), what = url.pathname.slice(7);
+        if (request.method === "GET" && what === "state") return await chessState(env, url, origin, now);
+        if (request.method !== "POST" || !["new", "join", "move", "act"].includes(what)) return json({ error: "not found" }, 404, origin);
+        if (!ALLOWED_ORIGINS.includes(origin)) return json({ ok: false, error: "origin" }, 403, origin);
+        // new rooms: 10 a minute per IP; moves and the rest: 120 a minute (two players on one network share it)
+        if (await rateLimited(env, request, what === "new" ? "nch-new:" : "nch:", what === "new" ? 10 : 120)) return json({ ok: false, error: "slow down" }, 429, origin);
+        let body;
+        try { body = await request.json(); } catch (e) { return json({ ok: false, error: "invalid" }, 400, origin); }
+        body = body || {};
+        if (what === "new") return await chessNew(env, body, origin, now);
+        if (what === "join") return await chessJoin(env, body, origin, now);
+        if (what === "move") return await chessMove(env, body, origin, now);
+        return await chessAct(env, body, origin, now);
+      }
       if (request.method === "POST" && (url.pathname === "/score" || url.pathname === "/name")) {
         if (!ALLOWED_ORIGINS.includes(origin)) return json({ ok: false, error: "origin" }, 403, origin);
         if (await rateLimited(env, request)) return json({ ok: false, error: "slow down" }, 429, origin);

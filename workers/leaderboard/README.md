@@ -60,6 +60,28 @@ console:
 DELETE FROM scores WHERE game = 'fusion-drop' AND name = 'Cheater';
 ```
 
+## Neon Chess online games
+
+The same Worker runs the rooms for **Play online with a friend** in Neon Chess (`/chess/new`, `/chess/join`,
+`/chess/state`, `/chess/move`, `/chess/act`). They use the `chess_rooms` table.
+
+**Setting it up once:** in the D1 console, paste the part of [`schema.sql`](schema.sql) that starts at
+`-- Neon Chess online games` (the `CREATE TABLE IF NOT EXISTS chess_rooms` and its index) and click
+**Execute**. Then paste the new `worker.js` and click **Deploy**. Running the whole `schema.sql` again is also
+fine: the `IF NOT EXISTS` parts leave the existing tables alone.
+
+- **Rooms:** a 6-letter code. Each seat gets a secret key that only that player's browser knows, so nobody
+  else can move their pieces.
+- **Moves:** the server checks whose turn it is and the move number. The pages check that each move is
+  legal (the server has no chess rules).
+- **Clocks:** kept by the server. A player whose time runs out loses.
+- **Cleanup:** rooms nobody has touched for 3 days (or never joined for a day) are deleted.
+- **Rate limit:** 10 new rooms and 120 moves or actions per IP address per minute.
+
+Cost on the free plan: each page checks the room about every 1 to 2.5 seconds (one read each), and
+writes "I'm here" at most every 30 seconds. Each move is about 2 writes. A 20-minute game uses about
+1,500 reads and 250 writes, so the free plan's 100,000 writes a day cover roughly 400 such games a day.
+
 ## Free-plan limits
 
 D1's free plan allows 5 million reads and 100,000 writes per day. Each saved score uses about

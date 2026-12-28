@@ -1,5 +1,5 @@
 // Neon Chess: 3D chess against the computer (six levels), a ladder of six opponents in their own rooms, 100 mate puzzles,
-// a Daily Puzzle and two players on one device.
+// a Daily Puzzle, and two players on one device or online (each on their own, through workers/leaderboard /chess/*).
 // Models: Poly Haven "Chess Set" by Riley Queen and "Round Wooden Table 01" (CC0), OpenGameArt "Low Poly Chess Set v2" by
 // justinaray and gubbins (CC BY 4.0); rooms are Poly Haven HDRIs (CC0). Rules and AI: chess.js (written for this game).
 // A classic script that loads Three.js with import(), so it also runs from disk.
@@ -74,6 +74,7 @@
       stats: Object.fromEntries(STAT_KEYS.map((k) => [k, 0])), daily: { date: '', best: 0, done: false },
       settings: { sound: true, music: false, quality: isTouch ? 'low' : 'high', legal: true, flip: true, moves: true },
       quick: { level: 2, color: 'w' },
+      online: { name: '', color: 'r', clock: '10+5' },
     };
   }
   let save = freshSave();
@@ -86,6 +87,7 @@
       save.settings = Object.assign(f.settings, raw.settings || {});
       save.owned = Object.assign(f.owned, raw.owned || {});
       save.quick = Object.assign(f.quick, raw.quick || {});
+      save.online = Object.assign(f.online, raw.online || {});
     }
   } catch (e) { /* a broken save starts fresh */ }
   function saveGame() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* private mode */ } }
@@ -499,7 +501,7 @@
   const G = {
     state: 'menu', // menu | play | over
     mode: 'quick', // ladder | quick | friend | puzzle | daily
-    pos: null, sans: [], human: { w: true, b: false }, view: 'w', level: 2, ladder: null, puzzle: null, pdata: null,
+    pos: null, sans: [], ucis: [], human: { w: true, b: false }, view: 'w', level: 2, ladder: null, puzzle: null, pdata: null,
     sel: -1, legalFrom: [], last: null, busy: false, helps: 0, slips: 0, hints: 0, time: 0, mates: null, remaining: 0, aiSide: null,
     captured: { w: [], b: [] }, hintMv: null, result: null, token: 0,
   };
@@ -702,6 +704,7 @@
       if (fl & C.F_CAP) capSq = fl & C.F_EP ? to - (pos.side === C.WHITE ? 8 : -8) : to;
       const capPc = capSq >= 0 ? pos.b[capSq] : 0;
       const isKnight = Math.abs(pos.b[from]) === C.N;
+      G.ucis.push(pos.uci(m));
       pos.make(m);
       G.sans.push(san);
       G.last = [from, to];
@@ -768,8 +771,11 @@
         return;
       }
     }
+    // online: the move counts as on its way from now, so a poll during the animation does not undo it
+    if (G.mode === 'online') net.sending = { n: G.ucis.length };
     const info = await animateMove(m, dropped);
     if (tok !== G.token) return;
+    if (G.mode === 'online') netSendMove(G.ucis.length - 1, G.ucis[G.ucis.length - 1], G.pos.status());
     statsForMove(info, true);
     G.busy = false;
     await afterMove();
@@ -812,6 +818,7 @@
       renderPlayers();
       return;
     }
+    if (G.mode === 'online') { renderPlayers(); return; }
     if (!G.human[sideKey(G.pos.side)]) await aiTurn();
   }
   async function aiTurn() {
@@ -839,6 +846,7 @@
       if (u.cap) G.captured[us].pop();
       G.pos.unmake();
       G.sans.pop();
+      G.ucis.pop();
       void m;
     }
     const st = G.pos.stack[G.pos.stack.length - 1];
@@ -851,7 +859,7 @@
 
   // ---------- tools: take back, hint, turn the board, resign ----------
   $('t-undo').onclick = () => {
-    if (G.state !== 'play' || G.busy) return;
+    if (G.state !== 'play' || G.busy || G.mode === 'online') return;
     sfx.click();
     if (G.mode === 'friend') { if (G.pos.stack.length > G.baseStack) undoPlies(1); if (save.settings.flip) viewFrom(sideKey(G.pos.side)); return; }
     if (G.mode === 'puzzle' || G.mode === 'daily') return;
@@ -861,7 +869,7 @@
     renderTools();
   };
   $('t-hint').onclick = async () => {
-    if (!isHumanTurn()) return;
+    if (!isHumanTurn() || G.mode === 'online') return;
     sfx.hint();
     const tok = G.token;
     G.busy = true;
@@ -885,20 +893,31 @@
     if (G.state !== 'play') return;
     if (G.mode === 'puzzle' || G.mode === 'daily') { if (!confirm(T('nch_skip_confirm'))) return; endGame({ result: 'x', reason: 'gaveup' }); return; }
     if (!confirm(T('nch_resign_confirm'))) return;
+    if (G.mode === 'online') { netAct('resign'); return; }
     const side = G.mode === 'friend' ? G.pos.side : (G.human.w ? C.WHITE : C.BLACK);
     endGame({ result: side === C.WHITE ? '0-1' : '1-0', reason: 'resign' });
   };
   $('home-btn').onclick = () => {
-    if (G.state === 'play' && G.pos.stack.length > G.baseStack && !confirm(T('nch_home_confirm'))) return;
+    if (G.mode === 'online' && G.state === 'play') { if (!confirm(T('nch_on_leave_confirm'))) return; }
+    else if (G.state === 'play' && G.pos.stack.length > G.baseStack && !confirm(T('nch_home_confirm'))) return;
+    if (G.mode === 'online' && G.state === 'over') netStore(null);
     showMenu();
   };
+  $('t-draw').onclick = async () => {
+    if (G.mode !== 'online' || G.state !== 'play') return;
+    sfx.click();
+    const d = await netAct('draw');
+    if (d && d.ok) toast('½ ' + T('nch_on_offered'));
+  };
+  $('offer-yes').onclick = () => { sfx.click(); $('offer').classList.add('hidden'); netAct('accept'); };
+  $('offer-no').onclick = () => { sfx.click(); $('offer').classList.add('hidden'); netAct('decline'); };
 
   // ---------- starting games ----------
   function resetBoard(fen) {
     G.token++;
     G.pos = new C.Position(fen);
     G.baseStack = 0;
-    G.sans = []; G.last = null; G.sel = -1; G.legalFrom = []; G.hintMv = null; G.busy = false;
+    G.sans = []; G.ucis = []; G.last = null; G.sel = -1; G.legalFrom = []; G.hintMv = null; G.busy = false;
     G.captured = { w: [], b: [] };
     G.helps = 0; G.slips = 0; G.hints = 0; G.time = 0; G.mates = null; G.result = null;
     placeAll();
@@ -998,9 +1017,9 @@
       }
       if (G.helps) lines.push(T('nch_helps_n', { n: G.helps }));
       OPPONENTS.forEach((o, i) => { if (!wasOpen[i] && oppOpen(i + 1)) lines.push('🔓 ' + T('nch_unlocked_opp', { n: T('nch_opp_' + o.id) })); });
-    } else if (G.mode === 'friend') {
+    } else if (G.mode === 'friend' || G.mode === 'online') {
       bump('friend');
-      xp += 20;
+      xp += G.mode === 'online' && outcome === 'win' ? 40 : 20;
     } else if (G.mode === 'puzzle') {
       const p = G.puzzle;
       if (outcome === 'solved') {
@@ -1034,7 +1053,7 @@
     // the label and the why
     const lab = $('r-label');
     let why = '';
-    const reasonKey = { mate: 'nch_r_mate', stalemate: 'nch_r_stalemate', fifty: 'nch_r_fifty', repetition: 'nch_r_repetition', material: 'nch_r_material', resign: 'nch_r_resign', gaveup: 'nch_r_gaveup' };
+    const reasonKey = { mate: 'nch_r_mate', stalemate: 'nch_r_stalemate', fifty: 'nch_r_fifty', repetition: 'nch_r_repetition', material: 'nch_r_material', resign: 'nch_r_resign', gaveup: 'nch_r_gaveup', agreed: 'nch_r_agreed', time: 'nch_r_time', invalid: 'nch_r_invalid' };
     if (outcome === 'solved') { lab.textContent = T('nch_solved'); lab.className = 'label win'; why = T('nch_mate_in', { n: G.pdata[1] }); }
     else if (outcome === 'failed') { lab.textContent = T('nch_not_solved'); lab.className = 'label lose'; why = T('nch_solution', { m: solutionSan() }); }
     else if (G.mode === 'friend') {
@@ -1063,6 +1082,9 @@
     $('r-next').onclick = () => { sfx.click(); if (G.mode === 'ladder') startLadder(nx); else startPuzzle(nx); };
     $('r-again').textContent = G.mode === 'puzzle' || G.mode === 'daily' ? T('nch_retry') : T('nch_rematch');
     $('r-again').style.display = G.mode === 'daily' ? 'none' : '';
+    $('r-again').disabled = false;
+    $('offer').classList.add('hidden');
+    renderRematch();
     $('r-view').textContent = T('nch_view_board');
     $('r-menu').textContent = T('nch_menu');
     $('r-board').style.display = (G.mode === 'daily' || G.mode === 'ladder' || G.mode === 'quick') && window.NeonProgress ? '' : 'none';
@@ -1103,9 +1125,10 @@
     if (G.mode === 'ladder') startLadder(G.ladder);
     else if (G.mode === 'quick') startQuick(G.level, G.human.w ? 'b' : 'w');
     else if (G.mode === 'friend') startFriend();
+    else if (G.mode === 'online') netAct('rematch');
     else if (G.mode === 'puzzle') startPuzzle(G.puzzle);
   };
-  $('r-menu').onclick = () => { sfx.click(); showMenu(); };
+  $('r-menu').onclick = () => { sfx.click(); if (G.mode === 'online') netStore(null); showMenu(); };
   $('r-view').onclick = () => {
     // look at the final position; a tap anywhere brings the result back
     $('result').classList.add('hidden');
@@ -1134,7 +1157,8 @@
     const top = bottom === 'w' ? 'b' : 'w';
     const fill = (slot, side) => {
       let name, sub, av, c;
-      if (G.mode === 'friend') { name = T(side === 'w' ? 'nch_white' : 'nch_black'); sub = T('nch_player_n', { n: side === 'w' ? 1 : 2 }); av = side === 'w' ? '♔' : '♚'; c = side === 'w' ? '#f4efe6' : '#555'; }
+      if (G.mode === 'online') { const st = net.st || { names: {} }; name = st.names[side] || T(side === 'w' ? 'nch_white' : 'nch_black'); if (G.human[side]) name += ' · ' + T('nch_you'); sub = T(side === 'w' ? 'nch_white' : 'nch_black'); av = side === 'w' ? '♔' : '♚'; c = G.human[side] ? '#22e6ff' : '#ff4fd8'; }
+      else if (G.mode === 'friend') { name = T(side === 'w' ? 'nch_white' : 'nch_black'); sub = T('nch_player_n', { n: side === 'w' ? 1 : 2 }); av = side === 'w' ? '♔' : '♚'; c = side === 'w' ? '#f4efe6' : '#555'; }
       else if (G.human[side]) { name = T('nch_you'); sub = T(side === 'w' ? 'nch_white' : 'nch_black'); av = side === 'w' ? '♔' : '♚'; c = '#22e6ff'; }
       else if (G.mode === 'ladder') { const o = G.ladder.opp; name = T('nch_opp_' + o.id); sub = T('nch_lvl_' + Math.round(o.level)); av = o.emoji; c = o.color; }
       else if (G.mode === 'quick') { name = T('nch_computer'); sub = T('nch_lvl_' + Math.round(G.level)); av = '🤖'; c = '#ff4fd8'; }
@@ -1142,14 +1166,17 @@
       $(slot + '-av').textContent = av;
       $(slot + '-av').style.setProperty('--c', c);
       $(slot + '-name').textContent = name;
-      $(slot + '-sub').textContent = sub + (G.mode === 'puzzle' || G.mode === 'daily' ? '' : '');
+      $(slot + '-sub').textContent = sub;
+      if (G.mode === 'online' && !G.human[side]) { const away = oppAway(); $(slot + '-sub').innerHTML = `<span class="net ${away ? 'away' : ''}"></span>` + esc(sub + ' · ' + T(away ? 'nch_on_away' : 'nch_on_online')); }
+      $(slot + '-time').classList.toggle('hidden', !(G.mode === 'online' && net.st && net.st.clock));
       $(slot + '-caps').innerHTML = G.mode === 'puzzle' || G.mode === 'daily' ? '' : capsText(side);
       const turn = G.state === 'play' && sideKey(G.pos.side) === side;
       $('who-' + slot).classList.toggle('turn', turn);
-      $('who-' + slot).classList.toggle('thinking', !!(turn && thinking && !G.human[side]));
+      $('who-' + slot).classList.toggle('thinking', !!(turn && (thinking || G.mode === 'online') && !G.human[side]));
       $(slot + '-think').textContent = T('nch_thinking');
     };
     fill('top', top); fill('bot', bottom);
+    if (G.mode === 'online') renderClocks();
     if (G.mode === 'puzzle' || G.mode === 'daily') $('bot-sub').textContent = T('nch_mate_in', { n: G.remaining });
   }
   function renderMoves() {
@@ -1166,15 +1193,236 @@
   }
   function renderTools() {
     const puzzle = G.mode === 'puzzle' || G.mode === 'daily';
-    $('t-undo').classList.toggle('hidden', puzzle);
+    const online = G.mode === 'online';
+    $('t-undo').classList.toggle('hidden', puzzle || online);
+    $('t-hint').classList.toggle('hidden', online);
+    $('t-draw').classList.toggle('hidden', !online);
+    $('t-draw-t').textContent = T('nch_on_draw');
     $('t-undo-t').textContent = T('nch_undo');
     $('t-hint-t').textContent = T('nch_hint');
     $('t-flip-t').textContent = T('nch_flip');
     $('t-resign-t').textContent = puzzle ? T('nch_give_up') : T('nch_resign');
   }
 
+  // ---------- online: two players on their own devices; the room and its moves live in the leaderboard Worker ----------
+  // The pages check every move with chess.js; the Worker checks whose turn it is and keeps the clocks.
+  const API = (DEBUG && new URLSearchParams(location.search).get('api')) || 'https://neon-leaderboard.gabi-gabz.workers.dev';
+  const NET_KEY = 'neonChessOnline';
+  const NET_CLOCKS = ['0+0', '3+2', '5+3', '10+5', '15+10', '30+0'];
+  const net = { room: null, st: null, at: 0, timer: 0, fails: 0, sending: null, applying: false, game: 0, offerShown: false, remToast: false, flagAsk: false };
+  let netJoinCode = '';
+  const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+  const clockLabel = (c) => { const [m, i] = String(c).split('+').map(Number); return !m ? T('nch_on_noclock') : i ? `${m} + ${i}` : T('nch_on_min', { n: m }); };
+  const joinLink = (code) => location.origin + location.pathname.replace(/index\.html$/, '') + '?join=' + code;
+  function netLoad() { try { const r = JSON.parse(localStorage.getItem(NET_KEY)); if (r && /^[A-Z0-9]{6}$/.test(r.code) && /^[a-z0-9]{24}$/.test(r.key)) return r; } catch (e) { /* none */ } return null; }
+  function netStore(r) { try { if (r) localStorage.setItem(NET_KEY, JSON.stringify(r)); else localStorage.removeItem(NET_KEY); } catch (e) { /* private mode */ } }
+  async function api(path, body) {
+    const opt = body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store' };
+    let r;
+    try { r = await fetch(API + path, opt); } catch (e) { throw { error: 'net' }; }
+    let data = {};
+    try { data = await r.json(); } catch (e) { /* not JSON */ }
+    if (!r.ok || data.ok === false) throw Object.assign({ status: r.status }, data, { error: data.error || (r.status === 404 ? 'gone' : 'server') });
+    return data;
+  }
+  function netError(e) {
+    const k = { gone: 'nch_on_err_gone', full: 'nch_on_err_full', 'slow down': 'nch_on_err_slow', code: 'nch_on_err_code' }[e && e.error] || 'nch_on_err_net';
+    sfx.bad();
+    if ($('on-err')) $('on-err').textContent = T(k); else toast(T(k));
+  }
+  function setNetPill(on) { $('net-pill').classList.toggle('hidden', !on); $('net-t').textContent = T('nch_on_reconnect'); }
+  function netStop() { clearTimeout(net.timer); net.room = null; net.sending = null; setNetPill(false); }
+  function netGone() { const playing = G.mode === 'online' && G.state === 'play'; netStop(); netStore(null); toast(T('nch_on_gone')); if (playing) showMenu(); }
+  function netPoll(ms) { clearTimeout(net.timer); if (net.room) net.timer = setTimeout(netTick, ms); }
+  function netDelay() {
+    const s = net.st;
+    if (net.fails) return Math.min(8000, 1500 * net.fails);
+    if (document.hidden) return 6000;
+    if (!s || s.status !== 'play') return 2000;
+    return (s.moves.length % 2 === 0 ? 'w' : 'b') === s.side ? 2500 : 1100;
+  }
+  async function netTick() {
+    const room = net.room;
+    if (!room) return;
+    try {
+      const d = await api(`/chess/state?code=${room.code}&key=${room.key}`);
+      if (net.room !== room) return;
+      net.fails = 0; setNetPill(false);
+      await netApply(d.state);
+    } catch (e) {
+      if (net.room !== room) return;
+      if (e.error === 'gone' || e.error === 'key') { netGone(); return; }
+      net.fails++;
+      if (net.fails >= 2) setNetPill(true);
+    }
+    if (net.room === room) netPoll(netDelay());
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && net.room) netPoll(50); });
+  const oppSide = () => (net.st && net.st.side === 'w' ? 'b' : 'w');
+  const oppName = () => (net.st && net.st.names[oppSide()]) || T('nch_on_friend');
+  const oppAway = () => !net.st || net.st.oppAge < 0 || net.st.oppAge + (performance.now() - net.at) > 75000;
+  // plays a list of moves at once (joining a game in progress, or catching up)
+  function replayInstant(list) {
+    for (const u of list) {
+      const pos = G.pos, m = pos.parseUci(u);
+      if (!m) break;
+      const fl = C.mFlags(m), to = C.mTo(m);
+      if (fl & C.F_CAP) { const capSq = fl & C.F_EP ? to - (pos.side === C.WHITE ? 8 : -8) : to; G.captured[sideKey(pos.side)].push(pos.b[capSq]); }
+      G.sans.push(pos.san(m)); G.ucis.push(u);
+      pos.make(m);
+      G.last = [C.mFrom(m), to];
+    }
+    placeAll(); renderMoves(); renderPlayers();
+  }
+  async function startOnline(st) {
+    sfx.init();
+    Object.assign(net, { st, at: performance.now(), game: st.game, sending: null, applying: false, offerShown: false, remToast: false, flagAsk: false });
+    G.mode = 'online'; G.ladder = null;
+    G.human = { w: st.side === 'w', b: st.side === 'b' };
+    $('panel').classList.add('hidden');
+    await setRoom(save.room);
+    resetBoard(C.START);
+    replayInstant(st.moves);
+    viewFrom(st.side);
+    enterPlay();
+    banner(`🌐 ${T('nch_vs', { n: oppName() })} · ${T(st.side === 'w' ? 'nch_white' : 'nch_black')}`, 2.4);
+    sfx.castle();
+    if (st.status === 'over') endGame({ result: st.result, reason: st.reason });
+    netPoll(400);
+  }
+  async function netResume(r) {
+    net.room = r;
+    try {
+      const d = await api(`/chess/state?code=${r.code}&key=${r.key}`);
+      if (net.room !== r) return;
+      const st = d.state;
+      if (st.status === 'wait') { net.st = st; net.at = performance.now(); net.game = 0; openPanel('onwait'); netPoll(1500); }
+      else if (st.status === 'over') { netStop(); netStore(null); toast(T('nch_on_ended')); if (!$('panel').classList.contains('hidden')) renderPanel(); }
+      else startOnline(st);
+    } catch (e) {
+      if (e.error === 'gone' || e.error === 'key') { netStop(); netStore(null); toast(T('nch_on_gone')); if (!$('panel').classList.contains('hidden')) renderPanel(); }
+      else { netStop(); netError(e); }
+    }
+  }
+  async function netSendMove(n, uci, end) {
+    const room = net.room;
+    if (!room) return;
+    net.sending = { n, uci };
+    for (let tries = 0; net.room === room; tries++) {
+      try {
+        const d = await api('/chess/move', { code: room.code, key: room.key, n, uci, end: end || undefined });
+        if (net.room !== room) return;
+        net.sending = null; setNetPill(false);
+        net.st = d.state; net.at = performance.now();
+        renderPlayers();
+        return;
+      } catch (e) {
+        if (net.room !== room) return;
+        // the server tells another story (the time ran out, the other side resigned): follow it
+        if (e.error === 'turn') { net.sending = null; if (e.state) await netApply(e.state); return; }
+        if (e.error === 'gone' || e.error === 'key') { netGone(); return; }
+        setNetPill(true);
+        await new Promise((res) => setTimeout(res, Math.min(8000, 1000 * (tries + 1))));
+      }
+    }
+  }
+  async function netAct(act) {
+    const room = net.room;
+    if (!room) return null;
+    try {
+      const d = await api('/chess/act', { code: room.code, key: room.key, act });
+      if (net.room === room && d.state) await netApply(d.state);
+      return d;
+    } catch (e) {
+      if (net.room === room && e.state) await netApply(e.state);
+      else if (e.error === 'gone' || e.error === 'key') netGone();
+      else toast(T('nch_on_err_net'));
+      return null;
+    }
+  }
+  // a new state from the server: the other player's moves, a draw offer, the end, a rematch
+  async function netApply(st) {
+    if (!st || !net.room) return;
+    const prev = net.st;
+    net.st = st; net.at = performance.now();
+    if (st.status === 'wait') return;
+    if (G.mode !== 'online' || st.game !== net.game) { await startOnline(st); return; }
+    if (net.applying) return;
+    const loc = G.ucis, srv = st.moves;
+    let same = true;
+    for (let i = 0; i < Math.min(loc.length, srv.length); i++) if (loc[i] !== srv[i]) { same = false; break; }
+    if (!same || (srv.length < loc.length && !net.sending)) {
+      // the boards disagree: the server's game wins
+      resetBoard(C.START);
+      replayInstant(srv);
+    } else if (srv.length > loc.length && G.state === 'play') {
+      net.applying = true; G.busy = true;
+      const tok = G.token;
+      for (let i = loc.length; i < srv.length; i++) {
+        const m = G.pos.parseUci(srv[i]);
+        if (!m) { net.applying = false; G.busy = false; netAct('invalid'); return; }
+        await animateMove(m, srv.length - i > 1);
+        if (tok !== G.token) { net.applying = false; return; }
+      }
+      net.applying = false; G.busy = false;
+      const ls = G.pos.status();
+      if (ls && st.status !== 'over') { endGame(ls); return; }
+    }
+    if (st.status === 'over' && G.state === 'play') endGame({ result: st.result, reason: st.reason });
+    // my draw offer was turned down
+    if (prev && prev.offer === st.side && !st.offer && st.status === 'play' && srv.length === prev.moves.length) toast('½ ' + T('nch_on_declined'));
+    renderOffer();
+    renderRematch();
+    renderPlayers();
+  }
+  function renderOffer() {
+    const st = net.st;
+    const show = G.mode === 'online' && G.state === 'play' && !!st && st.status === 'play' && st.offer === oppSide();
+    $('offer').classList.toggle('hidden', !show);
+    if (show) {
+      $('offer-t').textContent = '½ ' + T('nch_on_offer', { n: oppName() });
+      $('offer-yes').textContent = T('nch_on_accept');
+      $('offer-no').textContent = T('nch_on_decline');
+      if (!net.offerShown) sfx.check();
+    }
+    net.offerShown = show;
+    $('t-draw').disabled = !!(st && st.offer);
+  }
+  function renderRematch() {
+    if (G.mode !== 'online' || G.state !== 'over' || !net.st) return;
+    const st = net.st, b = $('r-again');
+    if (st.rematch === st.side) { b.textContent = T('nch_on_rematch_wait', { n: oppName() }); b.disabled = true; }
+    else if (st.rematch === oppSide()) {
+      b.textContent = T('nch_on_rematch_accept'); b.disabled = false;
+      if (!net.remToast) { net.remToast = true; toast('♟ ' + T('nch_on_rematch_asked', { n: oppName() })); sfx.check(); }
+    } else { b.textContent = T('nch_rematch'); b.disabled = false; }
+  }
+  // the clocks: the server's times, run down here for the side to move
+  function clockLeft(side) {
+    const st = net.st;
+    if (!st || !st.clock) return 0;
+    let t = st[side + 'time'];
+    if (st.status === 'play' && (st.moves.length % 2 === 0 ? 'w' : 'b') === side) t -= st.turnAge + (performance.now() - net.at);
+    return Math.max(0, t);
+  }
+  function renderClocks() {
+    const st = net.st;
+    if (!st || !st.clock) return;
+    const bottom = G.human.w ? 'w' : 'b';
+    for (const [slot, side] of [['bot', bottom], ['top', bottom === 'w' ? 'b' : 'w']]) {
+      const ms = clockLeft(side), e = $(slot + '-time');
+      const txt = ms < 10000 ? (ms / 1000).toFixed(1) : fmtTime(ms / 1000);
+      if (e.textContent !== txt) e.textContent = txt;
+      e.classList.toggle('low', ms < 20000);
+      // a flag fell: ask the server now instead of at the next poll
+      if (ms <= 0 && st.status === 'play' && !net.flagAsk) { net.flagAsk = true; netPoll(200); }
+    }
+  }
+
   // ---------- menu ----------
   function showMenu() {
+    netStop();
+    $('offer').classList.add('hidden');
     G.token++;
     G.state = 'menu';
     G.busy = false;
@@ -1211,6 +1459,8 @@
     $('quick-s').textContent = T('nch_quick_s', { l: T('nch_lvl_' + save.quick.level) });
     $('friend-t').textContent = T('nch_friend');
     $('friend-s').textContent = T('nch_friend_s');
+    $('online-t').textContent = T('nch_on_menu');
+    $('online-s').textContent = netLoad() ? '🟢 ' + T('nch_on_resume') : T('nch_on_menu_s');
     $('daily-t').textContent = T('nch_daily_t');
     const today = dayStr(), dd = save.daily.date === today && save.daily.done;
     $('daily-s').textContent = dd ? T('nch_daily_best', { t: fmtTime(save.daily.best) }) : T('nch_daily_s');
@@ -1240,6 +1490,7 @@
   $('puzzle-btn').onclick = () => { sfx.init(); sfx.click(); startPuzzle(nextPuzzle()); };
   $('quick-btn').onclick = () => openPanel('quick');
   $('friend-btn').onclick = () => openPanel('friend');
+  $('online-btn').onclick = () => openPanel('online');
   $('daily-btn').onclick = () => { sfx.init(); sfx.click(); startPuzzle(null, true); };
   $('nav-levels').onclick = () => openPanel('levels');
   $('nav-quests').onclick = () => openPanel('quests');
@@ -1259,7 +1510,12 @@
     $('panel').classList.remove('hidden');
     renderPanel();
   }
-  function closePanel() { $('panel').classList.add('hidden'); if (G.state === 'menu') renderMenu(); }
+  function closePanel() {
+    // closing the waiting room keeps the game open: "Back to it" in Two players brings it back
+    if (panelState.kind === 'onwait' && G.mode !== 'online') netStop();
+    $('panel').classList.add('hidden');
+    if (G.state === 'menu') renderMenu();
+  }
   $('panel-x').onclick = closePanel;
   $('panel').addEventListener('pointerdown', (e) => { if (e.target === $('panel')) closePanel(); });
   const lvlName = (n) => T('nch_lvl_' + n);
@@ -1312,6 +1568,78 @@
         <div style="text-align:center"><button class="btn" id="friend-go">${T('nch_start')}</button></div>`;
       $('flip-t').onclick = () => { se.flip = !se.flip; saveGame(); sfx.click(); renderPanel(); };
       $('friend-go').onclick = () => { closePanel(); startFriend(); };
+    } else if (k === 'online') {
+      const on = save.online, saved = netLoad();
+      const nm = on.name || localStorage.getItem('nr_lb_name') || '';
+      body.innerHTML = `<h2>🌐 ${T('nch_on_menu')}</h2><p style="text-align:center;opacity:.8;margin-top:0">${T('nch_on_note')}</p>
+        ${saved ? `<div class="resume"><span style="font-size:24px">🌐</span><div class="grow">${T('nch_on_resume')}<small>${T('nch_on_code')}: ${esc(saved.code)}</small></div><button class="mini" id="on-resume">${T('nch_on_resume_btn')}</button></div>` : ''}
+        <div class="two">
+          <div class="card"><h3>♘ ${T('nch_on_create')}</h3>
+            <label class="onlabel" for="on-name">${T('nch_on_name')}</label><input class="oninput" id="on-name" maxlength="16" autocomplete="nickname" value="${esc(nm)}" placeholder="${esc(T('nch_on_name_ph'))}">
+            <span class="onlabel">${T('nch_you_play')}</span><div class="choice" style="justify-content:flex-start">${[['w', '♔ ' + T('nch_white')], ['b', '♚ ' + T('nch_black')], ['r', '🎲 ' + T('nch_random')]].map(([c, l]) => `<button data-ocol="${c}" class="${on.color === c ? 'on' : ''}">${l}</button>`).join('')}</div>
+            <span class="onlabel">⏱ ${T('nch_on_clock')}</span><div class="choice" style="justify-content:flex-start">${NET_CLOCKS.map((c) => `<button data-oclk="${c}" class="${on.clock === c ? 'on' : ''}">${clockLabel(c)}</button>`).join('')}</div>
+            <div style="text-align:center;margin-top:12px"><button class="btn cyan" id="on-create">${T('nch_on_create')}</button></div></div>
+          <div class="card"><h3>🔑 ${T('nch_on_have_code')}</h3>
+            <div class="onrow" style="margin:0;flex-wrap:nowrap"><input class="oninput code" id="on-code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(netJoinCode)}" style="flex:1;min-width:0"><button class="btn ghost" id="on-join">${T('nch_on_join')}</button></div>
+            <div class="onerr" id="on-err"></div></div>
+        </div>`;
+      const keepName = () => { on.name = $('on-name').value.trim().slice(0, 16); saveGame(); };
+      $('on-name').onchange = keepName;
+      body.querySelectorAll('[data-ocol]').forEach((b) => { b.onclick = () => { keepName(); on.color = b.dataset.ocol; saveGame(); sfx.click(); renderPanel(); }; });
+      body.querySelectorAll('[data-oclk]').forEach((b) => { b.onclick = () => { keepName(); on.clock = b.dataset.oclk; saveGame(); sfx.click(); renderPanel(); }; });
+      $('on-code').oninput = () => { netJoinCode = $('on-code').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); };
+      $('on-code').onkeydown = (e) => { if (e.key === 'Enter') $('on-join').click(); };
+      if (saved) $('on-resume').onclick = () => { sfx.click(); netResume(saved); };
+      $('on-create').onclick = async () => {
+        keepName(); sfx.click();
+        const b = $('on-create'); b.disabled = true;
+        const [mins, inc] = on.clock.split('+').map(Number);
+        try {
+          const d = await api('/chess/new', { name: on.name || T('nch_on_name_ph'), color: on.color, clock: mins, inc });
+          if (saved) netStore(null);
+          net.room = { code: d.state.code, key: d.key };
+          netStore(net.room);
+          net.st = d.state; net.at = performance.now(); net.game = 0;
+          openPanel('onwait');
+          netPoll(1500);
+        } catch (e) { b.disabled = false; netError(e); }
+      };
+      $('on-join').onclick = async () => {
+        keepName(); sfx.click();
+        const code = $('on-code').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (code.length !== 6) { netError({ error: 'code' }); return; }
+        if (saved && saved.code === code) { netResume(saved); return; }
+        const b = $('on-join'); b.disabled = true;
+        try {
+          const d = await api('/chess/join', { code, name: on.name || T('nch_on_name_ph') });
+          net.room = { code, key: d.key };
+          netStore(net.room);
+          netJoinCode = '';
+          startOnline(d.state);
+        } catch (e) { b.disabled = false; netError(e); }
+      };
+    } else if (k === 'onwait') {
+      const st = net.st, link = joinLink(st.code);
+      body.innerHTML = `<h2>🌐 ${T('nch_on_title')}</h2><p style="text-align:center;opacity:.85;margin:0">${T('nch_on_send')}</p>
+        <div class="oncode">${esc(st.code)}</div><div class="onlink">${esc(link)}</div>
+        <div class="onrow"><button class="btn cyan" id="on-copy">📋 ${T('nch_on_copy')}</button>${navigator.share ? `<button class="btn" id="on-share">📤 ${T('nch_on_share')}</button>` : ''}</div>
+        <p style="text-align:center;font-size:13px;opacity:.8">${T('nch_on_you_are', { c: T(st.side === 'w' ? 'nch_white' : 'nch_black') })} · ⏱ ${clockLabel(st.clock + '+' + st.inc)}</p>
+        <p class="onwait">${T('nch_on_waiting')}</p>
+        <div style="text-align:center"><button class="btn ghost" id="on-cancel">${T('nch_on_cancel')}</button></div>`;
+      $('on-copy').onclick = () => {
+        sfx.click();
+        const done = () => toast('📋 ' + T('nch_on_copied'));
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, () => prompt(T('nch_on_copy'), link));
+        else prompt(T('nch_on_copy'), link);
+      };
+      if (navigator.share) $('on-share').onclick = () => { sfx.click(); navigator.share({ title: 'Neon Chess', text: T('nch_on_share_text', { c: st.code }), url: link }).catch(() => {}); };
+      $('on-cancel').onclick = () => {
+        sfx.click();
+        const room = net.room;
+        netStop(); netStore(null);
+        closePanel();
+        if (room) api('/chess/act', { code: room.code, key: room.key, act: 'cancel' }).catch(() => {});
+      };
     } else if (k === 'quests') {
       refreshQuests();
       const g = giftInfo();
@@ -1435,6 +1763,7 @@
       const txt = G.mode === 'daily' ? fmtTime(dailyScore()) : fmtTime(G.time);
       if ($('clock').textContent !== txt) $('clock').textContent = txt;
     }
+    if (G.mode === 'online' && G.state === 'play' && net.st && net.st.clock) renderClocks();
     if (G.state === 'menu') cam.tyaw += dt * 0.05;
     placeCamera(dt);
     composer.render();
@@ -1450,9 +1779,19 @@
   $('loading').classList.add('hidden');
   frame();
 
+  // a link from a friend: ?join=CODE opens Play online with the code filled in (or brings back your own game)
+  {
+    const jc = (new URLSearchParams(location.search).get('join') || '').toUpperCase();
+    if (/^[A-Z0-9]{6}$/.test(jc)) {
+      const saved = netLoad();
+      if (saved && saved.code === jc) netResume(saved);
+      else { netJoinCode = jc; openPanel('online'); }
+    }
+  }
+
   if (DEBUG) {
     window.NCH_DEBUG = {
-      G, save, C, startLadder, startQuick, startFriend, startPuzzle, showMenu, openPanel, saveGame, endGame, applySet, setRoom, camera, cam, pieces, renderer, scene,
+      G, save, C, net, netApply, startLadder, startQuick, startFriend, startPuzzle, showMenu, openPanel, saveGame, endGame, applySet, setRoom, camera, cam, pieces, renderer, scene,
       set anim(v) { ANIM = v; }, get tweens() { return tweens; }, ask,
       screenOf(s) { const v = new THREE.Vector3(sqX(s), TABLE_TOP + SET.top + SET.lift, sqZ(s)).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; },
       // plays a move given in UCI through the same path as a tap
