@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Neon Chess - Free 3D Chess vs Computer or a Friend, with Puzzles</title>
-<meta name="description" content="Free 3D chess: play the computer at six levels, climb a ladder of six opponents in their own rooms, solve 100 mate-in-1, 2 and 3 puzzles and a Daily Puzzle, or play a friend on the same computer or phone.">
+<meta name="description" content="Free 3D chess: play the computer at six levels, climb a ladder of six opponents in their own rooms, solve 100 mate-in-1, 2 and 3 puzzles and a Daily Puzzle, or play a friend on the same device or online, each on their own computer or phone.">
 <meta name="theme-color" content="#1a1410">
 <style>
   :root { --ink: #1d2340; --paper: #f7f1e3; --line: rgba(29, 35, 64, .16); --cyan: #22e6ff; --pink: #ff4fd8; --gold: #ffd34d; --green: #6bff9e; --red: #ff5c7a;
@@ -153,6 +153,32 @@
   .choice { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
   .choice button { padding: 8px 12px; border-radius: 11px; background: rgba(255, 255, 255, .08); font-weight: 800; font-size: 13px; }
   .choice button.on { background: var(--gold); color: #1a1430; }
+  /* online games */
+  .box .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .box .card { padding: 12px; border-radius: 16px; background: rgba(255, 255, 255, .05); border: 1px solid var(--pl); }
+  .box .card h3 { margin-top: 0; text-align: center; }
+  .box .card p { font-size: 13px; opacity: .8; text-align: center; margin: 0 0 10px; }
+  .oninput { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--pl); background: #0e0c1c; color: #f2f4ff; font: 700 16px system-ui, sans-serif; }
+  .oninput.code { text-transform: uppercase; letter-spacing: 5px; text-align: center; font-weight: 900; font-family: ui-monospace, Consolas, monospace; }
+  .onlabel { display: block; font-size: 12px; font-weight: 800; opacity: .75; margin: 10px 0 4px; }
+  .oncode { font: 900 44px ui-monospace, Consolas, monospace; letter-spacing: 8px; text-align: center; color: var(--gold); margin: 6px 0; -webkit-user-select: all; user-select: all; text-shadow: 0 0 14px rgba(255, 211, 77, .45); }
+  .onlink { font-size: 12px; word-break: break-all; opacity: .7; text-align: center; -webkit-user-select: all; user-select: all; }
+  .onrow { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; margin: 12px 0; }
+  .onwait { text-align: center; font-weight: 800; color: var(--gold); animation: onpulse 1.4s ease-in-out infinite; }
+  @keyframes onpulse { 50% { opacity: .45; } }
+  .onerr { color: #ff8aa0; text-align: center; font-weight: 800; font-size: 13px; min-height: 18px; margin-top: 8px; }
+  .resume { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 14px; background: rgba(255, 211, 77, .12); border: 1px solid var(--gold); margin-bottom: 12px; }
+  .resume .grow { flex: 1; font-weight: 800; }
+  .resume small { display: block; font-weight: 600; opacity: .75; }
+  .who .ptime { margin-left: auto; padding: 4px 9px; border-radius: 10px; background: #0e0c1c; font: 900 16px ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .who.turn .ptime { color: var(--gold); }
+  .who .ptime.low { color: #ff5c7a; }
+  .who .net { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #5affa0; margin-right: 5px; vertical-align: 1px; box-shadow: 0 0 6px #5affa0; }
+  .who .net.away { background: #8a8aa0; box-shadow: none; }
+  #offer { position: fixed; top: 120px; left: 50%; transform: translateX(-50%); z-index: 7; display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 16px;
+    background: rgba(16, 14, 30, .95); border: 1px solid var(--gold); font-weight: 800; max-width: 94vw; flex-wrap: wrap; justify-content: center; }
+  #offer .mini.no { background: rgba(255, 255, 255, .12); color: #f2f4ff; }
+  @media (max-width: 560px) { .box .two { grid-template-columns: 1fr; } .oncode { font-size: 36px; letter-spacing: 6px; } }
 
   #result { z-index: 12; background: radial-gradient(circle at 50% 40%, rgba(40, 24, 10, .45), rgba(8, 4, 14, .88)); text-align: center; padding: 12px 12px min(140px, 22vh); overflow-y: auto; justify-content: safe center; }
   #result .label { font-size: clamp(30px, 6vw, 50px); font-weight: 900; margin: 0; }
@@ -220,14 +246,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Neon Mini Game Hub">
 <meta property="og:title" content="Neon Chess – Play Free Online | Neon Mini Game Hub">
-<meta property="og:description" content="3D chess with real chess sets on a wooden table: play the computer at six levels from Beginner to Master, climb a ladder of six opponents who each play in their own room, solve 100 mate-in-1, 2 and 3 puzzles, race the clock in the Daily Puzzle or play a friend on the same device. Hints, take-backs, a move list, a shop of piece sets and rooms, quests and awards.">
+<meta property="og:description" content="3D chess with real chess sets on a wooden table: play the computer at six levels from Beginner to Master, climb a ladder of six opponents who each play in their own room, solve 100 mate-in-1, 2 and 3 puzzles, race the clock in the Daily Puzzle, or play a friend on the same device or online, each on their own computer or phone, with a link or a 6-letter code. Hints, take-backs, a move list, a shop of piece sets and rooms, quests and awards.">
 <meta property="og:url" content="https://neonminigamehub.com/games/Neon%20Chess/index.html">
 <meta property="og:image" content="https://neonminigamehub.com/images/og/neon-chess.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Neon Chess – Play Free Online | Neon Mini Game Hub">
-<meta name="twitter:description" content="3D chess with real chess sets on a wooden table: play the computer at six levels from Beginner to Master, climb a ladder of six opponents who each play in their own room, solve 100 mate-in-1, 2 and 3 puzzles, race the clock in the Daily Puzzle or play a friend on the same device. Hints, take-backs, a move list, a shop of piece sets and rooms, quests and awards.">
+<meta name="twitter:description" content="3D chess with real chess sets on a wooden table: play the computer at six levels from Beginner to Master, climb a ladder of six opponents who each play in their own room, solve 100 mate-in-1, 2 and 3 puzzles, race the clock in the Daily Puzzle, or play a friend on the same device or online, each on their own computer or phone, with a link or a 6-letter code. Hints, take-backs, a move list, a shop of piece sets and rooms, quests and awards.">
 <meta name="twitter:image" content="https://neonminigamehub.com/images/og/neon-chess.jpg">
 <!-- seo:end -->
 </head>
@@ -235,18 +261,20 @@
 <div id="game"></div>
 
 <div id="hud" class="hidden">
-  <div class="who" id="who-top"><div class="av" id="top-av"></div><div><b id="top-name"></b><small id="top-sub"></small><div class="caps" id="top-caps"></div><small class="think" id="top-think"></small></div></div>
-  <div class="who" id="who-bot"><div class="av" id="bot-av"></div><div><b id="bot-name"></b><small id="bot-sub"></small><div class="caps" id="bot-caps"></div><small class="think" id="bot-think"></small></div></div>
-  <div id="topright"><div class="pill hidden" id="clock-pill">⏱ <span id="clock">0:00</span></div><button class="iconbtn" id="home-btn" aria-label="Main menu">🏠</button></div>
+  <div class="who" id="who-top"><div class="av" id="top-av"></div><div><b id="top-name"></b><small id="top-sub"></small><div class="caps" id="top-caps"></div><small class="think" id="top-think"></small></div><span class="ptime hidden" id="top-time"></span></div>
+  <div class="who" id="who-bot"><div class="av" id="bot-av"></div><div><b id="bot-name"></b><small id="bot-sub"></small><div class="caps" id="bot-caps"></div><small class="think" id="bot-think"></small></div><span class="ptime hidden" id="bot-time"></span></div>
+  <div id="topright"><div class="pill hidden" id="net-pill">📡 <span id="net-t"></span></div><div class="pill hidden" id="clock-pill">⏱ <span id="clock">0:00</span></div><button class="iconbtn" id="home-btn" aria-label="Main menu">🏠</button></div>
   <div id="moves"></div>
   <div id="tools">
     <button class="tool" id="t-undo" aria-label="Take back">↶<small id="t-undo-t"></small></button>
     <button class="tool" id="t-hint" aria-label="Hint">💡<small id="t-hint-t"></small></button>
     <button class="tool" id="t-flip" aria-label="Turn the board">🔄<small id="t-flip-t"></small></button>
+    <button class="tool hidden" id="t-draw" aria-label="Offer a draw">½<small id="t-draw-t"></small></button>
     <button class="tool" id="t-resign" aria-label="Resign">🏳️<small id="t-resign-t"></small></button>
   </div>
 </div>
 <div id="banner" class="hidden"></div>
+<div id="offer" class="hidden"><span id="offer-t"></span><button class="mini" id="offer-yes"></button><button class="mini no" id="offer-no"></button></div>
 
 <div id="menu" class="overlay hidden">
   <div id="topbar">
@@ -269,8 +297,9 @@
       <button class="srow main" id="playbtn"><span class="no">1.</span><span class="cell"><span class="pc">♚</span><span><b id="play-t"></b><small id="play-s"></small></span></span></button>
       <button class="srow" id="puzzle-btn"><span class="no">2.</span><span class="cell"><span class="pc">♞</span><span><b id="puzzle-t"></b><small id="puzzle-s"></small></span></span></button>
       <button class="srow" id="quick-btn"><span class="no">3.</span><span class="cell"><span class="pc">♝</span><span><b id="quick-t"></b><small id="quick-s"></small></span></span></button>
-      <button class="srow" id="friend-btn"><span class="no">4.</span><span class="cell"><span class="pc">♟</span><span><b id="friend-t"></b><small id="friend-s"></small></span></span></button>
-      <button class="srow" id="daily-btn"><span class="no">5.</span><span class="cell"><span class="pc">♛</span><span><b id="daily-t"></b><small id="daily-s"></small></span><span class="tag hidden" id="daily-new"></span></span></button>
+      <button class="srow" id="online-btn"><span class="no">4.</span><span class="cell"><span class="pc">♘</span><span><b id="online-t"></b><small id="online-s"></small></span></span></button>
+      <button class="srow" id="friend-btn"><span class="no">5.</span><span class="cell"><span class="pc">♟</span><span><b id="friend-t"></b><small id="friend-s"></small></span></span></button>
+      <button class="srow" id="daily-btn"><span class="no">6.</span><span class="cell"><span class="pc">♛</span><span><b id="daily-t"></b><small id="daily-s"></small></span><span class="tag hidden" id="daily-new"></span></span></button>
       <div id="pieces-nav">
         <button class="pnav" id="nav-levels"><span class="g">♜</span><span id="nav-levels-t"></span></button>
         <button class="pnav" id="nav-quests"><span class="g">♟</span><span id="nav-quests-t"></span><span class="badge hidden" id="nav-quests-n"></span></button>
@@ -323,11 +352,11 @@
 <!-- about:start -->
 <section class="game-about game-about--below">
   <h2 data-i18n="t_game_neon_chess">Neon Chess</h2>
-  <p data-i18n="about_neon_chess_intro">Neon Chess is a free 3D chess game with real chess sets on a wooden table. Play the computer at six levels from Beginner to Master, climb a ladder of six opponents who each play in their own room, solve 100 mate puzzles, race the clock in the Daily Puzzle or play a friend on the same computer, phone or tablet.</p>
+  <p data-i18n="about_neon_chess_intro">Neon Chess is a free 3D chess game with real chess sets on a wooden table. Play the computer at six levels from Beginner to Master, climb a ladder of six opponents who each play in their own room, solve 100 mate puzzles, race the clock in the Daily Puzzle or play a friend on the same computer, phone or tablet. You can also play a friend online, each on your own computer or phone.</p>
   <h3 data-i18n="about_h_how">How to play</h3>
-  <p data-i18n="about_neon_chess_how">The rules are the normal rules of chess, with castling, en passant, promotion and draws by stalemate, threefold repetition, the fifty-move rule and too few pieces. In the ladder you play five games against each opponent, as White and as Black, and the fifth is the title match. A win with no hints or take-backs gives 3 stars, and winning the title match with enough stars brings the next, stronger opponent. Mate puzzles show a position where one move starts a forced checkmate in 1, 2 or 3 moves, and the computer defends as well as it can. The Daily Puzzle is the same for everyone and is ranked by time. In Two players mode you take turns on one device and the board turns to the player to move.</p>
+  <p data-i18n="about_neon_chess_how">The rules are the normal rules of chess, with castling, en passant, promotion and draws by stalemate, threefold repetition, the fifty-move rule and too few pieces. In the ladder you play five games against each opponent, as White and as Black, and the fifth is the title match. A win with no hints or take-backs gives 3 stars, and winning the title match with enough stars brings the next, stronger opponent. Mate puzzles show a position where one move starts a forced checkmate in 1, 2 or 3 moves, and the computer defends as well as it can. The Daily Puzzle is the same for everyone and is ranked by time. In Two players mode you take turns on one device and the board turns to the player to move. In Play online with a friend, one player creates a game and sends the link or the 6-letter code, and the other opens it on their own device. Choose your colour and a chess clock (or none), offer a draw, and play a rematch with the colours swapped. If you close the page, the game waits for you for 3 days.</p>
   <h3 data-i18n="about_h_controls">Controls</h3>
-  <p data-i18n="about_neon_chess_controls">Click or tap a piece to see where it can go, then click or tap the square, or drag the piece there. When a pawn reaches the last rank, choose the new piece. Undo takes back your last move, Hint lights up a good move, Turn spins the board around and Resign ends the game. On a keyboard, H gives a hint, U or Ctrl+Z takes back a move, F turns the board and Esc clears the selection.</p>
+  <p data-i18n="about_neon_chess_controls">Click or tap a piece to see where it can go, then click or tap the square, or drag the piece there. When a pawn reaches the last rank, choose the new piece. Undo takes back your last move, Hint lights up a good move, Turn spins the board around and Resign ends the game. On a keyboard, H gives a hint, U or Ctrl+Z takes back a move, F turns the board and Esc clears the selection. In online games, Draw offers your opponent a draw; there are no take-backs or hints.</p>
   <h3 data-i18n="about_h_tips">Tips</h3>
   <p data-i18n="about_neon_chess_tips">Bring out your knights and bishops early, castle to keep your king safe and look at every check and capture your opponent has before you move. Against the lower levels, look for pieces left unprotected. In mate puzzles the answer is often a check, or a quiet move that takes the king's last free square, so try the forcing moves first. Hints and take-backs cost stars in the ladder, but quick games are a good place to practise with them.</p>
 </section>
