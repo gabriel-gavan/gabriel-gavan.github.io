@@ -1,181 +1,181 @@
 {
-  "updated": "2026-12-28T06:27:41.309Z",
+  "updated": "2026-12-28T22:26:53.438Z",
   "items": [
     {
-      "title": "FM Radio Cartridge for Game Boy",
+      "title": "Hollywood Might Be Doomed",
       "summary": "",
-      "url": "https://epbarger.github.io/electronics/2026/08/25/game-boy-fm-radio-cartridge.html",
+      "url": "https://moritz.so/thoughts/hollywood-might-be-doomed/",
       "source": "Hacker News",
       "topic": "dev",
-      "date": "2026-12-28T04:39:26.000Z"
+      "date": "2026-12-28T21:43:25.000Z"
     },
     {
-      "title": "University of Arizona Systems Down After Cybersecurity Incident",
+      "title": "Blackboard confirms security breach behind global LMS outage",
+      "summary": "Blackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer environments. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-28T21:37:41.000Z"
+    },
+    {
+      "title": "Can a word-guessing game keep AI under control?",
+      "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
+      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-28T21:27:00.000Z"
+    },
+    {
+      "title": "Megaspeed now faces criminal charges in Singapore",
+      "summary": "Singapore has charged Megaspeed, the company tied to the Nvidia scandal, over the alleged illegal transfer of about $162 million in servers containing Nvidia chips. The case is…",
+      "url": "https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-28T21:24:37.000Z"
+    },
+    {
+      "title": "Federal law enforcement is trying to unmask anonymous online critics of ICE",
       "summary": "",
-      "url": "https://it.arizona.edu/incident",
+      "url": "https://www.cnn.com/2026/12/28/politics/federal-law-enforcement-tries-to-unmask-ice-critics-social-media",
       "source": "Hacker News",
       "topic": "dev",
-      "date": "2026-12-28T03:45:35.000Z"
+      "date": "2026-12-28T21:22:32.000Z"
     },
     {
-      "title": "The purpose of the four colored dots button on your Samsung remote",
-      "summary": "Samsung TV remotes have a button with four colored dots and no explanation. Here's what each color does and whether the button works on your TV.",
-      "url": "https://www.engadget.com/2353332/samsung-remote-four-colored-dots-button-purpose/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-28T02:15:00.000Z"
-    },
-    {
-      "title": "The One UI 9 features missing from the Samsung Galaxy S24 Ultra",
-      "summary": "Despite having the hardware capabilities, the S24 isn't getting several of the new features.",
-      "url": "https://www.engadget.com/2354146/one-ui-9-features-missing-samsung-galaxy-s24-ultra/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-28T01:30:00.000Z"
-    },
-    {
-      "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
-      "summary": "A message sent on behalf of President Donald Trump reportedly warned congressional Republicans that new chip export controls “could end up, literally, in World War III.\"",
-      "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-27T22:15:00.000Z"
-    },
-    {
-      "title": "Tired of doomscrolling? Try these apps instead",
-      "summary": "It's hard to break the cycle of doomscrolling, but there are plenty of apps that can help you spend more time on content that’s engaging and productive.",
-      "url": "https://techcrunch.com/2026/12/27/apps-to-distract-you-from-the-endless-cycle-of-doomscrolling/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-27T22:00:00.000Z"
-    },
-    {
-      "title": "Doja Cat has spoken: 'Square Enix your website is so garbage'",
-      "summary": "It's not the first time she's expressed her gaming frustrations on social media.",
-      "url": "https://www.pcgamer.com/games/final-fantasy/doja-cat-has-spoken-square-enix-your-website-is-so-garbage/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-27T18:03:36.000Z"
-    },
-    {
-      "title": "VRChat hits a new all-time concurrent player count peak on Steam for the holidays, nearly a decade after release",
-      "summary": "The virtual hangout tool continues its tradition of smashing records right around the new year.",
-      "url": "https://www.pcgamer.com/games/vr/vrchat-hits-a-new-all-time-concurrent-player-count-peak-on-steam-for-the-holidays-nearly-a-decade-after-release/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-27T18:01:35.000Z"
-    },
-    {
-      "title": "Julian's most anticipated PC games for 2027",
-      "summary": "Looking through last year's list of my most anticipated games, I'm beginning to wonder if my spotlight has a cursed withering effect. Of my mainline picks, only Ace Combat 8 was…",
-      "url": "https://www.rockpapershotgun.com/julians-most-anticipated-pc-games-for-2027",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-27T17:00:00.000Z"
-    },
-    {
-      "title": "Vodafone data breach exposes banking details of some UK customers",
-      "summary": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card…",
-      "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-27T16:40:59.000Z"
-    },
-    {
-      "title": "Hardly anyone uses this surprisingly simple way to lower blood pressure",
-      "summary": "A simple swap for regular table salt could help millions of people better control their blood pressure, but few are taking advantage of it. Researchers found that salt substitute…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261221080327.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-27T16:03:59.000Z"
-    },
-    {
-      "title": "The RPS Selection Box: Mark's bonus games of the year 2026",
-      "summary": "Being RPS' resident Boring Boris, a lot of my picks made it into this year’s Advent Calendar . What can I say, I’ve just got impeccable taste and the ability to pick out bangers…",
-      "url": "https://www.rockpapershotgun.com/the-rps-selection-box-marks-bonus-games-of-the-year-2026",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-27T16:00:00.000Z"
-    },
-    {
-      "title": "The mummy’s curse may be real, but it’s not supernatural",
-      "summary": "The mummy’s curse may be more than an ancient legend, as scientists warn that mummified remains sold online could harbor dangerous fungal spores and toxic embalming chemicals…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261215075915.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-27T15:58:36.000Z"
-    },
-    {
-      "title": "Rogers warns of data breach impacting internet and TV customers",
-      "summary": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information…",
-      "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-27T15:37:46.000Z"
-    },
-    {
-      "title": "The latest Yoto Mini is my kid’s favorite (and only) gadget",
-      "summary": "The Yoto Mini is one of those devices I wanted to have an excuse to try before I had a kid. I mean, just look at it. Well, I now have an almost-three-year-old who loves music. My…",
-      "url": "https://www.theverge.com/tech/1059074/yoto-mini-4th-gen-kids-music-player-hands-on",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-27T14:00:00.000Z"
-    },
-    {
-      "title": "How China’s EVs became an existential threat to the US",
-      "summary": "Few people have watched the global auto industry transform from as close range as Michael Dunne. The son of legendary Popular Mechanics car spy Jim Dunne, Michael grew up in…",
-      "url": "https://www.theverge.com/policy/1060125/michael-dunne-car-wars-china-ev-tsunami-detroit",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-27T12:00:00.000Z"
-    },
-    {
-      "title": "XGody Gimbal N8 Projector Review: Outclassed by the Competition",
-      "summary": "This budget projector is frustrating to use and costs the same as much-better alternatives from Element and Soundcore.",
-      "url": "https://www.wired.com/review/xgody-gimbal-n8-projector/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-27T12:00:00.000Z"
-    },
-    {
-      "title": "The Dream of Cold Fusion Is Trying to Rise From the Dead",
-      "summary": "Scientific scandal killed the brief promise of cold fusion, but some physicists are reviving the idea as they search for new fundamental laws of nature.",
-      "url": "https://www.wired.com/story/can-the-dream-of-cold-fusion-return-from-the-dead/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-27T11:30:00.000Z"
-    },
-    {
-      "title": "I always thought Sekiro would keep the crown, but Onimusha: Way of the Sword's perfect final boss fight will stay with me forever",
-      "summary": "As 2026 draws to a close, Eurogamer is celebrating another stellar year of releases with a look at some of our favourite video game moments from the last 12 months. Today, Sherif…",
-      "url": "https://www.eurogamer.net/onimusha-way-of-the-sword-best-of-2026",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-27T10:00:00.000Z"
-    },
-    {
-      "title": "The 50 best games of 2026, ranked: 40-31",
-      "summary": "Hello! It's that time of year again, although this time we're doing things slightly differently. Here on this page we'll be counting down our 50 best games of 2026 as ever, but…",
-      "url": "https://www.eurogamer.net/the-50-best-games-of-2026-ranked",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-26T13:00:00.000Z"
-    },
-    {
-      "title": "My smoke alarm expired like a carton of milk—your holiday gadgets don’t have to",
-      "summary": "This holiday season, give the gift of repairability.",
-      "url": "https://arstechnica.com/gadgets/2026/12/my-smoke-alarm-expired-like-a-carton-of-milk-your-holiday-gadgets-dont-have-to/",
+      "title": "Trump's attempts to prop up coal aren't working",
+      "summary": "Coal is down over 6% from a year ago, with wind and solar still expanding.",
+      "url": "https://arstechnica.com/science/2026/12/trumps-attempts-to-prop-up-coal-arent-working/",
       "source": "Ars Technica",
       "topic": "tech",
-      "date": "2026-12-25T11:00:28.000Z"
+      "date": "2026-12-28T21:06:04.000Z"
     },
     {
-      "title": "Celebrate nature's wild and wacky creatures with Animal Oddballs",
-      "summary": "Ryan Reynolds narrates hilarious new docuseries for NatGeo—a sequel of sorts to last year's Underdogs",
-      "url": "https://arstechnica.com/science/2026/12/celebrate-natures-wild-and-wacky-creatures-with-animal-oddballs/",
+      "title": "Don't throw away your old Fitbit: Here's what still works after the Google Health switch",
+      "summary": "Your old Fitbit still tracks steps, sleep, and heart rate in the Google Health app. Here's what works, what doesn't and how to reconnect third-party apps.",
+      "url": "https://www.engadget.com/2354155/dont-throw-away-your-old-fitbit/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-28T21:00:00.000Z"
+    },
+    {
+      "title": "The Truth About Cuba’s ‘Dangerous’ Drone Program",
+      "summary": "Experts say images shared by the Trump administration show UAVs with limited capabilities and ranges—including what appears to be a $200 hobbyist drone from China.",
+      "url": "https://www.wired.com/story/the-truth-about-cubas-dangerous-drone-program/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-28T20:11:43.000Z"
+    },
+    {
+      "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+      "summary": "Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-28T19:59:35.000Z"
+    },
+    {
+      "title": "Scientists turned fish cells into lasers",
+      "summary": "No word on whether the fish were ill-tempered, before or after the lasers.",
+      "url": "https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/",
       "source": "Ars Technica",
       "topic": "tech",
-      "date": "2026-12-24T18:44:38.000Z"
+      "date": "2026-12-28T19:35:02.000Z"
+    },
+    {
+      "title": "There's a good reason why USBs have decimal point formats",
+      "summary": "Not all USB cords, ports and peripherals are created equal. But there's an easy way to tell which ones are better. Here's the DL on USB numbers.",
+      "url": "https://www.engadget.com/2354156/why-usb-have-decimal-point-formats/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-28T19:30:00.000Z"
+    },
+    {
+      "title": "In a year of great 80+ hour games, Creature Kitchen is bite-sized but plenty fulfilling",
+      "summary": "Sometimes a game can hit all the right notes in a single session.",
+      "url": "https://www.pcgamer.com/games/sim/in-a-year-of-great-80-hour-games-creature-kitchen-is-bite-sized-but-plenty-fulfilling/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-28T17:29:20.000Z"
+    },
+    {
+      "title": "The Apple Watch Series 12 is back to its best price ahead of the new year",
+      "summary": "If you didn’t get the Apple Watch you were hoping for this Christmas, you can still treat yourself to one for considerably less ahead of the new year. Right now, Amazon, Best Buy…",
+      "url": "https://www.theverge.com/gadgets/1062901/apple-watch-series-12-crunchyroll-deal-sale",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-28T17:16:06.000Z"
+    },
+    {
+      "title": "PC Gamer's hardware reviews of 2026: The PC gear which scored the highest... and the pariahs which scored the lowest",
+      "summary": "We've reviewed 205 different products this year. It was definitely not a fallow 12 months.",
+      "url": "https://www.pcgamer.com/hardware/pc-gamers-hardware-reviews-of-2026-the-pc-gear-which-scored-the-highest-and-the-pariahs-which-scored-the-lowest/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-28T17:00:00.000Z"
+    },
+    {
+      "title": "Callum's most anticipated PC games for 2027",
+      "summary": "2027 feels like a big year. Mainly because I turn 30 and will finally be able to relate to that one Bo Burnham song where he's terrified that no one will say \"Ah, you're in your…",
+      "url": "https://www.rockpapershotgun.com/callum-most-anticipated-pc-games-for-2027",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-28T17:00:00.000Z"
+    },
+    {
+      "title": "Strange distortions in cosmic light could unmask dark matter",
+      "summary": "Astrophysicists have developed groundbreaking simulations showing how wave-like dark matter could leave hidden fingerprints in light from distant cosmic objects. Their findings…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261222065127.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-28T16:53:48.000Z"
+    },
+    {
+      "title": "Everything We Know About the US Attack on Cuba",
+      "summary": "Washington says it destroyed an arsenal of drones that threatened its territory; Cuba denies having weapons capable of attacking the United States and has severed diplomatic…",
+      "url": "https://www.wired.com/story/everything-we-know-about-the-us-attack-on-cuba/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2026-12-28T16:53:15.000Z"
+    },
+    {
+      "title": "Springer Nature’s websites have been offline for days after a cyberattack",
+      "summary": "Nature, BioMed Central, and other websites from Springer Nature have been unavailable for three days after the publisher detected a cyberattack on December 24th, Bleeping Computer…",
+      "url": "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-28T15:46:39.000Z"
+    },
+    {
+      "title": "PlayStation UK tells fans to throw away their PS5 boxes and gets corrected by its own returns policy",
+      "summary": "PlayStation UK has found itself corrected by its own returns policy after telling fans it's okay to throw away their PS5 boxes. Read more",
+      "url": "https://www.eurogamer.net/playstation-uk-ps5-box-throw-away-returns-policy",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-28T12:51:00.000Z"
+    },
+    {
+      "title": "Game Freak says Pokémon Winds and Waves development is \"going strong\" as gameplay leaks over Christmas",
+      "summary": "Game Freak has revealed development on Pok&eacute;mon Winds and Waves is \"still going strong\" but did not firm up either game's existing 2027 window. Read more",
+      "url": "https://www.eurogamer.net/pokemon-winds-waves-development-going-strong-gameplay-leak",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-28T12:20:10.000Z"
+    },
+    {
+      "title": "A common eye health supplement could supercharge cancer treatments",
+      "summary": "A natural nutrient commonly taken to protect eyesight may also supercharge the immune system’s ability to fight cancer. Early experiments suggest zeaxanthin could make cancer…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261221080453.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-28T10:42:26.000Z"
+    },
+    {
+      "title": "The fourth RPS Christmas Cracker 2026",
+      "summary": "In this strange twilight. 'twixt Yuletide and the next star voyage, the RPS treehouse hurriedly conspires. Quills scratch and parchments spill as its panicked denizens roll up…",
+      "url": "https://www.rockpapershotgun.com/the-fourth-rps-christmas-cracker-2026",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-28T10:00:00.000Z"
     },
     {
       "title": "AI is giving people an extreme case of future shock",
