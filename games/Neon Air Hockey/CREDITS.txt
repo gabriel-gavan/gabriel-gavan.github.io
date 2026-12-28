@@ -1,0 +1,19 @@
+3D models in this folder are CC0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/):
+- (none: every model here is CC BY, listed below; fitted by scripts/nah_models_blender.py)
+Bundled and resized by scripts/pack_models.py.
+
+These models are CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed for the game (rebuilt, resized, materials converted, textures compressed):
+- "Air Hockey Arcade .glb (v0.9) FREE Low Poly" by LordSamueliSolo / Lady Lion Studios (Sketchfab): the Arena table
+  https://sketchfab.com/3d-models/air-hockey-arcade-glb-v09-free-low-poly-1034b318b6724a34b92bdb88acf41cb7
+- "Air Hockey" by DIWAD (Sketchfab): the Neon Night table
+  https://sketchfab.com/3d-models/air-hockey-d5d89d567fc540349671cc2a82ef4921
+- "Air Hockey Table" by Cosimo (Sketchfab): the Pro Glow table
+  https://sketchfab.com/3d-models/air-hockey-table-307d78ccabd5498bbf19a15ca08ac479
+- "Air Hockey Items" by drlecter (Sketchfab): the mallets and the puck
+  https://sketchfab.com/3d-models/air-hockey-items-eea0faf40cf04be6b41f42fbe6448a9f
+- "Chopper's Night - Cyberpunk Nightclub" by LeandroRiquelme (Sketchfab): the hall, made lighter
+  https://sketchfab.com/3d-models/choppers-night-cyberpunk-nightclub-c9f96afb6e53454f8296d2126a22793d
+- "Claw Machine" by Victoria Reinhold (Sketchfab)
+  https://sketchfab.com/3d-models/claw-machine-1bb221027d914639907eb6ea7f1551af
+- "Rusty Japanese Arcade" by Toni Garcia Vilche (Sketchfab)
+  https://sketchfab.com/3d-models/rusty-japanese-arcade-2938ae13a77c46e8afabb41eba18e699

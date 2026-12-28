@@ -10,7 +10,7 @@
       "category": "best"
     }
   ],
-  "trendingIds": ["neon-bowling", "prism-guard", "neon-freecell", "neon-spider-solitaire", "neon-darts", "neon-chess", "neon-voxel-paint", "nebular-hyper-lane", "neon-jigsaw", "neon-nonogram", "neon-car-escape", "neon-bolts-nuts", "neon-color-sort", "neon-mahjong", "neon-trio-match", "neon-downtown", "neon-merge-drop", "neon-2048", "neon-hex-block-fit", "neon-bubble-pop", "neon-penalty", "neon-ludo", "neon-solitaire", "neon-block-fit", "neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
+  "trendingIds": ["neon-air-hockey", "neon-bowling", "prism-guard", "neon-freecell", "neon-spider-solitaire", "neon-darts", "neon-chess", "neon-voxel-paint", "nebular-hyper-lane", "neon-jigsaw", "neon-nonogram", "neon-car-escape", "neon-bolts-nuts", "neon-color-sort", "neon-mahjong", "neon-trio-match", "neon-downtown", "neon-merge-drop", "neon-2048", "neon-hex-block-fit", "neon-bubble-pop", "neon-penalty", "neon-ludo", "neon-solitaire", "neon-block-fit", "neon-hover-drift", "word-glow", "neon-heist", "fusion-drop", "neon-deckrunner", "flipper-nova", "neon-putt", "sketch-rush", "beltopolis", "tetris", "minesweeper", "pacman"],
   "topPicks": [
     {
       "id": "neon-downtown",
@@ -429,6 +429,16 @@
 }
   ],
   "sports": [
+    {
+      "id": "neon-air-hockey",
+      "title": "t_game_neon_air_hockey",
+      "url": "games/Neon Air Hockey/index.html",
+      "added": "2026-12-28",
+      "thumb": "images/neon-air-hockey.webp",
+      "desc": "3D air hockey in a neon arcade club on three real tables you choose from: strike, bank and score against eight computer opponents in a 40-match Tour with multi-puck, bumper, small-goal, turbo and guard rules, play first-to-7 Quick Matches, beat the clock in the 90-second Daily Blitz or face a friend with two mallets on the same device.",
+      "tags": ["sports", "multiplayer", "arcade", "featured"],
+      "category": "sports"
+    },
     {
       "id": "neon-bowling",
       "title": "t_game_neon_bowling",
