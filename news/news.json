@@ -1,13 +1,61 @@
 {
-  "updated": "2026-12-28T22:26:53.438Z",
+  "updated": "2026-12-29T07:04:18.051Z",
   "items": [
     {
-      "title": "Hollywood Might Be Doomed",
+      "title": "AI Is Making Everything Sound the Same",
       "summary": "",
-      "url": "https://moritz.so/thoughts/hollywood-might-be-doomed/",
+      "url": "https://thereader.mitpress.mit.edu/ai-is-making-everything-sound-the-same/",
       "source": "Hacker News",
       "topic": "dev",
-      "date": "2026-12-28T21:43:25.000Z"
+      "date": "2026-12-29T05:47:47.000Z"
+    },
+    {
+      "title": "Every \"rogue AI\" incident was prompted to go rogue",
+      "summary": "",
+      "url": "https://emeraldbook.org/news/dec-2526-2/",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-29T04:13:21.000Z"
+    },
+    {
+      "title": "Pentagon removes Chinese RAM manufacturer CXMT from its blacklist",
+      "summary": "The US Defense Department has removed CXMT from the list of companies with ties to the Chinese military. Apple is reportedly looking to use its memory chips.",
+      "url": "https://www.engadget.com/2358525/pentagon-removes-cxmt-blacklist/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-29T02:51:38.000Z"
+    },
+    {
+      "title": "Here's how much a cell phone plan cost in 2016 vs 2026",
+      "summary": "While almost everything else seems to skyrocket in price, the price of a cell phone plan has actually gone down over the last 10 years.",
+      "url": "https://www.engadget.com/2354122/how-much-cell-phone-plan-cost-2016-vs-2026/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-29T01:30:00.000Z"
+    },
+    {
+      "title": "Japan suspends some online services after My Number Portal breach",
+      "summary": "Japan's Digital Agency has disclosed a cybersecurity incident involving unauthorized access to government application systems that has potentially exposed the data of 300,000…",
+      "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-28T22:51:08.000Z"
+    },
+    {
+      "title": "Tabletop Simulator dev uses 'AI-assisted programming' but denies use of AI-generated art following community suspicions",
+      "summary": "Berserk Games' AI statement attempts to address the community's biggest concerns about AI.",
+      "url": "https://www.pcgamer.com/gaming-industry/game-development/tabletop-simulator-dev-uses-ai-assisted-programming-but-denies-use-of-ai-generated-art-following-community-suspicions/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-28T22:42:48.000Z"
+    },
+    {
+      "title": "AI’s gift to workers in 2027 could be more security holes to patch",
+      "summary": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber…",
+      "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-28T22:30:28.000Z"
     },
     {
       "title": "Blackboard confirms security breach behind global LMS outage",
@@ -26,36 +74,12 @@
       "date": "2026-12-28T21:27:00.000Z"
     },
     {
-      "title": "Megaspeed now faces criminal charges in Singapore",
-      "summary": "Singapore has charged Megaspeed, the company tied to the Nvidia scandal, over the alleged illegal transfer of about $162 million in servers containing Nvidia chips. The case is…",
-      "url": "https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-28T21:24:37.000Z"
-    },
-    {
-      "title": "Federal law enforcement is trying to unmask anonymous online critics of ICE",
-      "summary": "",
-      "url": "https://www.cnn.com/2026/12/28/politics/federal-law-enforcement-tries-to-unmask-ice-critics-social-media",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-28T21:22:32.000Z"
-    },
-    {
       "title": "Trump's attempts to prop up coal aren't working",
       "summary": "Coal is down over 6% from a year ago, with wind and solar still expanding.",
       "url": "https://arstechnica.com/science/2026/12/trumps-attempts-to-prop-up-coal-arent-working/",
       "source": "Ars Technica",
       "topic": "tech",
       "date": "2026-12-28T21:06:04.000Z"
-    },
-    {
-      "title": "Don't throw away your old Fitbit: Here's what still works after the Google Health switch",
-      "summary": "Your old Fitbit still tracks steps, sleep, and heart rate in the Google Health app. Here's what works, what doesn't and how to reconnect third-party apps.",
-      "url": "https://www.engadget.com/2354155/dont-throw-away-your-old-fitbit/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-28T21:00:00.000Z"
     },
     {
       "title": "The Truth About Cuba’s ‘Dangerous’ Drone Program",
@@ -66,28 +90,12 @@
       "date": "2026-12-28T20:11:43.000Z"
     },
     {
-      "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
-      "summary": "Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-28T19:59:35.000Z"
-    },
-    {
       "title": "Scientists turned fish cells into lasers",
       "summary": "No word on whether the fish were ill-tempered, before or after the lasers.",
       "url": "https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/",
       "source": "Ars Technica",
       "topic": "tech",
       "date": "2026-12-28T19:35:02.000Z"
-    },
-    {
-      "title": "There's a good reason why USBs have decimal point formats",
-      "summary": "Not all USB cords, ports and peripherals are created equal. But there's an easy way to tell which ones are better. Here's the DL on USB numbers.",
-      "url": "https://www.engadget.com/2354156/why-usb-have-decimal-point-formats/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-28T19:30:00.000Z"
     },
     {
       "title": "In a year of great 80+ hour games, Creature Kitchen is bite-sized but plenty fulfilling",
@@ -104,14 +112,6 @@
       "source": "The Verge",
       "topic": "tech",
       "date": "2026-12-28T17:16:06.000Z"
-    },
-    {
-      "title": "PC Gamer's hardware reviews of 2026: The PC gear which scored the highest... and the pariahs which scored the lowest",
-      "summary": "We've reviewed 205 different products this year. It was definitely not a fallow 12 months.",
-      "url": "https://www.pcgamer.com/hardware/pc-gamers-hardware-reviews-of-2026-the-pc-gear-which-scored-the-highest-and-the-pariahs-which-scored-the-lowest/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-28T17:00:00.000Z"
     },
     {
       "title": "Callum's most anticipated PC games for 2027",
