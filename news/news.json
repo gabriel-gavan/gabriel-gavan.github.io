@@ -1,181 +1,181 @@
 {
-  "updated": "2026-12-29T07:04:18.051Z",
+  "updated": "2026-12-29T19:57:27.693Z",
   "items": [
     {
-      "title": "AI Is Making Everything Sound the Same",
-      "summary": "",
-      "url": "https://thereader.mitpress.mit.edu/ai-is-making-everything-sound-the-same/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-29T05:47:47.000Z"
-    },
-    {
-      "title": "Every \"rogue AI\" incident was prompted to go rogue",
-      "summary": "",
-      "url": "https://emeraldbook.org/news/dec-2526-2/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-29T04:13:21.000Z"
-    },
-    {
-      "title": "Pentagon removes Chinese RAM manufacturer CXMT from its blacklist",
-      "summary": "The US Defense Department has removed CXMT from the list of companies with ties to the Chinese military. Apple is reportedly looking to use its memory chips.",
-      "url": "https://www.engadget.com/2358525/pentagon-removes-cxmt-blacklist/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-29T02:51:38.000Z"
-    },
-    {
-      "title": "Here's how much a cell phone plan cost in 2016 vs 2026",
-      "summary": "While almost everything else seems to skyrocket in price, the price of a cell phone plan has actually gone down over the last 10 years.",
-      "url": "https://www.engadget.com/2354122/how-much-cell-phone-plan-cost-2016-vs-2026/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-29T01:30:00.000Z"
-    },
-    {
-      "title": "Japan suspends some online services after My Number Portal breach",
-      "summary": "Japan's Digital Agency has disclosed a cybersecurity incident involving unauthorized access to government application systems that has potentially exposed the data of 300,000…",
-      "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-28T22:51:08.000Z"
-    },
-    {
-      "title": "Tabletop Simulator dev uses 'AI-assisted programming' but denies use of AI-generated art following community suspicions",
-      "summary": "Berserk Games' AI statement attempts to address the community's biggest concerns about AI.",
-      "url": "https://www.pcgamer.com/gaming-industry/game-development/tabletop-simulator-dev-uses-ai-assisted-programming-but-denies-use-of-ai-generated-art-following-community-suspicions/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-28T22:42:48.000Z"
-    },
-    {
-      "title": "AI’s gift to workers in 2027 could be more security holes to patch",
-      "summary": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber…",
-      "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+      "title": "SpaceX made Future Ventures’ investors a lot of money. Now they want more.",
+      "summary": "Steve Jurvetson and Maryanna Saenko have made their Future Ventures investors a lot of money, largely thanks to SpaceX. And although plenty more people now want in, the two are…",
+      "url": "https://techcrunch.com/2026/12/29/spacex-made-future-ventures-investors-a-lot-of-money-now-they-want-more/",
       "source": "TechCrunch",
       "topic": "tech",
-      "date": "2026-12-28T22:30:28.000Z"
+      "date": "2026-12-29T19:44:30.000Z"
     },
     {
-      "title": "Blackboard confirms security breach behind global LMS outage",
-      "summary": "Blackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer environments. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+      "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+      "summary": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
       "source": "BleepingComputer",
       "topic": "security",
-      "date": "2026-12-28T21:37:41.000Z"
+      "date": "2026-12-29T19:17:32.000Z"
     },
     {
-      "title": "Can a word-guessing game keep AI under control?",
-      "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
-      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
-      "source": "TechCrunch",
+      "title": "SBCL 2.7.0 Released",
+      "summary": "",
+      "url": "https://sbcl.org/news.html#2.7.0",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-29T19:14:39.000Z"
+    },
+    {
+      "title": "We have forgotten that privacy is a means, not a goal [video]",
+      "summary": "",
+      "url": "https://media.ccc.de/v/40c3-3134-we-have-forgotten-that-privacy-is-a-means-not-a-goal",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-29T19:14:09.000Z"
+    },
+    {
+      "title": "These 5 MacBook Pro settings can help boost your productivity",
+      "summary": "If you're a power user with a MacBook Pro, it's time to make the most of the latest version of macOS.",
+      "url": "https://www.engadget.com/2355965/macbook-pro-settings-help-boost-productivity/",
+      "source": "Engadget",
       "topic": "tech",
-      "date": "2026-12-28T21:27:00.000Z"
+      "date": "2026-12-29T19:00:00.000Z"
     },
     {
-      "title": "Trump's attempts to prop up coal aren't working",
-      "summary": "Coal is down over 6% from a year ago, with wind and solar still expanding.",
-      "url": "https://arstechnica.com/science/2026/12/trumps-attempts-to-prop-up-coal-arent-working/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-28T21:06:04.000Z"
-    },
-    {
-      "title": "The Truth About Cuba’s ‘Dangerous’ Drone Program",
-      "summary": "Experts say images shared by the Trump administration show UAVs with limited capabilities and ranges—including what appears to be a $200 hobbyist drone from China.",
-      "url": "https://www.wired.com/story/the-truth-about-cubas-dangerous-drone-program/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-28T20:11:43.000Z"
-    },
-    {
-      "title": "Scientists turned fish cells into lasers",
-      "summary": "No word on whether the fish were ill-tempered, before or after the lasers.",
-      "url": "https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-28T19:35:02.000Z"
-    },
-    {
-      "title": "In a year of great 80+ hour games, Creature Kitchen is bite-sized but plenty fulfilling",
-      "summary": "Sometimes a game can hit all the right notes in a single session.",
-      "url": "https://www.pcgamer.com/games/sim/in-a-year-of-great-80-hour-games-creature-kitchen-is-bite-sized-but-plenty-fulfilling/",
+      "title": "Sony updates PlayStation privacy policy allowing it to 'develop and train AI' on users' data with no way to opt out",
+      "summary": "I am altering the deal, pray I don't alter it any further.",
+      "url": "https://www.pcgamer.com/software/ai/sony-updates-playstation-privacy-policy-allowing-it-to-develop-and-train-ai-on-users-data-with-no-way-to-opt-out/",
       "source": "PC Gamer",
       "topic": "gaming",
-      "date": "2026-12-28T17:29:20.000Z"
+      "date": "2026-12-29T18:56:30.000Z"
     },
     {
-      "title": "The Apple Watch Series 12 is back to its best price ahead of the new year",
-      "summary": "If you didn’t get the Apple Watch you were hoping for this Christmas, you can still treat yourself to one for considerably less ahead of the new year. Right now, Amazon, Best Buy…",
-      "url": "https://www.theverge.com/gadgets/1062901/apple-watch-series-12-crunchyroll-deal-sale",
-      "source": "The Verge",
+      "title": "Elon Musk, Mark Zuckerberg and Sam Altman will testify in Congress about AI safety",
+      "summary": "Anthropic CEO Dario Amodei and Google CEO Sundar Pichai will also attend the Feb 9 hearing.",
+      "url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/",
+      "source": "Engadget",
       "topic": "tech",
-      "date": "2026-12-28T17:16:06.000Z"
+      "date": "2026-12-29T18:23:59.000Z"
     },
     {
-      "title": "Callum's most anticipated PC games for 2027",
-      "summary": "2027 feels like a big year. Mainly because I turn 30 and will finally be able to relate to that one Bo Burnham song where he's terrified that no one will say \"Ah, you're in your…",
-      "url": "https://www.rockpapershotgun.com/callum-most-anticipated-pc-games-for-2027",
+      "title": "Eggs survive 13-meter drop thanks to sponge soaked in hydrogel",
+      "summary": "Five out of six times, the egg (including the yolk) was still intact after impact.",
+      "url": "https://arstechnica.com/science/2026/12/eggs-survive-13-meter-drop-thanks-to-sponge-soaked-in-hydrogel/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-29T18:10:01.000Z"
+    },
+    {
+      "title": "GTA 6 just made me love Crimson Desert even more",
+      "summary": "Pywel is just fantasy Florida.",
+      "url": "https://www.pcgamer.com/games/rpg/gta-6-just-made-me-love-crimson-desert-even-more/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-29T18:00:00.000Z"
+    },
+    {
+      "title": "Edwin's most anticipated PC games for 2027",
+      "summary": "Ugh, this nonsense again? I thought we'd established last year that anticipating things is bad for you. It only results in disappointment, wrinkles and gastric trouble. Still…",
+      "url": "https://www.rockpapershotgun.com/edwins-most-anticipated-pc-games-for-2027",
       "source": "Rock Paper Shotgun",
       "topic": "gaming",
-      "date": "2026-12-28T17:00:00.000Z"
+      "date": "2026-12-29T17:00:00.000Z"
     },
     {
-      "title": "Strange distortions in cosmic light could unmask dark matter",
-      "summary": "Astrophysicists have developed groundbreaking simulations showing how wave-like dark matter could leave hidden fingerprints in light from distant cosmic objects. Their findings…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261222065127.htm",
+      "title": "Wyoming declares state of emergency after flood of cyberattacks",
+      "summary": "The State of Wyoming declared a state of emergency on Monday following multiple cyberattacks, the most recent of which affected government systems this month. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-29T16:32:43.000Z"
+    },
+    {
+      "title": "The Beats Powerbeats Pro 2 are $80 off, marking a new low price",
+      "summary": "If getting more exercise is on your list of New Year’s resolutions, some of our favorite fitness earbuds, the Beats Powerbeats Pro 2, have dropped to a new low price. Now through…",
+      "url": "https://www.theverge.com/gadgets/1063007/beats-powerbeats-pro-2-google-nest-thermostat-deal-sale",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-29T16:30:00.000Z"
+    },
+    {
+      "title": "Popular sugar substitute linked to brain cell damage and increased stroke risk",
+      "summary": "New laboratory research suggests that erythritol, a widely used sugar substitute, may increase stroke risk by disrupting blood vessel function and weakening the body’s natural…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261220230338.htm",
       "source": "ScienceDaily",
       "topic": "science",
-      "date": "2026-12-28T16:53:48.000Z"
+      "date": "2026-12-29T16:28:00.000Z"
     },
     {
-      "title": "Everything We Know About the US Attack on Cuba",
-      "summary": "Washington says it destroyed an arsenal of drones that threatened its territory; Cuba denies having weapons capable of attacking the United States and has severed diplomatic…",
-      "url": "https://www.wired.com/story/everything-we-know-about-the-us-attack-on-cuba/",
+      "title": "Why nuclear startups are supersizing their small modular reactors",
+      "summary": "Nuclear startups are hoping that small modular reactors will bring costs down, but it is still unclear whether the approach will offer a significant cost advantage over…",
+      "url": "https://techcrunch.com/2026/12/29/why-nuclear-startups-are-supersizing-their-small-modular-reactors/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-29T16:17:00.000Z"
+    },
+    {
+      "title": "Wooting’s 100HE is its next full-size keyboard, coming in 2027",
+      "summary": "Wooting is returning to full-size keyboards with the 100HE, the successor to the Wooting Two HE it launched nearly six years ago. The 100HE is slated to launch in Q3 2027, but…",
+      "url": "https://www.theverge.com/tech/1063259/wooting-100he-gaming-keyboard",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-29T16:04:50.000Z"
+    },
+    {
+      "title": "The RPS Selection Box: James' bonus games of the year 2026",
+      "summary": "In a naked attempt by my colleagues to stop me contsantly bringing up Denshattack – hah, you've already failed - they've asked me to join in on sharing which of my Advent Calendar…",
+      "url": "https://www.rockpapershotgun.com/the-rps-selection-box-james-bonus-games-of-the-year-2026",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-29T16:00:00.000Z"
+    },
+    {
+      "title": "Decades-old Apollo Moon rocks are rewriting the story of Earth’s oceans",
+      "summary": "Apollo Moon rocks have revealed that water-rich meteorites arriving over the past 4 billion years could not have supplied most of Earth’s water. The discovery challenges a…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261217201322.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-29T15:52:13.000Z"
+    },
+    {
+      "title": "Marbles on Stream developer says it won't \"abandon\" AI tools after Twitch boycott and Steam review backlash",
+      "summary": "The CEO of Marbles on Stream developer Pixel by Pixel Studios has insisted the studio won't stop using AI tools despite a backlash from players and streamers over the game's use…",
+      "url": "https://www.eurogamer.net/marbles-on-stream-ai-backlash-ceo-responds",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-29T15:52:10.000Z"
+    },
+    {
+      "title": "GTA 6's credited Boobie Ike hits back at lawsuit claiming the character was based on someone else",
+      "summary": "An actor who worked on GTA 6 is suing Rockstar Games , claiming the studio used his likeness for the character Boobie Ike, who is credited to a different actor. Read more",
+      "url": "https://www.eurogamer.net/gta-6-actor-lawsuit-rockstar-boobie-ike-likeness",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-29T15:14:20.000Z"
+    },
+    {
+      "title": "A look ahead at health news to watch in 2027 after a brutal year with RFK Jr.",
+      "summary": "There's plenty to look forward to, despite RFK Jr.'s anti-vaccine agenda.",
+      "url": "https://arstechnica.com/health/2026/12/a-look-ahead-at-health-news-to-watch-in-2027-after-a-brutal-year-with-rfk-jr/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-29T13:00:18.000Z"
+    },
+    {
+      "title": "Dell XPS 13 vs. Surface Laptop: Two Excellent Laptops, Compared",
+      "summary": "I've reviewed multiple versions of the XPS 13 and Surface Laptop, and they repeatedly are at the top of my list for recommendations. Here’s how these two excellent laptops compare.",
+      "url": "https://www.wired.com/story/dell-xps-13-vs-surface-laptop/",
       "source": "Wired",
       "topic": "tech",
-      "date": "2026-12-28T16:53:15.000Z"
+      "date": "2026-12-29T12:00:00.000Z"
     },
     {
-      "title": "Springer Nature’s websites have been offline for days after a cyberattack",
-      "summary": "Nature, BioMed Central, and other websites from Springer Nature have been unavailable for three days after the publisher detected a cyberattack on December 24th, Bleeping Computer…",
-      "url": "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack",
-      "source": "The Verge",
+      "title": "iFixit’s Workbench Is a Repair Shop on Your Phone",
+      "summary": "The repair-focused organization offers a new way to track everything you might one day need to fix—and keep it all maintained.",
+      "url": "https://www.wired.com/story/ifixit-workbench-is-a-repair-shop-on-your-phone/",
+      "source": "Wired",
       "topic": "tech",
-      "date": "2026-12-28T15:46:39.000Z"
-    },
-    {
-      "title": "PlayStation UK tells fans to throw away their PS5 boxes and gets corrected by its own returns policy",
-      "summary": "PlayStation UK has found itself corrected by its own returns policy after telling fans it's okay to throw away their PS5 boxes. Read more",
-      "url": "https://www.eurogamer.net/playstation-uk-ps5-box-throw-away-returns-policy",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-28T12:51:00.000Z"
-    },
-    {
-      "title": "Game Freak says Pokémon Winds and Waves development is \"going strong\" as gameplay leaks over Christmas",
-      "summary": "Game Freak has revealed development on Pok&eacute;mon Winds and Waves is \"still going strong\" but did not firm up either game's existing 2027 window. Read more",
-      "url": "https://www.eurogamer.net/pokemon-winds-waves-development-going-strong-gameplay-leak",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-28T12:20:10.000Z"
-    },
-    {
-      "title": "A common eye health supplement could supercharge cancer treatments",
-      "summary": "A natural nutrient commonly taken to protect eyesight may also supercharge the immune system’s ability to fight cancer. Early experiments suggest zeaxanthin could make cancer…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261221080453.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-28T10:42:26.000Z"
-    },
-    {
-      "title": "The fourth RPS Christmas Cracker 2026",
-      "summary": "In this strange twilight. 'twixt Yuletide and the next star voyage, the RPS treehouse hurriedly conspires. Quills scratch and parchments spill as its panicked denizens roll up…",
-      "url": "https://www.rockpapershotgun.com/the-fourth-rps-christmas-cracker-2026",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-28T10:00:00.000Z"
+      "date": "2026-12-29T12:00:00.000Z"
     },
     {
       "title": "AI is giving people an extreme case of future shock",
