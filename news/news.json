@@ -1,13 +1,109 @@
 {
-  "updated": "2026-12-29T19:57:27.693Z",
+  "updated": "2026-12-30T06:21:54.391Z",
   "items": [
     {
-      "title": "SpaceX made Future Ventures’ investors a lot of money. Now they want more.",
-      "summary": "Steve Jurvetson and Maryanna Saenko have made their Future Ventures investors a lot of money, largely thanks to SpaceX. And although plenty more people now want in, the two are…",
-      "url": "https://techcrunch.com/2026/12/29/spacex-made-future-ventures-investors-a-lot-of-money-now-they-want-more/",
+      "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
+      "summary": "",
+      "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-30T04:39:27.000Z"
+    },
+    {
+      "title": "France's National Assembly website defaced",
+      "summary": "",
+      "url": "https://www.assemblee-nationale.fr/",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-30T04:01:11.000Z"
+    },
+    {
+      "title": "How to block any website on Chrome",
+      "summary": "The internet can be dangerous, and sometimes the only way to keep the threat at bay is to block certain sites outright. Here's how to do that in Chrome.",
+      "url": "https://www.engadget.com/2355973/how-to-block-websites-on-chrome/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-30T01:00:00.000Z"
+    },
+    {
+      "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+      "summary": "If you think anything is private anymore, ask Alexandr Wang how his day is going.",
+      "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
       "source": "TechCrunch",
       "topic": "tech",
-      "date": "2026-12-29T19:44:30.000Z"
+      "date": "2026-12-30T00:02:26.000Z"
+    },
+    {
+      "title": "The reason why some USB ports are white",
+      "summary": "Older USB hardware plays by different rules, and one clue on its connector reveals that. Learn to read the sign, where it misleads and how to confirm the rest.",
+      "url": "https://www.engadget.com/2354142/reason-why-usb-ports-white/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "title": "Trump’s strikes on Cuba put key energy shipping routes at risk",
+      "summary": "The Trump administration's attacks on Cuban military facilities this week suddenly thrust the security of major oil and gas shipping lanes into question. The US is the world's…",
+      "url": "https://www.theverge.com/news/1063453/cuba-us-strikes-energy-gas-shipping-costs",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-29T23:24:45.000Z"
+    },
+    {
+      "title": "We dug, we pestered, we published: our favorite scoops of 2026",
+      "summary": "Below is a list of some of our favorites that covered cybersecurity and defense, AI, EVs and autonomous vehicles, venture capital, and climate tech.",
+      "url": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2026-12-29T23:23:56.000Z"
+    },
+    {
+      "title": "The zombie fungus that inspired “The Last of Us” has a disturbing new secret",
+      "summary": "Scientists have discovered that the zombie fungus behind The Last of Us can leave dead ants clinging to plants for at least 10 months. These remarkably persistent corpses often…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261229020627.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2026-12-29T23:18:10.000Z"
+    },
+    {
+      "title": "Playing James Bond in a videogame 'felt the closest thing to theater,' says 007: First Light lead Patrick Gibson",
+      "summary": "Patrick Gibson talks being Bond in videogame form.",
+      "url": "https://www.pcgamer.com/games/action/playing-james-bond-in-a-videogame-felt-the-closest-thing-to-theater-says-007-first-light-lead-patrick-gibson/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-29T23:07:14.000Z"
+    },
+    {
+      "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+      "summary": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-29T22:44:41.000Z"
+    },
+    {
+      "title": "Politics overrules personal experience: partisanship and antidepressants",
+      "summary": "Reading people info on RFK Jr.'s statements makes an existing polarization worse.",
+      "url": "https://arstechnica.com/science/2026/12/rfk-jr-may-have-exacerbated-partisan-polarization-on-antidepressants/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-29T20:41:40.000Z"
+    },
+    {
+      "title": "PaperCut patches seven flaws exploited in zero-day attacks",
+      "summary": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed…",
+      "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-29T20:36:45.000Z"
+    },
+    {
+      "title": "Steam slop is a problem, but stricter Valve curation is a fraught solution",
+      "summary": "Over 35,000 games released on Steam this year. Where do we go from here?",
+      "url": "https://www.pcgamer.com/games/over-35-000-games-released-on-steam-this-year-but-most-people-only-played-a-few-where-do-we-go-from-here/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-29T20:00:00.000Z"
     },
     {
       "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
@@ -18,60 +114,12 @@
       "date": "2026-12-29T19:17:32.000Z"
     },
     {
-      "title": "SBCL 2.7.0 Released",
-      "summary": "",
-      "url": "https://sbcl.org/news.html#2.7.0",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-29T19:14:39.000Z"
-    },
-    {
-      "title": "We have forgotten that privacy is a means, not a goal [video]",
-      "summary": "",
-      "url": "https://media.ccc.de/v/40c3-3134-we-have-forgotten-that-privacy-is-a-means-not-a-goal",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-29T19:14:09.000Z"
-    },
-    {
-      "title": "These 5 MacBook Pro settings can help boost your productivity",
-      "summary": "If you're a power user with a MacBook Pro, it's time to make the most of the latest version of macOS.",
-      "url": "https://www.engadget.com/2355965/macbook-pro-settings-help-boost-productivity/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-29T19:00:00.000Z"
-    },
-    {
-      "title": "Sony updates PlayStation privacy policy allowing it to 'develop and train AI' on users' data with no way to opt out",
-      "summary": "I am altering the deal, pray I don't alter it any further.",
-      "url": "https://www.pcgamer.com/software/ai/sony-updates-playstation-privacy-policy-allowing-it-to-develop-and-train-ai-on-users-data-with-no-way-to-opt-out/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-29T18:56:30.000Z"
-    },
-    {
-      "title": "Elon Musk, Mark Zuckerberg and Sam Altman will testify in Congress about AI safety",
-      "summary": "Anthropic CEO Dario Amodei and Google CEO Sundar Pichai will also attend the Feb 9 hearing.",
-      "url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-29T18:23:59.000Z"
-    },
-    {
       "title": "Eggs survive 13-meter drop thanks to sponge soaked in hydrogel",
       "summary": "Five out of six times, the egg (including the yolk) was still intact after impact.",
       "url": "https://arstechnica.com/science/2026/12/eggs-survive-13-meter-drop-thanks-to-sponge-soaked-in-hydrogel/",
       "source": "Ars Technica",
       "topic": "tech",
       "date": "2026-12-29T18:10:01.000Z"
-    },
-    {
-      "title": "GTA 6 just made me love Crimson Desert even more",
-      "summary": "Pywel is just fantasy Florida.",
-      "url": "https://www.pcgamer.com/games/rpg/gta-6-just-made-me-love-crimson-desert-even-more/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-29T18:00:00.000Z"
     },
     {
       "title": "Edwin's most anticipated PC games for 2027",
@@ -82,22 +130,6 @@
       "date": "2026-12-29T17:00:00.000Z"
     },
     {
-      "title": "Wyoming declares state of emergency after flood of cyberattacks",
-      "summary": "The State of Wyoming declared a state of emergency on Monday following multiple cyberattacks, the most recent of which affected government systems this month. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-29T16:32:43.000Z"
-    },
-    {
-      "title": "The Beats Powerbeats Pro 2 are $80 off, marking a new low price",
-      "summary": "If getting more exercise is on your list of New Year’s resolutions, some of our favorite fitness earbuds, the Beats Powerbeats Pro 2, have dropped to a new low price. Now through…",
-      "url": "https://www.theverge.com/gadgets/1063007/beats-powerbeats-pro-2-google-nest-thermostat-deal-sale",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-29T16:30:00.000Z"
-    },
-    {
       "title": "Popular sugar substitute linked to brain cell damage and increased stroke risk",
       "summary": "New laboratory research suggests that erythritol, a widely used sugar substitute, may increase stroke risk by disrupting blood vessel function and weakening the body’s natural…",
       "url": "https://www.sciencedaily.com/releases/2026/12/261220230338.htm",
@@ -106,36 +138,12 @@
       "date": "2026-12-29T16:28:00.000Z"
     },
     {
-      "title": "Why nuclear startups are supersizing their small modular reactors",
-      "summary": "Nuclear startups are hoping that small modular reactors will bring costs down, but it is still unclear whether the approach will offer a significant cost advantage over…",
-      "url": "https://techcrunch.com/2026/12/29/why-nuclear-startups-are-supersizing-their-small-modular-reactors/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-29T16:17:00.000Z"
-    },
-    {
-      "title": "Wooting’s 100HE is its next full-size keyboard, coming in 2027",
-      "summary": "Wooting is returning to full-size keyboards with the 100HE, the successor to the Wooting Two HE it launched nearly six years ago. The 100HE is slated to launch in Q3 2027, but…",
-      "url": "https://www.theverge.com/tech/1063259/wooting-100he-gaming-keyboard",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-29T16:04:50.000Z"
-    },
-    {
       "title": "The RPS Selection Box: James' bonus games of the year 2026",
       "summary": "In a naked attempt by my colleagues to stop me contsantly bringing up Denshattack – hah, you've already failed - they've asked me to join in on sharing which of my Advent Calendar…",
       "url": "https://www.rockpapershotgun.com/the-rps-selection-box-james-bonus-games-of-the-year-2026",
       "source": "Rock Paper Shotgun",
       "topic": "gaming",
       "date": "2026-12-29T16:00:00.000Z"
-    },
-    {
-      "title": "Decades-old Apollo Moon rocks are rewriting the story of Earth’s oceans",
-      "summary": "Apollo Moon rocks have revealed that water-rich meteorites arriving over the past 4 billion years could not have supplied most of Earth’s water. The discovery challenges a…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261217201322.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-29T15:52:13.000Z"
     },
     {
       "title": "Marbles on Stream developer says it won't \"abandon\" AI tools after Twitch boycott and Steam review backlash",
@@ -152,14 +160,6 @@
       "source": "Eurogamer",
       "topic": "gaming",
       "date": "2026-12-29T15:14:20.000Z"
-    },
-    {
-      "title": "A look ahead at health news to watch in 2027 after a brutal year with RFK Jr.",
-      "summary": "There's plenty to look forward to, despite RFK Jr.'s anti-vaccine agenda.",
-      "url": "https://arstechnica.com/health/2026/12/a-look-ahead-at-health-news-to-watch-in-2027-after-a-brutal-year-with-rfk-jr/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-29T13:00:18.000Z"
     },
     {
       "title": "Dell XPS 13 vs. Surface Laptop: Two Excellent Laptops, Compared",
