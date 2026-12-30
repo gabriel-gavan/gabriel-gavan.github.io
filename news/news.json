@@ -1,181 +1,149 @@
 {
-  "updated": "2026-12-30T06:21:54.391Z",
+  "updated": "2026-12-30T19:30:47.712Z",
   "items": [
     {
-      "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
-      "summary": "",
-      "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-30T04:39:27.000Z"
-    },
-    {
-      "title": "France's National Assembly website defaced",
-      "summary": "",
-      "url": "https://www.assemblee-nationale.fr/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-30T04:01:11.000Z"
-    },
-    {
-      "title": "How to block any website on Chrome",
-      "summary": "The internet can be dangerous, and sometimes the only way to keep the threat at bay is to block certain sites outright. Here's how to do that in Chrome.",
-      "url": "https://www.engadget.com/2355973/how-to-block-websites-on-chrome/",
+      "title": "SpaceX reportedly used Anthropic's AI models to train Grok",
+      "summary": "Anthropic has yet to publicly comment on the allegations.",
+      "url": "https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok/",
       "source": "Engadget",
       "topic": "tech",
-      "date": "2026-12-30T01:00:00.000Z"
+      "date": "2026-12-30T18:56:55.000Z"
     },
     {
-      "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
-      "summary": "If you think anything is private anymore, ask Alexandr Wang how his day is going.",
-      "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+      "title": "Is Kalshi stacked against the little guy?",
+      "summary": "Kalshi says everyone gets a fair shake, but a Wall Street Journal investigation suggests some players have a big edge.",
+      "url": "https://techcrunch.com/2026/12/30/is-kalshi-stacked-against-the-little-guy/",
       "source": "TechCrunch",
       "topic": "tech",
-      "date": "2026-12-30T00:02:26.000Z"
+      "date": "2026-12-30T18:49:46.000Z"
     },
     {
-      "title": "The reason why some USB ports are white",
-      "summary": "Older USB hardware plays by different rules, and one clue on its connector reveals that. Learn to read the sign, where it misleads and how to confirm the rest.",
-      "url": "https://www.engadget.com/2354142/reason-why-usb-ports-white/",
+      "title": "Trump signs ban on prediction market gambling involving war and death",
+      "summary": "On Tuesday night, the White House announced that the president has signed new legislation widening the bans on what contracts Commodity Futures Trading Commission…",
+      "url": "https://www.theverge.com/news/1063637/death-bets-prediction-market-law",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-30T18:25:25.000Z"
+    },
+    {
+      "title": "Kindle Scribe vs. Onyx Boox Note: How do these writing tablets compare?",
+      "summary": "The Kindle Scribe and Onyx Boox Note are similar in some aspects, both being E Ink writing tablets, but they also differ in several key areas.",
+      "url": "https://www.engadget.com/2356098/kindle-scribe-vs-onyx-boox-note-writing-tablet-comparison/",
       "source": "Engadget",
       "topic": "tech",
-      "date": "2026-12-30T00:00:00.000Z"
+      "date": "2026-12-30T17:45:00.000Z"
     },
     {
-      "title": "Trump’s strikes on Cuba put key energy shipping routes at risk",
-      "summary": "The Trump administration's attacks on Cuban military facilities this week suddenly thrust the security of major oil and gas shipping lanes into question. The US is the world's…",
-      "url": "https://www.theverge.com/news/1063453/cuba-us-strikes-energy-gas-shipping-costs",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-29T23:24:45.000Z"
+      "title": "Warhammer 40,000: Dark Heresy delayed by four weeks as Owlcat takes more time to polish",
+      "summary": "Owlcat Games has delayed Warhammer 40,000: Dark Heresy by four weeks. Read more",
+      "url": "https://www.eurogamer.net/warhammer-40000-dark-heresy-delayed-february-2027",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-30T17:12:50.000Z"
     },
     {
-      "title": "We dug, we pestered, we published: our favorite scoops of 2026",
-      "summary": "Below is a list of some of our favorites that covered cybersecurity and defense, AI, EVs and autonomous vehicles, venture capital, and climate tech.",
-      "url": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
+      "title": "The worst hacks, breaches, and cyberattacks of 2026",
+      "summary": "From the massive DOGE data breach and the compromise of critical infrastructure to the hack of federal agencies, here are the most damaging security incidents and data breaches of…",
+      "url": "https://techcrunch.com/2026/12/30/the-worst-hacks-breaches-and-cyberattacks-of-2026/",
       "source": "TechCrunch",
       "topic": "tech",
-      "date": "2026-12-29T23:23:56.000Z"
+      "date": "2026-12-30T17:05:00.000Z"
     },
     {
-      "title": "The zombie fungus that inspired “The Last of Us” has a disturbing new secret",
-      "summary": "Scientists have discovered that the zombie fungus behind The Last of Us can leave dead ants clinging to plants for at least 10 months. These remarkably persistent corpses often…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261229020627.htm",
+      "title": "Mark's most anticipated PC games for 2027",
+      "summary": "2026 had video games. 2027 will have video games. Possibly not as many video games which are up my alley as this year did, at least judging by the currently announced releases…",
+      "url": "https://www.rockpapershotgun.com/marks-most-anticipated-pc-games-for-2027",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-30T17:00:00.000Z"
+    },
+    {
+      "title": "Princess Cruises phishing emails use real customer booking data",
+      "summary": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit…",
+      "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-30T16:31:42.000Z"
+    },
+    {
+      "title": "PlayStation's new privacy policy lets Sony use your data to train AI, and there's no dedicated opt-out",
+      "summary": "If you have a PlayStation account, Sony can now use your personal information to help develop and train AI, and there's no dedicated way to opt out. Read more",
+      "url": "https://www.eurogamer.net/playstation-privacy-policy-ai-training-personal-data",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2026-12-30T16:14:20.000Z"
+    },
+    {
+      "title": "The RPS Selection Box: Jeremy's bonus games of the year 2026",
+      "summary": "It was tough to squeeze out Selection Box choices this year, mostly because I was way too busy in 2026 covering guidable games to play much else. Some of those were real stinkers…",
+      "url": "https://www.rockpapershotgun.com/the-rps-selection-box-jeremys-bonus-games-of-the-year-2026",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2026-12-30T16:00:00.000Z"
+    },
+    {
+      "title": "Life on Mars could be hiding just millimeters beneath the surface",
+      "summary": "Life on Mars could be hiding just millimeters beneath the surface, drawing water from the air and remaining dormant for nearly the entire Martian year. Scientists have outlined…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261230080907.htm",
       "source": "ScienceDaily",
       "topic": "science",
-      "date": "2026-12-29T23:18:10.000Z"
+      "date": "2026-12-30T15:49:22.000Z"
     },
     {
-      "title": "Playing James Bond in a videogame 'felt the closest thing to theater,' says 007: First Light lead Patrick Gibson",
-      "summary": "Patrick Gibson talks being Bond in videogame form.",
-      "url": "https://www.pcgamer.com/games/action/playing-james-bond-in-a-videogame-felt-the-closest-thing-to-theater-says-007-first-light-lead-patrick-gibson/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-29T23:07:14.000Z"
+      "title": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+      "summary": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes. [...]",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-30T15:26:18.000Z"
     },
     {
-      "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
-      "summary": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun…",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+      "title": "Snapchat will add a 90-minute time limit for teens as part of child safety settlement",
+      "summary": "Snapchat has agreed to implement a 90-minute daily time limit for teens, nighttime restrictions, and new controls over its algorithmic feed as part of the child safety settlement…",
+      "url": "https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement",
       "source": "The Verge",
       "topic": "tech",
-      "date": "2026-12-29T22:44:41.000Z"
+      "date": "2026-12-30T15:23:46.000Z"
     },
     {
-      "title": "Politics overrules personal experience: partisanship and antidepressants",
-      "summary": "Reading people info on RFK Jr.'s statements makes an existing polarization worse.",
-      "url": "https://arstechnica.com/science/2026/12/rfk-jr-may-have-exacerbated-partisan-polarization-on-antidepressants/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-29T20:41:40.000Z"
-    },
-    {
-      "title": "PaperCut patches seven flaws exploited in zero-day attacks",
-      "summary": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed…",
-      "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-29T20:36:45.000Z"
-    },
-    {
-      "title": "Steam slop is a problem, but stricter Valve curation is a fraught solution",
-      "summary": "Over 35,000 games released on Steam this year. Where do we go from here?",
-      "url": "https://www.pcgamer.com/games/over-35-000-games-released-on-steam-this-year-but-most-people-only-played-a-few-where-do-we-go-from-here/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-29T20:00:00.000Z"
-    },
-    {
-      "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
-      "summary": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-29T19:17:32.000Z"
-    },
-    {
-      "title": "Eggs survive 13-meter drop thanks to sponge soaked in hydrogel",
-      "summary": "Five out of six times, the egg (including the yolk) was still intact after impact.",
-      "url": "https://arstechnica.com/science/2026/12/eggs-survive-13-meter-drop-thanks-to-sponge-soaked-in-hydrogel/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-29T18:10:01.000Z"
-    },
-    {
-      "title": "Edwin's most anticipated PC games for 2027",
-      "summary": "Ugh, this nonsense again? I thought we'd established last year that anticipating things is bad for you. It only results in disappointment, wrinkles and gastric trouble. Still…",
-      "url": "https://www.rockpapershotgun.com/edwins-most-anticipated-pc-games-for-2027",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-29T17:00:00.000Z"
-    },
-    {
-      "title": "Popular sugar substitute linked to brain cell damage and increased stroke risk",
-      "summary": "New laboratory research suggests that erythritol, a widely used sugar substitute, may increase stroke risk by disrupting blood vessel function and weakening the body’s natural…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261220230338.htm",
+      "title": "Do New Year’s resolutions really work? Scientists have a surprising answer",
+      "summary": "Nearly six in ten people who responded to a yearlong study were still sticking to their New Year’s resolutions, challenging the popular belief that most inevitably fail…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261230080910.htm",
       "source": "ScienceDaily",
       "topic": "science",
-      "date": "2026-12-29T16:28:00.000Z"
+      "date": "2026-12-30T14:13:57.000Z"
     },
     {
-      "title": "The RPS Selection Box: James' bonus games of the year 2026",
-      "summary": "In a naked attempt by my colleagues to stop me contsantly bringing up Denshattack – hah, you've already failed - they've asked me to join in on sharing which of my Advent Calendar…",
-      "url": "https://www.rockpapershotgun.com/the-rps-selection-box-james-bonus-games-of-the-year-2026",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-29T16:00:00.000Z"
+      "title": "Customers paid the price for smart gadget companies’ growing pains in 2026",
+      "summary": "Op-ed: A fridge should keep food cold, even without the latest software.",
+      "url": "https://arstechnica.com/gadgets/2026/12/smart-gadget-vendors-made-dumb-devices-feel-smart-in-2026/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-30T13:00:27.000Z"
     },
     {
-      "title": "Marbles on Stream developer says it won't \"abandon\" AI tools after Twitch boycott and Steam review backlash",
-      "summary": "The CEO of Marbles on Stream developer Pixel by Pixel Studios has insisted the studio won't stop using AI tools despite a backlash from players and streamers over the game's use…",
-      "url": "https://www.eurogamer.net/marbles-on-stream-ai-backlash-ceo-responds",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-29T15:52:10.000Z"
+      "title": "Prediction markets in 2026: We don't offer gambling. Judges: Yes you do.",
+      "summary": "One court after another rejects claim that sports event contracts aren't gambling.",
+      "url": "https://arstechnica.com/tech-policy/2026/12/prediction-markets-in-2026-we-dont-offer-gambling-judges-yes-you-do/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-30T12:00:04.000Z"
     },
     {
-      "title": "GTA 6's credited Boobie Ike hits back at lawsuit claiming the character was based on someone else",
-      "summary": "An actor who worked on GTA 6 is suing Rockstar Games , claiming the studio used his likeness for the character Boobie Ike, who is credited to a different actor. Read more",
-      "url": "https://www.eurogamer.net/gta-6-actor-lawsuit-rockstar-boobie-ike-likeness",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-29T15:14:20.000Z"
-    },
-    {
-      "title": "Dell XPS 13 vs. Surface Laptop: Two Excellent Laptops, Compared",
-      "summary": "I've reviewed multiple versions of the XPS 13 and Surface Laptop, and they repeatedly are at the top of my list for recommendations. Here’s how these two excellent laptops compare.",
-      "url": "https://www.wired.com/story/dell-xps-13-vs-surface-laptop/",
+      "title": "Best Vacuum for Pet Hair (2026): Cordless, Handheld, Robot",
+      "summary": "Cordless, handheld, robot, and traditional—we tested them all to find the best vacuum for fur.",
+      "url": "https://www.wired.com/story/best-pet-hair-vacuums/",
       "source": "Wired",
       "topic": "tech",
-      "date": "2026-12-29T12:00:00.000Z"
+      "date": "2026-12-30T11:30:00.000Z"
     },
     {
-      "title": "iFixit’s Workbench Is a Repair Shop on Your Phone",
-      "summary": "The repair-focused organization offers a new way to track everything you might one day need to fix—and keep it all maintained.",
-      "url": "https://www.wired.com/story/ifixit-workbench-is-a-repair-shop-on-your-phone/",
+      "title": "Trump Promised to Release the Alien Files. The Results Have Been ‘Pretty Crappy’",
+      "summary": "Nine tranches of government reports and videos of unidentified anomalous phenomena have yielded some interesting data points but nothing close to a smoking gun.",
+      "url": "https://www.wired.com/story/trump-released-alien-files-results-have-been-pretty-crappy/",
       "source": "Wired",
       "topic": "tech",
-      "date": "2026-12-29T12:00:00.000Z"
+      "date": "2026-12-30T11:30:00.000Z"
     },
     {
       "title": "AI is giving people an extreme case of future shock",
@@ -184,14 +152,6 @@
       "source": "MIT Technology Review",
       "topic": "ai",
       "date": "2026-12-24T10:00:00.000Z"
-    },
-    {
-      "title": "See the data behind our investigation of deaths at the border",
-      "summary": "Our investigation into why people are dying where some of the country’s most advanced surveillance technology watches the US-Mexico border meant we worked with lots of data. Now…",
-      "url": "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/",
-      "source": "MIT Technology Review",
-      "topic": "ai",
-      "date": "2026-12-23T17:00:00.000Z"
     }
   ]
 }
