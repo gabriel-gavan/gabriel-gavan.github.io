@@ -1,13 +1,85 @@
 {
-  "updated": "2026-12-30T19:30:47.712Z",
+  "updated": "2026-12-31T06:18:30.984Z",
   "items": [
     {
-      "title": "SpaceX reportedly used Anthropic's AI models to train Grok",
-      "summary": "Anthropic has yet to publicly comment on the allegations.",
-      "url": "https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok/",
+      "title": "Anthropic Claude Desktop Privacy Class Action Complaint",
+      "summary": "",
+      "url": "https://www.hallattorneys.com/dockets/anthropic",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-31T05:56:02.000Z"
+    },
+    {
+      "title": "Trump signs Death Bets Act banning prediction market wagers on wars and death",
+      "summary": "The The Death Bets Act has been signed into law.",
+      "url": "https://www.engadget.com/2360764/trump-signs-death-bets-act/",
       "source": "Engadget",
       "topic": "tech",
-      "date": "2026-12-30T18:56:55.000Z"
+      "date": "2026-12-31T05:06:20.000Z"
+    },
+    {
+      "title": "Request Your Claude Data",
+      "summary": "",
+      "url": "https://declauding.org/",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2026-12-31T04:22:03.000Z"
+    },
+    {
+      "title": "'This is a call to arms,' says Game UI Database creator after AI-generated copycat website crops up",
+      "summary": "A beloved game development resource is in conflict with a vibecoded \"alternative\" made for AI users.",
+      "url": "https://www.pcgamer.com/software/ai/this-is-a-call-to-arms-says-game-ui-database-creator-after-ai-generated-copycat-website-crops-up/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-31T03:06:04.000Z"
+    },
+    {
+      "title": "WoW: Forever Uber-style taxi mod caught giving advantages to real money supporters",
+      "summary": "The mod recreates gig work in Azeroth.",
+      "url": "https://www.pcgamer.com/games/world-of-warcraft/wow-forever-uber-style-taxi-mod-caught-giving-advantages-to-real-money-supporters/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-30T23:15:21.000Z"
+    },
+    {
+      "title": "The TVs from CES 2027 that have been announced so far",
+      "summary": "TV makers are doubling down on Micro RGB ahead of CES 2027.",
+      "url": "https://www.engadget.com/2360609/the-tvs-from-ces-2027-that-have-been-announced/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-30T23:04:48.000Z"
+    },
+    {
+      "title": "The EPA won’t pull the plug on its online archive just yet",
+      "summary": "After initially setting a December 31st deadline to shutter its searchable web archive , the Environmental Protection Agency (EPA) now says it's going to keep the repository of…",
+      "url": "https://www.theverge.com/policy/1063798/epa-web-archive-delay",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2026-12-30T22:59:07.000Z"
+    },
+    {
+      "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+      "summary": "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps…",
+      "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-30T22:47:28.000Z"
+    },
+    {
+      "title": "Do drummers face higher death risk? An analysis of the Spinal Tap curse",
+      "summary": "\"Dozens of people spontaneously combust each year; it's just not widely reported.\"",
+      "url": "https://arstechnica.com/science/2026/12/do-drummers-face-higher-death-risk-an-analysis-of-the-spinal-tap-curse/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-30T21:07:58.000Z"
+    },
+    {
+      "title": "The Trump Administration doesn't have a science policy; it has four",
+      "summary": "The administration's approach to science is even more confused than it needs to be.",
+      "url": "https://arstechnica.com/science/2026/12/the-trump-administration-doesnt-have-a-science-policy-it-has-four/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2026-12-30T20:12:33.000Z"
     },
     {
       "title": "Is Kalshi stacked against the little guy?",
@@ -24,14 +96,6 @@
       "source": "The Verge",
       "topic": "tech",
       "date": "2026-12-30T18:25:25.000Z"
-    },
-    {
-      "title": "Kindle Scribe vs. Onyx Boox Note: How do these writing tablets compare?",
-      "summary": "The Kindle Scribe and Onyx Boox Note are similar in some aspects, both being E Ink writing tablets, but they also differ in several key areas.",
-      "url": "https://www.engadget.com/2356098/kindle-scribe-vs-onyx-boox-note-writing-tablet-comparison/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-30T17:45:00.000Z"
     },
     {
       "title": "Warhammer 40,000: Dark Heresy delayed by four weeks as Owlcat takes more time to polish",
@@ -90,44 +154,12 @@
       "date": "2026-12-30T15:49:22.000Z"
     },
     {
-      "title": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
-      "summary": "An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-30T15:26:18.000Z"
-    },
-    {
-      "title": "Snapchat will add a 90-minute time limit for teens as part of child safety settlement",
-      "summary": "Snapchat has agreed to implement a 90-minute daily time limit for teens, nighttime restrictions, and new controls over its algorithmic feed as part of the child safety settlement…",
-      "url": "https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-30T15:23:46.000Z"
-    },
-    {
       "title": "Do New Year’s resolutions really work? Scientists have a surprising answer",
       "summary": "Nearly six in ten people who responded to a yearlong study were still sticking to their New Year’s resolutions, challenging the popular belief that most inevitably fail…",
       "url": "https://www.sciencedaily.com/releases/2026/12/261230080910.htm",
       "source": "ScienceDaily",
       "topic": "science",
       "date": "2026-12-30T14:13:57.000Z"
-    },
-    {
-      "title": "Customers paid the price for smart gadget companies’ growing pains in 2026",
-      "summary": "Op-ed: A fridge should keep food cold, even without the latest software.",
-      "url": "https://arstechnica.com/gadgets/2026/12/smart-gadget-vendors-made-dumb-devices-feel-smart-in-2026/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-30T13:00:27.000Z"
-    },
-    {
-      "title": "Prediction markets in 2026: We don't offer gambling. Judges: Yes you do.",
-      "summary": "One court after another rejects claim that sports event contracts aren't gambling.",
-      "url": "https://arstechnica.com/tech-policy/2026/12/prediction-markets-in-2026-we-dont-offer-gambling-judges-yes-you-do/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-30T12:00:04.000Z"
     },
     {
       "title": "Best Vacuum for Pet Hair (2026): Cordless, Handheld, Robot",
