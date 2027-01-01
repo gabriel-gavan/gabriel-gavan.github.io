@@ -1,6 +1,70 @@
 {
-  "updated": "2026-12-31T19:49:57.169Z",
+  "updated": "2027-01-01T06:51:58.879Z",
   "items": [
+    {
+      "title": "The Joy of Kintsugi",
+      "summary": "",
+      "url": "https://www.autodidacts.io/the-joy-of-kintsugi/",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2027-01-01T04:28:53.000Z"
+    },
+    {
+      "title": "FCC grants second approval for an orbital AI data center",
+      "summary": "The company, which received the FCC's second approval for an AI data center, got permission to launch 88,000 satellites.",
+      "url": "https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2027-01-01T03:39:33.000Z"
+    },
+    {
+      "title": "The Rest Is Noise",
+      "summary": "",
+      "url": "https://blog.coredump.cx/p/the-rest-is-noise",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2027-01-01T01:23:40.000Z"
+    },
+    {
+      "title": "The government squeezes in one more startup stake before 2027",
+      "summary": "The FAA is already paying this AI startup to help untangle air traffic, and now it has a shot at owning up to 10% of it, too.",
+      "url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2027-01-01T00:27:13.000Z"
+    },
+    {
+      "title": "Warren Spector's cancelled stealth game goes open source as fate of studio remains unknown",
+      "summary": "Thick as Thieves will live on through the community.",
+      "url": "https://www.pcgamer.com/games/sim/warren-spectors-cancelled-stealth-game-goes-open-source-as-fate-of-studio-remains-unknown/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-31T22:00:00.000Z"
+    },
+    {
+      "title": "Are Googlebooks powerful enough to replace your daily laptop?",
+      "summary": "Googlebooks launched with much fanfare in late 2026, but are these Android-based laptops really ready to replace your Windows laptop or MacBook?",
+      "url": "https://www.engadget.com/2356529/are-googlebooks-powerful-enough-replace-daily-laptop/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2026-12-31T21:00:00.000Z"
+    },
+    {
+      "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+      "summary": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by…",
+      "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2026-12-31T20:56:54.000Z"
+    },
+    {
+      "title": "Queen's Domain devs agreed on no sequels, but want to make a Resident Evil-style game next",
+      "summary": "Eric Berger thinks the world needs more survival action games and he's not wrong.",
+      "url": "https://www.pcgamer.com/games/rpg/queens-domain-devs-agreed-on-no-sequels-but-want-to-make-a-resident-evil-style-game-next/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2026-12-31T20:43:37.000Z"
+    },
     {
       "title": "AI is coming up with math that even experts find strange",
       "summary": "AI may be coming up with ideas of its own now, including a strange new kind of math.",
@@ -18,52 +82,12 @@
       "date": "2026-12-31T19:24:54.000Z"
     },
     {
-      "title": "River-1-Base (2.66T-parameter open-weight model)",
-      "summary": "",
-      "url": "https://river.ai/river-1-base",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-31T18:35:42.000Z"
-    },
-    {
-      "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
-      "summary": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
-      "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-31T18:30:00.000Z"
-    },
-    {
-      "title": "Packages.ubuntu.com certificate expired on 12/30/2026",
-      "summary": "",
-      "url": "https://packages.ubuntu.com/",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2026-12-31T18:04:40.000Z"
-    },
-    {
-      "title": "5 free diagnostic apps any PC owner can use",
-      "summary": "Our PCs don't provide much information about what's going on behind the scenes, which is why diagnostic apps are so useful - especially when they're free.",
-      "url": "https://www.engadget.com/2356541/free-diagnostic-apps-pc-owners-can-use/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-31T17:45:00.000Z"
-    },
-    {
       "title": "GTA 6 has sold over 65 million copies, according to new analyst estimates",
       "summary": "GTA 6 has reportedly sold more than 65 million copies since launch. Read more",
       "url": "https://www.eurogamer.net/gta-6-sales-estimate-65-million-alinea",
       "source": "Eurogamer",
       "topic": "gaming",
       "date": "2026-12-31T17:24:40.000Z"
-    },
-    {
-      "title": "2026 was meant to be the year of Linux, but I reckon 2027 will be the year Windows gets its mojo back",
-      "summary": "We haven't seen the mass migration to Linux that many expected.",
-      "url": "https://www.pcgamer.com/software/operating-systems/2026-was-meant-to-be-the-year-of-linux-but-i-reckon-2027-will-be-the-year-windows-gets-its-mojo-back/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-31T17:00:00.000Z"
     },
     {
       "title": "Jeremy's most anticipated PC games for 2027",
@@ -98,36 +122,12 @@
       "date": "2026-12-31T16:00:00.000Z"
     },
     {
-      "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
-      "summary": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-31T15:49:47.000Z"
-    },
-    {
-      "title": "This Hollywood actress helped pave the way for Wi-Fi and Bluetooth",
-      "summary": "Wireless communication as we know it owes a lot to this Hollywood actress and the patent she filed during the early years of WWII. Here's the story.",
-      "url": "https://www.engadget.com/2356528/hedy-lamarr-hollywood-actress-invented-wifi-bluetooth/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-31T15:45:00.000Z"
-    },
-    {
       "title": "NASA’s Webb reveals what happened inside a star just hours before it exploded",
       "summary": "NASA’s James Webb Space Telescope has uncovered evidence that a massive star underwent a dramatic internal transformation possibly just hours before exploding. Chemical…",
       "url": "https://www.sciencedaily.com/releases/2026/12/261215010430.htm",
       "source": "ScienceDaily",
       "topic": "science",
       "date": "2026-12-31T15:38:52.000Z"
-    },
-    {
-      "title": "PC Gamer indie fanatic Jody Macgregor's top 10 games of 2026",
-      "summary": "We do the weird stuff.",
-      "url": "https://www.pcgamer.com/games/pc-gamer-indie-fanatic-jody-macgregors-top-10-games-of-2026/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-31T14:55:00.000Z"
     },
     {
       "title": "This mysterious “blind snake” has been hiding in plain sight for over 120 years",
