@@ -1,13 +1,149 @@
 {
-  "updated": "2027-01-01T06:51:58.879Z",
+  "updated": "2027-01-01T19:51:25.832Z",
   "items": [
     {
-      "title": "The Joy of Kintsugi",
+      "title": "Exotic quantum vortexes can be modeled with soap bubbles",
+      "summary": "Math describing a soap solution flowing past an obstacle matches quantum behavior.",
+      "url": "https://arstechnica.com/science/2027/01/exotic-quantum-vortexes-can-be-modeled-with-soap-bubbles/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2027-01-01T19:01:50.000Z"
+    },
+    {
+      "title": "OoOpsie: A new project from Matt Godbolt",
       "summary": "",
-      "url": "https://www.autodidacts.io/the-joy-of-kintsugi/",
+      "url": "https://ooopsie.dev/#program=sum-array",
       "source": "Hacker News",
       "topic": "dev",
-      "date": "2027-01-01T04:28:53.000Z"
+      "date": "2027-01-01T18:32:25.000Z"
+    },
+    {
+      "title": "Google raises Pixel 11 prices by up to $350",
+      "summary": "Google has raised prices across its Pixel 11 lineup, with the 512GB model going from $1,019 to $1,099, as spotted earlier by Tom's Guide and Droid Life. The price increases impact…",
+      "url": "https://www.theverge.com/tech/1063999/google-pixel-11-price-hike",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2027-01-01T18:03:32.000Z"
+    },
+    {
+      "title": "How to regain control of your feed if you’re sticking with social media",
+      "summary": "Quitting social media is easier said than done. But, if you're tired of your feeds and aren't ready to give up social media altogether, you can take steps to reclaim your feed and…",
+      "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2027-01-01T18:00:00.000Z"
+    },
+    {
+      "title": "What we expect to see at CES 2027 – from next-gen Intel and AMD CPUs to stunning new OLED gaming monitors, I'm off to Vegas to cover the lot",
+      "summary": "Place your bets.",
+      "url": "https://www.pcgamer.com/hardware/what-we-expect-to-see-at-ces-2027-from-next-gen-intel-and-amd-cpus-to-stunning-new-oled-gaming-monitors-im-off-to-vegas-to-cover-the-lot/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2027-01-01T18:00:00.000Z"
+    },
+    {
+      "title": "It's happening! Skyblivion finally has a release date",
+      "summary": "And since it's Skyblivion, there's also over 30 minutes of new footage to gawk at.",
+      "url": "https://www.pcgamer.com/games/the-elder-scrolls/its-happening-skyblivion-finally-has-a-release-date/",
+      "source": "PC Gamer",
+      "topic": "gaming",
+      "date": "2027-01-01T17:50:25.000Z"
+    },
+    {
+      "title": "SpaceX takes ownership of all inputs to Grok",
+      "summary": "",
+      "url": "https://twitter.com/Senerman/status/2138786177440219534",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2027-01-01T17:37:41.000Z"
+    },
+    {
+      "title": "Bacterial debris can reset cells' internal clocks",
+      "summary": "Different cells respond differently, and we don't know what mediates the effect.",
+      "url": "https://arstechnica.com/science/2027/01/bacterial-debris-can-reset-cells-internal-clocks/",
+      "source": "Ars Technica",
+      "topic": "tech",
+      "date": "2027-01-01T17:01:02.000Z"
+    },
+    {
+      "title": "SPACs are back, and robot makers are lining up to use them",
+      "summary": "Mergers with special purpose acquisition companies were a favored route to the public markets in 2026.",
+      "url": "https://techcrunch.com/2027/01/01/spacs-are-back-and-robot-makers-are-lining-up-to-use-them/",
+      "source": "TechCrunch",
+      "topic": "tech",
+      "date": "2027-01-01T17:00:00.000Z"
+    },
+    {
+      "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+      "summary": "Anthropic said it \"unintentionally\" sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years. In an update on Friday…",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2027-01-01T16:56:47.000Z"
+    },
+    {
+      "title": "Plaud users' recordings, transcriptions and AI summaries were accessed in a recent breach",
+      "summary": "The breach was discovered on December 15.",
+      "url": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2027-01-01T16:50:29.000Z"
+    },
+    {
+      "title": "Why the world’s best coffee could taste worse in the future",
+      "summary": "Climate change could make coffee less flavorful, with rising nighttime temperatures and drought stress threatening the quality and market value of specialty beans. However…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261215075917.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2027-01-01T14:09:49.000Z"
+    },
+    {
+      "title": "CERN may have just uncovered the hidden structure of empty space",
+      "summary": "Scientists at CERN’s Large Hadron Collider may have uncovered the first evidence of a mysterious phenomenon predicted by physicists nearly 50 years ago. Researchers analyzing…",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261215010435.htm",
+      "source": "ScienceDaily",
+      "topic": "science",
+      "date": "2027-01-01T13:46:05.000Z"
+    },
+    {
+      "title": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+      "summary": "A new iOS 27 exploit kit named \"d0wnp0ur\" is being deployed on hacked websites, allowing attackers to target vulnerable iPhones in attempts to steal session cookies and hijack…",
+      "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
+      "source": "BleepingComputer",
+      "topic": "security",
+      "date": "2027-01-01T13:31:39.000Z"
+    },
+    {
+      "title": "Hyte Y50 Review: A PC Case With Endless Aura",
+      "summary": "Hyte brings its iconic fishbowl design under $100 with many of the top features in tow.",
+      "url": "https://www.wired.com/review/hyte-y50/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2027-01-01T12:00:00.000Z"
+    },
+    {
+      "title": "Best Humidifier for Home, Travel & More (2026)",
+      "summary": "From a quiet-looking bedroom pick to a warm-mist model for cold nights, these are the humidifiers I’d use again.",
+      "url": "https://www.wired.com/story/best-humidifiers/",
+      "source": "Wired",
+      "topic": "tech",
+      "date": "2027-01-01T11:34:00.000Z"
+    },
+    {
+      "title": "The final RPS Christmas Cracker 2026",
+      "summary": "In this strange twilight. 'twixt Yuletide and the next star voyage, the RPS treehouse hurriedly conspires. Quills scratch and parchments spill as its panicked denizens roll up…",
+      "url": "https://www.rockpapershotgun.com/the-final-rps-christmas-cracker-2026",
+      "source": "Rock Paper Shotgun",
+      "topic": "gaming",
+      "date": "2027-01-01T10:00:00.000Z"
+    },
+    {
+      "title": "Eurogamer readers' top 50 games of 2026 - \"I really didn't want to be this basic\"",
+      "summary": "That's it, the year is done, and another new one begins. Happy New Year! May 2027 bring you many pleasant surprises and the time you need to clear your gaming backlogs. Read more",
+      "url": "https://www.eurogamer.net/eurogamer-readers-top-50-best-games-of-2026",
+      "source": "Eurogamer",
+      "topic": "gaming",
+      "date": "2027-01-01T10:00:00.000Z"
     },
     {
       "title": "FCC grants second approval for an orbital AI data center",
@@ -18,68 +154,12 @@
       "date": "2027-01-01T03:39:33.000Z"
     },
     {
-      "title": "The Rest Is Noise",
-      "summary": "",
-      "url": "https://blog.coredump.cx/p/the-rest-is-noise",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2027-01-01T01:23:40.000Z"
-    },
-    {
-      "title": "The government squeezes in one more startup stake before 2027",
-      "summary": "The FAA is already paying this AI startup to help untangle air traffic, and now it has a shot at owning up to 10% of it, too.",
-      "url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2027-01-01T00:27:13.000Z"
-    },
-    {
-      "title": "Warren Spector's cancelled stealth game goes open source as fate of studio remains unknown",
-      "summary": "Thick as Thieves will live on through the community.",
-      "url": "https://www.pcgamer.com/games/sim/warren-spectors-cancelled-stealth-game-goes-open-source-as-fate-of-studio-remains-unknown/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-31T22:00:00.000Z"
-    },
-    {
-      "title": "Are Googlebooks powerful enough to replace your daily laptop?",
-      "summary": "Googlebooks launched with much fanfare in late 2026, but are these Android-based laptops really ready to replace your Windows laptop or MacBook?",
-      "url": "https://www.engadget.com/2356529/are-googlebooks-powerful-enough-replace-daily-laptop/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2026-12-31T21:00:00.000Z"
-    },
-    {
       "title": "Virginia declares state of emergency over escalating AI cyberattacks",
       "summary": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by…",
       "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
       "source": "BleepingComputer",
       "topic": "security",
       "date": "2026-12-31T20:56:54.000Z"
-    },
-    {
-      "title": "Queen's Domain devs agreed on no sequels, but want to make a Resident Evil-style game next",
-      "summary": "Eric Berger thinks the world needs more survival action games and he's not wrong.",
-      "url": "https://www.pcgamer.com/games/rpg/queens-domain-devs-agreed-on-no-sequels-but-want-to-make-a-resident-evil-style-game-next/",
-      "source": "PC Gamer",
-      "topic": "gaming",
-      "date": "2026-12-31T20:43:37.000Z"
-    },
-    {
-      "title": "AI is coming up with math that even experts find strange",
-      "summary": "AI may be coming up with ideas of its own now, including a strange new kind of math.",
-      "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
-      "source": "TechCrunch",
-      "topic": "tech",
-      "date": "2026-12-31T19:27:58.000Z"
-    },
-    {
-      "title": "What made California storms bad enough to postpone the Rose Parade",
-      "summary": "California is reeling from unrelenting rain with a series of storms battering the state through New Years' Day. With the National Weather Service (NWS) forecasting \"extreme…",
-      "url": "https://www.theverge.com/news/1063877/california-storms-el-nino-rose-parade-new-year",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-31T19:24:54.000Z"
     },
     {
       "title": "GTA 6 has sold over 65 million copies, according to new analyst estimates",
@@ -96,86 +176,6 @@
       "source": "Rock Paper Shotgun",
       "topic": "gaming",
       "date": "2026-12-31T17:00:00.000Z"
-    },
-    {
-      "title": "Russia declares Metro developer 4A Games \"undesirable\" weeks before Metro 2039's release",
-      "summary": "Russia has declared Metro 2039 developer 4A Games an \"undesirable\" organisation. Read more",
-      "url": "https://www.eurogamer.net/metro-2039-4a-games-russia-undesirable-organisation",
-      "source": "Eurogamer",
-      "topic": "gaming",
-      "date": "2026-12-31T16:57:30.000Z"
-    },
-    {
-      "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
-      "summary": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models. [...]",
-      "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
-      "source": "BleepingComputer",
-      "topic": "security",
-      "date": "2026-12-31T16:14:11.000Z"
-    },
-    {
-      "title": "The RPS Selection Box: Edwin's bonus games of the year 2026",
-      "summary": "Dear reader: please find enclosed a box containing no fewer than three cool videogames, together with an infernal mechanism. The infernal mechanism is a Geiger counter with a…",
-      "url": "https://www.rockpapershotgun.com/the-rps-selection-box-edwins-bonus-games-of-the-year-2026",
-      "source": "Rock Paper Shotgun",
-      "topic": "gaming",
-      "date": "2026-12-31T16:00:00.000Z"
-    },
-    {
-      "title": "NASA’s Webb reveals what happened inside a star just hours before it exploded",
-      "summary": "NASA’s James Webb Space Telescope has uncovered evidence that a massive star underwent a dramatic internal transformation possibly just hours before exploding. Chemical…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261215010430.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-31T15:38:52.000Z"
-    },
-    {
-      "title": "This mysterious “blind snake” has been hiding in plain sight for over 120 years",
-      "summary": "A mysterious snake-like amphibian that spends most of its life underground has been identified as a new species in Brazil. Scientists discovered that the creature had been hiding…",
-      "url": "https://www.sciencedaily.com/releases/2026/12/261216074032.htm",
-      "source": "ScienceDaily",
-      "topic": "science",
-      "date": "2026-12-31T14:48:01.000Z"
-    },
-    {
-      "title": "Amazon's “indigenous breads,” thought to be a fungus, were actually bread",
-      "summary": "Misidentified as fungus, humans apparently prepared them and stored them in the soil.",
-      "url": "https://arstechnica.com/science/2026/12/amazons-indigenous-breads-thought-to-be-a-fungus-were-actually-bread/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-31T13:00:55.000Z"
-    },
-    {
-      "title": "2026: a year in art on The Verge",
-      "summary": "2026 has been the year of the great data center backlash, the 50th anniversary of Apple, pervert glasses, Mayor Mamdani, and seemingly new AI shake-ups and nonsense every day. We…",
-      "url": "https://www.theverge.com/tech/1063368/art-2026-best",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2026-12-31T13:00:00.000Z"
-    },
-    {
-      "title": "The best cars Ars Technica drove in 2026",
-      "summary": "Here are the vehicles that pushed our buttons this year—in a good way.",
-      "url": "https://arstechnica.com/cars/2026/12/the-best-cars-ars-technica-drove-in-2026/",
-      "source": "Ars Technica",
-      "topic": "tech",
-      "date": "2026-12-31T12:00:03.000Z"
-    },
-    {
-      "title": "6 App Settings I Changed for a Better New Year",
-      "summary": "You don’t have to ditch your phone to fix your relationship with it. Start by resetting your feeds and muting the noise.",
-      "url": "https://www.wired.com/story/6-app-settings-i-changed-for-a-better-new-year/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-31T12:00:00.000Z"
-    },
-    {
-      "title": "Razer Basilisk V4 Pro Review: Excellent for Work and Play",
-      "summary": "Ultra-light mice are great for gaming, but a more well-rounded mouse like the Razer Basilisk V4 Pro is as good for work as it is for play.",
-      "url": "https://www.wired.com/review/razer-basilisk-v4-pro/",
-      "source": "Wired",
-      "topic": "tech",
-      "date": "2026-12-31T11:30:00.000Z"
     }
   ]
 }
