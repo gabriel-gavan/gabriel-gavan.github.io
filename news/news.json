@@ -1,6 +1,46 @@
 {
-  "updated": "2027-01-01T19:51:25.832Z",
+  "updated": "2027-01-02T06:08:40.519Z",
   "items": [
+    {
+      "title": "StarCraft Ghost Full Game Restored (Mostly)",
+      "summary": "",
+      "url": "https://ghost.hack.build",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2027-01-02T04:13:42.000Z"
+    },
+    {
+      "title": "Stewart Brand has died",
+      "summary": "https://unwall.app/www.nytimes.com/2027/01/01/us/stewart-bra... , https://archive.ph/U14RQ Comments URL: https://news.ycombinator.com/item?id=51155532 Points: 278 # Comments: 48",
+      "url": "https://www.nytimes.com/2027/01/01/us/stewart-brand-dead.html",
+      "source": "Hacker News",
+      "topic": "dev",
+      "date": "2027-01-02T02:42:33.000Z"
+    },
+    {
+      "title": "Snap's $350 million settlement includes increased protections from online predators",
+      "summary": "NC Attorney General Jeff Jackson provided more info on the various changes Snap will make for teen users.",
+      "url": "https://www.engadget.com/2361769/snaps-350-million-settlement-includes-increased-protections-from-online-predators/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2027-01-02T01:39:00.000Z"
+    },
+    {
+      "title": "Anthropic says some Claude user data was 'unintentionally' sent to a fraud detection vendor",
+      "summary": "Anthropic said the data includes chat titles, page addresses and device locations from various Claude apps.",
+      "url": "https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/",
+      "source": "Engadget",
+      "topic": "tech",
+      "date": "2027-01-01T22:36:00.000Z"
+    },
+    {
+      "title": "Plaud says a hacker may have accessed your private recordings and conversations",
+      "summary": "Has someone ever recorded you with a Plaud AI voice recorder? It's possible that a hacker now has a complete recording, transcription, and / or AI summary of things you said…",
+      "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+      "source": "The Verge",
+      "topic": "tech",
+      "date": "2027-01-01T21:08:31.000Z"
+    },
     {
       "title": "Exotic quantum vortexes can be modeled with soap bubbles",
       "summary": "Math describing a soap solution flowing past an obstacle matches quantum behavior.",
@@ -8,14 +48,6 @@
       "source": "Ars Technica",
       "topic": "tech",
       "date": "2027-01-01T19:01:50.000Z"
-    },
-    {
-      "title": "OoOpsie: A new project from Matt Godbolt",
-      "summary": "",
-      "url": "https://ooopsie.dev/#program=sum-array",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2027-01-01T18:32:25.000Z"
     },
     {
       "title": "Google raises Pixel 11 prices by up to $350",
@@ -50,14 +82,6 @@
       "date": "2027-01-01T17:50:25.000Z"
     },
     {
-      "title": "SpaceX takes ownership of all inputs to Grok",
-      "summary": "",
-      "url": "https://twitter.com/Senerman/status/2138786177440219534",
-      "source": "Hacker News",
-      "topic": "dev",
-      "date": "2027-01-01T17:37:41.000Z"
-    },
-    {
       "title": "Bacterial debris can reset cells' internal clocks",
       "summary": "Different cells respond differently, and we don't know what mediates the effect.",
       "url": "https://arstechnica.com/science/2027/01/bacterial-debris-can-reset-cells-internal-clocks/",
@@ -72,22 +96,6 @@
       "source": "TechCrunch",
       "topic": "tech",
       "date": "2027-01-01T17:00:00.000Z"
-    },
-    {
-      "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
-      "summary": "Anthropic said it \"unintentionally\" sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years. In an update on Friday…",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
-      "source": "The Verge",
-      "topic": "tech",
-      "date": "2027-01-01T16:56:47.000Z"
-    },
-    {
-      "title": "Plaud users' recordings, transcriptions and AI summaries were accessed in a recent breach",
-      "summary": "The breach was discovered on December 15.",
-      "url": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2027-01-01T16:50:29.000Z"
     },
     {
       "title": "Why the world’s best coffee could taste worse in the future",
@@ -144,14 +152,6 @@
       "source": "Eurogamer",
       "topic": "gaming",
       "date": "2027-01-01T10:00:00.000Z"
-    },
-    {
-      "title": "FCC grants second approval for an orbital AI data center",
-      "summary": "The company, which received the FCC's second approval for an AI data center, got permission to launch 88,000 satellites.",
-      "url": "https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center/",
-      "source": "Engadget",
-      "topic": "tech",
-      "date": "2027-01-01T03:39:33.000Z"
     },
     {
       "title": "Virginia declares state of emergency over escalating AI cyberattacks",
